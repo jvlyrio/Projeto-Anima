@@ -14,8 +14,11 @@
 --   6. antes do build, conferir que os 6 videos de backup/2026-11-28/midia/ estao em media/ (o build para se faltar)
 --   7. depois do bloco: jogar 1 partida contra bot (EXP) e 1 ranqueada contra bot com uma conta de teste e ver em
 --      partida_conf uma linha ok=true para cada (se vier 'versao', o motor/<versao>.js ainda nao esta no site)
+--   8. recarregar a pagina no meio de uma partida contra bot e ver que ela volta de onde parou
 -- o motor da conferencia passa a vir do proprio site (o build gera motor/<versao>.js)
 update public.cfg set valor = 'https://jvlyrio.github.io/Projeto-Anima/motor/' where chave = 'motor_base';
+-- partidas contra bot abertas em testes antes da postagem nao podem virar derrota por abandono
+update public.rk_bot set fim = now() where fim is null;
 update public.cfg set valor = 'on' where chave in ('prog_estrito', 'termos_exigir', 'salas_sorteio', 'conferir_bot');
 select chave, valor from public.cfg where chave in ('prog_estrito', 'termos_exigir', 'salas_sorteio', 'conferir_bot', 'motor_base', 'termos_versao');
 

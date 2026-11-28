@@ -14,6 +14,8 @@
   7. `d7_conferir_partidas_bot.sql`: resultado das partidas contra bot conferido no servidor (chave `conferir_bot`).
      **Aplicada em 28/11/2026** (com a correcao do motivo no fim do arquivo). Fica desligada (`conferir_bot = off`) ate a postagem.
      Testada no banco com contas de teste e tudo desfeito: sem inicio, conta alheia, conferida, recusada, sem conferencia, ranqueada vs bot (o servidor troca a vitoria declarada pela conferida).
+  8. `d8_rk_bot_abandono.sql`: ranqueada contra bot. Quem foge no meio leva derrota depois de 90 min (cfg `rk_fuga_min`, varredura `rk-bot-fugas` a cada 5 min no pg_cron); a vitoria conferida que chega depois desfaz; derrota declarada nao precisa de conferencia; empate fecha a partida (`rk_bot_empate`). So vale com `prog_estrito = on`.
+     **Aplicada em 28/11/2026** (com a correcao de ordem no fim do arquivo). Testada no banco com conta de teste e tudo desfeito.
 - `servidor/funcao/conferir-partida.ts`: a funcao do Supabase que refaz a partida com o motor do jogo (publicada).
 - `servidor/motor/dev.js`: o motor desta versao, para testes (no site, o build gera `motor/<versao>.js`).
 - `site/build.py`: o build que tambem gera o motor por versao.

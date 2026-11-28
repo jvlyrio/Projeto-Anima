@@ -7024,7 +7024,7 @@ function eInfo(u){let o=document.getElementById("einfo");if(o&&o.dataset.i==G.u.
  it(IMG[u.c+"_p"],"Passiva",ch.ps.n,()=>pTip(ch.ps.n,ch.ps.t,"Passiva"));
  ch.sk.forEach((k,i)=>{if(k.fm!=null&&k.fm!==u.fm)return;it(IMG[u.c+"_"+i],k.n,k.ho?(k.hc?"−"+k.hc+" HP":"Sem custo"):k.zk?k.zk+" Essência":k.kz||k.vz?"Essência variável":(k.ki||0)+" Energia",()=>sTip(k,u,1))});
  o.append(row,det,mk("p","eino","Toque numa habilidade para ler o que ela faz. Recargas e uso das habilidades do inimigo ficam ocultos."));document.body.append(o)}
-function winAnn(){if(G.win==null||G.sim||G.scr!="p"){return}const key=(G.gid||"")+":"+G.u.length+":"+G.t+":"+G.win;if(G._wan===key)return;G._wan=key;capReward();try{rkFimPartida()}catch(e){}try{ctFim()}catch(e){}const v=fogView(),me=G.online?(G.me>=0?G.me:null):G.bot?0:null;
+function winAnn(){if(G.win==null||G.sim||G.scr!="p"){return}const key=(G.gid||"")+":"+G.u.length+":"+G.t+":"+G.win;if(G._wan===key)return;G._wan=key;try{rtTira()}catch(e){}capReward();try{rkFimPartida()}catch(e){}try{ctFim()}catch(e){}const v=fogView(),me=G.online?(G.me>=0?G.me:null):G.bot?0:null;
  if(empate())PANN.win=["Empate!","Ninguém conseguiu tirar vida do outro: os times terminaram com a mesma vida.","pw"];else if(me==null)PANN.win=[pn(G.win)+" Venceu!","Fim da batalha.","pw"];else if(G.win===me)PANN.win=["Você Venceu!","Parabéns, a vitória é sua!","pwin"];else PANN.win=["Você Perdeu!","Não foi dessa vez. Tente de novo!","plose"];
  G._rem={tm:JSON.parse(JSON.stringify(G.tm||[])),fd:G.cf,ann:G.ann,mode:G.mode};G._endAt=Date.now()+5000;setTimeout(()=>{if(G._wan===key&&G.scr=="p")phaseAnn("win",1)},600);setTimeout(()=>{if(G.win!=null&&G.scr=="p")endScreen()},5100)}
 
@@ -9244,7 +9244,7 @@ const TUT=[
   "<ol><li>No menu, vá em <b>Jogar → Modo Draft</b>.</li><li>Escolha <b>Contra o Bot</b> (comece pelo <b style='color:#3b8cff'>Iniciante</b>) ou jogue online com um amigo.</li><li>Siga as fases do draft. Cada uma tem tempo, e se acabar o jogo escolhe por você.</li></ol>"+
   "<div class='tcards'><button class='tcard hot' data-go='"+tIdx("Draft em 1 minuto")+"'><span>🏆</span><b>Aprender o Draft</b><small>7 tópicos curtos com vídeos e imagens de cada fase.</small></button><button class='tcard' data-go='"+tIdx("Em poucas palavras e Sugestão")+"'><span>💡</span><b>Em poucas palavras e Sugestão</b><small>Como escolher bem sem ler o kit inteiro.</small></button></div>"+tTip("Antes do Draft, jogue algumas partidas de Treino para conhecer os personagens.")},
  {g:"Modos de jogo",i:"🌐",n:"Jogar online",f:()=>tSum("Crie uma sala, mande o código para um amigo e joguem cada um na sua tela.")+
-  "<ol><li>No menu, entre em <b>Jogar → Jogar Online</b>, escolha seu apelido e crie uma sala.</li><li>Mande o <b>código da sala</b>. Seu amigo entra em Jogar Online e digita o código.</li><li>A sala tem <b>2 lugares de jogador</b> e <b>6 de espectador</b>. O dono da sala pode trocar as pessoas de lugar, mudar as regras e até colocar um bot.</li><li>Os dois apertam <b>Pronto</b> e o draft começa.</li></ol><p><b>Espectadores</b> veem os dois times e acompanham cada clique ao vivo.</p><h3>Assistir um amigo</h3><p>Na <b>lista de amigos</b>, quem está jogando aparece como <b>Em partida</b> e ganha o botão <b>Assistir</b>. Você entra direto na sala dele, sem precisar de código, e uma faixa no alto mostra de quem é a partida.</p><p>A diferença para entrar pelo código: por ali <b>você vê só as jogadas do seu amigo</b>. No turno do adversário, o que ele está montando só aparece depois de confirmado — do mesmo jeito que o próprio amigo enxerga.</p><h3>Sair no meio da partida</h3><p>Se você fechar o jogo, perder a conexão ou largar a partida, tem <b>1 minuto</b> para voltar. Depois disso a partida acaba e a vitória vai para o adversário, também na Fila Ranqueada. Se for o adversário que sumir, aparece um aviso e, passado o minuto, a vitória é sua.</p>"},
+  "<ol><li>No menu, entre em <b>Jogar → Jogar Online</b>, escolha seu apelido e crie uma sala.</li><li>Mande o <b>código da sala</b>. Seu amigo entra em Jogar Online e digita o código.</li><li>A sala tem <b>2 lugares de jogador</b> e <b>6 de espectador</b>. O dono da sala pode trocar as pessoas de lugar, mudar as regras e até colocar um bot.</li><li>Os dois apertam <b>Pronto</b> e o draft começa.</li></ol><p><b>Espectadores</b> veem os dois times e acompanham cada clique ao vivo.</p><h3>Assistir um amigo</h3><p>Na <b>lista de amigos</b>, quem está jogando aparece como <b>Em partida</b> e ganha o botão <b>Assistir</b>. Você entra direto na sala dele, sem precisar de código, e uma faixa no alto mostra de quem é a partida.</p><p>A diferença para entrar pelo código: por ali <b>você vê só as jogadas do seu amigo</b>. No turno do adversário, o que ele está montando só aparece depois de confirmado — do mesmo jeito que o próprio amigo enxerga.</p><h3>Sair no meio da partida</h3><p>Se você fechar o jogo, perder a conexão ou largar a partida, tem <b>1 minuto</b> para voltar. Depois disso a partida acaba e a vitória vai para o adversário, também na Fila Ranqueada. Se for o adversário que sumir, aparece um aviso e, passado o minuto, a vitória é sua. Numa partida contra o computador, se a página recarregar ou o jogo fechar sem querer, ao abrir de novo a partida volta do começo do turno em que estava.</p>"},
  {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Só a <b>fila ranqueada</b> dá Maestria. Treino, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
  {g:"Modos de jogo",i:"⭐",n:"Nível da conta",f:()=>tSum("A sua conta tem um <b>nível</b>, sem limite. Ele sobe com a EXP que você ganha em <b>toda partida</b>, em qualquer modo: Treino, Draft, contra o Bot e Online.")+
   "<ul><li><b>Vitória:</b> 275 de EXP.</li><li><b>Derrota ou empate:</b> 195 de EXP.</li><li>O tutorial não dá EXP.</li></ul>"+
@@ -12309,7 +12309,8 @@ function prgFimPartida(me){if(!prgOn()||G._prf||!G._prk)return;G._prf=1;
  const a=prgQLer().filter(x=>x.id!==G._prk);a.push({id:G._prk,res,time,dest,at:Date.now()});prgQGrava(a);
  prgEnvia(1)}
 const PRGMOT={curta:"A partida acabou rápido demais e não contou EXP.",limite:"Você chegou ao limite de partidas por hora: esta não contou EXP.",
- sem_inicio:"Esta partida não foi registrada no servidor e não contou EXP."};
+ sem_inicio:"Esta partida não foi registrada no servidor e não contou EXP.",
+ sem_conferencia:"Não deu para conferir a partida no servidor: ela não contou EXP.",conferencia:"A partida não passou na conferência do servidor e não contou EXP."};
 async function prgEnvia(aviso){if(PRG.env||!prgOn())return;const a=prgQLer();if(!a.length)return;PRG.env=1;const fica=[];
  try{for(const x of a){
   try{if(recLer(x.id))await recConfere(x.id);
@@ -12681,6 +12682,9 @@ function rkFimPartida(forc){const m=G.rkm;if(!m||G.sim)return;
  if(rkJaFoi(m.id))return;                       /* nunca processa a mesma partida duas vezes */
  const eu=G.online?(G.me>=0?G.me:((typeof O!="undefined"&&(O.seat===0||O.seat===1))?O.seat:null)):0;if(eu==null)return;
  if(!fc&&G.win===2){G.rkm=null;G.rkBlv=null;
+  /* contra o bot aberto pelo servidor: o empate fecha a partida la (senao vira abandono) */
+  if(m.bot&&!G.online&&rkSrv()&&O.db)(async()=>{try{if(REC)recGuarda(m.id)}catch(e){}
+   try{if(recLer(m.id))await recConfere(m.id);await O.db.rpc("rk_bot_empate",{p_partida:m.id})}catch(e){}})();
   try{zToast("Empate: a partida não valeu pontos.")}catch(e){}return}
  const win=fc?forc:(G.win===eu);
  const st=rkLoad();if(st.sea!==m.sea)return;    /* a temporada virou no meio: não conta */
@@ -12738,9 +12742,13 @@ function rkFimLocal(m,win,st,ficha,fc,tarde){
 
 const RKMOT={curta:"A partida acabou rápido demais e não valeu pontos na ranqueada.",nivel:"A Fila Ranqueada libera no Nível "+CTCFG.rank+": a partida não valeu pontos.",
  conflito:"Os dois lados informaram vitória: a partida não valeu pontos para ninguém.",sem_inicio:"A partida não foi registrada no servidor e não valeu pontos.",
- alheia:"Essa partida não é sua: não valeu pontos."};
+ alheia:"Essa partida não é sua: não valeu pontos.",
+ abandono:"Você saiu no meio dessa partida e ela já tinha contado como derrota.",empate:"Empate: a partida não valeu pontos.",
+ sem_conferencia:"Não deu para conferir a partida no servidor: ela não valeu pontos.",conferencia:"A partida não passou na conferência do servidor e não valeu pontos."};
 async function rkFimServidor(m,win,ficha,fc){
  let res=null;
+ /* a gravacao da partida contra o bot vai junto: guarda aqui, antes de conferir */
+ try{if(!G.online&&REC)recGuarda(m.id)}catch(e){}
  try{if(recLer(m.id))await recConfere(m.id);
   res=await O.db.rpc("rk_resultado",{p_partida:m.id,venceu:!!win,opp_mmr:(+m.oppMmr||RKCFG.mmr0)})}
  catch(e){
@@ -13963,7 +13971,7 @@ function tEstoura(){try{
  tFalta(s);
  log((s===tEu()?"Você":pn(s))+" demorou demais: o turno passou"+(n?" com "+n+" habilidade"+(n>1?"s":"")+" já escolhida"+(n>1?"s":""):" sem jogar"));
  try{zToast(s===tEu()?"Tempo esgotado: o turno passou.":"O tempo de "+pn(s)+" acabou.")}catch(e){}
- G.cl="";_endTurn();if(!G.online)recDepois();oPush()
+ G.cl="";_endTurn();if(!G.online){recDepois();rtGuarda()}oPush()
 }catch(e){}}
 if(typeof setInterval=="function")setInterval(()=>{try{tCheca()}catch(e){}},250);
 let LVL="",LVT=0,LVK="";
@@ -13987,8 +13995,8 @@ const _newGameR=newGame;newGame=function(){const fd=G.fd;
  /* G.cl (tipo da ultima habilidade) nao pode sobrar da partida anterior: decide anulacoes de dano no comeco */
  G.cl="";
  if(recVale()){G.rsOff=1;G.gid=recNovoId();G.afk=[0,0];G.porTempo=0}else if(!G.online)G.rsOff=0;
- const r=_newGameR.apply(this,arguments);try{recIni(fd)}catch(e){REC=null}return r};
-const _endTurn=endTurn;endTurn=function(){if(G.online&&(G.cur!==G.me||O.sending||O.retry))return;if(G.online){oAcMarca("t",G.me);tZera(G.cur)}else recMarca("t");G.cl="";const w=G.win;_endTurn();if(!G.online)recDepois();if(G.online&&(G.win!==w||G.scr=="p"))oPush()};
+ rtTira();const r=_newGameR.apply(this,arguments);try{recIni(fd)}catch(e){REC=null}setTimeout(()=>{try{rtGuarda()}catch(e){}},60);return r};
+const _endTurn=endTurn;endTurn=function(){if(G.online&&(G.cur!==G.me||O.sending||O.retry))return;if(G.online){oAcMarca("t",G.me);tZera(G.cur)}else recMarca("t");G.cl="";const w=G.win;_endTurn();if(!G.online){recDepois();rtGuarda()}if(G.online&&(G.win!==w||G.scr=="p"))oPush()};
 
 /* ===== Partida contra bot conferida no servidor =====
    O aparelho grava como a partida comecou (o estado e o que foi usado para monta-lo) e cada jogada
@@ -14018,6 +14026,46 @@ function recTira(id){try{const a=JSON.parse(ls(RECQ)||"[]");ls(RECQ,JSON.stringi
    Resposta do servidor (valeu ou recusou): o pacote sai da fila. */
 async function recConfere(id){const pk=recLer(id);if(!pk||!O.db||typeof O.db.fn!="function")return null;
  const r=await O.db.fn("conferir-partida",pk);recTira(id);return r}
+
+
+/* ===== Voltar para a partida contra o bot depois de recarregar =====
+   A cada turno a partida (e a gravacao que vai para a conferencia) fica guardada neste
+   aparelho. Se a pagina recarregar ou o jogo fechar sem querer, ao abrir de novo a partida
+   volta de onde parou, no comeco do turno em que estava. Ranqueada contra bot: so ate
+   RTMIN minutos (depois disso o servidor ja contou derrota por abandono). Sair pelo Menu,
+   Lobby ou Novo draft larga a partida de vez. */
+const RTK="za_retoma",RTMIN=85,RTHORAS=24;
+const RTCX=["tm","ann","fd","cap","mode","rkm","rkBlv","rkNome","csm","_prk","_prt","_ctk","dsnap"];
+function rtLer(){try{const x=JSON.parse(ls(RTK)||"null");return x&&typeof x=="object"?x:null}catch(e){return null}}
+function rtTira(){try{if(ls(RTK)!=null)ls(RTK,null)}catch(e){}}
+function rtGuarda(){try{if(!recVale()||G.win!=null||G.scr!="p"||!REC||!REC.st||!REC.ini)return;
+  const a=rtLer(),cx={};RTCX.forEach(k=>{cx[k]=G[k]==null?null:JSON.parse(JSON.stringify(G[k]))});
+  ls(RTK,JSON.stringify({v:String(window.ZA_VER||"dev"),gid:G.gid,ini:(a&&a.gid===G.gid&&a.ini)||Date.now(),
+   uid:(typeof O!="undefined"&&O.pid)||null,cx,rec:{par:REC.par,ini:REC.ini,st:REC.st,t:REC.t}}))}catch(e){}}
+function rtValida(x){if(!x||!x.cx||!x.rec||!x.rec.st||!Array.isArray(x.rec.t))return 0;
+ if(x.v!==String(window.ZA_VER||"dev"))return 0;
+ const idade=Date.now()-(+x.ini||0);if(!(idade>=0))return 0;
+ if(x.cx.rkm&&x.cx.rkm.id){if(idade>RTMIN*60000)return 0}else if(idade>RTHORAS*3600000)return 0;
+ if(x.uid&&typeof O!="undefined"&&O.pid&&O.pid!==x.uid)return 0;
+ return 1}
+function rtRetoma(){const x=rtLer();if(!x)return 0;
+ if(G.scr!="m"||G.online||(typeof O!="undefined"&&O.code)){return 0}
+ if(!rtValida(x)){rtTira();return 0}
+ try{const c=x.cx;D=null;try{dClear()}catch(e){}try{pannOff(1)}catch(e){}
+  RTCX.forEach(k=>{G[k]=c[k]==null?null:c[k]});
+  Object.assign(G,{_prf:0,_prkG:null,_ctr:null,_ctAnim:0,_wan:null,tutp:0,_tutn:0,me:0,curF:null,u:[],gid:null});
+  des(x.rec.st);
+  Object.assign(G,{bot:1,online:0,mode:c.mode||"d",rsOff:1,intro:0,inOn:0,g2v:0,holdT:0,_bpp:0,cl:"",sim:0,bp:0,q:[],sel:null,scr:"p"});
+  REC={par:x.rec.par,ini:x.rec.ini,st:x.rec.st,t:x.rec.t.slice()};
+  render();try{botPlay()}catch(e){}
+  try{zToast("Sua partida voltou de onde parou.")}catch(e){}
+  return 1}
+ catch(e){rtTira();REC=null;try{showMenu()}catch(x){}return 0}}
+/* sair da partida pelo Menu, Lobby, Novo draft ou Montar times: a partida guardada sai */
+["showMenu","showLobby","startDraft","build"].forEach(n=>{const f=window[n];if(typeof f!="function")return;
+ window[n]=function(){try{if(G.scr=="p"&&G.win==null&&!G.online)rtTira()}catch(e){}return f.apply(this,arguments)}});
+/* abre o jogo: espera o menu aparecer (ate 12 s) e volta para a partida guardada */
+(function rtEspera(n){setTimeout(()=>{try{if(!rtLer())return;if(G.scr=="m"&&!(typeof O!="undefined"&&O.code))return rtRetoma();if(n<24)rtEspera(n+1)}catch(e){}},n?500:700)})(0);
 
 
 
