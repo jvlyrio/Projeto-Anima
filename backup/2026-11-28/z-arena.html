@@ -6364,6 +6364,38 @@ body.php .pf .pfgr{--gi:54px}
 </style>
 </head><body><main><h1>Projeto Ânima</h1><div id="bar"></div><div id="b"></div><div id="lg"></div></main><div id="dr"></div><div id="tip"></div>
 <script>
+/* ===== Uma aba so: o jogo fica ativo em uma aba deste navegador =====
+   Abrir de novo em outra aba mostra um aviso com "Jogar aqui". Quem aperta passa a jogar
+   nessa aba e a outra para (recarrega parada, com o mesmo aviso). A partida contra o bot
+   continua de onde estava (za_retoma) e a online volta pela reconexao da sala.
+   A aba ativa marca za_aba a cada segundo; marca com mais de 3,5 s e de aba fechada nao vale. */
+var ABA={id:Math.random().toString(36).slice(2,10)+Date.now().toString(36),t0:Date.now(),ms:1000,vale:3500,k:"za_aba",parou:0};
+function abaLer(){try{return JSON.parse(localStorage.getItem(ABA.k)||"null")}catch(e){return null}}
+function abaMarca(at){try{localStorage.setItem(ABA.k,JSON.stringify({id:ABA.id,t0:ABA.t0,at:at==null?Date.now():at}))}catch(e){}}
+function abaTela(){try{const D=document,B=D.body||D.documentElement;
+  const ov=D.createElement("div");ov.id="zaaba";
+  ov.setAttribute("style","position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:#120d18;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f3eaf2;overflow:auto");
+  ov.innerHTML="<div style='max-width:440px;width:100%;background:#231a2b;border:2px solid #d27a96;border-radius:16px;padding:28px 22px;text-align:center;box-sizing:border-box'>"+
+   "<div style='font-size:40px;line-height:1;margin-bottom:12px'>\u{1F5C2}️</div>"+
+   "<h2 style='margin:0 0 10px;font-size:22px;font-weight:800;color:#e59ab3'>O Projeto Ânima já está aberto em outra aba</h2>"+
+   "<p style='margin:0 0 20px;font-size:15px;line-height:1.5;color:#d9cdd8'>O jogo fica ativo em uma aba só. Se quiser jogar aqui, a outra aba para e a sua partida continua nesta.</p>"+
+   "<button id='zaabago' type='button' style='width:100%;min-height:48px;border:0;border-radius:10px;background:linear-gradient(#e08aa6,#b9466c);color:#1b0f17;font-size:17px;font-weight:800;cursor:pointer'>Jogar aqui</button></div>";
+  B.appendChild(ov);
+  D.getElementById("zaabago").onclick=()=>{try{sessionStorage.setItem("za_aba_assumir","1");sessionStorage.removeItem("za_aba_parada")}catch(e){}try{location.reload()}catch(e){}};
+  try{D.title="Projeto Ânima (aberto em outra aba)"}catch(e){}}catch(e){}}
+/* outra aba assumiu: esta para e recarrega parada */
+function abaPara(){if(ABA.parou)return;ABA.parou=1;window.ZA_SAINDO=1;
+ try{sessionStorage.setItem("za_aba_parada","1")}catch(e){}try{location.reload()}catch(e){}}
+(function(){const g=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},d=k=>{try{sessionStorage.removeItem(k)}catch(e){}};
+ const assumir=g("za_aba_assumir")==="1";d("za_aba_assumir");if(assumir)d("za_aba_parada");
+ const x=abaLer(),outra=!!(x&&x.id&&x.id!==ABA.id&&Date.now()-(+x.at||0)<ABA.vale);
+ if(!assumir&&(g("za_aba_parada")==="1"||outra)){ABA.parou=1;abaTela();throw new Error("Projeto Ânima aberto em outra aba")}
+ abaMarca();
+ const outraNova=y=>!!(y&&y.id&&y.id!==ABA.id&&(+y.t0||0)>=ABA.t0&&Date.now()-(+y.at||0)<ABA.vale);
+ if(typeof setInterval=="function")setInterval(()=>{if(ABA.parou)return;if(outraNova(abaLer()))return abaPara();abaMarca()},ABA.ms);
+ try{addEventListener("storage",e=>{if(e.key===ABA.k&&!ABA.parou&&outraNova(abaLer()))abaPara()})}catch(e){}
+ try{addEventListener("pagehide",()=>{if(!ABA.parou){const y=abaLer();if(y&&y.id===ABA.id)abaMarca(0)}})}catch(e){}})();
+
 /* MSUB só existia depois que alguém escrevia nela: ler antes disso quebrava a tela */
 var MSUB=null;
 /* ===================== TERMOS DE USO E POLÍTICA DE PRIVACIDADE =====================
@@ -13860,7 +13892,7 @@ function sairPop(){
 function sairGuarda(){if(SAIRON)return;SAIRON=1;
  try{history.pushState({za:1},"",location.href)}catch(e){SAIRON=0;return}
  try{addEventListener("popstate",sairPop)}catch(e){}
- try{addEventListener("beforeunload",e=>{if(!emPartidaViva())return;e.preventDefault();e.returnValue=""})}catch(e){}}
+ try{addEventListener("beforeunload",e=>{if(!emPartidaViva()||window.ZA_SAINDO)return;e.preventDefault();e.returnValue=""})}catch(e){}}
 function oSub(code){O.eaSeen=undefined;if(O.unsub){try{O.unsub()}catch(e){}}O.code=code;O.ref=O.db.doc("rooms/"+code);O.d=null;O.slow=0;clearTimeout(O.slowT);O.slowT=setTimeout(()=>{if(!O.d){O.slow=1;oRender()}},10000);
  O.unsub=O.ref.onSnapshot(sn=>{O.last=Date.now();O.slow=0;O.busy=0;clearTimeout(O.slowT);if(!sn.exists){O.d=null;O.err="Essa sala não existe mais.";return oRender()}const nd=sn.data();if(O.d&&JSON.stringify(nd)===JSON.stringify(O.d))return;O.d=nd;oApply()},e=>{O.err="A conexão com a sala caiu ("+(e&&e.code||"erro")+"). Saia e entre de novo.";oRender()})}
 function oApply(){const d=O.d;if(!d)return;if(O.eaSeen===undefined)O.eaSeen=d.ea||"";if(d.ea&&d.ea!==O.eaSeen){O.eaSeen=d.ea;endClose();if(d.ea.startsWith("menu")){oLeave();return showMenu()}}
