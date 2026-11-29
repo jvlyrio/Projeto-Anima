@@ -28,6 +28,15 @@
 - O estado do banco ANTES destas mudanças está no schema `backup_20261127` do próprio Supabase.
 - Sem dados de jogadores neste backup.
 
+## Postagem 2 (29/11/2026, tarde)
+- Site: main commit 33efadb, versao cb41c382f886 (anterior: 76808d3 / afc589ce5815).
+- Entrou: kit exclusivo Streamersario (servidor/d9_kits_exclusivos.sql ja aplicado; avisos 4 e 5 enviados para Shynkzs e Neemeses),
+  cursores por missao (Adaga das Sombras e Lamina da Tropa: 5 ranqueadas ou 10 da Fila Casual com o personagem no time,
+  progresso no aparelho em za_cmis), bloqueio da ult grande dentro do quadro, Som e Aa ao lado de Missoes no menu,
+  fundo de Missoes, icones do Tutorial e do lobby.
+- Artes originais em perfil_originais/ (streamer_*, cursor_solo_leveling.png, cursor_aot.png); versoes do jogo em midia/.
+- Opcoes do servidor continuam desligadas (so a etapa A esta feita).
+
 ## Postagem (29/11/2026, madrugada)
 - Site atualizado: commit 76808d3 no main (versao afc589ce5815, motor/afc589ce5815.js no ar). O commit anterior, para voltar, e 9cc79c8.
 - Antes de postar: conferencia completa dos 11 topicos. Corrigido: a escolha do "Morra por mim!" do Boujack do bot ficava fora da gravacao e a conferencia recusava a partida (1 em 130); a apresentacao de uma partida anterior dava erro no console.
