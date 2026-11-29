@@ -183,6 +183,21 @@ def main(src):
     s = s.replace(sblib, "<script>window.ZA_VER=" + json.dumps(versao) + ";</script>" + sblib, 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(s)
     open(os.path.join(ROOT, "versao.json"), "w", encoding="utf-8").write(json.dumps({"v": versao}))
+    # motor do jogo sem imagens, para a conferencia das partidas contra bot no servidor (funcao
+    # conferir-partida): o servidor refaz a partida com o motor da mesma versao que o jogador jogou.
+    # Ficam as 6 ultimas versoes (quem ainda esta com a pagina antiga aberta continua sendo conferido).
+    jogo = max(re.findall(r"<script>(.*?)</script>", s, re.S), key=len)
+    jogo = re.sub(r"data:([a-z]+/[a-z0-9.+-]+);base64,[A-Za-z0-9+/=]+", r"data:\1;base64,", jogo)
+    if "function srvConfere(" not in jogo:
+        sys.exit("build: o motor nao tem srvConfere")
+    mdir = os.path.join(ROOT, "motor")
+    os.makedirs(mdir, exist_ok=True)
+    open(os.path.join(mdir, versao + ".js"), "w", encoding="utf-8").write(jogo)
+    velhos = sorted((f for f in os.listdir(mdir) if f.endswith(".js")),
+                    key=lambda f: os.path.getmtime(os.path.join(mdir, f)))
+    for f in velhos[:-6]:
+        os.remove(os.path.join(mdir, f))
+    print("motor:", versao + ".js", len(jogo), "bytes")
     sw = open(os.path.join(ROOT, "src", "sw.js"), encoding="utf-8").read()
     open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write(
         sw.replace("__VERSAO__", versao))

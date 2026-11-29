@@ -1,15 +1,16 @@
 /* Projeto Ânima — ligação do jogo com o Supabase (site próprio).
    Imita a mesma interface que o jogo usava dentro do Claude:
    window.claude.use("db") e window.claude.use("user").
-   Também cuida do login (convidado / e-mail / Google / Discord) e de salvar o progresso. */
+   Também cuida do login (somente com Google) e de salvar o progresso.
+   Não existe mais conta de convidado: sem entrar com o Google, o jogo mostra a tela de login. */
 (function () {
   "use strict";
   var CFG = window.ZCFG || {};
   var URL_ = CFG.url, KEY = CFG.key;
-  var PROV = CFG.providers || []; // ex.: ["google","discord"] quando estiverem configurados
+  var PROV = ["google"];
   // entrar por e-mail depende do serviço de envio do Supabase, que é limitado:
-  // com "email": false no ZCFG, a tela mostra só os provedores e o modo convidado.
-  var EMAIL = CFG.email !== false;
+  // o login é só com Google: e-mail, Discord e convidado ficam de fora
+  var EMAIL = false;
   var HOME = location.origin + location.pathname;
   if (!window.supabase || !URL_ || !KEY) { console.warn("[ZSB] Supabase indisponível; jogo segue offline."); return; }
   var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "za_auth" } });
@@ -23,23 +24,24 @@
   var USER = null, readyP = null;
   function curUser() { return USER }
   function isGuest(u) { u = u || USER; return !u || !!u.is_anonymous }
+  function semLogin() { var e = new Error("entre com o Google"); e.code = "login"; return e }
   function ensure() {
-    if (USER) return Promise.resolve(USER);
+    if (USER && !USER.is_anonymous) return Promise.resolve(USER);
     if (!readyP) readyP = (async function () {
       var r = await sb.auth.getSession();
       var s = r && r.data && r.data.session;
-      if (!s) {
-        var a = await sb.auth.signInAnonymously();
-        if (a.error) { readyP = null; throw a.error }
-        s = a.data.session;
-      }
+      if (!s || !s.user || s.user.is_anonymous) { readyP = null; throw semLogin() }
       USER = s.user; return USER;
     })();
     return readyP;
   }
-  var sessP = sb.auth.getSession().then(function (r) { var s = r && r.data && r.data.session; if (s) USER = s.user; return USER }).catch(function () { return null });
+  /* sessão de convidado antiga (essas contas foram apagadas): sai dela e pede o Google */
+  var sessP = sb.auth.getSession().then(async function (r) {
+    var s = r && r.data && r.data.session;
+    if (s && s.user && s.user.is_anonymous) { try { await sb.auth.signOut({ scope: "local" }) } catch (e) {} lss("za_login", null); return null }
+    if (s) USER = s.user; return USER }).catch(function () { return null });
   sb.auth.onAuthStateChange(function (ev, s) {
-    var prev = USER && USER.id; USER = s ? s.user : null;
+    var prev = USER && USER.id; USER = s && s.user && !s.user.is_anonymous ? s.user : null;
     if (ev === "SIGNED_IN" || ev === "USER_UPDATED") { if (USER && USER.id !== prev) onUserChanged(); else accRender() }
     if (ev === "SIGNED_OUT") accRender();
   });
@@ -127,6 +129,8 @@
   var DB = { doc: doc, collection: function (p) { return query(p, null, 0) } };
   /* chamar uma função do servidor (a ranqueada calcula os pontos lá) */
   DB.rpc = async function (nome, args) { await ensure(); var r = await sb.rpc(nome, args || {}); if (r.error) throw ERR(r.error); return r.data };
+  /* chamar uma funcao do servidor (Edge Function): a conferencia das partidas contra bot */
+  DB.fn = async function (nome, corpo) { await ensure(); var r = await sb.functions.invoke(nome, { body: corpo || {} }); if (r.error) throw ERR(r.error); return r.data };
   /* ler a minha linha numa tabela de "uma por jogador" */
   DB.linha = async function (tabela) { await ensure(); var r = await sb.from(tabela).select("*").eq("uid", USER.id).maybeSingle(); if (r.error) throw ERR(r.error); return r.data };
   var USERAPI = {
@@ -198,24 +202,20 @@
   }
   // Primeira tela (estilo jogo de celular). Retorna true se ela ficou na tela.
   window.ZLOGIN = function (after) {
-    if (lsg("za_login") === "1" || (USER && !USER.is_anonymous)) return false;
+    if (USER && !USER.is_anonymous) return false;
     if (document.getElementById("nkm")) return true;
     var ov = el("div", ""); ov.id = "nkm"; var bx = el("div", "nkbox zlbox");
-    bx.innerHTML = "<div class='nkz'>Â</div><h2>Bem-vindo ao Projeto Ânima!</h2><p>Como você quer entrar?</p>";
+    bx.innerHTML = "<div class='nkz'>Â</div><h2>Bem-vindo ao Projeto Ânima!</h2><p>Entre com a sua conta Google para jogar. O seu progresso fica salvo e vale em qualquer aparelho.</p>";
     var col = el("div", "zlcol");
     if (PROV.indexOf("google") >= 0) { var g = provBtn("google", "Entrar com Google"); g.onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HOME } }) }; col.append(g) }
     if (PROV.indexOf("discord") >= 0) { var d = provBtn("discord", "Entrar com Discord"); d.onclick = function () { sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: HOME } }) }; col.append(d) }
     var eb = null, em = el("div", "zlemw"); em.hidden = true;
     if (EMAIL) { eb = el("button", "zlb zl-mail", "✉️<span>Entrar com e-mail</span>"); eb.type = "button"; col.append(eb) }
-    var or = el("div", "zlor", "<span>ou</span>");
-    var gb = el("button", "nkok zlguest", "Jogar como convidado"); gb.type = "button";
-    var note = el("p", "zlnote", "Convidado: seu progresso fica só neste aparelho. Dá para salvar a conta depois em <b>Opções</b>.");
     var done = false, fin = function () { if (done) return; done = true; lss("za_login", "1"); ov.remove(); if (after) after() };
     var go = el("button", "zlcont", "Continuar jogando"); go.type = "button"; go.onclick = async function () { go.disabled = true; try { await ensure() } catch (e) {} fin() };
     if (eb) eb.onclick = function () { em.hidden = !em.hidden; if (!em.childNodes.length) em.append(emailForm(sendMagic, null, function () { if (!go.isConnected) em.append(go) })); var i = em.querySelector("input"); if (i && !em.hidden) i.focus() };
-    gb.onclick = async function () { gb.disabled = true; gb.textContent = "Entrando…"; try { await ensure() } catch (e) {} fin() };
     if (EMAIL) col.append(em);
-    bx.append(col, or, gb, note); ov.append(bx); document.body.append(ov);
+    bx.append(col); ov.append(bx); document.body.append(ov);
     // já tem sessão (ex.: voltou pelo link do e-mail)? fecha sozinho
     sessP.then(function (u) { if (u && !u.is_anonymous && ov.isConnected) fin() });
     sb.auth.onAuthStateChange(function (ev, s) { if (s && s.user && !s.user.is_anonymous && ev === "SIGNED_IN" && ov.isConnected) fin() });
@@ -279,30 +279,9 @@
     var u = USER;
     if (!u) { ACC.append(el("p", "zlst", "Você ainda não entrou.")); var b0 = el("button", "nkok", "Entrar"); b0.onclick = function () { lss("za_login", null); var o = document.querySelector(".mmopt"); if (o) o.remove(); window.ZLOGIN(function () { if (window.nickAsk && localStorage.getItem("za_nick_ok") !== "1") window.nickAsk() }) }; ACC.append(b0); return }
     if (isGuest(u)) {
-      ACC.append(el("p", "zlst", "🔓 <b>Convidado.</b> Seu progresso fica só neste aparelho. Vincule uma conta para não perder nada."));
-      var col = el("div", "zlcol");
-      if (PROV.indexOf("google") >= 0) { var g = provBtn("google", "Vincular Google"); g.onclick = function () { link("google") }; col.append(g) }
-      if (PROV.indexOf("discord") >= 0) { var d = provBtn("discord", "Vincular Discord"); d.onclick = function () { link("discord") }; col.append(d) }
-      if (EMAIL) {
-        col.append(el("p", "zlsm", "Vincular e-mail (vamos mandar um link de confirmação):"));
-        col.append(emailForm(async function (v) {
-          var r = await sb.auth.updateUser({ email: v }, { emailRedirectTo: HOME });
-          if (r.error) { if (/already|registered|exists/i.test(r.error.message)) { return { error: 1, msg: "Esse e-mail já tem uma conta. Use \"Entrar em outra conta\" abaixo (o progresso de convidado deste aparelho será trocado pelo dessa conta)." } } return { error: 1 } }
-          return {};
-        }, "Vincular e-mail"));
-        var other = el("details", "zlother"); other.append(el("summary", "", "Entrar em outra conta"), el("p", "zlsm", "⚠️ O progresso de convidado deste aparelho será trocado pelo da conta em que você entrar."), emailForm(sendMagic));
-        col.append(other);
-      }
-      {
-        var sg = el("button", "zlb zl-out", "<span>Entrar em outra conta</span>"); sg.type = "button";
-        sg.title = "Sair deste convidado e entrar com outra conta";
-        sg.onclick = function () {
-          sairDaConta(sg, "Voc\u00ea est\u00e1 jogando como convidado: o progresso deste aparelho fica s\u00f3 aqui e some ao sair.\n\nSe quiser guard\u00e1-lo, cancele e use \"Vincular Google\" antes.\n\nSair assim mesmo e entrar em outra conta?");
-        };
-        col.append(el("p", "zlsm", "Quer usar outra conta neste aparelho? Saia do convidado e entre com ela."));
-        col.append(sg);
-      }
-      ACC.append(col);
+      ACC.append(el("p", "zlst", "Entre com a sua conta Google para jogar."));
+      var gg = provBtn("google", "Entrar com Google"); gg.onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HOME } }) };
+      var c0 = el("div", "zlcol"); c0.append(gg); ACC.append(c0);
     } else {
       var ids = (u.identities || []).map(function (i) { return i.provider }).filter(function (p) { return p !== "anonymous" });
       var nm = { email: "E-mail", google: "Google", discord: "Discord" };
@@ -319,9 +298,13 @@
   function alertBox(t) { if (!ACC) return; var m = el("p", "nker", t); ACC.append(m) }
   window.ZACC = function () { ACC = el("div", "zacc"); sessP.then(accRender); accRender(); return ACC };
 
-  // lembrete discreto para convidados
-  window.ZGUESTNAG = function () {
-    try { if (!USER || !isGuest()) return; var n = +(lsg("za_nagc") || 0) + 1; lss("za_nagc", String(n)); if (n % 8 !== 3) return;
-      var t = el("div", "znag", "💾 Vincule sua conta em <b>Opções</b> para não perder seu progresso."); document.body.append(t); setTimeout(function () { t.remove() }, 6000) } catch (e) {}
-  };
+  /* sem conta de convidado: quem abre o jogo sem estar logado vê a tela do Google na hora */
+  function pedeLogin() {
+    sessP.then(function (u) {
+      if (u && !u.is_anonymous) return;
+      var abre = function () { try { window.ZLOGIN(function () { if (window.nickAsk && localStorage.getItem("za_nick_ok") !== "1") window.nickAsk() }) } catch (e) {} };
+      if (document.body) abre(); else document.addEventListener("DOMContentLoaded", abre);
+    });
+  }
+  pedeLogin();
 })();
