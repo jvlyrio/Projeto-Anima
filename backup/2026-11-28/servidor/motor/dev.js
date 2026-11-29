@@ -7681,7 +7681,7 @@ function rtValida(x){if(!x||!x.cx||!x.rec||!x.rec.st||!Array.isArray(x.rec.t))re
  if(x.v!==String(window.ZA_VER||"dev"))return 0;
  const idade=Date.now()-(+x.ini||0);if(!(idade>=0))return 0;
  if(x.cx.rkm&&x.cx.rkm.id){if(idade>RTMIN*60000)return 0}else if(idade>RTHORAS*3600000)return 0;
- if(x.uid&&typeof O!="undefined"&&O.pid&&O.pid!==x.uid)return 0;
+ /* a conta nao e conferida aqui: ao abrir, a sessao ainda nao carregou. O servidor recusa partida de outra conta. */
  return 1}
 function rtRetoma(){const x=rtLer();if(!x)return 0;
  if(G.scr!="m"||G.online||(typeof O!="undefined"&&O.code)){return 0}
@@ -7698,9 +7698,14 @@ function rtRetoma(){const x=rtLer();if(!x)return 0;
  catch(e){rtTira();REC=null;try{showMenu()}catch(x){}return 0}}
 /* sair da partida pelo Menu, Lobby, Novo draft ou Montar times: a partida guardada sai */
 ["showMenu","showLobby","startDraft","build"].forEach(n=>{const f=window[n];if(typeof f!="function")return;
- window[n]=function(){try{if(G.scr=="p"&&G.win==null&&!G.online)rtTira()}catch(e){}return f.apply(this,arguments)}});
-/* abre o jogo: espera o menu aparecer (ate 12 s) e volta para a partida guardada */
-(function rtEspera(n){setTimeout(()=>{try{if(!rtLer())return;if(G.scr=="m"&&!(typeof O!="undefined"&&O.code))return rtRetoma();if(n<24)rtEspera(n+1)}catch(e){}},n?500:700)})(0);
+ window[n]=function(){try{if(G.scr=="p"&&G.win==null&&!G.online)rtTira()}catch(e){}const r=f.apply(this,arguments);
+  /* chegou no menu e ainda tem partida guardada (outra tela estava aberta quando o jogo abriu): volta para ela */
+  if(n=="showMenu")setTimeout(()=>{try{if(G.scr=="m"&&rtLer())rtRetoma()}catch(e){}},0);
+  return r}});
+/* abre o jogo: espera o menu aparecer (ate 12 s) e volta para a partida guardada.
+   O navegador pode entregar a ultima gravacao da pagina anterior um pouco depois de abrir:
+   por isso olha de novo por alguns segundos. */
+(function rtEspera(n){setTimeout(()=>{try{if(rtLer()&&G.scr=="m"&&!(typeof O!="undefined"&&O.code))return rtRetoma();if(n<24)rtEspera(n+1)}catch(e){}},n?500:700)})(0);
 
 
 
