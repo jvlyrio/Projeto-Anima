@@ -7638,9 +7638,11 @@ IMG.ui_rkbg="/_blob/6420524809340d192c18050697651dea";
    para o montador de times (Modo Treino). */
 const TELABG={chs:"ui_chbg",cfc:"ui_chbg",b:"ui_trbg"};
 function telaBg(w,k){
- /* no Legado o fundo volta a ser o ceu de sempre: esses fundos sao do visual novo */
- const u=(typeof temaLer=="function"&&temaLer()==="leg")?null:(TELABG[k]&&IMG[TELABG[k]]);
+ /* Fundo de todas as paginas: a tela usa o fundo proprio (TELABG) e, se nao tiver,
+    usa o fundo da tela de Personagens (ui_chbg). Vale em todos os temas, inclusive
+    no Legado. Com a classe bgim o CSS esconde o ceu e a arvore desenhados (mmScene). */
  if(!w)return;
+ const u=IMG[TELABG[k]]||IMG.ui_chbg;
  const velho=w.querySelector(":scope > .pgbgi");if(velho)velho.remove();
  w.classList.toggle("bgim",!!u);
  if(!u)return;
@@ -13207,6 +13209,7 @@ function lbTime(){try{const t=JSON.parse(ls("za_time")||"null");
 function lbSeq(){try{let n=0;for(const x of rkHist()){if(x.win)n++;else break}return n}catch(e){return 0}}
 function lbArena(w,k){try{const sk=w.querySelector(".mmsky"),cm=w.querySelector(".mmcam");
  if(sk)sk.remove();if(cm)cm.remove();
+ {const pb=w.querySelector(":scope > .pgbgi");if(pb)pb.remove()}/* o lobby tem cenario proprio: o fundo padrao das paginas (telaBg) sai */
  /* cada aba tem o seu cenario: a sala personalizada e um dojo, a fila e a
     classificacao dividem a arena ranqueada */
  const key=((k||LBM)=="sala")?"ui_salabg":"ui_rkbg";
