@@ -6657,7 +6657,7 @@ function redSrc(u){const L=[];if(!u||!u.alive||u.sb)return L;
  if(G.lead&&G.lead[u.s]=="bo"){const b=G.u.find(x=>x.c=="bo"&&x.s==u.s);
   if(b&&b.alive&&!np(b))L.push({v:20,src:"Líder: Otsutsuki Boruto"})}
  const bo=G.u.find(x=>x.c=="bo"&&x.s==u.s&&x.alive&&!np(x)&&!x.sb);
- if(bo&&(bo.km||0)>0)L.push({v:10*(bo.km||0),src:"Karma: "+bo.km+" acúmulo"+(bo.km>1?"s":"")});
+ if(bo&&(bo.km||0)>0)L.push({v:5*(bo.km||0),src:"Karma: "+bo.km+" acúmulo"+(bo.km>1?"s":"")});
  /* Levi: a passiva acumula por abate e a ultimate da um bloco temporario */
  if(u.c=="lv"&&!np(u)&&(u.lvk||0)>0)L.push({v:10*(u.lvk||0),src:"Passiva: "+u.lvk+" abate"+(u.lvk>1?"s":"")});
  if(u.st&&u.st.some(y=>y.k=="LVRD"))L.push({v:(uq(u,"uq_lv_3")?40:30),src:"Não está se divertindo!?"});
@@ -6837,8 +6837,8 @@ function hit(sr,tg,b,ty="n",nb){
  if(has(tg,"LIM")&&!fx&&sr.c!="tr")d=Math.min(d,Math.max(0,25-tg.rec));
  if(!fx)d=capShare(tg,sr,d);tg.rec+=d;tg.hp-=d;if(d>0&&tg.c=="eren"&&sr!==tg)erDano(tg,sr);
  /* Karma Desperto: o dano que vem de um inimigo PROVOCADO volta como cura */
- if(d>0&&sr.s!=tg.s&&has(tg,"KDESP")&&has(sr,"PROV")){const gk=heal(tg,d);if(gk&&!G.sim){pst(tg,"kdesp",gk);log("Karma Desperto: "+C[tg.c].n+" recuperou "+gk+" de HP")}}if(tg.hp>0&&tg.hp<50&&!tg.lu1d&&cpn(tg,"lu1")){tg.lu1d=1;const g1=heal(tg,35);if(g1)log(C[tg.c].n+" recuperou "+g1+" de HP (Eco: Segundo Fôlego)")}if(!G.sim){if(sr.s!=tg.s){sx(sr,"dmg",d);sx(sr,"blk",sxa)}sx(tg,"tk",d,null);sx(tg,"abs",sxa,null)}if(d>0&&sr.s!=tg.s&&sr===G.su)G.ldd=1;let k=0;if(d>0&&G.lead[tg.s]=="gu")tg.ar+=5;
- if(sr.c=="gd"&&!np(sr)&&d>0&&sr.s!=tg.s){pst(sr,"cs",heal(sr,d));const l=low(sr);if(l)pst(sr,"ca",heal(l,d))}
+ if(d>0&&sr.s!=tg.s&&has(tg,"KDESP")&&has(sr,"PROV")){const gk=heal(tg,(tg.km||0)>=3?d:Math.floor(d/2));if(gk&&!G.sim){pst(tg,"kdesp",gk);log("Karma Desperto: "+C[tg.c].n+" recuperou "+gk+" de HP")}}if(tg.hp>0&&tg.hp<50&&!tg.lu1d&&cpn(tg,"lu1")){tg.lu1d=1;const g1=heal(tg,35);if(g1)log(C[tg.c].n+" recuperou "+g1+" de HP (Eco: Segundo Fôlego)")}if(!G.sim){if(sr.s!=tg.s){sx(sr,"dmg",d);sx(sr,"blk",sxa)}sx(tg,"tk",d,null);sx(tg,"abs",sxa,null)}if(d>0&&sr.s!=tg.s&&sr===G.su)G.ldd=1;let k=0;if(d>0&&G.lead[tg.s]=="gu")tg.ar+=5;
+ if(sr.c=="gd"&&!np(sr)&&d>0&&sr.s!=tg.s){const hv=Math.floor(d/2);if(hv>0){pst(sr,"cs",heal(sr,hv));const l=low(sr);if(l)pst(sr,"ca",heal(l,hv))}}
  if(tg.c=="ab"&&!np(tg)&&tg.fm==0&&tg.cd[2]>0&&d>0&&sr.s!=tg.s)pst(tg,"esf",heal(tg,Math.floor(d/2)));if(sr.c=="kf"&&!np(sr)&&sr.s!=tg.s&&!nb){add(tg,"BCURA",1);if(has(tg,"BCURA"))pst(sr,"bc")}if(sr.c=="rd"&&!np(sr)&&d>0&&sr.s!=tg.s&&!nb){add(tg,"CAOS",1);if(has(tg,"CAOS"))pst(sr,"mk")}if(has(sr,"CAOS")&&d>0&&sr.s!=tg.s&&!nb){const cp=G.cp||(G.cp=[]);if(!cp.includes(sr)){cp.push(sr);const r=hit(sr,sr,10,"n",1);why(sr,"Caos Brilhante (Raditz)",IMG.rd_p,-r.d);const R=G.u.find(x=>x.c=="rd"&&x.s!=sr.s);if(R){pst(R,"pun");pst(R,"pund",r.d)}}}
  if(has(tg,"REFL")&&d>0&&sr!==tg&&!G.rfl&&!G.nan&&!((sr.c=="tu"||sr.c=="g2")&&sr.rv&&sr.rvt===G.t)){const rv=Math.floor(d/2),cl0=G.cl;G.rfl=1;G.cl="";let rr={d:0};try{if(rv>0&&sr.alive)rr=hit(tg,sr,rv,"d",1)}finally{G.rfl=0;G.cl=cl0}why(sr,"Reflexo de "+shn(tg.c)+" (DANO DIRETO)",IMG.st_REFL,-rr.d)}
  if(d>0&&!nb&&sr.s!=tg.s&&sr.alive&&cpn(sr,"bl2")&&sr.bl2t!==G.t){sr.bl2t=G.t;foes(sr).filter(x=>x!==tg&&x.alive).forEach(x=>{try{hit(sr,x,5,"d",1)}catch(e){}})}
@@ -7799,7 +7799,7 @@ function pstat(u){const L=[],a=(t)=>L.push(t);switch(u.c){
  case"eren":a("Forma: <b>"+(u.fm?"Titã":"Humana")+"</b>");a("Vezes que sofreu DANO: <b>"+Math.min(6,u.erh||0)+"</b> de 6");a("Titã de Ataque: <b>"+(u.fm?"ativo":u.ttU?"já usado":"ainda não ativado")+"</b>");break;
  case"lv":a("Abates: <b>"+(u.lvk||0)+"</b> · +"+(5*(u.lvk||0))+" de DANO e +"+(10*(u.lvk||0))+"% de REDUÇÃO DE DANO");
   if(G.lvki&&G.lvki[u.s])a("Líder Levi: equipe gerando <b>+"+G.lvki[u.s]+"</b> de Energia por turno");break;
- case"bo":a("Acúmulos de KARMA: <b>"+(u.km||0)+"</b> de 3 · REDUÇÃO DE DANO do time: <b>+"+(10*(u.km||0))+"%</b>");if(pg(u,"abs2"))a("HP roubado: <b>"+pg(u,"abs2")+"</b>");if(pg(u,"kdesp"))a("HP devolvido pelo Karma Desperto: <b>"+pg(u,"kdesp")+"</b>");break;
+ case"bo":a("Acúmulos de KARMA: <b>"+(u.km||0)+"</b> de "+BOKM+" · REDUÇÃO DE DANO do time: <b>+"+(5*(u.km||0))+"%</b>");if(pg(u,"abs2"))a("HP roubado: <b>"+pg(u,"abs2")+"</b>");if(pg(u,"kdesp"))a("HP devolvido pelo Karma Desperto: <b>"+pg(u,"kdesp")+"</b>");break;
  case"bj":{const g=u.bjp!=null?G.u[u.bjp]:null;a("Escudo: <b>"+(g&&g.alive?C[g.c].n:"ninguém")+"</b>");a("Clique na passiva no seu turno para escolher o aliado.")}break;
  case"cl":a("ARMADURA permanente acumulada: <b>"+u.ar+"</b> de 30");a("ARMADURA dividida com os aliados: <b>"+pg(u,"shr")+"</b>");a("Habilidades anuladas pelo Não vai passar por mim!: <b>"+pg(u,"nvp")+"</b>");break;
  case"g2":a("Reviver: <b>"+(u.rv?"já usado":"disponível")+"</b>");a("Bônus do Golpe Explosivo: <b>+"+(u.gx||0)+"</b>");break;
@@ -7818,7 +7818,7 @@ function pbadge(u){if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
   const n=Math.min(6,u.erh||0);return{c:"",t:n+"/6",h:"Titã de Ataque: sofreu DANO "+n+" de 6 vezes. Na 6ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
   return{c:cd?"":"up",t:"Sombra "+(cd?cd:"✓"),
    h:(cd?"Monarca das Sombras em recarga: faltam "+cd+" turno"+(cd>1?"s":"")+" da sua equipe para o próximo inimigo derrotado se levantar como sombra.":"Monarca das Sombras pronto: o próximo inimigo derrotado se levanta como sombra por "+SBT+" turnos.")+(I.length?" Invocações de pé: "+I.map(x=>x[1]).join(", ")+".":" Nenhuma invocação em campo.")}}
- if(u.c=="bo")return (u.km||0)?{c:"up",t:"\u0ca0"+u.km,h:"Karma: "+u.km+" de 3 acúmulos · +"+(10*u.km)+"% de REDUÇÃO DE DANO para o time"}:null;if(u.c=="cl")return u.ar?{c:"up",t:"🛡"+u.ar,h:"Eu sou o imperador do universo!: "+u.ar+" de ARMADURA permanente acumulada. Ao chegar a 30, é dividida entre os aliados no início do turno."}:null;if(u.c=="bj"){const g=u.bjp!=null?G.u[u.bjp]:null;return g&&g.alive?{c:"up",t:"Escudo",h:"Morra por mim!: "+C[g.c].n+" recebe as habilidades inimigas de alvo único no lugar de Boujack."}:null}if(u.c=="g2")return u.gx?{c:"up",t:"▲+"+u.gx,h:"Golpe Explosivo! causa +"+u.gx+" de dano (acumulado por Chega!, Ataque do dragão! e Kamehameha!)."+(u.rv?" Já reviveu: imune a debuffs.":"")}:null;if(u.c=="sas")return{c:u.fm?"up":"",t:u.fm?"Susano":"Rinnegan",h:u.fm?"Susano Perfeito ativo: as habilidades do Susano estão em campo.":"Rinnegan: as habilidades INVISÍVEIS do time inimigo ficam desabilitadas."};if(u.c=="kir"){const esp=u.swc||0;return{c:u.dw?"up":"",t:(u.fm?"Dark Repulser":"Elucidator")+((u.crc||0)?" ·"+u.crc+"%":""),h:"Empunhadura Dupla: cada troca de espada dá +20% de chance de CRÍTICO (agora "+(u.crc||0)+"%)."+(esp?" "+esp+" espada(s) usada(s): Starburst Stream está com +"+(10*esp)+" de DANO.":"")}}if(u.c=="nar"){const z=Math.max(1,C.nar.sk[6].zk-(u.nz||0));return{c:(u.cln||u.fm)?"up":"",t:(u.fm?"Kurama":"Kurama "+z)+(u.cln?" ⟐":"")+(u.sage?" ✦":""),h:(u.fm?"Modo Kurama ativo: o kit trocou pelas habilidades da raposa.":"Vínculo com Kurama: “KURAMAAAAA!!!” custa "+z+" de Essência agora.")+(u.cln?" Clones das Sombras ligado: "+(uq(u,"uq_nar_1")?"":"−5 de DANO e ")+"todas as habilidades atingem todos os inimigos.":"")+(u.sage?" Modo Sábio: −1 de Energia em todas as habilidades.":"")}}if(u.c=="sak"){const n=sakSt(u);return{c:u.bya?"up":"",t:"Byakugou "+n+(u.bya?" ✦":""),h:"Byakugou: "+n+" de 4 acúmulos."+(u.bya?" Ligado: a próxima habilidade gasta 1 acúmulo e fica mais forte.":" Desligado: toque na passiva para ligar.")}}if(u.c=="gbk")return u.kfree?{c:"up",t:"Grátis",h:"Kaioken x10!: a próxima habilidade não consome HP (um inimigo com Sangramento foi derrotado)."}:null;if(u.c=="beast")return u.bn?{c:"up",t:"▲+"+u.bn,h:"+"+u.bn+" de dano em todas as habilidades, acumulado pela passiva (+10 a cada início de turno sem debuffs)."}:null;if(u.c=="ab"){const n=u.gk+u.gz;return{c:"up",t:"Energia "+u.gk+" · Z "+u.gz,h:"Já gerou "+u.gk+" de Energia e "+u.gz+" de Essência pela Energia Ilimitada. A Violência Extrema ganha +"+Math.min(30,15*n)+" de dano por isso (máx. +30)."}}if(u.c=="mv"){const t=G.tc[u.s];return t<=4?{c:"up",t:"▲"+(5-t),h:"Bônus de +5 de dano ativo. Restam "+(5-t)+" turno(s) antes de começar a perder dano."}:{c:"dn",t:"▼"+Math.min(20,10*(t-4)),h:"Perdendo "+Math.min(20,10*(t-4))+" de dano em todas as habilidades (-10 a mais a cada turno aliado, até o limite de -20)."}}if(u.c=="black"){const v=10*Math.floor((u.mx-u.hp)/30);if(v)return{c:"up",t:"▲+"+v,h:"+"+v+" de dano por "+(u.mx-u.hp)+" de HP perdido."}}if(u.bn)return{c:u.bn>0?"up":"dn",t:(u.bn>0?"▲+":"▼")+u.bn,h:(u.bn>0?"+":"")+u.bn+" de dano em todas as habilidades, acumulado pela passiva."};return null}
+ if(u.c=="bo")return (u.km||0)?{c:"up",t:"\u0ca0"+u.km,h:"Karma: "+u.km+" de "+BOKM+" acúmulos · +"+(5*u.km)+"% de REDUÇÃO DE DANO para o time"}:null;if(u.c=="cl")return u.ar?{c:"up",t:"🛡"+u.ar,h:"Eu sou o imperador do universo!: "+u.ar+" de ARMADURA permanente acumulada. Ao chegar a 30, é dividida entre os aliados no início do turno."}:null;if(u.c=="bj"){const g=u.bjp!=null?G.u[u.bjp]:null;return g&&g.alive?{c:"up",t:"Escudo",h:"Morra por mim!: "+C[g.c].n+" recebe as habilidades inimigas de alvo único no lugar de Boujack."}:null}if(u.c=="g2")return u.gx?{c:"up",t:"▲+"+u.gx,h:"Golpe Explosivo! causa +"+u.gx+" de dano (acumulado por Chega!, Ataque do dragão! e Kamehameha!)."+(u.rv?" Já reviveu: imune a debuffs.":"")}:null;if(u.c=="sas")return{c:u.fm?"up":"",t:u.fm?"Susano":"Rinnegan",h:u.fm?"Susano Perfeito ativo: as habilidades do Susano estão em campo.":"Rinnegan: as habilidades INVISÍVEIS do time inimigo ficam desabilitadas."};if(u.c=="kir"){const esp=u.swc||0;return{c:u.dw?"up":"",t:(u.fm?"Dark Repulser":"Elucidator")+((u.crc||0)?" ·"+u.crc+"%":""),h:"Empunhadura Dupla: cada troca de espada dá +20% de chance de CRÍTICO (agora "+(u.crc||0)+"%)."+(esp?" "+esp+" espada(s) usada(s): Starburst Stream está com +"+(10*esp)+" de DANO.":"")}}if(u.c=="nar"){const z=Math.max(1,C.nar.sk[6].zk-(u.nz||0));return{c:(u.cln||u.fm)?"up":"",t:(u.fm?"Kurama":"Kurama "+z)+(u.cln?" ⟐":"")+(u.sage?" ✦":""),h:(u.fm?"Modo Kurama ativo: o kit trocou pelas habilidades da raposa.":"Vínculo com Kurama: “KURAMAAAAA!!!” custa "+z+" de Essência agora.")+(u.cln?" Clones das Sombras ligado: "+(uq(u,"uq_nar_1")?"":"−5 de DANO e ")+"todas as habilidades atingem todos os inimigos.":"")+(u.sage?" Modo Sábio: −1 de Energia em todas as habilidades.":"")}}if(u.c=="sak"){const n=sakSt(u);return{c:u.bya?"up":"",t:"Byakugou "+n+(u.bya?" ✦":""),h:"Byakugou: "+n+" de 4 acúmulos."+(u.bya?" Ligado: a próxima habilidade gasta 1 acúmulo e fica mais forte.":" Desligado: toque na passiva para ligar.")}}if(u.c=="gbk")return u.kfree?{c:"up",t:"Grátis",h:"Kaioken x10!: a próxima habilidade não consome HP (um inimigo com Sangramento foi derrotado)."}:null;if(u.c=="beast")return u.bn?{c:"up",t:"▲+"+u.bn,h:"+"+u.bn+" de dano em todas as habilidades, acumulado pela passiva (+10 a cada início de turno sem debuffs)."}:null;if(u.c=="ab"){const n=u.gk+u.gz;return{c:"up",t:"Energia "+u.gk+" · Z "+u.gz,h:"Já gerou "+u.gk+" de Energia e "+u.gz+" de Essência pela Energia Ilimitada. A Violência Extrema ganha +"+Math.min(30,15*n)+" de dano por isso (máx. +30)."}}if(u.c=="mv"){const t=G.tc[u.s];return t<=4?{c:"up",t:"▲"+(5-t),h:"Bônus de +5 de dano ativo. Restam "+(5-t)+" turno(s) antes de começar a perder dano."}:{c:"dn",t:"▼"+Math.min(20,10*(t-4)),h:"Perdendo "+Math.min(20,10*(t-4))+" de dano em todas as habilidades (-10 a mais a cada turno aliado, até o limite de -20)."}}if(u.c=="black"){const v=10*Math.floor((u.mx-u.hp)/30);if(v)return{c:"up",t:"▲+"+v,h:"+"+v+" de dano por "+(u.mx-u.hp)+" de HP perdido."}}if(u.bn)return{c:u.bn>0?"up":"dn",t:(u.bn>0?"▲+":"▼")+u.bn,h:(u.bn>0?"+":"")+u.bn+" de dano em todas as habilidades, acumulado pela passiva."};return null}
 const BF=["LIM","INV","REFL","IMUN","INVEST","RAIVA","ANUL","ARM","AURA","IMORT","HER"],np=u=>has(u,"PARAL"),pr=(u,a)=>G.rn?(u.nx||0):a?G.q.slice(0,G.q.indexOf(a)).filter(b=>b.u==u).length:G.q.filter(b=>b.u==u).length,ck=(u,k,a)=>{if((u.free&&pr(u,a)==0)||(u.c=="mg"&&!np(u)&&pr(u,a)>=1))return 0;if(!(k.ki||0))return 0;/* habilidade sem custo de Energia nunca passa a custar por campo, efeito ou debuff */
  const b=(k.ki||0)+(has(u,"SOBR")&&!k.zk?1:0),r=(G.lead[u.s]=="mg"?1:0)+(u.sed&&pr(u,a)==0?1:0)+kiUp(u,k)+(u.sage?1:0)+(u.trk?1:0);return fkC(b?Math.max(1,b-r):0,k.zk?0:fk(u))},cz=(u,k,a)=>{if(u.free&&pr(u,a)==0)return 0;if(k.vz)return (a&&a.z)||1;const pu=u.cp&&capUlt(k)?cpn(u,"ut4"):0;if(k.kz){const v=k.kz(u,a);if(!v)return 0;/* sem custo de Essencia continua sem custo */return fkC(Math.max(1,v-pu),fk(u))}if(!k.zk)return 0;return fkC(Math.max(1,k.zk-(k.zr?k.zr(u):0)-pu),fk(u))};
 DB.push("BCURA","FRAG","ANTIB","SOBR","DESTR","JSELO");
@@ -9519,6 +9519,18 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
 })();
 
 const PATCH=[
+ {t:"Patch 0.7.1",d:"29/11/2026",nw:[],
+ nv:[],
+ ch:[
+  ["bo",{q:"O KARMA do Boruto agora vai até 5 acúmulos, mas cada um dá metade da REDUÇÃO DE DANO de antes. O Chute Relâmpago passou a aplicar DRENAGEM DE ENERGIA em vez de roubar Energia na hora, o Karma Desperto só devolve todo o dano com 3 ou mais acúmulos, e o Karma Rasengan ficou sem recarga, mas pede o KARMA cheio.",
+   it:[{i:"ps",ln:[["Acúmulos máximos de KARMA","3","5"],["REDUÇÃO DE DANO por acúmulo","+10%","+5%"]]},
+    {i:0,ln:[["Dano","35","30"],["Com 3 ou mais acúmulos","rouba 1 de Energia","DRENAGEM DE ENERGIA por 1 turno"]]},
+    {i:2,ln:[["Cura","todo o DANO recebido dos PROVOCADOS","metade (todo com 3 ou mais acúmulos)"]]},
+    {i:3,ln:[["Acúmulos exigidos","3","5"],["Roubo de HP","20 + 5 por acúmulo","10 + 5 por acúmulo"],["Recarga","4","0"]]}]},"n"],
+  ["gd",{q:"A passiva do Goku SSJ Deus agora cura metade do dano causado, em vez do dano inteiro, nele e no aliado com menos HP.",
+   it:[{i:"ps",ln:[["Cura","todo o DANO causado","metade do DANO causado"]]}]},"n"]],
+ cp:[{i:"uq_bo_1",ty:"r",ln:[["Efeito com 2 acúmulos","rouba 1 de Energia","aplica DRENAGEM DE ENERGIA"]]}],
+ sy:[]},
  {t:"Patch 0.7.0",d:"29/11/2026",nw:["eren"],
  nv:[{i:"😱",hl:1,n:"Dois efeitos novos: PAVOR e RESISTÊNCIA",t:"<b>PAVOR</b> (debuff): o personagem não pode usar habilidades que causam dano, mesmo as que também aplicam buffs ou debuffs. <b>RESISTÊNCIA</b> (buff): a ARMADURA, a REDUÇÃO DE DANO e a BARREIRA dele não podem ser ignoradas. Os dois chegam com o Eren Yeager e já estão no Tutorial, em Buffs e debuffs."}],
  ch:[
@@ -11377,7 +11389,8 @@ ROS.push("jw");
 
 /* o acumulo entra antes de a habilidade executar (ver run()), por isso o teto
    e conferido aqui: a ultimate, que consome tudo, nao sai com sobra */
-function boKarma(u,n){const a=u.km||0;u.km=Math.max(0,Math.min(3,a+n));
+const BOKM=5;/* teto de acúmulos de KARMA */
+function boKarma(u,n){const a=u.km||0;u.km=Math.max(0,Math.min(BOKM,a+n));
  if(u.km!=a&&!G.sim){pst(u,"km",u.km-a);
   if(n>0)log("Karma: "+C.bo.n+" agora tem "+u.km+" acúmulo"+(u.km>1?"s":""))}}
 
@@ -11945,6 +11958,25 @@ CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder d
 /* Só isso!? do Mini Vegeta: INALVEJÁVEL no começo da batalha (Eco II: 4 turnos) */
 {const _capApply=capApply;capApply=function(){const r=_capApply.apply(this,arguments);
  try{G.u.forEach(u=>{if(u.c=="mv"&&!u.sb&&u.alive&&!np(u))add(u,"INV",uq(u,"uq_mv_2")?4:2)})}catch(e){}return r}}
+
+
+/* ===== Rebalanceamento 0.7.1 (29/11/2026): Otsutsuki Boruto e Goku SSJ Deus ===== */
+(()=>{const S=(c,i,o)=>Object.assign(C[c].sk[i],o);
+ C.bo.ps.t="Sempre que usa uma habilidade, ganha 1 acúmulo de KARMA (máximo 5). Cada acúmulo concede a si mesmo e a todos os aliados +5% de REDUÇÃO DE DANO.";
+ GL["KARMA"]="Acúmulo do Otsutsuki Boruto: ele ganha 1 sempre que usa uma habilidade, até 5. Cada acúmulo dá +5% de REDUÇÃO DE DANO a ele e a todos os aliados.";
+ GL["MARCA DO KARMA DESPERTO"]="Recupera HP igual à metade do DANO recebido de inimigos PROVOCADOS. Com 3 ou mais acúmulos de KARMA, recupera todo o DANO recebido.";
+ S("bo",0,{t:"Causa 30 de DANO em um inimigo. Se estiver com 3 ou mais acúmulos de KARMA, aplica DRENAGEM DE ENERGIA por 1 turno.",
+  fn:(u,t)=>{hit(u,t,30);if((u.km||0)>=(uq(u,"uq_bo_1")?2:3)&&t&&t.alive){add(t,"DREN",1);try{pst(u,"kien")}catch(e){}}}});
+ S("bo",1,{t:"Rouba 5 de HP de todos os personagens em campo.\nSe estiver com 3 ou mais acúmulos de KARMA, rouba +5 de HP."});
+ S("bo",2,{t:"Aplica PROVOCAÇÃO em todos os inimigos por 1 turno. Durante esse tempo, recupera HP equivalente à metade do DANO que receber dos inimigos PROVOCADOS.\nSe estiver com 3 ou mais acúmulos de KARMA, recupera HP equivalente a todo o DANO recebido."});
+ S("bo",3,{zk:1,cd:0,t:"Só pode ser usada com 5 acúmulos de KARMA.\nConsome todos os acúmulos e rouba 10 de HP de todos os inimigos, +5 de HP roubado por acúmulo de KARMA.",
+  rq:u=>(u.km||0)>=BOKM,
+  fn:(u,t)=>{const n=u.km||0,v=10+5*n;let tot=0;foes(u).forEach(x=>{const r=hit(u,x,v,"f");tot+=(r&&r.d)||0});
+   u.km=uq(u,"uq_bo_3")?1:0;
+   if(tot>0){const g=heal(u,tot);if(g){pst(u,"abs2",g);log("Karma Rasengan: "+C.bo.n+" roubou "+g+" de HP")}}}});
+ C.gd.ps.t="Metade do DANO causado por suas habilidades cura a si mesmo e o aliado com menor HP atual.";
+ {const x=CAPM.uq_bo_1;if(x)x.t="Aplica DRENAGEM DE ENERGIA já com 2 acúmulos de KARMA, em vez de 3."}
+})();
 
 /* ================= FILA RANQUEADA · motor do sistema competitivo =================
    Tudo que o administrador pode mexer fica em RKCFG. Nenhuma regra está escrita
