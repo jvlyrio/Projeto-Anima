@@ -27,3 +27,8 @@
   Hoje as três estão desligadas.
 - O estado do banco ANTES destas mudanças está no schema `backup_20261127` do próprio Supabase.
 - Sem dados de jogadores neste backup.
+
+## Postagem (29/11/2026, madrugada)
+- Site atualizado: commit 76808d3 no main (versao afc589ce5815, motor/afc589ce5815.js no ar). O commit anterior, para voltar, e 9cc79c8.
+- Antes de postar: conferencia completa dos 11 topicos. Corrigido: a escolha do "Morra por mim!" do Boujack do bot ficava fora da gravacao e a conferencia recusava a partida (1 em 130); a apresentacao de uma partida anterior dava erro no console.
+- Servidor: so motor_base foi apontado para o site (etapa A). prog_estrito, termos_exigir, salas_sorteio e conferir_bot continuam DESLIGADOS ate o dono mandar (etapas B e C em servidor/LIGAR_NA_POSTAGEM.sql).
