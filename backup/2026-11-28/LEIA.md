@@ -41,3 +41,7 @@
 - Site atualizado: commit 76808d3 no main (versao afc589ce5815, motor/afc589ce5815.js no ar). O commit anterior, para voltar, e 9cc79c8.
 - Antes de postar: conferencia completa dos 11 topicos. Corrigido: a escolha do "Morra por mim!" do Boujack do bot ficava fora da gravacao e a conferencia recusava a partida (1 em 130); a apresentacao de uma partida anterior dava erro no console.
 - Servidor: so motor_base foi apontado para o site (etapa A). prog_estrito, termos_exigir, salas_sorteio e conferir_bot continuam DESLIGADOS ate o dono mandar (etapas B e C em servidor/LIGAR_NA_POSTAGEM.sql).
+
+## Postagem 3 de 29/11 (noite)
+- Site: commit fc428ca, versão 29f98440f614 (Patch 0.0.7 completo). Para voltar: 98dd81d (e8de02671832).
+- Restauração conferida: build do backup 1d15ec4 gera index.html, sw.js e versao.json iguais byte a byte aos do commit 98dd81d.
