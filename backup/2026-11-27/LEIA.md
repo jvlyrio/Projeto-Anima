@@ -4,3 +4,5 @@
 - servidor/: o SQL das mudanças no Supabase. a1/a2/a3 = progresso no servidor e ranqueada (já aplicados). c1/c2 = excluir conta, sem limite por hora e derrota por abandono na ranqueada (aplicados em 27/11 às 14h35).
 
 Este branch é só cópia de segurança: o site é publicado a partir do main, então nada aqui vai ao ar.
+
+- 30/11 ~19h45: site commit 5d16f7b, versão 984ad6900117 (Patch 0.0.7 com Mikasa, Dilaceração/Restrição, líder Jin Woo, aceite no casual, música no lobby, DSTAT v7). Voltar: 7b7fc9f.
