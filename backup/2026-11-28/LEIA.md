@@ -45,3 +45,4 @@
 ## Postagem 3 de 29/11 (noite)
 - Site: commit fc428ca, versão 29f98440f614 (Patch 0.0.7 completo). Para voltar: 98dd81d (e8de02671832).
 - Restauração conferida: build do backup 1d15ec4 gera index.html, sw.js e versao.json iguais byte a byte aos do commit 98dd81d.
+- Postagem 4 de 29/11 (22h50): commit b944b47, versão 973a5a4c5fc5 (nerf do Elo de Dor: +40 de HP, 25% do dano). Voltar: fc428ca.
