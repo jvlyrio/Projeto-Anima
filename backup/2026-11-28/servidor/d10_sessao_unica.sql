@@ -1,0 +1,3 @@
+-- 30/11: mesma conta em dois aparelhos (aplicada como migracao sessao_unica_por_conta)
+-- Liga/desliga: update public.cfg set valor='on'|'off' where chave='sessao_unica';
+-- Tabela public.conta_sessao(uid, disp, at) + funcao public.sessao_marca(p_disp text, p_assume boolean)
