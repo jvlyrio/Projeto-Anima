@@ -10591,9 +10591,9 @@ let IVT=1;
 function ivPv(ck,t){const m=capMap(eqGet(ck)),T=Math.min(Math.max(1,t||1),CAPT);
  if(!G.lead)G.lead=["none","none"];if(!G.q)G.q=[];
  /* A mesma conta da batalha (hit/newGame): Placa +2, Tudo ou Nada -10 e Elo de
-    Dor +70. Estava sem o Elo de Dor e com -15 no Tudo ou Nada, entao a barra de
+    Dor (ELOHP). Estava sem o Elo de Dor e com -15 no Tudo ou Nada, entao a barra de
     HP da previa nao batia com o que acontecia em partida. */
- const mx=Math.max(1,100+ecoV("of3")*(m.of3||0)-10*(m.as2||0)+70*(m.ta1||0)+ecoV("of4")*(m.of4||0)*T);
+ const mx=Math.max(1,100+ecoV("of3")*(m.of3||0)-10*(m.as2||0)+ELOHP*(m.ta1||0)+ecoV("of4")*(m.of4||0)*T);
  let uqI="",uqS=null;for(const q in m){const X=CAPM[q];if(X&&X.c=="un"){uqI=X.i;uqS=X.sk;break}}
  return{s:0,c:ck,hp:mx,mx:mx,ar:ecoV("df1")*(m.df1||0)+Math.floor(ecoV("df2")*(m.df2||0)*T),br:ecoV("df3")*(m.df3||0)+Math.floor(ecoV("df4")*(m.df4||0)*T),st:[],cd:C[ck].sk.map(()=>0),bn:0,rec:0,alive:true,fm:0,nx:0,cp:m,cpt:T,uq:uqI,uqs:uqS,al:{hp:100,mx:100}}}
 const capUlt=k=>!!(k&&(k.zk||k.kz||k.vz));
@@ -10632,7 +10632,7 @@ function capApply(){
     log(C[u.c].n+": "+X.n+" não ativou (outro personagem do time já tem esse Eco de Classe)")}
    else spJa[u.s][q]=1;break}}
   for(const q in u.cp){const X=CAPM[q];if(X&&X.c=="un"){u.uq=X.i;u.uqs=X.sk;break}}
-  const hp=ecoV("of3")*cpn(u,"of3")-10*cpn(u,"as2")+40*cpn(u,"ta1");if(hp){u.mx=Math.max(1,u.mx+hp);u.hp=Math.max(1,Math.min(u.mx,u.hp+hp))}
+  const hp=ecoV("of3")*cpn(u,"of3")-10*cpn(u,"as2")+ELOHP*cpn(u,"ta1");if(hp){u.mx=Math.max(1,u.mx+hp);u.hp=Math.max(1,Math.min(u.mx,u.hp+hp))}
   const ar=ecoV("df1")*cpn(u,"df1");if(ar)u.ar+=ar;
   const br=ecoV("df3")*cpn(u,"df3");if(br)u.br+=br;
   if(cpn(u,"ca2"))u.st.push({k:"IMUN",t:2,nr:1});
@@ -10681,6 +10681,8 @@ function capKill(sr,tg){
  G.cp12=1;try{dbs.forEach(y=>add(o,y.k,y.t,y.v))}catch(e){}G.cp12=0;
  log("Contágio: os debuffs de "+C[tg.c].n+" passaram para "+C[o.c].n);
 }
+/* Elo de Dor: um lugar so para os numeros (batalha, previa do inventario e resumo da build) */
+const ELOHP=40,ELOPCT=.25;
 function capShare(tg,sr,d){
  /* Elo de Dor: quem tem COMPARTILHAMENTO DE DANO puxa 25% do dano que cada aliado receberia.
     Quando o proprio portador e atingido, nada e compartilhado. */
@@ -10688,7 +10690,7 @@ function capShare(tg,sr,d){
  const T=ally(tg).find(x=>x!==tg&&x.alive&&has(x,"CDAN"));if(!T)return d;
  /* quem esta protegido nao puxa o dano do aliado */
  if(has(T,"INV")||has(T,"ANUL")){if(!G.sim)log(C[T.c].n+" não puxou o dano do aliado: está protegido");return d}
- let mv=Math.floor(d*.25);if(mv<1)return d;
+ let mv=Math.floor(d*ELOPCT);if(mv<1)return d;
  if(has(T,"LIM"))mv=Math.min(mv,25);
  G.cds=1;T.rec+=mv;T.hp-=mv;if(!G.sim)sx(T,"tk",mv,null);
  if(T.hp<=0&&T.alive){if(has(T,"IMORT"))T.hp=1;else if(sakLd(T)){}else if(capSave(T))T.hp=1;else die(T,sr)}
@@ -11020,7 +11022,7 @@ function ecoEquip(ck,draw){
  rt.append(dt);
  return rt}
 const fnm=n=>{const v=Math.round(n*10)/10;return String(v).replace(".",",")};
-function capNums(e){const m=capMap(e),n=i=>(m[i]||0)*ecoV(i);return[["HP máximo",n("of3")-10*(m.as2||0)+70*(m.ta1||0),n("of4")],["Dano",n("of1")+5*(m.as2||0),n("of2")],["Armadura",n("df1"),n("df2")],["Barreira",n("df3"),n("df4")],["HP recuperado por turno",n("df5"),0]]}
+function capNums(e){const m=capMap(e),n=i=>(m[i]||0)*ecoV(i);return[["HP máximo",n("of3")-10*(m.as2||0)+ELOHP*(m.ta1||0),n("of4")],["Dano",n("of1")+5*(m.as2||0),n("of2")],["Armadura",n("df1"),n("df2")],["Barreira",n("df3"),n("df4")],["HP recuperado por turno",n("df5"),0]]}
 /* ---- O que cada personagem precisa ----
    s: as 10 ecos Ofensivas/Defensivas, ut/sp/un: um de cada, w: por que essa build */
 const CAPREC={
