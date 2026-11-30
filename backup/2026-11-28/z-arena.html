@@ -9578,11 +9578,11 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
 const PATCH=[
  {t:"Patch 0.0.7",d:"29/11/2026",nw:["eren","mik"],
  nv:[{i:"<img src='"+(IMG.st_PAVOR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESIST||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Dois efeitos novos: PAVOR e RESISTÊNCIA",t:"<b>PAVOR</b> (debuff): o personagem não pode usar habilidades que causam dano, mesmo as que também aplicam buffs ou debuffs. <b>RESISTÊNCIA</b> (buff): a ARMADURA, a REDUÇÃO DE DANO e a BARREIRA dele não podem ser ignoradas. Os dois chegam com o Eren Yeager e já estão no Tutorial, em Buffs e debuffs."},
-  {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 2 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
+  {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
  ch:[
   ["eren",{q:"<b>Personagem novo!</b> O segundo nome da collab com Attack on Titan chega como <b>Tanque / Lutador</b>. Depois de sofrer DANO 6 vezes, ele vira o <b>Titã de Ataque</b> por 5 turnos: PURIFICA os debuffs e troca as quatro habilidades pelas da Forma Titã. O <b>Tatakae!</b> adianta a transformação e recupera todo o HP, mas, se o titã já tiver sido usado, ele cai depois do golpe. Como líder, aliados com metade do HP ou menos causam <b>+15 de DANO</b>.",
    it:[]},"nw"],
-  ["mik",{q:"<b>Personagem nova!</b> O terceiro nome da collab com Attack on Titan chega como <b>Carregador / Debuffer</b>. As três habilidades básicas aplicam <b>DILACERAÇÃO</b>, que tira DANO FIXO no começo de cada turno do alvo, e a passiva <b>Precisão</b> aumenta esse dano a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa as habilidades do time inimigo se derrotar alguém. Como líder, cada debuff que um inimigo recebe causa <b>3 de DANO FIXO</b>.",
+  ["mik",{q:"<b>Personagem nova!</b> O terceiro nome da collab com Attack on Titan chega como <b>Carregador / Debuffer</b>. As três habilidades básicas aplicam <b>DILACERAÇÃO</b>, que tira DANO FIXO no começo de cada turno do alvo, e a passiva <b>Precisão</b> aumenta esse dano a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa as habilidades de todos os inimigos atingidos. Como líder, cada debuff que um inimigo recebe causa <b>3 de DANO FIXO</b>.",
    it:[]},"nw"],
   ["mv",{q:"O Mini Vegeta dava dano demais em pouco tempo e decidia a partida cedo. No levantamento antes do patch (37.200 partidas entre bots, nos níveis Difícil e Extremo, nos 6 campos), ele venceu <b>54,2%</b>, e as vitórias dele acabavam em <b>10,1 turnos</b> em média, contra 13,0 no jogo todo: <b>71%</b> delas vinham até o turno 10 (no jogo todo, 51%). O dano em área e o golpe básico do Mini Vegeta caíram, e a força extra do começo diminuiu. Em troca, a ultimate bate mais e a defesa do início mudou: em vez de anular Corpo a Corpo, ele começa a batalha INALVEJÁVEL.",
    it:[{i:"ps",ln:[["DANO nos 5 primeiros turnos","+10","+5"]]},
@@ -11648,11 +11648,11 @@ Object.assign(SV,{PAVOR:-18,RESIST:6,SACN:8,ERESP:12,TITA:10});
    DILACERAÇÃO acumula (y.v, até DILMAX), dura a batalha toda, tira DILDANO de DANO FIXO por acúmulo
    no início do turno do time do alvo e perde 1 acúmulo a cada cura recebida.
    RESTRIÇÃO é o contrário do PAVOR: trava as habilidades que não causam dano. */
-const DILMAX=5,DILDANO=2;
+const DILMAX=5,DILDANO=5;
 DB.push("DILAC","RESTR");
 Object.assign(NM,{DILAC:"Dilaceração",RESTR:"Restrição"});
 Object.assign(SI,{DILAC:["🩸",1,"DILACERAÇÃO"],RESTR:["⛓️",1,"RESTRIÇÃO"]});
-Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 2 de DANO FIXO por acúmulo (máximo 5). Ao receber cura, perde 1 acúmulo. Dura até o fim da batalha.",
+Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Ao receber cura, perde 1 acúmulo. Dura até o fim da batalha.",
  "RESTRIÇÃO":"Não pode usar habilidades que não causam dano."});
 Object.assign(SV,{DILAC:-10,RESTR:-14});
 /* ===== fim do Eren Yeager ===== */
@@ -11698,15 +11698,15 @@ C.mik={n:"Mikasa Ackerman (AoT)",cl:"Carregador / Debuffer",
   fn:u=>{let n=0;foes(u).filter(x=>x.alive).forEach(x=>{if(!nl(x))n++;hit(u,x,10);if(x.alive)add(x,"DILAC",99,1)});
    if(uq(u,"uq_mik_3")&&n&&u.alive){const g=heal(u,5*n);if(g)log(C.mik.n+" recuperou "+g+" de HP (Eco: Dança das Lâminas)")}}},
  {n:"Se Eu Vencer, Eu Vivo",zk:3,cd:5,cl:"Corpo a Corpo",tg:"E",dn:1,
-  t:"Consome todos os acúmulos de DILACERAÇÃO de todos os inimigos, que causam o dobro do DANO na hora. Se essa habilidade derrotar um inimigo, todas as habilidades dos inimigos restantes recebem +2 de recarga.",
+  t:"Consome todos os acúmulos de DILACERAÇÃO de todos os inimigos, que causam o dobro do DANO na hora. Todas as habilidades dos inimigos que estavam sofrendo DILACERAÇÃO recebem +2 de recarga.",
   dpv:u=>{const L=foes(u).filter(x=>x.alive&&x.st.some(z=>z.k=="DILAC")).map(x=>shn(x.c)+" <b>"+mkUltV(x)+"</b>");return"<i class='skpvn'>"+(L.length?"Dano agora: "+L.join(" · ")+" (DANO FIXO).":"Nenhum inimigo com DILACERAÇÃO agora.")+"</i>"},
-  fn:u=>{let mata=0;foes(u).filter(x=>x.alive).forEach(x=>{if(nl(x))return;const y=x.st.find(z=>z.k=="DILAC");if(!y)return;
-    const n=Math.max(1,Math.min(DILMAX,y.v||1)),v=mkUltV(x);rm(x,"DILAC");const r=hit(u,x,v,"f");
-    log("Se Eu Vencer, Eu Vivo: "+C[x.c].n+" perdeu "+n+" acúmulo"+(n>1?"s":"")+" de DILACERAÇÃO e sofreu "+((r&&r.d)||0)+" de DANO FIXO");if((r&&r.k)||!x.alive)mata=1});
-   if(mata){const R=foes(u).filter(x=>x.alive);R.forEach(x=>{x.cd=x.cd.map(c=>c>=50?c:Math.max(c,1)+2)});if(R.length)log("Se Eu Vencer, Eu Vivo derrotou um inimigo: as habilidades dos inimigos restantes receberam +2 de recarga")}}}
+  fn:u=>{const A=[];foes(u).filter(x=>x.alive).forEach(x=>{if(nl(x))return;const y=x.st.find(z=>z.k=="DILAC");if(!y)return;
+    const n=Math.max(1,Math.min(DILMAX,y.v||1)),v=mkUltV(x);rm(x,"DILAC");A.push(x);const r=hit(u,x,v,"f");
+    log("Se Eu Vencer, Eu Vivo: "+C[x.c].n+" perdeu "+n+" acúmulo"+(n>1?"s":"")+" de DILACERAÇÃO e sofreu "+((r&&r.d)||0)+" de DANO FIXO")});
+   A.filter(x=>x.alive).forEach(x=>{x.cd=x.cd.map(c=>c>=50?c:Math.max(c,1)+2);log("Se Eu Vencer, Eu Vivo: as habilidades de "+C[x.c].n+" receberam +2 de recarga")})}}
  ]};
 ROS.push("mik");
-RES.mik={t:"Debuffer que espalha DILACERAÇÃO: as três habilidades básicas aplicam acúmulos, e a passiva <b>Precisão</b> aumenta o dano de cada acúmulo a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa o time inimigo se derrotar alguém.",lg:"Sempre que um inimigo receber um debuff, sofre 3 de DANO FIXO. Cada acúmulo e cada renovação de um debuff contam.",dc:2};
+RES.mik={t:"Debuffer que espalha DILACERAÇÃO: as três habilidades básicas aplicam acúmulos, e a passiva <b>Precisão</b> aumenta o dano de cada acúmulo a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa as habilidades de todos os inimigos atingidos.",lg:"Sempre que um inimigo receber um debuff, sofre 3 de DANO FIXO. Cada acúmulo e cada renovação de um debuff contam.",dc:2};
 CTR.mik=[["sak","O Ninjutsu Médico PURIFICA a DILACERAÇÃO, e cada cura da Katsuyu tira mais 1 acúmulo."],["gg","Acima de 50 de HP, devolve a DILACERAÇÃO e a RESTRIÇÃO para quem aplicou."],["tr","A Herança PURIFICA a DILACERAÇÃO dele antes de os acúmulos crescerem."]];
 /* ===== fim da Mikasa Ackerman ===== */
 
