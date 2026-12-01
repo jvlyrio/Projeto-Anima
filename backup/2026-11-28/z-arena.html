@@ -9766,8 +9766,12 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
 })();
 
 const PATCH=[
- {t:"Patch 0.0.7.1",d:"01/12/2026",nw:[],ch:[
-  ["eren",{q:"O Eren precisava sofrer DANO 6 vezes para virar titã, e até lá a forma humana tinha pouco dano e nenhuma cura. Agora a transformação vem com 4, o Vou Exterminar Todos! bate bem mais, o Sacrifício Nobre cura a cada debuff que ele puxa do aliado e o Escudo de Ossos ficou mais barato. Na Forma Titã, o Soco Titã cura e ganha o bônus contra quem usou qualquer habilidade no turno anterior (antes só contra quem tinha causado dano nele), o Rugido Titã ficou mais barato e volta mais rápido, e a Esperança da Humanidade também dá ANULADOR ao time.",
+ {t:"Patch 0.0.7",d:"29/11/2026",nw:["eren","mik"],
+ nv:[{i:"<img src='"+(IMG.st_PAVOR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESIST||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Dois efeitos novos: PAVOR e RESISTÊNCIA",t:"<b>PAVOR</b> (debuff): o personagem não pode usar habilidades que causam dano, mesmo as que também aplicam buffs ou debuffs. <b>RESISTÊNCIA</b> (buff): a ARMADURA, a REDUÇÃO DE DANO e a BARREIRA dele não podem ser ignoradas. Os dois chegam com o Eren Yeager e já estão no Tutorial, em Buffs e debuffs."},
+  {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha: ele só sai com cura, não pode ser PURIFICADO e ignora IMUNIDADE. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
+ ch:[
+  /* buff emergencial (01/12): entra no mesmo patch, na seção Buffs */
+  ["eren",{em:1,q:"O Eren precisava sofrer DANO 6 vezes para virar titã, e até lá a forma humana tinha pouco dano e nenhuma cura. Agora a transformação vem com 4, o Vou Exterminar Todos! bate bem mais, o Sacrifício Nobre cura a cada debuff que ele puxa do aliado e o Escudo de Ossos ficou mais barato. Na Forma Titã, o Soco Titã cura e ganha o bônus contra quem usou qualquer habilidade no turno anterior (antes só contra quem tinha causado dano nele), o Rugido Titã ficou mais barato e volta mais rápido, e a Esperança da Humanidade também dá ANULADOR ao time.",
    it:[{i:"ps",ln:[["DANO sofrido para virar titã","6 vezes","4 vezes"]]},
     {i:0,ln:[["Dano","20","35"]]},
     {i:1,ln:[["Cura","não tinha","25 de HP para cada debuff que seria aplicado no aliado"]]},
@@ -9775,15 +9779,10 @@ const PATCH=[
     {i:4,ln:[["Condição do bônus","o inimigo causou dano no Eren no turno anterior","o inimigo usou alguma habilidade no turno anterior"],["Bônus","+10","+20"],["Cura","não tinha","20 de HP"]]},
     {i:5,ln:[["Custo","3 de Energia","2 de Energia"],["Recarga","5","3"]]},
     {i:6,ln:[["ANULADOR","não tinha","em todos os aliados por 1 turno"]]}]},"b"],
-  ["mik",{q:"A Mikasa montava a DILACERAÇÃO devagar: cada habilidade básica aplicava só 1 acúmulo, e a Dança das Lâminas custava 2 de Energia para 10 de dano em área. Agora a Dança e o Este Mundo é Cruel aplicam 2 acúmulos, a Dança ficou mais barata, volta mais rápido e bate mais, e a DILACERAÇÃO acumula até 6, o que deixa o Se Eu Vencer, Eu Vivo mais forte. Para ela aguentar enquanto prepara os acúmulos, o Este Mundo é Cruel também dá ESQUIVA a ela por 3 turnos, em troca de 1 turno a mais de recarga.",
+  ["mik",{em:1,q:"A Mikasa montava a DILACERAÇÃO devagar: cada habilidade básica aplicava só 1 acúmulo, e a Dança das Lâminas custava 2 de Energia para 10 de dano em área. Agora a Dança e o Este Mundo é Cruel aplicam 2 acúmulos, a Dança ficou mais barata, volta mais rápido e bate mais, e a DILACERAÇÃO acumula até 6, o que deixa o Se Eu Vencer, Eu Vivo mais forte. Para ela aguentar enquanto prepara os acúmulos, o Este Mundo é Cruel também dá ESQUIVA a ela por 3 turnos, em troca de 1 turno a mais de recarga.",
    it:[{i:1,ln:[["Recarga","3","4"],["DILACERAÇÃO","1 acúmulo","2 acúmulos"],["ESQUIVA","não tinha","em si mesma por 3 turnos, não pode ser removida"]]},
     {i:2,ln:[["Custo","2 de Energia","1 de Energia"],["Recarga","3","2"],["Dano","10 em todos","15 em todos"],["DILACERAÇÃO","1 acúmulo em cada","2 acúmulos em cada"]]},
-    {i:1,ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["Acúmulos no máximo","5","6"]]}]},"b"]],
- sy:[]},
- {t:"Patch 0.0.7",d:"29/11/2026",nw:["eren","mik"],
- nv:[{i:"<img src='"+(IMG.st_PAVOR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESIST||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Dois efeitos novos: PAVOR e RESISTÊNCIA",t:"<b>PAVOR</b> (debuff): o personagem não pode usar habilidades que causam dano, mesmo as que também aplicam buffs ou debuffs. <b>RESISTÊNCIA</b> (buff): a ARMADURA, a REDUÇÃO DE DANO e a BARREIRA dele não podem ser ignoradas. Os dois chegam com o Eren Yeager e já estão no Tutorial, em Buffs e debuffs."},
-  {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha: ele só sai com cura, não pode ser PURIFICADO e ignora IMUNIDADE. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
- ch:[
+    {i:1,ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["Acúmulos no máximo","5","6"]]}]},"b"],
   ["eren",{q:"<b>Personagem novo!</b> O segundo nome da collab com Attack on Titan chega como <b>Tanque / Lutador</b>. Depois de sofrer DANO 6 vezes, ele vira o <b>Titã de Ataque</b> por 5 turnos: PURIFICA os debuffs e troca as quatro habilidades pelas da Forma Titã. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e adianta a transformação. Como líder, aliados com metade do HP ou menos causam <b>+15 de DANO</b>.",
    it:[]},"nw"],
   ["mik",{q:"<b>Personagem nova!</b> O terceiro nome da collab com Attack on Titan chega como <b>Carregador / Debuffer</b>. As três habilidades básicas aplicam <b>DILACERAÇÃO</b>, que tira DANO FIXO no começo de cada turno do alvo, e a passiva <b>Eu sou extremamente forte</b> aumenta esse dano a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa as habilidades de todos os inimigos atingidos. Como líder, cada debuff que um inimigo recebe causa <b>3 de DANO FIXO</b>.",
@@ -10445,7 +10444,7 @@ function bnShow(b){const ids=b.ty=="pt"?["pt_"+b.p.t]:b.ty=="nw"?["nw_"+b.k]:b.t
    sec.append(mk("div","bnph","<b>"+P.t+"</b><small>"+P.d+"</small>"+(pi==0?"<em>Mais recente</em>":"")));
    const pick=(k,e,L,ty)=>{const all=top.querySelectorAll(".bnch.on");if(e.classList.contains("on")){e.classList.remove("on");e.setAttribute("aria-expanded","false");dtp.hidden=true;return}
     all.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-expanded","false")});top.querySelectorAll(".bndt").forEach(x=>x.hidden=true);e.classList.add("on");e.setAttribute("aria-expanded","true");
-    dtp.innerHTML="<div class='bndh'><img src='"+IMG[k+"_f"]+"' alt=''><b>"+C[k].n+" <span class='ptt "+ty+"'>"+ptIco(ty)+PTY[ty][1]+"</span></b><button class='bnpv' type='button'>Ver personagem</button></div><ul>"+L.map(x=>"<li>"+skIcons(x,k)+"</li>").join("")+"</ul>";
+    dtp.innerHTML="<div class='bndh'><img src='"+IMG[k+"_f"]+"' alt=''><b>"+C[k].n+" <span class='ptt "+ty+"'>"+ptIco(ty)+(L&&L.em?"Buff emergencial":PTY[ty][1])+"</span></b><button class='bnpv' type='button'>Ver personagem</button></div><ul>"+L.map(x=>"<li>"+skIcons(x,k)+"</li>").join("")+"</ul>";
     dtp.querySelector(".bnpv").onclick=()=>chPop(k);dtp.hidden=false;dtp.scrollIntoView({block:"nearest",behavior:"smooth"})};
    E.sort((a,c)=>["nw","b","n","r"].indexOf(a[2]||"r")-["nw","b","n","r"].indexOf(c[2]||"r")).forEach(([k,L,t])=>{const ty=t||"r",e=mk("div","bnch "+ty,"<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><b>"+shn(k)+"</b><small>"+(ty=="nw"?"Personagem novo":L.length+" mudança"+(L.length>1?"s":""))+"</small>");
     e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-expanded","false");e.onclick=()=>pick(k,e,L,ty);e.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();pick(k,e,L,ty)}};gr.append(e)});
@@ -10466,7 +10465,7 @@ const nwD=s=>{const m=/(\d+)\/(\d+)\/(\d+)/.exec(s||"");return m?new Date(+m[3],
 function nwItems(){const L={pers:[],bal:[],ev:[]};
  TEASE.forEach(t=>L.pers.push({ty:"sn",k:t.k,t,id:"sn_"+t.k,d:t.d||PATCH[0].d,tag:"Em breve",tc:"sn",h:"Em breve: "+t.n+(t.co?" · "+t.co:""),img:IMG[t.imc||t.im],baked:!!t.imc,sub:t.tx}));
  PATCH.forEach(p=>(p.nw||[]).forEach(k=>{if(C[k])L.pers.push({ty:"nw",k,p,id:"nw_"+k,d:p.d,tag:"Novo personagem",tc:"nw",h:shn(k)+" chegou ao Projeto Ânima!",img:IMG[k+"_h"]||IMG[k+"_s"]||IMG[k+"_f"],bny:BNY[k],sub:clsFmt(C[k].cl)+" · "+p.t})}));
- PATCH.forEach((p,pi)=>{const E=p.ch.filter(x=>C[x[0]]);if(!E.length&&!syOf(p).length)return;
+ PATCH.forEach((p,pi)=>{const E=p.ch.filter((x,i,a)=>C[x[0]]&&a.findIndex(y=>y[0]===x[0])===i);if(!E.length&&!syOf(p).length)return;
   L.bal.push({ty:"bal",ps:[p],id:"bal_"+p.t,d:p.d,tag:"Balanceamento",tc:"bal",h:p.t+(E.length?" · "+E.length+" "+(E.length>1?"personagens":"personagem"):" · Sistema"),faces:E.map(x=>x[0]),pt:p.t,last:pi==0,sub:E.length?E.slice(0,4).map(x=>shn(x[0])).join(", ")+(E.length>4?" e mais "+(E.length-4):""):"Mudanças nas regras do jogo"})});
  COLLAB.forEach(c=>{const it={ty:"co",k:c.k,c,id:"co_"+c.k,d:c.d,tag:"Collab",tc:"co",h:"Anunciada: collab "+c.n,img:IMG[c.imc],sub:(()=>{const f=c.ch.filter(x=>!coRel(x)).map(x=>x.split(" ")[0]);
    if(!f.length)return c.ch.map(x=>x.split(" ")[0]).join(", ").replace(/, ([^,]*)$/," e $1")+" já estão jogáveis";
@@ -10516,7 +10515,7 @@ function pkNm(k,i){if(i=="ps")return (C[k].ps&&C[k].ps.n)||"Passiva";if(i=="ld")
 function pkLn(ln,k){return "<ul class='pkl'>"+ln.map(a=>"<li><span>"+a[0]+"</span><div><s>"+skIcons(a[1],k)+"</s><em class='pkn'><i>&#8594;&#65038;</i><b>"+skIcons(a[2],k)+"</b></em></div></li>").join("")+"</ul>"}
 function pkIt(k,x){return "<div class='pki'><img src='"+((x.ic&&IMG[x.ic])||pkIco(k,x.i))+"' alt=''><div><b>"+(x.n||pkNm(k,x.i))+"</b>"+(x.ln?pkLn(x.ln,k):"")+(x.tx?"<p>"+skIcons(x.tx,k)+"</p>":"")+"</div></div>"}
 function pkChar(k,o,ty,id){const c=mk("div","ptc pkb "+ty);if(id)c.id=id;
- c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div class='pkbd'><b>"+C[k].n+"<em class='pkt "+ty+"'>"+PTY[ty][1]+"</em></b><small>"+clsFmt(C[k].cl)+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q,k)+"</p>":"")+(o.it||[]).map(x=>pkIt(k,x)).join("")+"</div>";
+ c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div class='pkbd'><b>"+C[k].n+"<em class='pkt "+ty+"'>"+(o.em?"Buff emergencial":PTY[ty][1])+"</em></b><small>"+clsFmt(C[k].cl)+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q,k)+"</p>":"")+(o.it||[]).map(x=>pkIt(k,x)).join("")+"</div>";
  const im=c.querySelector(".ptf img");if(im){im.onclick=()=>chPop(k);im.title="Ver personagem"}return c}
 function pkCap(o,id){const x=CAPM[o.i];if(!x)return null;const ty=o.ty||"r",c=mk("div","ptc pkb cap "+ty);if(id)c.id=id;
  c.innerHTML="<span class='ptf'>"+capIco(o.i)+ptIco(ty)+"</span><div class='pkbd'><b>"+x.n+"<em class='pkt "+ty+"'>"+PTY[ty][1]+"</em></b><small>"+CAPC[x.c].t+(x.c=="sp"?" · "+capClTxt(o.i):"")+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q)+"</p>":"")+(o.ln?pkLn(o.ln):"")+"</div>";return c}
@@ -10563,7 +10562,7 @@ function pcArtes(A){const n=A.length,L=n>2?Math.round(PCLEAN*2/n*10)/10:PCLEAN,G
 function pcCover(p,pi){const cov=mk("section","pcov");
  /* esquerda: tudo que mudou de balanceamento, agrupado como nas notas de atualizacao */
  const L=["nw","b","n","r"].map(ty=>{/* mesma ordem das secoes: novidades, buffs, nerfs, ajustes */
-  const E=p.ch.filter(x=>C[x[0]]&&(x[2]||"r")==ty).map(x=>pcPort(x[0],ty,"pk"+pi+"_"+x[0]));
+  const E=p.ch.filter(x=>C[x[0]]&&(x[2]||"r")==ty).map(x=>pcPort(x[0],ty,"pk"+pi+"_"+x[0]+(x[1]&&x[1].em?"_em":"")));
   const Q=(p.cp||[]).filter(o=>CAPM[o.i]&&(o.ty||"r")==ty).map(o=>pcCapB(o,"pkc"+pi+"_"+o.i));
   if(!E.length&&!Q.length)return"";
   return "<section class='pcs "+ty+"'><h3>"+ptIco(ty)+"<span>"+PCT[ty]+"</span><b>"+(E.length+Q.length)+"</b></h3><div class='pcg'>"+E.join("")+Q.join("")+"</div></section>"}).join("");
@@ -10621,7 +10620,7 @@ function showPatch(){G.scr="pt";const w=pgShell("Patch de Balanceamento","pat"),
   /* ordem do patch: Novidades, Buffs, Nerfs, Ajustes/Reworks */
   if(p.nv&&p.nv.length){s.append(mk("div","ptg nv","<i class='pti nw'>✦</i><span>Novidades</span><small>"+p.nv.length+"</small>"));p.nv.forEach(x=>{const c=mk("div","ptc pnv"+(x.hl?" hl":""));c.innerHTML=scic((x.im&&IMG[x.im]?"<img class='pnvim' src='"+IMG[x.im]+"' alt=''>":"<i>"+x.i+"</i>")+"<div><b>"+x.n+(x.hl?" <em>Destaque</em>":"")+"</b><p>"+x.t+"</p>"+(x.li?"<ul>"+x.li.map(y=>"<li>"+y+"</li>").join("")+"</ul>":"")+"</div>");s.append(c)})}
   ["nw","b","n","r"].forEach(ty=>{const E=p.ch.filter(x=>C[x[0]]&&(x[2]||"r")==ty);if(!E.length)return;s.append(mk("div","ptg "+ty,ptIco(ty)+"<span>"+PTY[ty][0]+"</span><small>"+E.length+"</small>"));
-   E.forEach(([k,L])=>{if(L&&!Array.isArray(L)){s.append(pkChar(k,L,ty,"pk"+pi+"_"+k));return}
+   E.forEach(([k,L])=>{if(L&&!Array.isArray(L)){s.append(pkChar(k,L,ty,"pk"+pi+"_"+k+(L.em?"_em":"")));return}
     const c=mk("div","ptc "+ty);c.id="pk"+pi+"_"+k;c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div><b>"+C[k].n+"</b><ul>"+L.map(x=>"<li>"+skIcons(x,k)+"</li>").join("")+"</ul></div>";c.querySelector("img").onclick=()=>chPop(k);c.querySelector("img").title="Ver personagem";s.append(c)})});
   {const CP=(p.cp||[]).filter(o=>CAPM[o.i]);if(CP.length){s.append(mk("div","ptg cp","<i class='pti cp'><img src='"+(IMG.ui_eco||"")+"' alt='' style='width:100%;height:100%;object-fit:contain'></i><span>Ecos</span><small>"+CP.length+"</small>"));CP.forEach(o=>{const c=pkCap(o,"pkc"+pi+"_"+o.i);if(c)s.append(c)})}}
   if(syOf(p).length){const c=mk("div","ptc sys");c.innerHTML="<i>⚙️</i><div><b>Sistema</b><ul>"+syOf(p).map(x=>"<li>"+skIcons(x)+"</li>").join("")+"</ul></div>";s.append(c)}
