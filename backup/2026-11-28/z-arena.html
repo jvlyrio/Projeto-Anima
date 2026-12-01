@@ -4706,6 +4706,21 @@ html body .msbd.mxms:has(.cmgr){padding-bottom:96px}
 body.ph #zhud .zhsn b,body.php #zhud .zhsn b{display:none}
 body.ph #zhud .zhb,body.php #zhud .zhb{padding:6px 12px;min-height:32px}
 body.ph #zhud .zhb img,body.php #zhud .zhb img{width:18px;height:18px}
+/* Missoes no mesmo formato do Som e do Aa (retangulo com o canto cortado), com o contorno branco de antes.
+   O formato fica nos pseudo-elementos (branco atras, roxo 2px para dentro) para a bolinha de aviso (.zdot) nao ser cortada. */
+#zhud button.zh.ms{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;min-height:40px;
+ background:none;border:0;border-radius:0;box-shadow:none;isolation:isolate;position:relative;color:#fff;
+ font:900 14.85px/1.15 system-ui;letter-spacing:.01em;transition:transform .08s,filter .12s;filter:drop-shadow(0 4px 8px #0006)}
+#zhud button.zh.ms::before,#zhud button.zh.ms::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#zhud button.zh.ms::before{inset:0;background:#e6e2de;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+#zhud button.zh.ms::after{inset:2px;background:linear-gradient(180deg,#553e5b,#3d2944);clip-path:polygon(0 0,100% 0,100% calc(100% - 11.8px),calc(100% - 11.8px) 100%,0 100%)}
+#zhud button.zh.ms:hover{filter:drop-shadow(0 4px 8px #0006) brightness(1.12)}
+#zhud button.zh.ms:active{transform:translateY(1px)}
+#zhud button.zh.ms svg{width:22px;height:22px}
+#zhud button.zh.ms b{font:inherit}
+body.ph #zhud button.zh.ms,body.php #zhud button.zh.ms{padding:6px 12px;min-height:32px}
+body.ph #zhud button.zh.ms svg,body.php #zhud button.zh.ms svg{width:18px;height:18px}
+body.ph #zhud button.zh.ms b,body.php #zhud button.zh.ms b{font-size:13px}
 body:has(#dr>.mm2:not(.pg)) #fsbp[data-hud]:not([hidden]){display:block!important}
 
 #dr .tipblq{display:block;margin:6px 0 0;padding:6px 8px;border-radius:7px;background:#ff8a8022;
