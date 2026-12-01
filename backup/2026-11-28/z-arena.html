@@ -14562,14 +14562,22 @@ function tPinta(){const el=document.getElementById("tmrb");if(!el)return;
  if(!TMR.fim||!tAtiva()){el.hidden=true;cdPara();return}
  const n=Math.max(0,Math.ceil((TMR.fim-Date.now())/1000));
  el.hidden=false;el.className="tmrb"+(n<=10?" tmrx":n<=20?" tmry":"");
- el.innerHTML="<small>"+(G.cur===tEu()?"Seu tempo":"Tempo de "+pn(G.cur))+"</small><b>"+n+"s</b>";
+ el.innerHTML="<small>"+(G.cur===tEu()?"Seu tempo":"Tempo de "+pn(G.cur))+(TMR.pa?" · pausado":"")+"</small><b>"+n+"s</b>";
  if(G.cur===tEu())cdAviso("t"+TMR.ch,n);else cdPara()}
+/* alguma animacao na tela (apresentacao, video de passiva/ultimate, "Sua Vez!", espera do holdT):
+   enquanto isso o relogio do turno fica parado */
+function tAnim(){try{const n=Date.now();if(G.inOn||G.g2v||RFZ||(G.holdT||0)>n)return true;
+ if(document.getElementById("g2v")||document.getElementById("vsi"))return true;
+ const pa=document.getElementById("pann");if(pa&&/(^|\s)show(\s|$)/.test(pa.className))return true}catch(e){}return false}
 function tCheca(){
  if(!tAtiva()){if(TMR.ch){TMR.ch="";TMR.fim=0;tPinta()}cdPara();return}
- const ch=G.gid+"|"+G.t+"|"+G.cur;
+ const ch=G.gid+"|"+G.t+"|"+G.cur,agora=Date.now(),an=tAnim();
  if(ch!==TMR.ch){TMR.ch=ch;TMR.av=0;
   /* quem está só esperando dá uma folga, para o próprio jogador passar o turno primeiro */
-  TMR.fim=Date.now()+tSeg(G.cur)*1000+(G.cur===tEu()?0:6000)}
+  TMR.fim=agora+tSeg(G.cur)*1000+(G.cur===tEu()?0:6000)}
+ /* pausa: durante a animacao o fim do turno anda junto com o relogio */
+ else if(an&&TMR.ult)TMR.fim+=Math.min(1000,agora-TMR.ult);
+ TMR.ult=agora;TMR.pa=an;
  tPinta();
  if(Date.now()<TMR.fim||TMR.av||O.sending||O.retry)return;
  if(G.inOn||G.g2v||(G.holdT||0)>Date.now())return;
