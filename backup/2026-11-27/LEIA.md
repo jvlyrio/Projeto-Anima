@@ -10,3 +10,5 @@ Este branch é só cópia de segurança: o site é publicado a partir do main, e
 - 30/11 ~21h30: site commit 992e6a3, versão f653a2e2b11b (Dilaceração 5, ult da Mikasa nova, DSTAT v8, patch sem dados de bots). Voltar: 5d16f7b.
 
 - 30/11 ~22h30: site commit 4e3092f, versão 58ed4eb32f11 (narrador Eren/Mikasa, botão Missões, Som/Aa menores). Voltar: 992e6a3.
+
+- 30/11 ~23h45: site commit 4e7cf2b, versão 8e4de52e145f (dublagem personalizada com cadeado). Voltar: 4e3092f.
