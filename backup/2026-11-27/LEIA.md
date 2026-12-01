@@ -8,3 +8,5 @@ Este branch é só cópia de segurança: o site é publicado a partir do main, e
 - 30/11 ~19h45: site commit 5d16f7b, versão 984ad6900117 (Patch 0.0.7 com Mikasa, Dilaceração/Restrição, líder Jin Woo, aceite no casual, música no lobby, DSTAT v7). Voltar: 7b7fc9f.
 
 - 30/11 ~21h30: site commit 992e6a3, versão f653a2e2b11b (Dilaceração 5, ult da Mikasa nova, DSTAT v8, patch sem dados de bots). Voltar: 5d16f7b.
+
+- 30/11 ~22h30: site commit 4e3092f, versão 58ed4eb32f11 (narrador Eren/Mikasa, botão Missões, Som/Aa menores). Voltar: 992e6a3.
