@@ -9755,6 +9755,12 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
 })();
 
 const PATCH=[
+ {t:"Patch 0.0.7.1",d:"01/12/2026",nw:[],ch:[
+  ["mik",{q:"A Mikasa montava a DILACERAÇÃO devagar: cada habilidade básica aplicava só 1 acúmulo, e a Dança das Lâminas custava 2 de Energia para 10 de dano em área. Agora a Dança e o Este Mundo é Cruel aplicam 2 acúmulos, a Dança ficou mais barata, volta mais rápido e bate mais, e a DILACERAÇÃO acumula até 6, o que deixa o Se Eu Vencer, Eu Vivo mais forte. Para ela aguentar enquanto prepara os acúmulos, o Este Mundo é Cruel também dá ESQUIVA a ela por 3 turnos, em troca de 1 turno a mais de recarga.",
+   it:[{i:1,ln:[["Recarga","3","4"],["DILACERAÇÃO","1 acúmulo","2 acúmulos"],["ESQUIVA","não tinha","em si mesma por 3 turnos, não pode ser removida"]]},
+    {i:2,ln:[["Custo","2 de Energia","1 de Energia"],["Recarga","3","2"],["Dano","10 em todos","15 em todos"],["DILACERAÇÃO","1 acúmulo em cada","2 acúmulos em cada"]]},
+    {i:1,ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["Acúmulos no máximo","5","6"]]}]},"b"]],
+ sy:[]},
  {t:"Patch 0.0.7",d:"29/11/2026",nw:["eren","mik"],
  nv:[{i:"<img src='"+(IMG.st_PAVOR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESIST||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Dois efeitos novos: PAVOR e RESISTÊNCIA",t:"<b>PAVOR</b> (debuff): o personagem não pode usar habilidades que causam dano, mesmo as que também aplicam buffs ou debuffs. <b>RESISTÊNCIA</b> (buff): a ARMADURA, a REDUÇÃO DE DANO e a BARREIRA dele não podem ser ignoradas. Os dois chegam com o Eren Yeager e já estão no Tutorial, em Buffs e debuffs."},
   {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha: ele só sai com cura, não pode ser PURIFICADO e ignora IMUNIDADE. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
@@ -10489,7 +10495,7 @@ function nwOpen(auto){if(document.getElementById("nws"))return;const L=nwItems()
 function pkIco(k,i){return i=="ps"?(IMG[k+"_p"]||IMG[k+"_f"]):i=="ld"?IMG[k+"_f"]:(IMG[k+"_"+i]||IMG[k+"_f"])}
 function pkNm(k,i){if(i=="ps")return (C[k].ps&&C[k].ps.n)||"Passiva";if(i=="ld")return "Líder";const x=C[k].sk[i];return x?x.n:""}
 function pkLn(ln,k){return "<ul class='pkl'>"+ln.map(a=>"<li><span>"+a[0]+"</span><div><s>"+skIcons(a[1],k)+"</s><em class='pkn'><i>&#8594;&#65038;</i><b>"+skIcons(a[2],k)+"</b></em></div></li>").join("")+"</ul>"}
-function pkIt(k,x){return "<div class='pki'><img src='"+pkIco(k,x.i)+"' alt=''><div><b>"+(x.n||pkNm(k,x.i))+"</b>"+(x.ln?pkLn(x.ln,k):"")+(x.tx?"<p>"+skIcons(x.tx,k)+"</p>":"")+"</div></div>"}
+function pkIt(k,x){return "<div class='pki'><img src='"+((x.ic&&IMG[x.ic])||pkIco(k,x.i))+"' alt=''><div><b>"+(x.n||pkNm(k,x.i))+"</b>"+(x.ln?pkLn(x.ln,k):"")+(x.tx?"<p>"+skIcons(x.tx,k)+"</p>":"")+"</div></div>"}
 function pkChar(k,o,ty,id){const c=mk("div","ptc pkb "+ty);if(id)c.id=id;
  c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div class='pkbd'><b>"+C[k].n+"<em class='pkt "+ty+"'>"+PTY[ty][1]+"</em></b><small>"+clsFmt(C[k].cl)+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q,k)+"</p>":"")+(o.it||[]).map(x=>pkIt(k,x)).join("")+"</div>";
  const im=c.querySelector(".ptf img");if(im){im.onclick=()=>chPop(k);im.title="Ver personagem"}return c}
@@ -11829,11 +11835,11 @@ Object.assign(SV,{PAVOR:-18,RESIST:6,SACN:8,ERESP:12,TITA:10});
    DILACERAÇÃO acumula (y.v, até DILMAX), dura a batalha toda, tira DILDANO de DANO FIXO por acúmulo
    no início do turno do time do alvo e perde 1 acúmulo a cada cura recebida.
    RESTRIÇÃO é o contrário do PAVOR: trava as habilidades que não causam dano. */
-const DILMAX=5,DILDANO=5;
+const DILMAX=6,DILDANO=5;
 DB.push("DILAC","RESTR");
 Object.assign(NM,{DILAC:"Dilaceração",RESTR:"Restrição"});
 Object.assign(SI,{DILAC:["🩸",1,"DILACERAÇÃO"],RESTR:["⛓️",1,"RESTRIÇÃO"]});
-Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Ao receber cura, perde 1 acúmulo. Dura até o fim da batalha. Só sai com cura: não pode ser PURIFICADA e ignora IMUNIDADE.",
+Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 6). Ao receber cura, perde 1 acúmulo. Dura até o fim da batalha. Só sai com cura: não pode ser PURIFICADA e ignora IMUNIDADE.",
  "RESTRIÇÃO":"Não pode usar habilidades que não causam dano."});
 Object.assign(SV,{DILAC:-10,RESTR:-14});
 /* ===== fim do Eren Yeager ===== */
@@ -11871,12 +11877,13 @@ C.mik={n:"Mikasa Ackerman (AoT)",cl:"Carregador / Debuffer",
   t:"Causa 15 de DANO em um inimigo e aplica 1 acúmulo de DILACERAÇÃO. Reduz em 1 a recarga de todas as outras habilidades, exceto Se Eu Vencer, Eu Vivo.",
   fn:(u,t)=>{hit(u,t,15);if(t&&t.alive)add(t,"DILAC",99,uq(u,"uq_mik_2")?2:1);
    u.cd=u.cd.map((c,i)=>i===0||i===3||c>=50?c:Math.max(0,c-1))}},
- {n:"Este Mundo é Cruel",ki:1,cd:3,cl:"Debuff",tg:"e",
-  t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 1 acúmulo de DILACERAÇÃO.",
-  fn:(u,t)=>{if(!t)return;add(t,"RESTR",uq(u,"uq_mik_1")?3:2);if(t.alive)add(t,"DILAC",99,1)}},
- {n:"Dança das Lâminas",ki:2,cd:3,cl:"Corpo a Corpo",tg:"E",
-  t:"Causa 10 de DANO em todos os inimigos e aplica 1 acúmulo de DILACERAÇÃO em cada um.",
-  fn:u=>{let n=0;foes(u).filter(x=>x.alive).forEach(x=>{if(!nl(x))n++;hit(u,x,10);if(x.alive)add(x,"DILAC",99,1)});
+ {n:"Este Mundo é Cruel",ki:1,cd:4,cl:"Debuff",tg:"e",
+  t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 2 acúmulos de DILACERAÇÃO. Concede a si mesmo ESQUIVA por 3 turnos. (Não pode ser removido)",
+  fn:(u,t)=>{if(!t)return;add(t,"RESTR",uq(u,"uq_mik_1")?3:2);if(t.alive)add(t,"DILAC",99,2);
+   if(u.alive){add(u,"ESQ",3);const e=u.st.find(z=>z.k=="ESQ");if(e)e.nr=1}}},
+ {n:"Dança das Lâminas",ki:1,cd:2,cl:"Corpo a Corpo",tg:"E",
+  t:"Causa 15 de DANO em todos os inimigos e aplica 2 acúmulos de DILACERAÇÃO em cada um.",
+  fn:u=>{let n=0;foes(u).filter(x=>x.alive).forEach(x=>{if(!nl(x))n++;hit(u,x,15);if(x.alive)add(x,"DILAC",99,2)});
    if(uq(u,"uq_mik_3")&&n&&u.alive){const g=heal(u,5*n);if(g)log(C.mik.n+" recuperou "+g+" de HP (Eco: Dança das Lâminas)")}}},
  {n:"Se Eu Vencer, Eu Vivo",zk:3,cd:5,cl:"Corpo a Corpo",tg:"E",dn:1,
   t:"Consome todos os acúmulos de DILACERAÇÃO de todos os inimigos, que causam o dobro do DANO na hora. Todas as habilidades dos inimigos que estavam sofrendo DILACERAÇÃO recebem +2 de recarga.",
