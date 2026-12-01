@@ -185,6 +185,8 @@ begin
   -- encerra todas as sessões abertas (o token de renovação morre junto)
   delete from auth.sessions where user_id = u;
   delete from auth.refresh_tokens where user_id = u::text;
+  -- solta a marca de "aparelho ativo" (uma conta, um aparelho): ao desrevogar, a conta entra sem esperar 60 s
+  delete from public.conta_sessao where uid = u;
 end $$;
 
 create or replace function convite.devolve(u uuid)

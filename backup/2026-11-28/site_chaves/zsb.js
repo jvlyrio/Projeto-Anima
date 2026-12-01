@@ -246,7 +246,9 @@
     var ja = el("button", "zlcont zlja", "Já tenho conta"); ja.type = "button";
     ja.onclick = function () { ja.hidden = true; nova.hidden = true; abreGoogle(false) };
     col.append(ja);
-    var done = false, fin = function () { if (done) return; done = true; lss("za_login", "1"); ov.remove(); if (after) after() };
+    /* o resto da entrada (nick, termos) só segue depois que o servidor confirmar a conta:
+       conta nova ainda vai gastar a chave e recarregar a página, e o nick digitado antes se perderia */
+    var done = false, fin = function () { if (done) return; done = true; lss("za_login", "1"); ov.remove(); if (after) convEspera().then(function () { after() }) };
     bx.append(col); ov.append(bx); document.body.append(ov);
     // já tem sessão (ex.: voltou do Google)? fecha sozinho
     sessP.then(function (u) { if (u && !u.is_anonymous && ov.isConnected) fin() });
@@ -259,7 +261,8 @@
      - conta nova pelo Google nasce "pendente" e cai na tela da chave;
      - chave revogada derruba a conta (o servidor recusa tudo e encerra a sessão);
      - se o servidor ainda não tiver o sistema, nada disso aparece. */
-  var CONV = { est: null };
+  var CONV = { est: null }, convProm = null, convLibera = null;
+  function convEspera() { if (!convProm) convProm = new Promise(function (r) { convLibera = r }); return convProm }
   function convPode() { return CONV.est !== "pendente" && CONV.est !== "bloqueada" }
   function chaveGuardada(v) {
     var st = null; try { st = window.sessionStorage } catch (e) {}
@@ -317,6 +320,7 @@
     }
     if (e === "bloqueada") { contaBloqueada(); return false }
     if (e) chaveGuardada(null);   /* conta antiga ou liberada: chave digitada não é gasta */
+    convEspera(); convLibera(true);
     return true;
   }
   /* conta nova pelo Google sem chave: não sai daqui sem chave válida */

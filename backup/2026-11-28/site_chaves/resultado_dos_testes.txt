@@ -1,156 +1,134 @@
-Projeto Ânima: chaves de convite. Resultado dos testes (01/12/2026)
+Projeto Ânima: chaves de convite. Bateria completa (01/12/2026). Relatório em tabela no documento 'Relatório de testes: chaves de convite'.
 
-Onde os testes rodaram
-- Num Postgres local com a estrutura do jogo copiada da produção (só a estrutura, nenhum dado de jogador)
-  e uma imitação do Supabase: login com Google simulado e API simulada. Os pedidos passam pela trava
-  e pelas políticas igual na produção.
-- O servidor de produção não foi alterado. Só fiz consultas de leitura da estrutura.
-- Contas de teste: todas inventadas (@teste.local), num banco local que foi apagado no final.
+[PASSOU] 1.1 Criar conta por e-mail sem chave (API direta)
+    HTTP 500 "Database error saving new user"; contas antes 3, depois 3
 
-1) Testes direto na API (o que um jogador "esperto" tentaria): 86/86 ok
-OK   admin gera 12 chaves
-OK   formato ANIMA-XXXX-XXXX sem 0/O/1/I/L
-OK   códigos todos diferentes
-OK   chave sem validade
-OK   jogador comum NÃO gera chave
-OK   tabela de chaves não existe na API (jogador)
-OK   tabela de chaves não existe na API (sem login)
-OK   jogador comum não lista chaves pelo painel
-OK   sem login não lista chaves
-OK   papel authenticated no SQL direto: sem permissão no esquema
-OK   conta antiga: estado 'antiga'
-OK   conta antiga lê o próprio perfil
-OK   conta antiga grava documento
-OK   conta antiga: sessao_marca funciona
-OK   Google novo entra (sessão criada)
-OK   Google novo nasce pendente
-OK   pendente NÃO lê documentos (API)
-OK   pendente NÃO lê perfis
-OK   pendente NÃO cria perfil
-OK   pendente NÃO chama funções do jogo (doc_set)
-OK   pendente NÃO chama sessao_marca
-OK   pendente NÃO chama is_admin
-OK   pendente pelo tempo real (RLS, sem a trava da API): 0 documentos
-OK   conta antiga pelo tempo real continua vendo documentos
-OK   logar de novo com a mesma conta pendente: continua pendente
-OK   chave inventada: 'invalida'
-OK   chave expirada: 'expirada'
-OK   chave revogada (não usada): 'revogada'
-OK   depois de 3 erros continua pendente
-OK   chave válida (digitada minúscula e com espaço) libera a conta
-OK   estado agora 'liberada'
-OK   chave passou a 'usada' e ficou ligada à conta
-OK   conta liberada já lê documentos
-OK   conta liberada já grava documentos
-OK   segunda pessoa com chave já usada: 'usada'
-OK   segunda pessoa continua pendente
-OK   tela de entrada: chave usada já é recusada antes do Google
-OK   tela de entrada (sem login): chave boa aceita
-OK   conferir na entrada NÃO gasta a chave
-OK   mesma chave ao mesmo tempo: só uma conta passa
-OK   20 corridas de 5 contas pela mesma chave: sempre 1 vencedor
-OK   cadastro por e-mail pela API: recusado
-OK   cadastro por e-mail mesmo com chave nos dados: recusado
-OK   nenhuma conta foi criada
-OK   a chave do cadastro recusado não foi gasta
-OK   conta de convidado (anônima): recusada
-OK   5 erros: o quinto já avisa o bloqueio
-OK   depois de 5 erros, nem chave boa passa (bloqueado)
-OK   bloqueio de ~24 h
-OK   chave boa não foi gasta durante o bloqueio
-OK   outra conta no mesmo IP também fica bloqueada
-OK   tela de entrada: 5 erros no mesmo IP bloqueiam
-OK   outro IP continua podendo tentar
-OK   4 erros e depois acerto: libera e zera o contador
-OK   PvP: os dois gravam na sala antes da revogação
-OK   admin revoga a chave usada: derrubou a conta
-OK   sessões da conta encerradas no servidor
-OK   conta derrubada: estado 'bloqueada'
-OK   derrubada NÃO lê mais nada (na hora, com o token antigo)
-OK   PvP: derrubada não consegue mais marcar presença na sala
-OK   PvP: o oponente continua gravando (o abandono de 60 s do jogo dá a vitória a ele)
-OK   derrubada não se libera com outra chave
-OK   renovar a sessão com o token de renovação antigo: recusado
-OK   o servidor de login recusa o token antigo (sessão encerrada)
-OK   login de novo com o Google: negado (conta bloqueada)
-OK   progresso da conta derrubada NÃO foi apagado
-OK   admin desrevoga: a conta volta
-OK   login com o Google funciona de novo
-OK   estado 'liberada' de novo
-OK   dados intactos depois de desrevogar
-OK   chave voltou para 'usada'
-OK   desrevogar chave nunca usada: volta a 'disponivel'
-OK   conta antiga segue 'antiga' depois de tudo
-OK   conta antiga sem bloqueio no login
-OK   lista de pendentes mostra quem tentou entrar sem chave
-OK   liberação manual pelo painel
-OK   liberada à mão já acessa
-OK   nenhuma chave foi gasta na liberação manual
-OK   contador do painel bate com o banco
-OK   lista com filtro 'usadas' e busca pelo e-mail
-OK   filtro 'expiradas'
-OK   busca pela observação
-OK   rotina apaga a pendente de 8 dias
-OK   pendente de 6 dias continua
-OK   o mesmo e-mail pode tentar de novo depois (nova conta pendente)
-OK   rotina diária agendada no cron
+[PASSOU] 1.2 Conta com chave inventada, expirada, já usada e revogada
+    inventada: "invalida"; expirada: "expirada"; já usada: "usada"; revogada: "revogada"; a conta continuou "pendente"; cadastro por e-mail com cada chave: recusado
 
-2) Testes nas telas (site montado com o zsb.js novo, navegador real): 52/52 ok
-OK   A tela de entrada mostra o campo da chave
-OK   A sem chave, o botão do Google não aparece
-OK   A chave inventada: mensagem "Chave inválida"
-OK   A chave expirada: mensagem "Essa chave expirou"
-OK   A chave boa abre o botão "Criar conta com Google"
-OK   A conferir na entrada não gasta a chave
-OK   A depois do Google a chave foi usada e a conta liberada
-OK   A conta nova segue para o jogo (pede o nick, sem tela de chave)
-OK   A sem erro de JS
-OK   B "Já tenho conta" mostra "Entrar com Google"
-OK   B Google novo sem chave cai na tela "Chave de convite"
-OK   B conta pendente: o servidor recusa ler o jogo
-OK   B mesmo tirando a tela pelo console, o servidor não grava nada
-OK   B recarregar a página volta para a tela da chave
-OK   B chave já usada: "Essa chave já foi usada."
-OK   B chave boa na tela: libera e entra no jogo
-OK   B sem erro de JS
-OK   C conta antiga entra direto (sem tela de chave)
-OK   C a chave digitada antes NÃO foi gasta pela conta antiga
-OK   C conta antiga lê o próprio perfil normalmente
-OK   C sem erro de JS
-OK   D conta liberada (B) entra normal
-OK   D admin revoga a chave da conta logada
-OK   D na hora: o servidor já recusa qualquer pedido da conta
-OK   D a tela derruba o jogador e mostra "Esta conta foi bloqueada" (em até 20 s)
-OK   D sessão local encerrada
-OK   D tentar entrar de novo com o Google: negado com o aviso
-OK   D progresso no servidor intacto
-OK   D depois de desrevogar, entra de novo
-OK   D o progresso volta para o aparelho (puxado do servidor)
-OK   D sem erro de JS
-OK   E depois de 5 erros, até a chave boa é recusada com o aviso de 24 h
-OK   E sem erro de JS
-OK   F[pc] Configurações › Conta mostra "Chaves de convite" para o admin
-OK   F gerar 3 chaves com validade e observação
-OK   F baixar CSV das chaves novas
-OK   F busca pela observação acha as 3
-OK   F filtro "Usadas" mostra as chaves usadas com a conta
-OK   F revogar pede confirmação e avisa que a conta cai
-OK   F cancelar não revoga
-OK   F confirmar revoga e derruba a conta
-OK   F desrevogar pelo painel devolve a conta
-OK   F lista de contas esperando chave mostra o e-mail
-OK   F liberar sem chave pelo painel
-OK   F contador do topo bate com o banco
-OK   F exportar a lista em CSV
-OK   F[pc] sem erro de JS
-OK   F[cel] Configurações › Conta mostra "Chaves de convite" para o admin
-OK   F[cel] painel cabe na largura do celular (sem rolagem para o lado)
-OK   F[cel] sem erro de JS
-OK   G jogador comum não vê o botão do painel
-OK   G jogador comum chamando o painel pelo console: recusado
+[PASSOU] 1.3 Usuário comum lendo/listando a tabela de chaves
+    API: tabela não existe (HTTP 404; sem login 404); SQL com o papel do jogador: "permission denied for schema convite"; função de lista: HTTP 403 sem_permissao
 
-3) Desfazer: o bloco "Para desfazer tudo" no fim do SQL foi rodado e tirou tudo. Conta nova voltou a entrar
-   sem chave. Depois o SQL foi aplicado de novo por cima, sem erro.
+[PASSOU] 1.4 Conta pendente lendo/gravando jogo, perfil, PvP e fila
+    13/13 pedidos recusados com "conta_pendente" (ler documentos do jogo, ler perfil, gravar perfil, gravar documento (doc_set), criar sala PvP, atualizar sala PvP (doc_update), entrar na fila ranqueada, entrar na fila casual, iniciar partida, ler progresso (prog_meu), ler ranqueada, aceitar termos, marcar sessão); pelo tempo real (só as políticas): vê 0 documentos e não grava perfil
 
-4) Regras de jogo: o arquivo do jogo (z-arena.html) não foi tocado (md5 igual ao de antes: 44cf945a…).
-   Só mudaram src/zsb.js e src/zsb.css, a camada de login do site.
+[PASSOU] 1.5 Usuário comum chamando funções de admin
+    gerar: HTTP 403, revogar: HTTP 403, desrevogar: HTTP 403, liberar: HTTP 403, listar: HTTP 403, pendentes: HTTP 403, contadores: HTTP 403; nenhuma chave mudou
+
+[PASSOU] 1.6 Duas (ou mais) contas resgatando a mesma chave ao mesmo tempo
+    20 disputas de 5 contas ao mesmo tempo pela mesma chave: 20 tiveram exatamente 1 vencedor; 20 contas ligadas às 20 chaves
+
+[PASSOU] 1.7 6 tentativas erradas seguidas: bloqueio na 6ª
+    tentativas 1–5: "invalida","invalida","invalida","invalida","invalida"; 6ª (com chave BOA): "bloqueado" por 24 h, chave não gasta; outra conta no mesmo IP: "bloqueado"; outro IP: liberado; tela de entrada sem login (por IP): 6ª = "bloqueado"
+
+[PASSOU] 1.8 Cadastro que falha por outro motivo não gasta a chave
+    senha fraca: HTTP 422; e-mail repetido: HTTP 422; login Google que falhou: voltou com erro; a chave seguiu "disponivel"
+
+[PASSOU] 2.4a Conta Google pendente sai e entra de novo (servidor)
+    antes: "pendente"; depois de sair e entrar: "pendente"; continua 1 conta só
+
+[PASSOU] 2.5a Conta antiga (e-mail e Google) entra direto, sem chave (servidor)
+    e-mail+senha: entrou, estado "antiga", leu o perfil (HTTP 200); Google: estado "antiga", leu o perfil (HTTP 200)
+
+[PASSOU] 2.6a Resposta do servidor não revela mais que o motivo
+    a resposta tem só os campos {ate,motivo,ok}: {"ok":false,"ate":"2026-12-02T21:02:15.998827+00:00","motivo":"usada"}
+
+[PASSOU] 3.1a Revogar chave de conta logada (servidor)
+    sessões abertas 1 → 0; pedido com o token antigo: "conta_bloqueada"; renovar sessão: HTTP 400; entrar de novo com o Google: "user_banned"
+
+[PASSOU] 3.3a Desrevogar: progresso, Ecos e nível intactos (servidor)
+    entrou de novo, estado "liberada"; perfil (nick, Ecos equipados), progresso (EXP 4321, nível 16, maestria da Mikasa) e kit exclusivo: idênticos
+
+[PASSOU] 3.4 Revogar chave ainda não usada
+    revogada sem derrubar ninguém; usar depois: "revogada"; conferir na entrada: "revogada"
+
+[PASSOU] 3.5 Revogar chaves não afeta contas antigas
+    com 33 chaves revogadas de uma vez: conta antiga Google "antiga" (HTTP 200), conta antiga de e-mail "antiga" (HTTP 200); contas antigas banidas: 0. Depois as chaves foram desrevogadas
+
+[PASSOU] 4.1a Gerar lote: formato, unicidade, validade e observação (servidor)
+    200 chaves no formato ANIMA-XXXX-XXXX sem 0/O/1/I/L; todas diferentes (no banco 235 chaves, 235 códigos distintos); validade 7 dias; observação gravada em 200
+
+[PASSOU] 4.2a Lista com busca, filtros e contadores (servidor)
+    contadores: {"total":235,"usadas":22,"expiradas":1,"pendentes":86,"revogadas":2,"disponiveis":210}; filtros: {"todas":235,"disponiveis":210,"usadas":22,"revogadas":2,"expiradas":1}; busca pelo e-mail achou 1 (ANIMA-WY5Q-446X)
+
+[PASSOU] 4.4a Pendentes e liberação manual (servidor)
+    apareceu na lista de pendentes (87 na lista); liberada sem chave, estado "liberada", já lê o jogo (HTTP 200); chaves gastas: 0
+
+[PASSOU] 5.2 Rotina de limpeza de pendentes (7 dias)
+    pendente de 8 dias: apagada; pendente de 6 dias e 23 h: ficou; o mesmo e-mail entrou de novo como "pendente"; rotina agendada "41 6 * * *" (03h41 de Brasília)
+
+[NÃO SE APLICA] 2.1 Cadastro por e-mail com chave válida
+    NÃO SE APLICA: cadastro por e-mail foi tirado a seu pedido ("não quero emails"). A tela não tem e-mail e o servidor recusa qualquer cadastro por e-mail (ver 1.1 e 1.2).
+
+[PASSOU] 2.3 Google novo com chave válida: libera e consome
+    sem chave o botão do Google nem aparece; chave aceita abriu "Criar conta com Google" (chave ainda "disponivel"); depois do Google: chave "usada", conta "liberada", foi direto para a escolha do nick
+
+[PASSOU] 2.6 Mensagens de erro no visual do jogo, sem revelar além do necessário
+    inventada: "Chave inválida. Confira as letras e os números."; expirada: "Essa chave expirou."; revogada: "Essa chave foi cancelada."; incompleta: "Digite a chave completa."; já usada: "Essa chave já foi usada."; aparecem dentro da caixa do jogo (cor rgb(255, 138, 128)); nenhuma mostra dono, observação ou código
+
+[PASSOU] A-js Sem erro de JavaScript (entrada e conta nova)
+    nenhum
+
+[PASSOU] 2.2 Google novo sem chave: cai na tela da chave e não acessa nada
+    caiu na tela "Chave de convite"; o servidor recusou ler o jogo, gravar perfil, criar sala, entrar na fila e ler progresso ({"docs":"conta_pendente","perfil":"conta_pendente","sala":"conta_pendente","fila":"conta_pendente","prog":"conta_pendente"}); mesmo tirando a tela pelo console: "conta_pendente"
+
+[PASSOU] 2.4 Voltar a logar com a conta Google pendente: tela da chave de novo
+    "Sair desta conta" voltou para a entrada (sessão encerrada: true); entrou de novo com o mesmo Google e caiu na tela da chave outra vez
+
+[PASSOU] 2.3b Chave válida digitada na tela da chave (conta pendente)
+    chave "usada", conta "liberada", entrou no jogo
+
+[PASSOU] B-js Sem erro de JavaScript (conta pendente)
+    nenhum
+
+[PASSOU] 2.5 Conta antiga (Google) entra direto, sem chave
+    entrou sem tela de chave e leu o próprio perfil ("Veterano"); a chave que tinha sido digitada antes ficou "disponivel". Conta antiga de e-mail: o site não tem login por e-mail; pelo servidor ela entra direto (ver 2.5a)
+
+[PASSOU] 3.1 Revogar a chave de uma conta logada (Google): derrubada e sem login
+    na hora o servidor já recusou o pedido seguinte ("conta_bloqueada"); a tela derrubou o jogador em 15 s com "Esta conta foi bloqueada"; tentar entrar de novo com o Google: negado com o mesmo aviso. Conta de e-mail: não existe mais cadastro por e-mail
+
+[PASSOU] 3.3 Desrevogar: a conta volta com progresso, Ecos e nível intactos
+    entrou de novo; no servidor, perfil, progresso (EXP 4321, maestria) e kit exclusivo idênticos; no aparelho voltaram nick "NovaB", Ecos ["uq_mik_1","of1"] e EXP 4321
+
+[PASSOU] D-js Sem erro de JavaScript (revogação)
+    nenhum
+
+[PASSOU] 1.7b Bloqueio na 6ª tentativa, visto na tela
+    1ª–4ª: "Chave inválida…"; 5ª: "Chave inválida. Confira as letras e os números. Você errou 5 vezes: novas tentativas só em 24 horas."; 6ª com chave boa: "Muitas tentativas erradas. Tente de novo depois de 02/12, 17:34."
+
+[PASSOU] 4.1 Gerar lote pelo painel (quantidade, validade, observação)
+    5 chaves geradas e mostradas (ANIMA-9HFU-R7TR…), formato certo, todas diferentes; no banco: 5 com validade de 10 dias e a observação
+
+[PASSOU] 4.3 Exportar CSV / texto
+    "Baixar CSV" das novas: as 5 chaves com validade e observação; "Exportar CSV" da lista filtrada em Disponíveis: 11 linhas (no banco 11); o botão "Copiar" põe os códigos na área de transferência (o navegador de teste não deixa ler a área de transferência; o texto também fica selecionável na caixa)
+
+[PASSOU] 4.2 Lista com busca, filtros e contadores
+    filtros: todas 15, disponíveis 11, usadas 2, revogadas 1, expiradas 1; busca "amigos" → 5, busca pelo e-mail → ANIMA-K3YA-AAAA; contadores do topo [15,11,2,1,1,0] = banco
+
+[PASSOU] 4.5 Confirmação antes de revogar chave já usada
+    a caixa diz: "Revogar ANIMA-K3YA-AAAA? A conta t.nova.a@teste.local será derrubada na hora e não consegue mais entrar. O progresso não é apagado.  Cancelar Revogar"; "Cancelar" não mexeu em nada; "Revogar" revogou e derrubou a conta (depois desfeito)
+
+[PASSOU] 4.4 Lista de pendentes e liberação manual
+    a conta apareceu em "Contas esperando chave" com o e-mail e a data; "Liberar sem chave" (com confirmação) deixou a conta "liberada" (manual), sem gastar chave
+
+[PASSOU] F-js-pc Sem erro de JavaScript (painel, pc)
+    nenhum
+
+[PASSOU] 4.2c Painel no celular cabe na tela
+    largura 390: sem rolagem para o lado; contadores, gerar e lista empilhados
+
+[PASSOU] F-js-cel Sem erro de JavaScript (painel, cel)
+    nenhum
+
+[PASSOU] 4.6 Conta que não é admin não vê o painel e não usa as funções
+    em Configurações › Conta não aparece "Chaves de convite"; chamando pelo console: {"gerar":"sem_permissao","revogar":"sem_permissao","liberar":"sem_permissao","lista":"sem_permissao"}
+
+[PASSOU] 5.1a Partida contra o bot (conta de teste liberada por chave)
+    partida de 72 s e 11 turnos meus, terminou (vencedor: lado 0); servidor registrou o início, a conferência refez a partida turno a turno (ok=true, 22 turnos, resultado "v") e a EXP entrou: 0 → 275 (+275); erros de JS: nenhum
+
+[PASSOU] 5.1b Partida PvP entre duas contas de teste (sala por código)
+    sala DZ2XT: draft completo, 4 turnos jogados, a conta nova desistiu; os dois aparelhos mostram o mesmo vencedor (lado 1); servidor: derrota d (+195 EXP) e vitória v (+275 EXP); erros de JS: nenhum
+
+[PASSOU] 3.2 Revogar no meio de uma partida PvP: termina e o oponente vence sem travar
+    revogada no 4º turno: o revogado foi derrubado em 7 s; o oponente viu o aviso de "sem conexão" e recebeu a vitória por abandono aos 49 s ("Revogado abandonou a partida: a vitória é de Veterano."); a tela final apareceu e ele voltou ao menu normalmente; erros de JS do oponente: nenhum
+
