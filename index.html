@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#261b33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fpntdutdeisbbgiyjvjk.supabase.co wss://fpntdutdeisbbgiyjvjk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.ZCFG={"url": "https://fpntdutdeisbbgiyjvjk.supabase.co", "key": "sb_publishable_q4e8Cdn50xWHv98_mF98Nw_FqPe9rjB", "providers": ["google"], "email": false};</script><script>window.ZA_VER="f653a2e2b11b";</script><script src="lib/supabase.min.js"></script><style>.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#261b33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fpntdutdeisbbgiyjvjk.supabase.co wss://fpntdutdeisbbgiyjvjk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.ZCFG={"url": "https://fpntdutdeisbbgiyjvjk.supabase.co", "key": "sb_publishable_q4e8Cdn50xWHv98_mF98Nw_FqPe9rjB", "providers": ["google"], "email": false};</script><script>window.ZA_VER="58ed4eb32f11";</script><script src="lib/supabase.min.js"></script><style>.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
 .zlb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:10px;padding:11px 14px;font:700 15px system-ui;cursor:pointer;border:1.5px solid #ffffff33;background:#ffffff10;color:#fff}
 .zlb:hover{border-color:#ffd23f}.zl-google{background:#fff;color:#1f1f1f;border-color:#fff}.zl-discord{background:#5865f2;border-color:#5865f2}.zl-out{background:transparent;color:#ff8a80;border-color:#ff8a8066}
 
@@ -5025,6 +5025,26 @@ html body .msbd.mxms:has(.cmgr){padding-bottom:96px}
 body.ph #zhud .zhsn b,body.php #zhud .zhsn b{display:none}
 body.ph #zhud .zhb,body.php #zhud .zhb{padding:6px 12px;min-height:32px}
 body.ph #zhud .zhb img,body.php #zhud .zhb img{width:18px;height:18px}
+/* Som e Aa um pouco menores que o botao de Missoes */
+#zhud .zhb{padding:7px 13px;min-height:34px;font-size:13.5px;gap:6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%)}
+#zhud .zhb img{width:19px;height:19px}
+body.ph #zhud .zhb,body.php #zhud .zhb{padding:5px 10px;min-height:28px}
+body.ph #zhud .zhb img,body.php #zhud .zhb img{width:16px;height:16px}
+/* Missoes no mesmo formato do Som e do Aa (retangulo com o canto cortado), com o contorno branco de antes.
+   O formato fica nos pseudo-elementos (branco atras, roxo 2px para dentro) para a bolinha de aviso (.zdot) nao ser cortada. */
+#zhud button.zh.ms{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;min-height:40px;
+ background:none;border:0;border-radius:0;box-shadow:none;isolation:isolate;position:relative;color:#fff;
+ font:900 14.85px/1.15 system-ui;letter-spacing:.01em;transition:transform .08s,filter .12s;filter:drop-shadow(0 4px 8px #0006)}
+#zhud button.zh.ms::before,#zhud button.zh.ms::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#zhud button.zh.ms::before{inset:0;background:#e6e2de;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+#zhud button.zh.ms::after{inset:2px;background:linear-gradient(180deg,#553e5b,#3d2944);clip-path:polygon(0 0,100% 0,100% calc(100% - 11.8px),calc(100% - 11.8px) 100%,0 100%)}
+#zhud button.zh.ms:hover{filter:drop-shadow(0 4px 8px #0006) brightness(1.12)}
+#zhud button.zh.ms:active{transform:translateY(1px)}
+#zhud button.zh.ms svg{width:22px;height:22px}
+#zhud button.zh.ms b{font:inherit}
+body.ph #zhud button.zh.ms,body.php #zhud button.zh.ms{padding:6px 12px;min-height:32px}
+body.ph #zhud button.zh.ms svg,body.php #zhud button.zh.ms svg{width:18px;height:18px}
+body.ph #zhud button.zh.ms b,body.php #zhud button.zh.ms b{font-size:13px}
 body:has(#dr>.mm2:not(.pg)) #fsbp[data-hud]:not([hidden]){display:block!important}
 
 #dr .tipblq{display:block;margin:6px 0 0;padding:6px 8px;border-radius:7px;background:#ff8a8022;
@@ -8633,6 +8653,8 @@ AU.gbk="media/b64/d22eece4d1c51e34.mp3";
 AU.g2="media/b64/eb8e1038ebfd0a05.mp3";Object.assign(AU,{bo:"media/82bded0c6b3733db4c71da73174a9497.webm",
  jw:"media/3b9332734768f9f94b2391afecedff35.webm",
  lv:"media/dbf5a7b1c771e6c74d00d62d8d750a1a.webm",
+ eren:"media/9d742e569faff67a5bf2725f6b3d7966.webm",
+ mik:"media/ddd8187326ab16a0a180c10f4f3863e8.webm",
  cd10:"media/2b3d495a1a79f020f39f6d7aeb311f4b.webm",
  ergase:"media/2eca02ad9a0805f0eb83012d35eec86f.webm",
  achou:"media/9d3da880faeb5b0b73317c361c1f59cd.webm"});
