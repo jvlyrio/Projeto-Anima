@@ -1252,7 +1252,7 @@ label.blvl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-conten
 .dbo.on{border-color:#d27285;background:#d2728522}
 .dbo.on .dbck{background:#d27285;border-color:#d27285}
 .dbo.on .dbck::after{content:"✓";color:#fff}
-.dbo:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.7)}
+.dbo:disabled{cursor:not-allowed}.dbo.dblk svg{opacity:.4;filter:grayscale(.8)}.dbcad{width:16px;height:16px;display:inline-grid;place-items:center;font-size:13px;line-height:1;font-style:normal;flex:none}
 body.ph .dbr,body.php .dbr{gap:7px;padding:4px 6px}body.ph .dbr img,body.php .dbr img{width:28px;height:28px}body.ph .dbr b,body.php .dbr b{font-size:11.5px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}body.ph .dbop,body.php .dbop{gap:4px}body.ph .dbo,body.php .dbo{padding:3px 4px;gap:3px;border-width:1.5px}body.ph .dbo svg,body.php .dbo svg{width:22px;height:15px}
 .nksub{margin:4px 0 -4px!important;font-size:12.5px!important;color:#c8beb7!important;font-weight:700}.mmobox .subpk{justify-content:flex-start;margin:4px 0 8px}
 body:has(#g2v) .sndb,body:has(#g2v) .sndp,body:has(#g2v) .surfix{z-index:76!important}body:has(#g2v) #surc{z-index:85}body:has(#g2v) .sndp{z-index:77!important}
@@ -7681,7 +7681,7 @@ function dubCustom(){const w=mk("div","dbcus");w.hidden=dubGet()!=="pc";
  L.forEach(({k,br})=>{const r=mk("div","dbr"),cur=br?(C0[k]==="ja"?"ja":"br"):"ja";
   r.innerHTML="<img src='"+(IMG[k+"_f"]||"")+"' alt=''><b>"+dubNm(k)+"</b>";const op=mk("span","dbop");
   [["br","Dublagem brasileira"],["ja","Dublagem japonesa"]].forEach(([v,n])=>{
-   const b=mk("button","dbo"+(cur===v?" on":""),FLAG[v]+"<i class='dbck' aria-hidden='true'></i>");b.type="button";b.dataset.v=v;
+   const tranc=v==="br"&&!br,b=mk("button","dbo"+(cur===v?" on":"")+(tranc?" dblk":""),FLAG[v]+(tranc?"<i class='dbcad' aria-hidden='true'>🔒</i>":"<i class='dbck' aria-hidden='true'></i>"));b.type="button";b.dataset.v=v;
    b.setAttribute("aria-label",n+" para "+dubNm(k));b.title=(v==="br"&&!br)?"Ainda sem dublagem brasileira":n;
    if(v==="br"&&!br)b.disabled=true;
    b.onclick=e=>{e.preventDefault();const c=dubCGet();c[k]=v;try{localStorage.setItem("za_dubc",JSON.stringify(c))}catch(x){}
