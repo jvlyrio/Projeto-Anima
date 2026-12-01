@@ -18,3 +18,5 @@ Este branch é só cópia de segurança: o site é publicado a partir do main, e
 - 01/12 ~00h45: site commit 5f49f33, versão f0556ca3f4ba (introdução da Mikasa, passiva Eu sou extremamente forte). Voltar: db2d4b3.
 
 - 01/12 ~03h40: site commit 01712ff, versão 2e98173c5d91 (Dilaceração só com cura, relógio pausa nas animações, Tatakae! novo, DSTAT v9). Voltar: 5f49f33.
+
+- 01/12 ~16h20: site commit 8e031d2, versão cb96f3d85ea0 (banners de eliminação com narrador). Voltar: 01712ff.
