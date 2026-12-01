@@ -5,7 +5,7 @@
    e por isso nunca fica desatualizada: se o desenho muda, o nome muda junto.
 
    Gerado pelo build.py — não editar o sw.js da raiz, editar este. */
-const VERSAO = "2e98173c5d91";
+const VERSAO = "cb96f3d85ea0";
 const CACHE = "anima-" + VERSAO;
 /* A mídia mora num cache que NÃO muda a cada publicação. Antes ela ficava no
    cache da versão, e toda publicação apagava tudo: os jogadores baixavam de
