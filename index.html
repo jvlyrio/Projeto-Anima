@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#261b33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fpntdutdeisbbgiyjvjk.supabase.co wss://fpntdutdeisbbgiyjvjk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.ZCFG={"url": "https://fpntdutdeisbbgiyjvjk.supabase.co", "key": "sb_publishable_q4e8Cdn50xWHv98_mF98Nw_FqPe9rjB", "providers": ["google"], "email": false};</script><script>window.ZA_VER="357b3dcc492c";</script><script src="lib/supabase.min.js"></script><style>.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#261b33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fpntdutdeisbbgiyjvjk.supabase.co wss://fpntdutdeisbbgiyjvjk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.ZCFG={"url": "https://fpntdutdeisbbgiyjvjk.supabase.co", "key": "sb_publishable_q4e8Cdn50xWHv98_mF98Nw_FqPe9rjB", "providers": ["google"], "email": false};</script><script>window.ZA_VER="d05fde80c84f";</script><script src="lib/supabase.min.js"></script><style>.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
 .zlb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:10px;padding:11px 14px;font:700 15px system-ui;cursor:pointer;border:1.5px solid #ffffff33;background:#ffffff10;color:#fff}
 .zlb:hover{border-color:#ffd23f}.zl-google{background:#fff;color:#1f1f1f;border-color:#fff}.zl-discord{background:#5865f2;border-color:#5865f2}.zl-out{background:transparent;color:#ff8a80;border-color:#ff8a8066}
 
@@ -3488,6 +3488,25 @@ body.ph:has(.mm2.pg.inv) #sndb,body.ph:has(.mm2.pg.inv) #fsb{top:6px!important}
 @media(max-width:520px){#kbn{gap:6px;padding:0 12px}#kbn.s1{--kp:30px}#kbn.fb{--kp:36px}#kbn.d2{--kp:36px;--kh:60px}#kbn.d3,#kbn.ds{--kp:40px;--kh:66px;--ks:1.2px}#kbn.big .kbt b{letter-spacing:0}#kbn::before{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}}
 body.lite #kbn.in{animation:kbFd .2s linear both}body.lite #kbn.d3 .kbt b,body.lite #kbn.ds .kbt b{animation:none}
 @media(prefers-reduced-motion:reduce){#kbn.in{animation:kbFd .2s linear both}#kbn.d3 .kbt b,#kbn.ds .kbt b{animation:none}}
+/* PC: o banner fica grande, no centro da tela e por cima de tudo, com a tela escurecida atras (o relogio do turno para enquanto ele aparece) */
+#kbnv{position:fixed;inset:0;z-index:64;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000009c 0%,#00000080 45%,#0000004d 80%);opacity:0;transition:opacity .22s linear}
+#kbnv.on{opacity:1}
+#kbn.pc{z-index:65;gap:clamp(16px,2.2vh,28px);padding:0 clamp(28px,3.8vh,46px);max-width:92vw}
+#kbn.pc::before{clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,28px 100%,0 50%)}
+#kbn.pc::after{height:3px}
+#kbn.pc .kbf{padding:3px;box-shadow:0 0 0 3px #6aa8ff,0 0 18px #6aa8ffaa,inset 0 0 8px #000}
+#kbn.pc .kbf.R{box-shadow:0 0 0 3px #ff7a72,0 0 18px #ff7a72aa,inset 0 0 8px #000}
+#kbn.pc .kbt{padding-bottom:13px}
+#kbn.pc .kbl{height:3px}
+#kbn.pc .kbl::before{width:11px;height:11px}
+#kbn.pc .kbl::after{left:calc(50% - 34px);right:calc(50% - 34px);top:-4px;height:11px}
+#kbn.pc.s1{--kh:clamp(84px,10vh,112px);--kp:clamp(62px,7.4vh,84px);--kf:clamp(28px,3.6vh,40px)}
+#kbn.pc.fb{--kh:clamp(104px,12.5vh,140px);--kp:clamp(78px,9.4vh,106px);--kf:clamp(40px,5.2vh,60px);--ks:2.2px}
+#kbn.pc.d2{--kh:clamp(108px,13vh,146px);--kp:clamp(82px,9.8vh,110px);--kf:clamp(42px,5.4vh,62px);--ks:2.2px}
+#kbn.pc.d3,#kbn.pc.ds{--kh:clamp(118px,14vh,158px);--kp:clamp(88px,10.6vh,118px);--kf:clamp(46px,5.8vh,66px);--ks:2.6px}
+#kbn.pc{filter:drop-shadow(0 10px 24px #000d) drop-shadow(0 0 16px var(--kcs))}
+#kbn.pc.d3{filter:drop-shadow(0 10px 24px #000d) drop-shadow(0 0 22px var(--kcs)) drop-shadow(0 0 16px #ffd23f66)}
+#kbn.pc.ds{filter:drop-shadow(0 10px 24px #000d) drop-shadow(0 0 26px var(--kc))}
 
 </style>
 <style id="a2c" media="not all">
@@ -5088,6 +5107,8 @@ body.ph #dr .cfR img{object-position:center 8%;filter:brightness(1.06)}
 /* o quadro do lider secreto ganha destaque */
 #dr .dcol .dslot:nth-child(2),#dr .dcol>b+.dslot,
 .dcol .dslot:nth-child(2),.dcol>b+.dslot{background:#2f2231;border-color:var(--a2ros3)}
+/* as regras de cor acima usam "background:" e zeravam o tamanho e a posicao: a arte do pick ficava no tamanho natural, presa no canto de cima a esquerda, cortando o rosto */
+#dr .dcol .dslot:nth-child(2),#dr .dcol>b+.dslot,.dcol .dslot:nth-child(2),.dcol>b+.dslot,#dr .dslot,.dslot{background-size:cover;background-position:center;background-repeat:no-repeat}
 
 /* a coroa marca o lugar do lider secreto, como na arte */
 #dr .dcol .dslot:nth-child(2):not(:has(.dfc))::before,#dr .dcol>b+.dslot:not(:has(.dfc))::before,
@@ -7384,6 +7405,21 @@ IMG.cl_2="media/b64/2928f56f080cafe4.webp";
 IMG.cl_3="media/b64/252a4fc87cb3bd83.webp";
 IMG.cl_4="media/b64/feb2fe4b475c92f4.webp";
 IMG.cl_f2=IMG.cl_f;
+/* rostos do draft: recorte centrado no rosto, tirado do splash, para quem tinha o rosto fora do quadro na grade */
+IMG.beast_d="media/16b25b2c37cb74120ba221d8541ca616.webp";
+IMG.black_d="media/2edb7b43eea23a69f8a1e1487bbfdd1d.webp";
+IMG.mv_d="media/9454c915a896bbf7e0446a20e076db9e.webp";
+IMG.tr_d="media/c18af6a7a13fc30fee08d55c89cad29d.webp";
+IMG.gg_d="media/7eb1ec065b0749968096403492432fdc.webp";
+IMG.ab_d="media/5931af6f5706b589f94400ec51ac42e4.webp";
+IMG.gbk_d="media/9be9f0bc21e9f586a41797760a06483a.webp";
+IMG.g2_d="media/e818d64bb83f637205e6dc2b44311bfe.webp";
+IMG.bo_d="media/1ba7b4f8c2578d67253aed1533a319b8.webp";
+IMG.kf_d="media/41b0d4008c229e0f59d89bd93c47bd92.webp";
+IMG.tu_d="media/fde073f7b7f36900718976de5cadd066.webp";
+/* faixa do pick no PC: Kaioken (rosto embaixo do nome), Gohan SSJ2 e Turles (rosto cortado embaixo) ganharam recorte proprio do splash */
+IMG.gbk_db="media/e14ad22cdfabdd9dbfdba06491bcb69e.webp";IMG.g2_db="media/ad8a68d373a6747138219ae9ff37e905.webp";IMG.tu_db="media/eb9d8202d039140cca73399ff372a8da.webp";
+const dFace=k=>IMG[k+"_d"]||IMG[k+"_f"],dBan=k=>IMG[k+"_db"]||IMG[k+"_b"];
 IMG.ui_mbg="media/36ca13f6b5ca42713f82a4501e64ce1d.webp";
 IMG.ui_mbm="media/b64/93d250941c065590.webp";
 const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -7790,7 +7826,7 @@ const EVK={a:75,m:1.15,s:1.6,k:2,z:4};
 function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)));if(!al[1-s])return 1e6;if(!al[s])return -1e6;
  let v=EVK.z*(G.zk[s]-G.zk[1-s])+EVK.k*.75*(G.ki[s]-G.ki[1-s]);{/* limite de Energia: Energia que vai transbordar no próximo turno vale menos */const ov=t=>Math.max(0,G.ki[t]+G.u.filter(x=>x.s==t&&x.alive&&!semCorpo(x)).length-KIMAX);v-=EVK.k*.45*(ov(s)-ov(1-s))}
  G.u.forEach(x=>{if(!x.alive||semCorpo(x))return;/* sombra nao tem vida para pesar */const m=x.s==s?1:-EVK.m;let w=x.hp+.8*x.br+1.2*arm(x)+EVK.a;
-  if(x.c=="tu"&&!x.rv)w+=Math.min(x.mx,75)+20;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+3*Math.min(6,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv)w+=x.mx+20;if(x.c=="black"&&!x.im)w+=22;
+  if(x.c=="tu"&&!x.rv)w+=Math.min(x.mx,75)+20;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+4.5*Math.min(4,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv)w+=x.mx+20;if(x.c=="black"&&!x.im)w+=22;
   if(x.hp<=30)w-=(30-x.hp)*.4;
   if(x.mx<100)w-=(100-x.mx)*.3;/* HP maximo perdido deixa o personagem mais fragil: o bot valoriza devolver */
   if(x.crc)w+=Math.min(100,x.crc)*.25;/* chance de CRITICO acumulada vale como poder de dano */
@@ -7837,7 +7873,10 @@ function resChips(s){if(fogRes(s))return"<span class='rsc'><span class='rsk'>"+I
 function resBar(s,p){const fk=G.ki[s]-p[0],fz=G.zk[s]-p[1];return mk("div","rsbar","<div class='rsb k'><small>Energia</small><b>"+fk+"</b>"+(p[0]?"<i>de "+G.ki[s]+"</i>":"")+resDelta(s,"ki")+"</div><div class='rsb z'><small>Essência</small><b>"+fz+"</b>"+(p[1]?"<i>de "+G.zk[s]+"</i>":"")+resDelta(s,"zk")+"</div>")}
 function turnAnn(){const R=G._rs;if(!R||!R.nt||G.sim||G.win!=null||G.scr!="p")return;R.nt=0;if(G.t<=1)return;const s=G.cur;let mine=G.online?(G.me>=0&&s===G.me):G.bot?s===0:true;if(!mine)return;
  const d=R.dl&&R.dl.s===s?R.dl:null,sub=d?[d.dk?(d.dk>0?"+":"")+d.dk+" Energia":"",d.dz?(d.dz>0?"+":"")+d.dz+" Essência":""].filter(Boolean).join(" · "):"";
- PANN.yt=[G.online||G.bot?"Sua Vez!":"Vez do Jogador "+(s+1),sub];const wait=Math.max(0,(G.holdT||0)-Date.now());setTimeout(()=>{if(G.cur===s&&G.win==null&&G.scr=="p")phaseAnn("yt",1)},wait+150)}
+ PANN.yt=[G.online||G.bot?"Sua Vez!":"Vez do Jogador "+(s+1),sub];const wait=Math.max(0,(G.holdT||0)-Date.now());
+ /* o banner de eliminacao vem antes do "Sua Vez!": quem morreu no turno do adversario aparece na hora (nunca mais que 15 s) */
+ const t0=Date.now(),vai=()=>{if(!(G.cur===s&&G.win==null&&G.scr=="p"))return;try{bnCheck();if(bnOcupado()&&Date.now()-t0<15000)return void setTimeout(vai,150)}catch(e){}phaseAnn("yt",1)};
+ setTimeout(vai,wait+150)}
 
 function fogView(){if(G.online)return G.me>=0?G.me:null;if(G.bot)return 0;return G.cur}
 function fogHid(s){const v=fogView();return v!=null&&s!==v&&G.win==null} function fogRes(s){if(!fogHid(s))return 0;const v=fogView();return (v!=null&&G.lead[v]=="sas")?0:1}
@@ -8594,7 +8633,7 @@ function pstat(u){const L=[],a=(t)=>L.push(t);switch(u.c){
  case"gi":a("Dano extra: <b>+"+u.bn+"</b> de 20 · esquivas na batalha: <b>"+pg(u,"aesq")+"</b>");a("Contra-ataques (Instinto Radiante): <b>"+pg(u,"rad")+"</b> · dano causado: <b>"+pg(u,"radd")+"</b>");break;
  case"rd":a("Marcas de Caos Brilhante aplicadas: <b>"+pg(u,"mk")+"</b>");a("Punições ativadas: <b>"+pg(u,"pun")+"</b> · dano causado: <b>"+pg(u,"pund")+"</b>");break;
  case"tr":a("Proteções inimigas ignoradas: <b>"+pg(u,"ign")+"</b>");break;
- case"eren":a("Forma: <b>"+(u.fm?"Titã":"Humana")+"</b>");a("Vezes que sofreu DANO: <b>"+Math.min(6,u.erh||0)+"</b> de 6");a("Titã de Ataque: <b>"+(u.fm?"ativo":u.ttU?"já usado":"ainda não ativado")+"</b>");break;
+ case"eren":a("Forma: <b>"+(u.fm?"Titã":"Humana")+"</b>");a("Vezes que sofreu DANO: <b>"+Math.min(4,u.erh||0)+"</b> de 4");a("Titã de Ataque: <b>"+(u.fm?"ativo":u.ttU?"já usado":"ainda não ativado")+"</b>");break;
  case"lv":a("Abates: <b>"+(u.lvk||0)+"</b> · +"+(5*(u.lvk||0))+" de DANO e +"+(10*(u.lvk||0))+"% de REDUÇÃO DE DANO");
   if(G.lvki&&G.lvki[u.s])a("Líder Levi: equipe gerando <b>+"+G.lvki[u.s]+"</b> de Energia por turno");break;
  case"bo":a("Acúmulos de KARMA: <b>"+(u.km||0)+"</b> de "+BOKM+" · REDUÇÃO DE DANO do time: <b>+"+(5*(u.km||0))+"%</b>");if(pg(u,"abs2"))a("HP roubado: <b>"+pg(u,"abs2")+"</b>");if(pg(u,"kdesp"))a("HP devolvido pelo Karma Desperto: <b>"+pg(u,"kdesp")+"</b>");break;
@@ -8613,7 +8652,7 @@ const jwInvTip=n=>"<b>"+n+"</b><small>Invocação ativa · Jin Woo</small><p>"+(
 function pbadge(u){if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
   if(u.fm&&ti)return{c:"up",t:"Titã "+ti.t,h:"TITÃ DE ATAQUE ativo: as habilidades são as da Forma Titã por mais "+ti.t+" turno(s)."};
   if(u.ttU)return{c:"",t:"Titã ✓",h:"TITÃ DE ATAQUE já foi usado nesta batalha."};
-  const n=Math.min(6,u.erh||0);return{c:"",t:n+"/6",h:"Titã de Ataque: sofreu DANO "+n+" de 6 vezes. Na 6ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
+  const n=Math.min(4,u.erh||0);return{c:"",t:n+"/4",h:"Titã de Ataque: sofreu DANO "+n+" de 4 vezes. Na 4ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
   return{c:cd?"":"up",t:"Sombra "+(cd?cd:"✓"),
    h:(cd?"Monarca das Sombras em recarga: faltam "+cd+" turno"+(cd>1?"s":"")+" da sua equipe para o próximo inimigo derrotado se levantar como sombra.":"Monarca das Sombras pronto: o próximo inimigo derrotado se levanta como sombra por "+SBT+" turnos.")+(I.length?" Invocações de pé: "+I.map(x=>x[1]).join(", ")+".":" Nenhuma invocação em campo.")}}
  if(u.c=="bo")return (u.km||0)?{c:"up",t:"\u0ca0"+u.km,h:"Karma: "+u.km+" de "+BOKM+" acúmulos · +"+(5*u.km)+"% de REDUÇÃO DE DANO para o time"}:null;if(u.c=="cl")return u.ar?{c:"up",t:"🛡"+u.ar,h:"Eu sou o imperador do universo!: "+u.ar+" de ARMADURA permanente acumulada. Ao chegar a 30, é dividida entre os aliados no início do turno."}:null;if(u.c=="bj"){const g=u.bjp!=null?G.u[u.bjp]:null;return g&&g.alive?{c:"up",t:"Escudo",h:"Morra por mim!: "+C[g.c].n+" recebe as habilidades inimigas de alvo único no lugar de Boujack."}:null}if(u.c=="g2")return u.gx?{c:"up",t:"▲+"+u.gx,h:"Golpe Explosivo! causa +"+u.gx+" de dano (acumulado por Chega!, Ataque do dragão! e Kamehameha!)."+(u.rv?" Já reviveu: imune a debuffs.":"")}:null;if(u.c=="sas")return{c:u.fm?"up":"",t:u.fm?"Susano":"Rinnegan",h:u.fm?"Susano Perfeito ativo: as habilidades do Susano estão em campo.":"Rinnegan: as habilidades INVISÍVEIS do time inimigo ficam desabilitadas."};if(u.c=="kir"){const esp=u.swc||0;return{c:u.dw?"up":"",t:(u.fm?"Dark Repulser":"Elucidator")+((u.crc||0)?" ·"+u.crc+"%":""),h:"Empunhadura Dupla: cada troca de espada dá +20% de chance de CRÍTICO (agora "+(u.crc||0)+"%)."+(esp?" "+esp+" espada(s) usada(s): Starburst Stream está com +"+(10*esp)+" de DANO.":"")}}if(u.c=="nar"){const z=Math.max(1,C.nar.sk[6].zk-(u.nz||0));return{c:(u.cln||u.fm)?"up":"",t:(u.fm?"Kurama":"Kurama "+z)+(u.cln?" ⟐":"")+(u.sage?" ✦":""),h:(u.fm?"Modo Kurama ativo: o kit trocou pelas habilidades da raposa.":"Vínculo com Kurama: “KURAMAAAAA!!!” custa "+z+" de Essência agora.")+(u.cln?" Clones das Sombras ligado: "+(uq(u,"uq_nar_1")?"":"−5 de DANO e ")+"todas as habilidades atingem todos os inimigos.":"")+(u.sage?" Modo Sábio: −1 de Energia em todas as habilidades.":"")}}if(u.c=="sak"){const n=sakSt(u);return{c:u.bya?"up":"",t:"Byakugou "+n+(u.bya?" ✦":""),h:"Byakugou: "+n+" de 4 acúmulos."+(u.bya?" Ligado: a próxima habilidade gasta 1 acúmulo e fica mais forte.":" Desligado: toque na passiva para ligar.")}}if(u.c=="gbk")return u.kfree?{c:"up",t:"Grátis",h:"Kaioken x10!: a próxima habilidade não consome HP (um inimigo com Sangramento foi derrotado)."}:null;if(u.c=="beast")return u.bn?{c:"up",t:"▲+"+u.bn,h:"+"+u.bn+" de dano em todas as habilidades, acumulado pela passiva (+10 a cada início de turno sem debuffs)."}:null;if(u.c=="ab"){const n=u.gk+u.gz;return{c:"up",t:"Energia "+u.gk+" · Z "+u.gz,h:"Já gerou "+u.gk+" de Energia e "+u.gz+" de Essência pela Energia Ilimitada. A Violência Extrema ganha +"+Math.min(30,15*n)+" de dano por isso (máx. +30)."}}if(u.c=="mv"){const t=G.tc[u.s];return t<=4?{c:"up",t:"▲"+(5-t),h:"Bônus de +5 de dano ativo. Restam "+(5-t)+" turno(s) antes de começar a perder dano."}:{c:"dn",t:"▼"+Math.min(20,10*(t-4)),h:"Perdendo "+Math.min(20,10*(t-4))+" de dano em todas as habilidades (-10 a mais a cada turno aliado, até o limite de -20)."}}if(u.c=="black"){const v=10*Math.floor((u.mx-u.hp)/30);if(v)return{c:"up",t:"▲+"+v,h:"+"+v+" de dano por "+(u.mx-u.hp)+" de HP perdido."}}if(u.bn)return{c:u.bn>0?"up":"dn",t:(u.bn>0?"▲+":"▼")+u.bn,h:(u.bn>0?"+":"")+u.bn+" de dano em todas as habilidades, acumulado pela passiva."};return null}
@@ -9951,7 +9990,7 @@ function showFicha(k){if(!C[k])return;G.scr="cf";CHSEL=k;
  const SK=C[k].sk||[];
  const ITENS=[{r:"Líder",n:"Habilidade de líder",t:C[k].ld||"Este personagem não tem habilidade de líder.",ic:IMG[k+"_f"]},
    {r:"Passiva",n:(C[k].ps||{}).n||"Passiva",t:(C[k].ps||{}).t||"Sem passiva.",ic:IMG[k+"_p"]||IMG[k+"_f"]}]
-  .concat(SK.map((s,i)=>{const q=skRot(k)[i];return{r:skRotTxt(q),ab:q.ult?(q.rep?"Ult. (sub.)":"Ultimate"):"Hab. "+q.n+(q.rep?" (sub.)":""),n:s.n,t:s.t,ic:IMG[k+"_"+i],c:skCost(s),cl:s.cl}}));
+  .concat(skOrdF(k).map(i=>{const s=SK[i],q=skRot(k)[i];return{r:skRotTxt(q),ab:q.ult?(q.rep?"Ult. (sub.)":"Ultimate"):"Hab. "+q.n+(q.rep?" (sub.)":""),n:s.n,t:s.t,ic:IMG[k+"_"+i],c:skCost(s),cl:s.cl}}));
  if(CFAB>=ITENS.length)CFAB=0;
  const w=pgShell(C[k].n,"cfc");
  const bk=w.querySelector(".pgbk");if(bk){bk.innerHTML="◀ Personagens";bk.onclick=showChars}
@@ -10073,9 +10112,9 @@ function sugBox(){const bt=isBot(D.who);if(bt||D.spec||D.hide||sugOff())return n
  const L=sugList(),w=mk("div","sugb"),E=D.picks[1-D.who].filter(k=>C[k]);
  const h=mk("div","sugh","<b>💡 Sugestão de escolha</b><small>"+(E.length?"Bons contra "+E.map(shn).join(", "):"O oponente ainda não escolheu: estes vão bem agora")+"</small>");const x=mk("button","sugx","Desativar");x.title="Desativar a sugestão de escolha";x.onclick=()=>{SUGON=false;try{localStorage.setItem("za_sug","0")}catch(e){}dRender()};h.append(x);w.append(h);
  if(!L.length){w.append(mk("p","sugn","Nenhuma sugestão clara agora. Escolha quem combina com o seu time!"));return w}
- L.forEach(s=>{const it=mk("button","sugi"+(D.sel.includes(s.k)?" on":""));it.innerHTML="<img src='"+IMG[s.k+"_f"]+"' alt=''><div><b>"+shn(s.k)+"</b>"+s.why.slice(0,2).map(y=>"<p>"+(y.e?"<i>vs "+shn(y.e)+":</i> ":"")+y.t.replace(fxRe(),"<b>$1</b>")+"</p>").join("")+"</div>";it.onclick=()=>{if(!D.sel.includes(s.k))dToggle(s.k)};w.append(it)});return w}
+ L.forEach(s=>{const it=mk("button","sugi"+(D.sel.includes(s.k)?" on":""));it.innerHTML="<img src='"+dFace(s.k)+"' alt=''><div><b>"+shn(s.k)+"</b>"+s.why.slice(0,2).map(y=>"<p>"+(y.e?"<i>vs "+shn(y.e)+":</i> ":"")+y.t.replace(fxRe(),"<b>$1</b>")+"</p>").join("")+"</div>";it.onclick=()=>{if(!D.sel.includes(s.k))dToggle(s.k)};w.append(it)});return w}
 function dSelRes(){const k=D.sel&&D.sel.length==1?D.sel[0]:null;if(!k||!RES[k]||!["seq","fban","lead","newlead"].includes(D.ph))return null;const R=RES[k],w=mk("div","dres");
- w.innerHTML="<img src='"+IMG[k+"_f"]+"' alt=''><div><small>Em poucas palavras · "+shn(k)+"</small><p>"+(["lead","newlead"].includes(D.ph)?"Como líder: "+R.lg:R.t).replace(fxRe(),"<b>$1</b>")+"</p></div>";const b=mk("button","dresb","Ver completo");b.onclick=()=>card(k);w.append(b);return w}
+ w.innerHTML="<img src='"+dFace(k)+"' alt=''><div><small>Em poucas palavras · "+shn(k)+"</small><p>"+(["lead","newlead"].includes(D.ph)?"Como líder: "+R.lg:R.t).replace(fxRe(),"<b>$1</b>")+"</p></div>";const b=mk("button","dresb","Ver completo");b.onclick=()=>card(k);w.append(b);return w}
 
 function chDetail(k,dt){const c=C[k];dt.innerHTML="";dt.scrollTop=0;
   const top=mk("div","chtop");top.innerHTML="<img class='chsp' src='"+(IMG[k+"_s"]||IMG[k+"_f"])+"' alt='Splash art de "+shn(k)+"' title='Ver em destaque'>";top.querySelector(".chsp").onclick=()=>spZoom(k);const inf=mk("div","chinf");
@@ -10090,11 +10129,22 @@ function chDetail(k,dt){const c=C[k];dt.innerHTML="";dt.scrollTop=0;
   const sec=(t,ic,n,sub,txt)=>{const e=mk("div","chsk");e.innerHTML=(ic?"<img src='"+ic+"' alt=''>":"<i class='noic'>⇄</i>")+"<div><small>"+t+"</small><b>"+n+"</b>"+(sub?"<em>"+sub+"</em>":"")+"<p>"+skIcons(txt,k)+"</p>"+gl(txt)+"</div>";dt.append(e)};
   sec("Habilidade de líder",IMG[k+"_b"]||IMG[k+"_f"],"Quando é o líder",null,c.ld.replace(/ ?\(ainda não implementado\)/,""));
   sec("Passiva",IMG[k+"_p"],c.ps.n,null,c.ps.t);
-  {const R=skRot(k);c.sk.forEach((s,i)=>sec(skRotTxt(R[i]),IMG[k+"_"+i],s.n,skCost(s)+" · "+s.cl,s.t))}}
-/* rótulo de cada habilidade na ficha: a substituta leva o número da habilidade que ela troca
-   (a 1ª substituta troca a Habilidade 1, e assim por diante); custo de Essência é ultimate */
-function skRot(k){const ch=C[k],L=[];let no=0,ns=0;(ch.sk||[]).forEach(s=>{const rep=(!ch.fms&&s.fm===1)||!!s.rp,ult=!!(s.zk||s.kz||s.vz);
-  if(!rep){no++;L.push({ult,rep,n:no})}else{if(!ult)ns++;L.push({ult,rep,n:ns})}});return L}
+  {const R=skRot(k);skOrdF(k).forEach(i=>{const s=c.sk[i];sec(skRotTxt(R[i]),IMG[k+"_"+i],s.n,skCost(s)+" · "+s.cl,s.t)})}}
+/* rótulo de cada habilidade na ficha, no padrão do Eren: primeiro as habilidades normais (Habilidade 1, 2, 3
+   e Ultimate), depois as substitutas, cada uma com o número da habilidade cujo lugar ela ocupa na barra.
+   Vale para quem se transforma (fm:1, inclusive a troca 17/18 da dupla de androides) e para quem troca
+   uma habilidade por outra (rp: a substituta entra no lugar da habilidade logo antes dela no kit).
+   Custo de Essência é ultimate. skRot devolve um item por índice do kit; skOrdF dá a ordem de exibição. */
+function skRot(k){const S=C[k].sk||[],L=S.map(()=>null),alt=s=>s.fm===1||!!s.rp,ul=s=>!!(s.zk||s.kz||s.vz);
+ const base=[];S.forEach((s,i)=>{if(!alt(s))base.push(i)});
+ let no=0;base.forEach((i,p)=>{no++;L[i]={i,ult:ul(S[i]),rep:false,n:no,o:p,o2:0}});
+ const v1=[];S.forEach((s,i)=>{if(s.fm===1||(s.fm==null&&!s.rp))v1.push(i)});
+ S.forEach((s,i)=>{if(!alt(s))return;let b=-1;
+  if(s.rp){b=i-1;while(b>=0&&alt(S[b]))b--}else{const p=v1.indexOf(i);b=p>=0&&p<base.length?base[p]:-1}
+  const q=b>=0?L[b]:null;L[i]={i,ult:ul(s),rep:true,n:q?q.n:0,o:base.length+(q?q.o:base.length),o2:i}});
+ let ns=0;L.forEach(q=>{if(q.rep&&!q.n&&!q.ult)q.n=++ns});
+ return L}
+function skOrdF(k){return skRot(k).slice().sort((a,b)=>a.o-b.o||a.o2-b.o2).map(q=>q.i)}
 const skRotTxt=q=>q.ult?"Ultimate"+(q.rep?" (substituta)":""):"Habilidade "+q.n+(q.rep?" (substituta)":"");
 const HSPL={"a17": "media/80a4fb0255248379e7a4ddc8cf239cc1.webp", "ab": "media/167d12d2d894b42e73ed2c35a40014a4.webp", "ar": "media/e7a3da9bad9001398f1058b36cd0ba52.webp", "beast": "media/53cb605b710b953939eef2bdcd33c3fc.webp", "bj": "media/fd4b71cc4c909c056f2e3393d7e04be5.webp", "black": "media/59eb0d9a944568059bb0b5f9544613ec.webp", "g2": "media/5464964e2687516cd75d677f844b557c.webp", "gd": "media/d5b2c179c921b734571eae1154874fd6.webp", "gg": "media/9af870a32489969ddd7aae8f5ed90565.webp", "gi": "media/28d19cd09a095ded50112237350bf87d.webp", "gu": "media/14b3589835b2ce334a9883910f48faf5.webp", "kf": "media/696ea95faa774539e7cb6afd3a47c391.webp", "lk_brl": "media/4ccca94a20f952284f8b36c4d5669c67.webp", "lk_brs": "media/b89839b6ac05eec01cc83f9fd337d39d.webp", "lk_cl": "media/374186218978fc29d3d1a68cd31dfb8e.webp", "cl": "media/374186218978fc29d3d1a68cd31dfb8e.webp", "lk_jan": "media/eb52d10b35f0ad688ade4ba191e8f81e.webp", "lk_ji": "media/3d794e175181ddf603c3c62e80b02d98.webp", "lk_mcl": "media/cface43805d5816cf492a80e27396e2a.webp", "lk_mvj": "media/4b01cecdc52c404bb22a546435075b7a.webp", "lk_s17": "media/56d6d284631cf36380133d86d8f2923d.webp", "mg": "media/cf88a4c11db56a3d12a2d69572592684.webp", "mv": "media/523edd608e60db8f18dd4d1ff7290f3b.webp", "rd": "media/c980e4e41e2c1eda14ee1ca0f878cd08.webp", "tr": "media/e48d05810d1316bc51dc2994bfd3fb4f.webp", "tu": "media/681ff7a2cf87f02a18fc155c6cac65e2.webp", "za": "media/aa06e8e9497513f7c220592303e2f137.webp"};Object.keys(HSPL).forEach(k=>{if(!IMG[k+"_h"])IMG[k+"_h"]=HSPL[k]});
 function spZoom(k){const o=document.getElementById("spz");if(o)o.remove();const ov=mk("div","");ov.id="spz";const im=mk("img","");im.src=IMG[k+"_s"]||IMG[k+"_f"];if(IMG[k+"_h"]){const hi=new Image();hi.onload=()=>{im.src=hi.src};hi.src=IMG[k+"_h"]}im.alt=C[k]?C[k].n:"";const nm=mk("b","",C[k]?C[k].n:"");const x=mk("button","chzx","✕");x.setAttribute("aria-label","Fechar");ov.append(im,nm,x);const close=()=>{ov.remove();document.removeEventListener("keydown",esc,true)},esc=e=>{if(e.key=="Escape"){e.stopPropagation();close()}};ov.onclick=close;document.body.append(ov);document.addEventListener("keydown",esc,true)}
@@ -10332,6 +10382,19 @@ const PATCH=[
  nv:[{i:"<img src='"+(IMG.st_PAVOR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESIST||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Dois efeitos novos: PAVOR e RESISTÊNCIA",t:"<b>PAVOR</b> (debuff): o personagem não pode usar habilidades que causam dano, mesmo as que também aplicam buffs ou debuffs. <b>RESISTÊNCIA</b> (buff): a ARMADURA, a REDUÇÃO DE DANO e a BARREIRA dele não podem ser ignoradas. Os dois chegam com o Eren Yeager e já estão no Tutorial, em Buffs e debuffs."},
   {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha: ele só sai com cura, não pode ser PURIFICADO e ignora IMUNIDADE. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
  ch:[
+  /* buff emergencial (01/12): entra no mesmo patch, na seção Buffs */
+  ["eren",{em:1,q:"O Eren precisava sofrer DANO 6 vezes para virar titã, e até lá a forma humana tinha pouco dano e nenhuma cura. Agora a transformação vem com 4, o Vou Exterminar Todos! bate bem mais, o Sacrifício Nobre cura a cada debuff que ele puxa do aliado e o Escudo de Ossos ficou mais barato. Na Forma Titã, o Soco Titã cura e ganha o bônus contra quem usou qualquer habilidade no turno anterior (antes só contra quem tinha causado dano nele), o Rugido Titã ficou mais barato e volta mais rápido, e a Esperança da Humanidade também dá ANULADOR ao time.",
+   it:[{i:"ps",ln:[["DANO sofrido para virar titã","6 vezes","4 vezes"]]},
+    {i:0,ln:[["Dano","20","35"]]},
+    {i:1,ln:[["Cura","não tinha","25 de HP para cada debuff que seria aplicado no aliado"]]},
+    {i:2,ln:[["Custo","2 de Energia","1 de Energia"]]},
+    {i:4,ln:[["Condição do bônus","o inimigo causou dano no Eren no turno anterior","o inimigo usou alguma habilidade no turno anterior"],["Bônus","+10","+20"],["Cura","não tinha","20 de HP"]]},
+    {i:5,ln:[["Custo","3 de Energia","2 de Energia"],["Recarga","5","3"]]},
+    {i:6,ln:[["ANULADOR","não tinha","em todos os aliados por 1 turno"]]}]},"b"],
+  ["mik",{em:1,q:"A Mikasa montava a DILACERAÇÃO devagar: cada habilidade básica aplicava só 1 acúmulo, e a Dança das Lâminas custava 2 de Energia para 10 de dano em área. Agora a Dança e o Este Mundo é Cruel aplicam 2 acúmulos, a Dança ficou mais barata, volta mais rápido e bate mais, e a DILACERAÇÃO acumula até 6, o que deixa o Se Eu Vencer, Eu Vivo mais forte. Para ela aguentar enquanto prepara os acúmulos, o Este Mundo é Cruel também dá ESQUIVA a ela por 3 turnos, em troca de 1 turno a mais de recarga.",
+   it:[{i:1,ln:[["Recarga","3","4"],["DILACERAÇÃO","1 acúmulo","2 acúmulos"],["ESQUIVA","não tinha","em si mesma por 3 turnos, não pode ser removida"]]},
+    {i:2,ln:[["Custo","2 de Energia","1 de Energia"],["Recarga","3","2"],["Dano","10 em todos","15 em todos"],["DILACERAÇÃO","1 acúmulo em cada","2 acúmulos em cada"]]},
+    {i:1,ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["Acúmulos no máximo","5","6"]]}]},"b"],
   ["eren",{q:"<b>Personagem novo!</b> O segundo nome da collab com Attack on Titan chega como <b>Tanque / Lutador</b>. Depois de sofrer DANO 6 vezes, ele vira o <b>Titã de Ataque</b> por 5 turnos: PURIFICA os debuffs e troca as quatro habilidades pelas da Forma Titã. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e adianta a transformação. Como líder, aliados com metade do HP ou menos causam <b>+15 de DANO</b>.",
    it:[]},"nw"],
   ["mik",{q:"<b>Personagem nova!</b> O terceiro nome da collab com Attack on Titan chega como <b>Carregador / Debuffer</b>. As três habilidades básicas aplicam <b>DILACERAÇÃO</b>, que tira DANO FIXO no começo de cada turno do alvo, e a passiva <b>Eu sou extremamente forte</b> aumenta esse dano a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa as habilidades de todos os inimigos atingidos. Como líder, cada debuff que um inimigo recebe causa <b>3 de DANO FIXO</b>.",
@@ -10993,7 +11056,7 @@ function bnShow(b){const ids=b.ty=="pt"?["pt_"+b.p.t]:b.ty=="nw"?["nw_"+b.k]:b.t
    sec.append(mk("div","bnph","<b>"+P.t+"</b><small>"+P.d+"</small>"+(pi==0?"<em>Mais recente</em>":"")));
    const pick=(k,e,L,ty)=>{const all=top.querySelectorAll(".bnch.on");if(e.classList.contains("on")){e.classList.remove("on");e.setAttribute("aria-expanded","false");dtp.hidden=true;return}
     all.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-expanded","false")});top.querySelectorAll(".bndt").forEach(x=>x.hidden=true);e.classList.add("on");e.setAttribute("aria-expanded","true");
-    dtp.innerHTML="<div class='bndh'><img src='"+IMG[k+"_f"]+"' alt=''><b>"+C[k].n+" <span class='ptt "+ty+"'>"+ptIco(ty)+PTY[ty][1]+"</span></b><button class='bnpv' type='button'>Ver personagem</button></div><ul>"+L.map(x=>"<li>"+skIcons(x,k)+"</li>").join("")+"</ul>";
+    dtp.innerHTML="<div class='bndh'><img src='"+IMG[k+"_f"]+"' alt=''><b>"+C[k].n+" <span class='ptt "+ty+"'>"+ptIco(ty)+(L&&L.em?"Buff emergencial":PTY[ty][1])+"</span></b><button class='bnpv' type='button'>Ver personagem</button></div><ul>"+L.map(x=>"<li>"+skIcons(x,k)+"</li>").join("")+"</ul>";
     dtp.querySelector(".bnpv").onclick=()=>chPop(k);dtp.hidden=false;dtp.scrollIntoView({block:"nearest",behavior:"smooth"})};
    E.sort((a,c)=>["nw","b","n","r"].indexOf(a[2]||"r")-["nw","b","n","r"].indexOf(c[2]||"r")).forEach(([k,L,t])=>{const ty=t||"r",e=mk("div","bnch "+ty,"<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><b>"+shn(k)+"</b><small>"+(ty=="nw"?"Personagem novo":L.length+" mudança"+(L.length>1?"s":""))+"</small>");
     e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-expanded","false");e.onclick=()=>pick(k,e,L,ty);e.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();pick(k,e,L,ty)}};gr.append(e)});
@@ -11014,7 +11077,7 @@ const nwD=s=>{const m=/(\d+)\/(\d+)\/(\d+)/.exec(s||"");return m?new Date(+m[3],
 function nwItems(){const L={pers:[],bal:[],ev:[]};
  TEASE.forEach(t=>L.pers.push({ty:"sn",k:t.k,t,id:"sn_"+t.k,d:t.d||PATCH[0].d,tag:"Em breve",tc:"sn",h:"Em breve: "+t.n+(t.co?" · "+t.co:""),img:IMG[t.imc||t.im],baked:!!t.imc,sub:t.tx}));
  PATCH.forEach(p=>(p.nw||[]).forEach(k=>{if(C[k])L.pers.push({ty:"nw",k,p,id:"nw_"+k,d:p.d,tag:"Novo personagem",tc:"nw",h:shn(k)+" chegou ao Projeto Ânima!",img:IMG[k+"_h"]||IMG[k+"_s"]||IMG[k+"_f"],bny:BNY[k],sub:clsFmt(C[k].cl)+" · "+p.t})}));
- PATCH.forEach((p,pi)=>{const E=p.ch.filter(x=>C[x[0]]);if(!E.length&&!syOf(p).length)return;
+ PATCH.forEach((p,pi)=>{const E=p.ch.filter((x,i,a)=>C[x[0]]&&a.findIndex(y=>y[0]===x[0])===i);if(!E.length&&!syOf(p).length)return;
   L.bal.push({ty:"bal",ps:[p],id:"bal_"+p.t,d:p.d,tag:"Balanceamento",tc:"bal",h:p.t+(E.length?" · "+E.length+" "+(E.length>1?"personagens":"personagem"):" · Sistema"),faces:E.map(x=>x[0]),pt:p.t,last:pi==0,sub:E.length?E.slice(0,4).map(x=>shn(x[0])).join(", ")+(E.length>4?" e mais "+(E.length-4):""):"Mudanças nas regras do jogo"})});
  COLLAB.forEach(c=>{const it={ty:"co",k:c.k,c,id:"co_"+c.k,d:c.d,tag:"Collab",tc:"co",h:"Anunciada: collab "+c.n,img:IMG[c.imc],sub:(()=>{const f=c.ch.filter(x=>!coRel(x)).map(x=>x.split(" ")[0]);
    if(!f.length)return c.ch.map(x=>x.split(" ")[0]).join(", ").replace(/, ([^,]*)$/," e $1")+" já estão jogáveis";
@@ -11062,9 +11125,9 @@ function nwOpen(auto){if(document.getElementById("nws"))return;const L=nwItems()
 function pkIco(k,i){return i=="ps"?(IMG[k+"_p"]||IMG[k+"_f"]):i=="ld"?IMG[k+"_f"]:(IMG[k+"_"+i]||IMG[k+"_f"])}
 function pkNm(k,i){if(i=="ps")return (C[k].ps&&C[k].ps.n)||"Passiva";if(i=="ld")return "Líder";const x=C[k].sk[i];return x?x.n:""}
 function pkLn(ln,k){return "<ul class='pkl'>"+ln.map(a=>"<li><span>"+a[0]+"</span><div><s>"+skIcons(a[1],k)+"</s><em class='pkn'><i>&#8594;&#65038;</i><b>"+skIcons(a[2],k)+"</b></em></div></li>").join("")+"</ul>"}
-function pkIt(k,x){return "<div class='pki'><img src='"+pkIco(k,x.i)+"' alt=''><div><b>"+(x.n||pkNm(k,x.i))+"</b>"+(x.ln?pkLn(x.ln,k):"")+(x.tx?"<p>"+skIcons(x.tx,k)+"</p>":"")+"</div></div>"}
+function pkIt(k,x){return "<div class='pki'><img src='"+((x.ic&&IMG[x.ic])||pkIco(k,x.i))+"' alt=''><div><b>"+(x.n||pkNm(k,x.i))+"</b>"+(x.ln?pkLn(x.ln,k):"")+(x.tx?"<p>"+skIcons(x.tx,k)+"</p>":"")+"</div></div>"}
 function pkChar(k,o,ty,id){const c=mk("div","ptc pkb "+ty);if(id)c.id=id;
- c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div class='pkbd'><b>"+C[k].n+"<em class='pkt "+ty+"'>"+PTY[ty][1]+"</em></b><small>"+clsFmt(C[k].cl)+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q,k)+"</p>":"")+(o.it||[]).map(x=>pkIt(k,x)).join("")+"</div>";
+ c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div class='pkbd'><b>"+C[k].n+"<em class='pkt "+ty+"'>"+(o.em?"Buff emergencial":PTY[ty][1])+"</em></b><small>"+clsFmt(C[k].cl)+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q,k)+"</p>":"")+(o.it||[]).map(x=>pkIt(k,x)).join("")+"</div>";
  const im=c.querySelector(".ptf img");if(im){im.onclick=()=>chPop(k);im.title="Ver personagem"}return c}
 function pkCap(o,id){const x=CAPM[o.i];if(!x)return null;const ty=o.ty||"r",c=mk("div","ptc pkb cap "+ty);if(id)c.id=id;
  c.innerHTML="<span class='ptf'>"+capIco(o.i)+ptIco(ty)+"</span><div class='pkbd'><b>"+x.n+"<em class='pkt "+ty+"'>"+PTY[ty][1]+"</em></b><small>"+CAPC[x.c].t+(x.c=="sp"?" · "+capClTxt(o.i):"")+"</small>"+(o.q?"<p class='pkq'>"+skIcons(o.q)+"</p>":"")+(o.ln?pkLn(o.ln):"")+"</div>";return c}
@@ -11111,7 +11174,7 @@ function pcArtes(A){const n=A.length,L=n>2?Math.round(PCLEAN*2/n*10)/10:PCLEAN,G
 function pcCover(p,pi){const cov=mk("section","pcov");
  /* esquerda: tudo que mudou de balanceamento, agrupado como nas notas de atualizacao */
  const L=["nw","b","n","r"].map(ty=>{/* mesma ordem das secoes: novidades, buffs, nerfs, ajustes */
-  const E=p.ch.filter(x=>C[x[0]]&&(x[2]||"r")==ty).map(x=>pcPort(x[0],ty,"pk"+pi+"_"+x[0]));
+  const E=p.ch.filter(x=>C[x[0]]&&(x[2]||"r")==ty).map(x=>pcPort(x[0],ty,"pk"+pi+"_"+x[0]+(x[1]&&x[1].em?"_em":"")));
   const Q=(p.cp||[]).filter(o=>CAPM[o.i]&&(o.ty||"r")==ty).map(o=>pcCapB(o,"pkc"+pi+"_"+o.i));
   if(!E.length&&!Q.length)return"";
   return "<section class='pcs "+ty+"'><h3>"+ptIco(ty)+"<span>"+PCT[ty]+"</span><b>"+(E.length+Q.length)+"</b></h3><div class='pcg'>"+E.join("")+Q.join("")+"</div></section>"}).join("");
@@ -11169,7 +11232,7 @@ function showPatch(){G.scr="pt";const w=pgShell("Patch de Balanceamento","pat"),
   /* ordem do patch: Novidades, Buffs, Nerfs, Ajustes/Reworks */
   if(p.nv&&p.nv.length){s.append(mk("div","ptg nv","<i class='pti nw'>✦</i><span>Novidades</span><small>"+p.nv.length+"</small>"));p.nv.forEach(x=>{const c=mk("div","ptc pnv"+(x.hl?" hl":""));c.innerHTML=scic((x.im&&IMG[x.im]?"<img class='pnvim' src='"+IMG[x.im]+"' alt=''>":"<i>"+x.i+"</i>")+"<div><b>"+x.n+(x.hl?" <em>Destaque</em>":"")+"</b><p>"+x.t+"</p>"+(x.li?"<ul>"+x.li.map(y=>"<li>"+y+"</li>").join("")+"</ul>":"")+"</div>");s.append(c)})}
   ["nw","b","n","r"].forEach(ty=>{const E=p.ch.filter(x=>C[x[0]]&&(x[2]||"r")==ty);if(!E.length)return;s.append(mk("div","ptg "+ty,ptIco(ty)+"<span>"+PTY[ty][0]+"</span><small>"+E.length+"</small>"));
-   E.forEach(([k,L])=>{if(L&&!Array.isArray(L)){s.append(pkChar(k,L,ty,"pk"+pi+"_"+k));return}
+   E.forEach(([k,L])=>{if(L&&!Array.isArray(L)){s.append(pkChar(k,L,ty,"pk"+pi+"_"+k+(L.em?"_em":"")));return}
     const c=mk("div","ptc "+ty);c.id="pk"+pi+"_"+k;c.innerHTML="<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><div><b>"+C[k].n+"</b><ul>"+L.map(x=>"<li>"+skIcons(x,k)+"</li>").join("")+"</ul></div>";c.querySelector("img").onclick=()=>chPop(k);c.querySelector("img").title="Ver personagem";s.append(c)})});
   {const CP=(p.cp||[]).filter(o=>CAPM[o.i]);if(CP.length){s.append(mk("div","ptg cp","<i class='pti cp'><img src='"+(IMG.ui_eco||"")+"' alt='' style='width:100%;height:100%;object-fit:contain'></i><span>Ecos</span><small>"+CP.length+"</small>"));CP.forEach(o=>{const c=pkCap(o,"pkc"+pi+"_"+o.i);if(c)s.append(c)})}}
   if(syOf(p).length){const c=mk("div","ptc sys");c.innerHTML="<i>⚙️</i><div><b>Sistema</b><ul>"+syOf(p).map(x=>"<li>"+skIcons(x)+"</li>").join("")+"</ul></div>";s.append(c)}
@@ -11835,7 +11898,7 @@ const CAPREC={
  jw:{aw:"uq_jw_1",cl:"bl1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"As invocações são de uso único e custam o turno inteiro: o que decide a partida dele é sair dessa fila rápido. A Reserva Profunda paga uma invocação já no primeiro turno, e o Eco Despertado entrega o Igris de graça."},
  bo:{aw:"uq_bo_3",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Ele protege o time com os acúmulos de KARMA, e cada habilidade usada é um acúmulo: recarga curta vale mais que dano. O Elo de Dor dá o HP que ele gasta pagando as habilidades, e o Eco Despertado impede que a ultimate derrube a REDUÇÃO DE DANO de todo mundo."},
  mik:{aw:"uq_mik_2",cl:"de1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Acúmulos rápidos: as três habilidades básicas aplicam debuff, então o Toque Tóxico dispara em todas, e o Eco do Corte Profundo leva a DILACERAÇÃO ao máximo mais cedo."},
- eren:{aw:"uq_eren_1",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Vida e defesa: ele precisa aguentar 6 golpes para virar titã, e o Elo de Dor faz ele apanhar mais vezes no lugar do time."},
+ eren:{aw:"uq_eren_1",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Vida e defesa: ele precisa aguentar 4 golpes para virar titã, e o Elo de Dor faz ele apanhar mais vezes no lugar do time."},
  lv:{aw:"uq_lv_1",cl:"ca1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano e recarga: tr\u00eas habilidades dele j\u00e1 passam pelas defesas, ent\u00e3o o que falta \u00e9 bater r\u00e1pido o bastante para come\u00e7ar a somar os abates."},
  kir:{aw:"uq_kir_3",cl:"as3",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano e execução: ele chega a 100% de crítico sozinho trocando de espada."}
 };
@@ -11907,7 +11970,8 @@ function capMan(ck,done){
 function add(u,k,t,v){
  if(DB.includes(k)&&!G.sacn&&u&&u.st){const y=u.st.find(z=>z.k=="SACN"),E=y&&G.u[y.v];
   if(E&&E!==u&&E.alive){G.sacn=1;try{add(E,k,t,v)}finally{G.sacn=0}
-   log("Sacrifício Nobre: "+(NM[k]||k)+" foi para "+C[E.c].n+" no lugar de "+C[u.c].n);try{pst(E,"sacn")}catch(e){}return}}
+   log("Sacrifício Nobre: "+(NM[k]||k)+" foi para "+C[E.c].n+" no lugar de "+C[u.c].n);try{pst(E,"sacn")}catch(e){}
+   if(E.alive){const g=heal(E,25);if(g)log(C[E.c].n+" recuperou "+g+" de HP (Sacrifício Nobre)")}return}}
  const S=G.su;
  if(S&&S!==u&&S.cp&&DB.includes(k)&&S.s!=u.s){const n=cpn(S,"de3");if(n)t=t+n}
  add0(u,k,t,v);
@@ -12352,26 +12416,24 @@ function erTita(u,por){if(!u||u.ttU)return;
  log(C.eren.n+" ativou TITÃ DE ATAQUE"+(por?" ("+por+")":"")+": as habilidades viraram as da Forma Titã")}
 function erVolta(u){u.fm=0;u.cd=u.cd.map(c=>c>=50?c:0);
  log(C.eren.n+" voltou à forma humana com as recargas zeradas")}
-/* cada vez que sofre dano: guarda quem bateu (Soco Titã) e conta para a passiva */
-function erDano(u,sr){if(sr&&sr.s!=u.s){u.erAt=u.erAt||{};u.erAt[G.u.indexOf(sr)]=G.t}
- if(np(u)||u.ttU||u.hp<=0)return;
- u.erh=(u.erh||0)+1;if(u.erh>=6)erTita(u,"sofreu DANO 6 vezes")}
-const erBateu=(u,t)=>!!(u&&t&&u.erAt&&u.erAt[G.u.indexOf(t)]===G.t-1);
+/* cada vez que sofre dano: conta para a passiva */
+function erDano(u,sr){if(np(u)||u.ttU||u.hp<=0)return;
+ u.erh=(u.erh||0)+1;if(u.erh>=4)erTita(u,"sofreu DANO 4 vezes")}
 C.eren={n:"Eren Yeager (AoT)",cl:"Tanque / Lutador",
  ld:"Aliados com metade do HP ou menos causam +15 de DANO.",
- ps:{n:"Titã de Ataque",t:"Após sofrer DANO 6 vezes, ativa TITÃ DE ATAQUE por 5 turnos.\nTITÃ DE ATAQUE: PURIFICA todos os debuffs de si mesmo e substitui todas as habilidades pelas da FORMA TITÃ. Quando o efeito acaba, volta para a forma humana com as recargas de todas as habilidades zeradas. (Uma vez por batalha)"},
+ ps:{n:"Titã de Ataque",t:"Após sofrer DANO 4 vezes, ativa TITÃ DE ATAQUE por 5 turnos.\nTITÃ DE ATAQUE: PURIFICA todos os debuffs de si mesmo e substitui todas as habilidades pelas da FORMA TITÃ. Quando o efeito acaba, volta para a forma humana com as recargas de todas as habilidades zeradas. (Uma vez por batalha)"},
  sk:[
  {n:"Vou Exterminar Todos!",ki:1,cd:1,fm:0,cl:"Corpo a Corpo",tg:"e",
-  t:"Causa 20 de DANO em um inimigo. Se tiver menos HP que o alvo, causa +10 de DANO.",
-  fn:(u,t)=>hit(u,t,20+(u.hp<t.hp?10:0))},
+  t:"Causa 35 de DANO em um inimigo. Se tiver menos HP que o alvo, causa +10 de DANO.",
+  fn:(u,t)=>hit(u,t,35+(u.hp<t.hp?10:0))},
  {n:"Sacrifício Nobre",ki:2,cd:3,fm:0,cl:"Buff",tg:"A",iv:1,
-  t:"Durante 1 turno, todos os debuffs que seriam aplicados em um aliado são aplicados em si mesmo. Essa habilidade é INVISÍVEL.",
+  t:"Durante 1 turno, todos os debuffs que seriam aplicados em um aliado são aplicados em si mesmo.\nRecupera 25 de HP para cada debuff que seria aplicado no aliado.\nEssa habilidade é INVISÍVEL.",
   fn:(u,t)=>{if(!t||t===u)return;add(t,"SACN",1,G.u.indexOf(u));const y=t.st.find(z=>z.k=="SACN");if(y)y.iv=u.s}},
- {n:"Escudo de Ossos",ki:2,cd:4,fm:0,cl:"Buff",tg:"S",
+ {n:"Escudo de Ossos",ki:1,cd:4,fm:0,cl:"Buff",tg:"S",
   t:"Concede RESISTÊNCIA a si mesmo e a todos os aliados por 2 turnos. (Não pode ser removido)",
   fn:u=>ally(u).forEach(a=>{add(a,"RESIST",2);const y=a.st.find(z=>z.k=="RESIST");if(y)y.nr=1})},
  {n:"Tatakae!",zk:4,cd:99,fm:0,cl:"Corpo a Corpo",tg:"e",dn:1,
-  t:"Causa DANO igual ao HP que perdeu em um inimigo. Depois, ativa TITÃ DE ATAQUE se ainda não tiver sido ativado. (Uso único)",
+  t:"Causa DANO igual ao HP perdido em um inimigo. Depois, ativa TITÃ DE ATAQUE se ainda não tiver sido ativado. (Uso único)",
   dv:u=>Math.max(0,(u.mx||0)-Math.max(0,u.hp)),
   dpv:u=>"<i class='skpvn'>Dano agora: <b>"+Math.max(0,(u.mx||0)-Math.max(0,u.hp))+"</b> (HP perdido: "+Math.max(0,u.hp)+" de "+u.mx+"), antes dos modificadores e das defesas do alvo.</i>",
   fn:(u,t)=>{const v=Math.max(0,u.mx-Math.max(0,u.hp)),tita=!u.ttU;
@@ -12379,22 +12441,22 @@ C.eren={n:"Eren Yeager (AoT)",cl:"Tanque / Lutador",
    if(uq(u,"uq_eren_1")){const d=(r&&r.d)||0,pc=10*Math.floor(d/50);if(pc>0){ally(u).forEach(a=>{const y=a.st.find(z=>z.k=="ERTK");if(y)y.v=(y.v||0)+pc;else{add(a,"ERTK",999,pc);const z=a.st.find(q=>q.k=="ERTK");if(z){z.nr=1;z.v=pc}}});log("Eco Tatakae!: aliados ganharam "+pc+"% de REDUÇÃO DE DANO permanente")}}
    if(u.alive&&tita)erTita(u,"Tatakae!")}},
  {n:"Soco Titã",ki:1,cd:1,fm:1,cl:"Corpo a Corpo",tg:"e",
-  t:"Causa 25 de DANO em um inimigo. Se esse inimigo causou dano neste personagem no turno anterior, causa +10 de DANO.",
-  fn:(u,t)=>hit(u,t,25+(erBateu(u,t)?10:0))},
- {n:"Rugido Titã",ki:3,cd:5,fm:1,cl:"Debuff",tg:"E",
+  t:"Causa 25 de DANO em um inimigo. Se esse inimigo usou alguma habilidade no turno anterior, causa +20 de DANO.\nRecupera 20 de HP.",
+  fn:(u,t)=>{hit(u,t,25+(t&&(t.nxp||0)>0?20:0));if(u.alive){const g=heal(u,20);if(g)log(C.eren.n+" recuperou "+g+" de HP (Soco Titã)")}}},
+ {n:"Rugido Titã",ki:2,cd:3,fm:1,cl:"Debuff",tg:"E",
   t:"Aplica PAVOR em todos os inimigos por 2 turnos.",
   fn:u=>{const F=foes(u);F.forEach(x=>add(x,"PAVOR",2));
    if(uq(u,"uq_eren_2")){const m=F.filter(x=>x.alive).sort((a,b)=>b.hp-a.hp)[0],y=m&&m.st.find(z=>z.k=="PAVOR");if(y)y.t++}}},
  {n:"Esperança da Humanidade",ki:2,cd:4,fm:1,cl:"Buff",tg:"S",
-  t:"Durante 2 turnos, todos os aliados recebem 25% de REDUÇÃO DE DANO.",
-  fn:u=>ally(u).forEach(a=>add(a,"ERESP",2))},
+  t:"Todos os aliados recebem 25% de REDUÇÃO DE DANO por 2 turnos e ANULADOR por 1 turno.",
+  fn:u=>ally(u).forEach(a=>{add(a,"ERESP",2);add(a,"ANUL",1)})},
  {n:"Fúria Descontrolada",zk:4,cd:4,fm:1,cl:"Corpo a Corpo",tg:"e",
   t:"Causa 50 de DANO em um inimigo e 25 de DANO DIRETO em todos os outros personagens em campo, incluindo aliados (menos o próprio Eren).",
   fn:(u,t)=>{hit(u,t,50);const va=uq(u,"uq_eren_3")?15:25;
    G.u.filter(x=>x.alive&&!semCorpo(x)&&x!==u&&x!==t).forEach(x=>{if(x.alive)hit(u,x,x.s==u.s?va:25,"d")})}}
  ]};
 ROS.push("eren");
-RES.eren={t:"Tanque que aguenta pancada para virar titã: depois de sofrer DANO 6 vezes, troca as quatro habilidades pelas da Forma Titã por 5 turnos. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e, se o titã ainda não tiver sido usado, adianta a transformação.",lg:"Aliados com metade do HP ou menos causam +15 de DANO.",dc:3};
+RES.eren={t:"Tanque que aguenta pancada para virar titã: depois de sofrer DANO 4 vezes, troca as quatro habilidades pelas da Forma Titã por 5 turnos. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e, se o titã ainda não tiver sido usado, adianta a transformação.",lg:"Aliados com metade do HP ou menos causam +15 de DANO.",dc:3};
 CTR.eren=[["gg","Devolve o PAVOR do Rugido Titã enquanto estiver acima de 50 de HP."],["beast","LIMITADOR segura em 25 o golpe de 50 da Fúria Descontrolada e o Tatakae! num golpe só."],["kf","SOBRECARGA encarece o kit e atrasa as duas ultimates de 4 de Essência."]];
 /* bot: quanto vale cada efeito do Eren na conta da jogada */
 Object.assign(SV,{PAVOR:-18,RESIST:6,SACN:8,ERESP:12,TITA:10});
@@ -12402,11 +12464,11 @@ Object.assign(SV,{PAVOR:-18,RESIST:6,SACN:8,ERESP:12,TITA:10});
    DILACERAÇÃO acumula (y.v, até DILMAX), dura a batalha toda, tira DILDANO de DANO FIXO por acúmulo
    no início do turno do time do alvo e perde 1 acúmulo a cada cura recebida.
    RESTRIÇÃO é o contrário do PAVOR: trava as habilidades que não causam dano. */
-const DILMAX=5,DILDANO=5;
+const DILMAX=6,DILDANO=5;
 DB.push("DILAC","RESTR");
 Object.assign(NM,{DILAC:"Dilaceração",RESTR:"Restrição"});
 Object.assign(SI,{DILAC:["🩸",1,"DILACERAÇÃO"],RESTR:["⛓️",1,"RESTRIÇÃO"]});
-Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Ao receber cura, perde 1 acúmulo. Dura até o fim da batalha. Só sai com cura: não pode ser PURIFICADA e ignora IMUNIDADE.",
+Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 6). Ao receber cura, perde 1 acúmulo. Dura até o fim da batalha. Só sai com cura: não pode ser PURIFICADA e ignora IMUNIDADE.",
  "RESTRIÇÃO":"Não pode usar habilidades que não causam dano."});
 Object.assign(SV,{DILAC:-10,RESTR:-14});
 /* ===== fim do Eren Yeager ===== */
@@ -12444,12 +12506,13 @@ C.mik={n:"Mikasa Ackerman (AoT)",cl:"Carregador / Debuffer",
   t:"Causa 15 de DANO em um inimigo e aplica 1 acúmulo de DILACERAÇÃO. Reduz em 1 a recarga de todas as outras habilidades, exceto Se Eu Vencer, Eu Vivo.",
   fn:(u,t)=>{hit(u,t,15);if(t&&t.alive)add(t,"DILAC",99,uq(u,"uq_mik_2")?2:1);
    u.cd=u.cd.map((c,i)=>i===0||i===3||c>=50?c:Math.max(0,c-1))}},
- {n:"Este Mundo é Cruel",ki:1,cd:3,cl:"Debuff",tg:"e",
-  t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 1 acúmulo de DILACERAÇÃO.",
-  fn:(u,t)=>{if(!t)return;add(t,"RESTR",uq(u,"uq_mik_1")?3:2);if(t.alive)add(t,"DILAC",99,1)}},
- {n:"Dança das Lâminas",ki:2,cd:3,cl:"Corpo a Corpo",tg:"E",
-  t:"Causa 10 de DANO em todos os inimigos e aplica 1 acúmulo de DILACERAÇÃO em cada um.",
-  fn:u=>{let n=0;foes(u).filter(x=>x.alive).forEach(x=>{if(!nl(x))n++;hit(u,x,10);if(x.alive)add(x,"DILAC",99,1)});
+ {n:"Este Mundo é Cruel",ki:1,cd:4,cl:"Debuff",tg:"e",
+  t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 2 acúmulos de DILACERAÇÃO. Concede a si mesmo ESQUIVA por 3 turnos. (Não pode ser removido)",
+  fn:(u,t)=>{if(!t)return;add(t,"RESTR",uq(u,"uq_mik_1")?3:2);if(t.alive)add(t,"DILAC",99,2);
+   if(u.alive){add(u,"ESQ",3);const e=u.st.find(z=>z.k=="ESQ");if(e)e.nr=1}}},
+ {n:"Dança das Lâminas",ki:1,cd:2,cl:"Corpo a Corpo",tg:"E",
+  t:"Causa 15 de DANO em todos os inimigos e aplica 2 acúmulos de DILACERAÇÃO em cada um.",
+  fn:u=>{let n=0;foes(u).filter(x=>x.alive).forEach(x=>{if(!nl(x))n++;hit(u,x,15);if(x.alive)add(x,"DILAC",99,2)});
    if(uq(u,"uq_mik_3")&&n&&u.alive){const g=heal(u,5*n);if(g)log(C.mik.n+" recuperou "+g+" de HP (Eco: Dança das Lâminas)")}}},
  {n:"Se Eu Vencer, Eu Vivo",zk:3,cd:5,cl:"Corpo a Corpo",tg:"E",dn:1,
   t:"Consome todos os acúmulos de DILACERAÇÃO de todos os inimigos, que causam o dobro do DANO na hora. Todas as habilidades dos inimigos que estavam sofrendo DILACERAÇÃO recebem +2 de recarga.",
@@ -12485,7 +12548,7 @@ function bnMeu(){return G.online?(G.me>=0?G.me:0):0}
 function bnOcupado(){return !!(BN.cur||BN.q.length||Date.now()<(BN.prox||0))}
 /* folga entre um banner e o proximo, e espera depois do abate antes do primeiro */
 const BNGAP=700,BNPRE=450;
-function bnFecha(){BN.tm.forEach(clearTimeout);BN.tm=[];BN.cur=null;BN.tok=(BN.tok||0)+1;try{if(BN.vh&&BN.vh.pause)BN.vh.pause()}catch(e){}BN.vh=null;const o=document.getElementById("kbn");if(o)o.remove()}
+function bnFecha(){BN.tm.forEach(clearTimeout);BN.tm=[];BN.cur=null;BN.tok=(BN.tok||0)+1;try{if(BN.vh&&BN.vh.pause)BN.vh.pause()}catch(e){}BN.vh=null;const o=document.getElementById("kbn");if(o)o.remove();try{bnVeu(-1)}catch(e){}}
 function bnLimpa(){BN.q=[];bnFecha()}
 function bnNova(){BN.n++;BN.g=null;BN.prox=0;bnLimpa()}
 /* derrotas novas desde a ultima olhada viram banners: um por personagem que derrotou, na ordem em que cairam */
@@ -12519,25 +12582,32 @@ function bnPrepara(b){if(!b||!b.K||!b.V)return;BN.cur=b;const tok=BN.tok=(BN.tok
  setTimeout(()=>vai(null),1500)}
 const bnFoto=u=>IMG[u.c+(u.fm?"_f2":"_f")]||IMG[u.c+"_f"]||"";
 /* lugar na tela: centro-alto do campo, sem cobrir habilidades nem as barras de Energia */
+/* PC = tela larga e alta (celular deitado nao conta) */
+function bnPC(){try{return matchMedia("(min-width:821px) and (min-height:521px)").matches}catch(e){return false}}
+/* a tela de vitoria/derrota ja esta no centro: o banner vai para o alto e nao escurece de novo */
+function bnSobreWin(){const pa=document.getElementById("pann");return!!(pa&&/(^|\s)show(\s|$)/.test(pa.className))}
+function bnVeu(v){let e=document.getElementById("kbnv");if(v<0){if(e)e.remove();return}if(!v){if(e)e.classList.remove("on");return}
+ if(!e){e=mk("div","");e.id="kbnv";document.body.append(e)}void e.offsetWidth;e.classList.add("on")}
 function bnPos(o){const W=innerWidth,H=innerHeight,r=o.getBoundingClientRect(),w=r.width,h=r.height,x0=(W-w)/2,x1=x0+w;
+ if(o.classList.contains("pc")){o.style.top=Math.max(8,Math.round(bnSobreWin()?H*.1:H*.45-h/2))+"px";return}
  const obs=[...document.querySelectorAll(".sk .w,.rsbar,.rsb,.rsc,.rsk,#bar button,#tmrb,#zhud button")].map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.height&&b.right>x0&&b.left<x1);
  const livre=y=>!obs.some(b=>b.bottom>y-4&&b.top<y+h+4);
  const pref=Math.round(H*.2),cs=[];for(let y=Math.round(H*.08);y<=H-h-8;y+=6)cs.push(y);cs.sort((a,b)=>Math.abs(a-pref)-Math.abs(b-pref));
  const y=cs.find(livre);o.style.top=(y==null?pref:y)+"px"}
 function bnMostra(b,bf){bnFecha();if(!b||!b.K||!b.V)return;
  const esq=b.nos?b.K:b.V,dir=b.nos?b.V:b.K,tx=BNTX[b.nos][b.tp];
- const o=mk("div","");o.id="kbn";o.className=b.tp+(b.tp=="s1"?"":" big")+(b.nos?" az":" vm");
+ const o=mk("div","");o.id="kbn";const pc=bnPC();o.className=b.tp+(b.tp=="s1"?"":" big")+(b.nos?" az":" vm")+(pc?" pc":"");
  o.setAttribute("role","status");o.setAttribute("aria-live","polite");
  o.innerHTML="<div class='kbf L'><img src='"+bnFoto(esq)+"' alt='"+shn(esq.c)+"'></div><div class='kbt'><b>"+tx+"</b><i class='kbl'></i></div><div class='kbf R'><img src='"+bnFoto(dir)+"' alt='"+shn(dir.c)+"'></div>";
  o.style.visibility="hidden";document.body.append(o);
  /* o texto nunca quebra linha: se nao couber, a fonte diminui */
  const t=o.querySelector(".kbt b");for(let i=0;i<30&&(o.getBoundingClientRect().width>innerWidth*.94||o.scrollWidth>o.clientWidth+1||t.parentNode.scrollWidth>t.parentNode.clientWidth+1||t.scrollWidth>t.clientWidth+1);i++){const f=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=(f-1)+"px"}
- bnPos(o);o.style.visibility="";o.classList.add("in");BN.cur=b;
+ bnPos(o);o.style.visibility="";o.classList.add("in");BN.cur=b;if(pc&&!bnSobreWin())bnVeu(1);
  /* a voz comeca no mesmo instante e o banner fica na tela ate ela terminar */
  let fala=0;{const k=bnVozK(b);if(bf&&BNAU[k]){try{BN.vh=vox(BNAU[k])}catch(e){}fala=bf.duration*1000}}
  const ms=Math.max(BNMS[b.tp]||2000,Math.round(fala)+400);
- BN.tm.push(setTimeout(()=>{o.classList.remove("in");o.classList.add("out")},ms));
- BN.tm.push(setTimeout(()=>{o.remove();BN.cur=null;BN.tm=[];BN.vh=null;BN.prox=Date.now()+BNGAP;bnTick()},ms+360))}
+ BN.tm.push(setTimeout(()=>{o.classList.remove("in");o.classList.add("out");bnVeu(0)},ms));
+ BN.tm.push(setTimeout(()=>{o.remove();bnVeu(-1);BN.cur=null;BN.tm=[];BN.vh=null;BN.prox=Date.now()+BNGAP;bnTick()},ms+360))}
 if(typeof setInterval=="function")setInterval(()=>{try{if(G.scr!="p"){if(bnOcupado())bnLimpa();return}bnTick()}catch(e){}},200);
 
 
@@ -14828,10 +14898,10 @@ function dStatus(){const w=dn(D.who);switch(D.ph){case"fvote":return w+" escolhe
  case"seq":{const st=D.seq[D.si],p=D.seq[D.si-1];return st.t=="ban"?"Ban · vez de "+w:"Pick "+(p&&p.t=="pick"&&p.s==st.s?2:1)+" de 2 · vez de "+w}
  case"lead":return w+" escolhe o líder em segredo";case"fban":return w+" bane 1 personagem de "+dn(1-D.who);case"newlead":return w+" teve o líder banido e escolhe outro";case"banrev":return"Banimentos revelados";case"fbanrev":return"Ban final revelado";case"done":return"Draft concluído";default:return""}}
 function tipAt(html){tip.innerHTML=html;tip.style.display="block";const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,(innerWidth-r.width)/2)+"px";tip.style.top=Math.max(6,(innerHeight-r.height)/2)+"px";setTimeout(()=>document.addEventListener("pointerdown",function f(){tip.style.display="none";document.removeEventListener("pointerdown",f,true)},true),0)}
-function dSlot(k,lab,cl){const e=mk("div","dslot"+(cl?" "+cl:""));if(k){e.style.backgroundImage='url("'+(IMG[k+"_b"]||IMG[k+"_f"])+'")';
+function dSlot(k,lab,cl){const e=mk("div","dslot"+(cl?" "+cl:""));if(k){e.style.backgroundImage='url("'+(dBan(k)||IMG[k+"_f"])+'")';
  /* o rosto fica junto: em tela estreita o banner some e quem aparece e ele */
- const rr=mk("i","dfc");rr.style.backgroundImage='url("'+(IMG[k+"_f"]||IMG[k+"_b"])+'")';e.append(rr);if(/\bld\b/.test(cl||""))att(e,()=>ldTip(k),()=>tipAt(ldTip(k)));else att(e,()=>card(k))}e.append(mk("small","",lab));if(k)e.append(mk("b","",shn(k)));else if(cl&&cl.includes("cur"))e.append(mk("b","q","Escolhendo…"));return e}
-function dHid(k){const e=mk("div","dslot ld hid");if(k){const f=mk("div","faint");f.style.backgroundImage='url("'+(IMG[k+"_b"]||IMG[k+"_f"])+'")';e.append(f);att(e,()=>ldTip(k),()=>tipAt(ldTip(k)))}
+ const rr=mk("i","dfc");rr.style.backgroundImage='url("'+(dFace(k)||IMG[k+"_b"])+'")';e.append(rr);if(/\bld\b/.test(cl||""))att(e,()=>ldTip(k),()=>tipAt(ldTip(k)));else att(e,()=>card(k))}e.append(mk("small","",lab));if(k)e.append(mk("b","",shn(k)));else if(cl&&cl.includes("cur"))e.append(mk("b","q","Escolhendo…"));return e}
+function dHid(k){const e=mk("div","dslot ld hid");if(k){const f=mk("div","faint");f.style.backgroundImage='url("'+(dBan(k)||IMG[k+"_f"])+'")';e.append(f);att(e,()=>ldTip(k),()=>tipAt(ldTip(k)))}
  e.append(mk("small","",k?"Seu líder · secreto":"Líder escolhido"),mk("b","qm","?"));return e}
 function dCol(s,lado){if(lado==null)lado=s;const live=!["fvote","field","prerev","done","banrev","fbanrev","sur"].includes(D.ph),c=mk("div","dcol "+(lado?"r":"l")+(live&&D.who==s&&!(D.on&&D.wait)?" act":""));c.append(mk("div","dteam",(()=>{const pp=pfDoLado(s);return pfChip(pp)+"<span>"+pnv(s)+"</span>"+pfInfo(pp)})()));if(D.ph!="field"&&D.ph!="fvote"&&D.bf!=null){const t=mk("div","dfirst");if((D.nb>0||D.ph=="pre")&&D.bf===s)t.append(mk("span","fb","🥇 Bane primeiro"));if(1-D.bf===s)t.append(mk("span","fp","🥇 Escolhe primeiro"));if(t.children.length)c.append(t)}
  const rev=["fban","fbanrev","newlead","done"].includes(D.ph),L=D.lead[s],cur=D.ph=="seq"?D.seq[D.si]:null;
@@ -14845,12 +14915,12 @@ function dCol(s,lado){if(lado==null)lado=s;const live=!["fvote","field","prerev"
  const fbx=rev&&D.ph!="fban"?D.fb[1-s]:null;let nx=D.picks[s].length;
  for(let i=0;i<(D.cfg?3+(D.cfg.fb?1:0):4);i++){const k=D.picks[s][i];if(k){const ban=k===fbx&&k!==D.lban[s],ld=D.ph!="newlead"&&k===L&&rev;c.append(dSlot(k,ban?"Banido":ld?"Virou líder":"Pick "+(i+1),ban?"ban":ld?"ldp":""))}
   else{const isCur=cur&&cur.t=="pick"&&cur.s==s&&i==nx,ns=D.seq[D.si+1],isN=!isCur&&cur&&cur.t=="pick"&&cur.s==s&&ns&&ns.t=="pick"&&ns.s==s&&i==nx+1;c.append(dSlot(isCur&&D.sel[0]?D.sel[0]:null,"Pick "+(i+1),isCur?"cur":isN?"e nxt":"e"))}}
- if(D.ex.length&&(D.ph!="pre"))[s].forEach(()=>{const p=mk("div","dpl","<small>Pré-líderes</small>");D.pre[s].forEach(k=>{const i=mk("img",D.dup.includes(k)?"du":"");i.src=IMG[k+"_f"];i.alt=shn(k);att(i,()=>ldTip(k));p.append(i)});c.append(p)});
+ if(D.ex.length&&(D.ph!="pre"))[s].forEach(()=>{const p=mk("div","dpl","<small>Pré-líderes</small>");D.pre[s].forEach(k=>{const i=mk("img",D.dup.includes(k)?"du":"");i.src=dFace(k);i.alt=shn(k);att(i,()=>ldTip(k));p.append(i)});c.append(p)});
  return c}
 function dGrid(g){g.innerHTML="";const ph=D.ph,op=dOpts(),bt=isBot(D.who),q=D.q.trim().toLowerCase(),tk=taken();
  (["pre","seq"].includes(ph)?ROS:op).filter(k=>!["pre","seq"].includes(ph)||((D.flt=="all"||cls(k).includes(D.flt))&&hasFx(k,D.fx)&&(!q||C[k].n.toLowerCase().includes(q)))).forEach(k=>{
   const en=op.includes(k)&&!bt;let tag="";if(ph=="seq"&&!en){tag=D.dup.includes(k)?"Banido":D.ex.includes(k)?"Pré-líder":D.bans[0].concat(D.bans[1]).includes(k)?"Banido":D.picks[0].includes(k)?dn(0):D.picks[1].includes(k)?dn(1):""}
-  const sp=!["pre","seq"].includes(ph),e=mk("div","dch"+(sp?" sp":"")+(en?"":" dis")+(D.sel.includes(k)?" sel":""),"<img src='"+(IMG[k+(sp?"_s":"_f")]||IMG[k+"_f"])+"' alt=''><span>"+C[k].n+"</span>"+(tag?"<em>"+tag+"</em>":""));att(e,()=>["pre","lead","newlead"].includes(ph)?ldTip(k):card(k),en?()=>dToggle(k):null);g.append(e)});
+  const sp=!["pre","seq"].includes(ph),e=mk("div","dch"+(sp?" sp":"")+(en?"":" dis")+(D.sel.includes(k)?" sel":""),"<img src='"+(sp?(IMG[k+"_s"]||IMG[k+"_f"]):dFace(k))+"' alt=''><span>"+C[k].n+"</span>"+(tag?"<em>"+tag+"</em>":""));att(e,()=>["pre","lead","newlead"].includes(ph)?ldTip(k):card(k),en?()=>dToggle(k):null);g.append(e)});
  if(["pre","seq"].includes(ph)&&D.flt=="all"&&(!D.fx||D.fx=="all")&&!q)LCKV.filter(([k,n])=>!q||n.toLowerCase().includes(q)).forEach(([k,n])=>g.append(lkTile(k,n,"dch dis")));
  if(dNbOk())g.prepend(dNbCard());
  if(!g.children.length)g.append(mk("p","dnote","Nenhum personagem com esse filtro."))}
@@ -14871,8 +14941,8 @@ function dCenter(){const c=mk("div","dcen"),ph=D.ph,top=mk("div","dctop"),mb=mk(
  if(ph=="field"){c.append(fieldRoll());return c}
  if(ph=="prerev"){c.append(preReveal());return c}
  if(ph=="done"){const w=mk("div","dbig");w.append(mk("small","","Times definidos"));const tw=mk("div","dsum");
-  [0,1].forEach(t=>{const col=mk("div","dst2 t"+t,"<b>"+dn(t)+"</b>");const L=D.lead[t];col.append(mk("div","dln2",L?"<img src='"+IMG[L+"_f"]+"' alt=''> Líder: "+shn(L)+(D.ann?" (anulado)":""):"Sem líder"));
-   D.act[t].forEach(k=>col.append(mk("div","dln2","<img src='"+IMG[k+"_f"]+"' alt=''> "+shn(k))));tw.append(col)});w.append(tw);
+  [0,1].forEach(t=>{const col=mk("div","dst2 t"+t,"<b>"+dn(t)+"</b>");const L=D.lead[t];col.append(mk("div","dln2",L?"<img src='"+dFace(L)+"' alt=''> Líder: "+shn(L)+(D.ann?" (anulado)":""):"Sem líder"));
+   D.act[t].forEach(k=>col.append(mk("div","dln2","<img src='"+dFace(k)+"' alt=''> "+shn(k))));tw.append(col)});w.append(tw);
   const f=fdDe(D.fd),n=["Campo: "+f.n+"."];if(D.ann)n.push("Os dois times ficaram com o mesmo líder, então as duas habilidades de líder estão anuladas.");n.push("As esferas ainda não estão no jogo; essa fase entra depois.");
   w.append(mk("p","",n.join(" ")));c.append(w);const b=mk("button","dgo","Iniciar batalha");b.onclick=dBattle;const r=mk("button","dlink","Refazer draft");r.onclick=startDraft;if(D.on){if(O.busy){b.disabled=true;b.textContent="Iniciando…"}c.append(b)}else if(rkEmJogo())c.append(b);/* na ranqueada o draft vale, nao da para refazer */else c.append(b,r);return c}
  if(dEsp()){c.append(mk("div","dbig","<small>Escolha enviada</small><h2>Aguardando o oponente</h2><p>Assim que ele confirmar, o draft continua. Se o tempo acabar, o jogo escolhe por ele.</p>"));return c}
@@ -14956,7 +15026,7 @@ function phaseAnn(k,force){if(!k||!PANN[k]||(k===PLAST&&!force))return;if(PBT.in
  o.className="";void o.offsetWidth;o.className="show";if(k=="battle"&&typeof AU!="undefined"&&AU.start){vox(AU.start);G.holdT=Date.now()+7200}clearTimeout(PT);PT=setTimeout(()=>{o.className="out";PT=setTimeout(()=>{o.className=""},700)},k=="battle"?3000:k=="win"?4200:2300)}
 function dRender(){if(!D)return showMenu();pannOff();if(typeof banSfx=="function")banSfx();{const fk=pkey();if(D._fk!==fk){D._fk=fk;D.flt="all";D.q=""}}G.scr="d";document.body.classList.remove("bt");document.body.classList.add("dm");const r=$("#dr");r.innerHTML="";
  const ph=D.ph,cur=ph=="seq"?D.seq[D.si]:null,phk=ph=="seq"?cur.t:ph=="prerev"?"pre":ph=="newlead"||ph=="fbanrev"?"fban":ph=="banrev"?"ban":ph,still=(ph=="field"&&!D.rolled)||ph=="prerev"||ph=="done"||ph=="sur"||((ph=="banrev"||ph=="fbanrev")&&!D.on);
- const top=mk("div","dtop"),banRow=s=>{const e=mk("div","dbans "+(s?"r":"l"));const n=Math.max(D.nb,D.bans[s].length);for(let i=0;i<n;i++){const k=D.bans[s][i],sk=!k&&i<D.bans[s].length,b=mk("div","dban"+(k?" x":sk?" nb":cur&&cur.t=="ban"&&cur.s==s&&i==D.bans[s].length?" cur":""));if(k){const im=mk("img");im.src=IMG[k+"_f"];im.alt="Banido: "+shn(k);b.append(im);att(b,()=>card(k))}else if(sk){b.title="Não baniu ninguém";b.append(mk("span","","—"))}e.append(b)}return e};
+ const top=mk("div","dtop"),banRow=s=>{const e=mk("div","dbans "+(s?"r":"l"));const n=Math.max(D.nb,D.bans[s].length);for(let i=0;i<n;i++){const k=D.bans[s][i],sk=!k&&i<D.bans[s].length,b=mk("div","dban"+(k?" x":sk?" nb":cur&&cur.t=="ban"&&cur.s==s&&i==D.bans[s].length?" cur":""));if(k){const im=mk("img");im.src=dFace(k);im.alt="Banido: "+shn(k);b.append(im);att(b,()=>card(k))}else if(sk){b.title="Não baniu ninguém";b.append(mk("span","","—"))}e.append(b)}return e};
  const mid=mk("div","dmid");mid.append(mk("div","dtm"+(still?" off":""),"<span id='dtm'>"+Math.max(0,D.t)+"</span>"),mk("div","dst"+(still||ph=="field"?"":" t"+D.who),dStatus()));
  const pr=mk("div","dprog"),ix=PHS.findIndex(p=>p[0]==phk);PHS.forEach((p,i)=>{if(p[0]=="ban"&&!D.nb&&ph!="field"&&ph!="pre")return;pr.append(mk("span",i<ix?"dn":i==ix?"on":"",p[1]))});mid.append(pr);
  top.append(banRow(0),mid,banRow(1));const body=mk("div","dbody"),cen=dCenter();if(ph!="field"&&D.fd){const f=FDS.find(x=>x.k==D.fd);if(f){const fc=mk("div","dfield");fc.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';fc.innerHTML="<div><small>Campo de batalha</small><b>"+f.n+"</b><p>"+f.d+"</p></div>";cen.append(fc)}else if(D.fd=="x"){cen.append(mk("div","dfield nf","<div><small>Campo de batalha</small><b>Sem campo</b></div>"))}}{/* no draft tambem: quem joga fica sempre na coluna da esquerda */
@@ -15327,6 +15397,7 @@ function tPinta(){const el=document.getElementById("tmrb");if(!el)return;
 /* alguma animacao na tela (apresentacao, video de passiva/ultimate, "Sua Vez!", espera do holdT):
    enquanto isso o relogio do turno fica parado */
 function tAnim(){try{const n=Date.now();if(G.inOn||G.g2v||RFZ||(G.holdT||0)>n)return true;
+ if(typeof bnOcupado=="function"&&bnOcupado())return true;
  if(document.getElementById("g2v")||document.getElementById("vsi"))return true;
  const pa=document.getElementById("pann");if(pa&&/(^|\s)show(\s|$)/.test(pa.className))return true}catch(e){}return false}
 function tCheca(){
