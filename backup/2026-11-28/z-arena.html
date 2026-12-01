@@ -7225,7 +7225,10 @@ function resChips(s){if(fogRes(s))return"<span class='rsc'><span class='rsk'>"+I
 function resBar(s,p){const fk=G.ki[s]-p[0],fz=G.zk[s]-p[1];return mk("div","rsbar","<div class='rsb k'><small>Energia</small><b>"+fk+"</b>"+(p[0]?"<i>de "+G.ki[s]+"</i>":"")+resDelta(s,"ki")+"</div><div class='rsb z'><small>Essência</small><b>"+fz+"</b>"+(p[1]?"<i>de "+G.zk[s]+"</i>":"")+resDelta(s,"zk")+"</div>")}
 function turnAnn(){const R=G._rs;if(!R||!R.nt||G.sim||G.win!=null||G.scr!="p")return;R.nt=0;if(G.t<=1)return;const s=G.cur;let mine=G.online?(G.me>=0&&s===G.me):G.bot?s===0:true;if(!mine)return;
  const d=R.dl&&R.dl.s===s?R.dl:null,sub=d?[d.dk?(d.dk>0?"+":"")+d.dk+" Energia":"",d.dz?(d.dz>0?"+":"")+d.dz+" Essência":""].filter(Boolean).join(" · "):"";
- PANN.yt=[G.online||G.bot?"Sua Vez!":"Vez do Jogador "+(s+1),sub];const wait=Math.max(0,(G.holdT||0)-Date.now());setTimeout(()=>{if(G.cur===s&&G.win==null&&G.scr=="p")phaseAnn("yt",1)},wait+150)}
+ PANN.yt=[G.online||G.bot?"Sua Vez!":"Vez do Jogador "+(s+1),sub];const wait=Math.max(0,(G.holdT||0)-Date.now());
+ /* o banner de eliminacao vem antes do "Sua Vez!": quem morreu no turno do adversario aparece na hora (nunca mais que 15 s) */
+ const t0=Date.now(),vai=()=>{if(!(G.cur===s&&G.win==null&&G.scr=="p"))return;try{bnCheck();if(bnOcupado()&&Date.now()-t0<15000)return void setTimeout(vai,150)}catch(e){}phaseAnn("yt",1)};
+ setTimeout(vai,wait+150)}
 
 function fogView(){if(G.online)return G.me>=0?G.me:null;if(G.bot)return 0;return G.cur}
 function fogHid(s){const v=fogView();return v!=null&&s!==v&&G.win==null} function fogRes(s){if(!fogHid(s))return 0;const v=fogView();return (v!=null&&G.lead[v]=="sas")?0:1}
@@ -14715,6 +14718,7 @@ function tPinta(){const el=document.getElementById("tmrb");if(!el)return;
 /* alguma animacao na tela (apresentacao, video de passiva/ultimate, "Sua Vez!", espera do holdT):
    enquanto isso o relogio do turno fica parado */
 function tAnim(){try{const n=Date.now();if(G.inOn||G.g2v||RFZ||(G.holdT||0)>n)return true;
+ if(typeof bnOcupado=="function"&&bnOcupado())return true;
  if(document.getElementById("g2v")||document.getElementById("vsi"))return true;
  const pa=document.getElementById("pann");if(pa&&/(^|\s)show(\s|$)/.test(pa.className))return true}catch(e){}return false}
 function tCheca(){
