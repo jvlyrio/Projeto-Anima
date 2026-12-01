@@ -14,3 +14,5 @@ Este branch é só cópia de segurança: o site é publicado a partir do main, e
 - 30/11 ~23h45: site commit 4e7cf2b, versão 8e4de52e145f (dublagem personalizada com cadeado). Voltar: 4e3092f.
 
 - 01/12 ~00h40: site commit db2d4b3, versão 3ada11048789 (ultimate da Mikasa em vídeo). Voltar: 4e7cf2b.
+
+- 01/12 ~00h45: site commit 5f49f33, versão f0556ca3f4ba (introdução da Mikasa, passiva Eu sou extremamente forte). Voltar: db2d4b3.
