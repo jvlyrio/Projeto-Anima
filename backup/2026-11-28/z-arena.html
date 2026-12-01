@@ -9378,7 +9378,7 @@ function showFicha(k){if(!C[k])return;G.scr="cf";CHSEL=k;
  const SK=C[k].sk||[];
  const ITENS=[{r:"Líder",n:"Habilidade de líder",t:C[k].ld||"Este personagem não tem habilidade de líder.",ic:IMG[k+"_f"]},
    {r:"Passiva",n:(C[k].ps||{}).n||"Passiva",t:(C[k].ps||{}).t||"Sem passiva.",ic:IMG[k+"_p"]||IMG[k+"_f"]}]
-  .concat(SK.map((s,i)=>{const q=skRot(k)[i];return{r:skRotTxt(q),ab:q.ult?(q.rep?"Ult. (sub.)":"Ultimate"):"Hab. "+q.n+(q.rep?" (sub.)":""),n:s.n,t:s.t,ic:IMG[k+"_"+i],c:skCost(s),cl:s.cl}}));
+  .concat(skOrdF(k).map(i=>{const s=SK[i],q=skRot(k)[i];return{r:skRotTxt(q),ab:q.ult?(q.rep?"Ult. (sub.)":"Ultimate"):"Hab. "+q.n+(q.rep?" (sub.)":""),n:s.n,t:s.t,ic:IMG[k+"_"+i],c:skCost(s),cl:s.cl}}));
  if(CFAB>=ITENS.length)CFAB=0;
  const w=pgShell(C[k].n,"cfc");
  const bk=w.querySelector(".pgbk");if(bk){bk.innerHTML="◀ Personagens";bk.onclick=showChars}
@@ -9517,11 +9517,22 @@ function chDetail(k,dt){const c=C[k];dt.innerHTML="";dt.scrollTop=0;
   const sec=(t,ic,n,sub,txt)=>{const e=mk("div","chsk");e.innerHTML=(ic?"<img src='"+ic+"' alt=''>":"<i class='noic'>⇄</i>")+"<div><small>"+t+"</small><b>"+n+"</b>"+(sub?"<em>"+sub+"</em>":"")+"<p>"+skIcons(txt,k)+"</p>"+gl(txt)+"</div>";dt.append(e)};
   sec("Habilidade de líder",IMG[k+"_b"]||IMG[k+"_f"],"Quando é o líder",null,c.ld.replace(/ ?\(ainda não implementado\)/,""));
   sec("Passiva",IMG[k+"_p"],c.ps.n,null,c.ps.t);
-  {const R=skRot(k);c.sk.forEach((s,i)=>sec(skRotTxt(R[i]),IMG[k+"_"+i],s.n,skCost(s)+" · "+s.cl,s.t))}}
-/* rótulo de cada habilidade na ficha: a substituta leva o número da habilidade que ela troca
-   (a 1ª substituta troca a Habilidade 1, e assim por diante); custo de Essência é ultimate */
-function skRot(k){const ch=C[k],L=[];let no=0,ns=0;(ch.sk||[]).forEach(s=>{const rep=(!ch.fms&&s.fm===1)||!!s.rp,ult=!!(s.zk||s.kz||s.vz);
-  if(!rep){no++;L.push({ult,rep,n:no})}else{if(!ult)ns++;L.push({ult,rep,n:ns})}});return L}
+  {const R=skRot(k);skOrdF(k).forEach(i=>{const s=c.sk[i];sec(skRotTxt(R[i]),IMG[k+"_"+i],s.n,skCost(s)+" · "+s.cl,s.t)})}}
+/* rótulo de cada habilidade na ficha, no padrão do Eren: primeiro as habilidades normais (Habilidade 1, 2, 3
+   e Ultimate), depois as substitutas, cada uma com o número da habilidade cujo lugar ela ocupa na barra.
+   Vale para quem se transforma (fm:1, inclusive a troca 17/18 da dupla de androides) e para quem troca
+   uma habilidade por outra (rp: a substituta entra no lugar da habilidade logo antes dela no kit).
+   Custo de Essência é ultimate. skRot devolve um item por índice do kit; skOrdF dá a ordem de exibição. */
+function skRot(k){const S=C[k].sk||[],L=S.map(()=>null),alt=s=>s.fm===1||!!s.rp,ul=s=>!!(s.zk||s.kz||s.vz);
+ const base=[];S.forEach((s,i)=>{if(!alt(s))base.push(i)});
+ let no=0;base.forEach((i,p)=>{no++;L[i]={i,ult:ul(S[i]),rep:false,n:no,o:p,o2:0}});
+ const v1=[];S.forEach((s,i)=>{if(s.fm===1||(s.fm==null&&!s.rp))v1.push(i)});
+ S.forEach((s,i)=>{if(!alt(s))return;let b=-1;
+  if(s.rp){b=i-1;while(b>=0&&alt(S[b]))b--}else{const p=v1.indexOf(i);b=p>=0&&p<base.length?base[p]:-1}
+  const q=b>=0?L[b]:null;L[i]={i,ult:ul(s),rep:true,n:q?q.n:0,o:base.length+(q?q.o:base.length),o2:i}});
+ let ns=0;L.forEach(q=>{if(q.rep&&!q.n&&!q.ult)q.n=++ns});
+ return L}
+function skOrdF(k){return skRot(k).slice().sort((a,b)=>a.o-b.o||a.o2-b.o2).map(q=>q.i)}
 const skRotTxt=q=>q.ult?"Ultimate"+(q.rep?" (substituta)":""):"Habilidade "+q.n+(q.rep?" (substituta)":"");
 const HSPL={"a17": "/_blob/80a4fb0255248379e7a4ddc8cf239cc1", "ab": "/_blob/167d12d2d894b42e73ed2c35a40014a4", "ar": "/_blob/e7a3da9bad9001398f1058b36cd0ba52", "beast": "/_blob/53cb605b710b953939eef2bdcd33c3fc", "bj": "/_blob/fd4b71cc4c909c056f2e3393d7e04be5", "black": "/_blob/59eb0d9a944568059bb0b5f9544613ec", "g2": "/_blob/5464964e2687516cd75d677f844b557c", "gd": "/_blob/d5b2c179c921b734571eae1154874fd6", "gg": "/_blob/9af870a32489969ddd7aae8f5ed90565", "gi": "/_blob/28d19cd09a095ded50112237350bf87d", "gu": "/_blob/14b3589835b2ce334a9883910f48faf5", "kf": "/_blob/696ea95faa774539e7cb6afd3a47c391", "lk_brl": "/_blob/4ccca94a20f952284f8b36c4d5669c67", "lk_brs": "/_blob/b89839b6ac05eec01cc83f9fd337d39d", "lk_cl": "/_blob/374186218978fc29d3d1a68cd31dfb8e", "cl": "/_blob/374186218978fc29d3d1a68cd31dfb8e", "lk_jan": "/_blob/eb52d10b35f0ad688ade4ba191e8f81e", "lk_ji": "/_blob/3d794e175181ddf603c3c62e80b02d98", "lk_mcl": "/_blob/cface43805d5816cf492a80e27396e2a", "lk_mvj": "/_blob/4b01cecdc52c404bb22a546435075b7a", "lk_s17": "/_blob/56d6d284631cf36380133d86d8f2923d", "mg": "/_blob/cf88a4c11db56a3d12a2d69572592684", "mv": "/_blob/523edd608e60db8f18dd4d1ff7290f3b", "rd": "/_blob/c980e4e41e2c1eda14ee1ca0f878cd08", "tr": "/_blob/e48d05810d1316bc51dc2994bfd3fb4f", "tu": "/_blob/681ff7a2cf87f02a18fc155c6cac65e2", "za": "/_blob/aa06e8e9497513f7c220592303e2f137"};Object.keys(HSPL).forEach(k=>{if(!IMG[k+"_h"])IMG[k+"_h"]=HSPL[k]});
 function spZoom(k){const o=document.getElementById("spz");if(o)o.remove();const ov=mk("div","");ov.id="spz";const im=mk("img","");im.src=IMG[k+"_s"]||IMG[k+"_f"];if(IMG[k+"_h"]){const hi=new Image();hi.onload=()=>{im.src=hi.src};hi.src=IMG[k+"_h"]}im.alt=C[k]?C[k].n:"";const nm=mk("b","",C[k]?C[k].n:"");const x=mk("button","chzx","✕");x.setAttribute("aria-label","Fechar");ov.append(im,nm,x);const close=()=>{ov.remove();document.removeEventListener("keydown",esc,true)},esc=e=>{if(e.key=="Escape"){e.stopPropagation();close()}};ov.onclick=close;document.body.append(ov);document.addEventListener("keydown",esc,true)}
