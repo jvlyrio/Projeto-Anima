@@ -11870,10 +11870,12 @@ const BNAU={s1a:"/_blob/2df4f253f5abd4b9c0de24db77014789",s1e:"/_blob/d4fe55d4c3
 const BNAD={s1a:2589,s1e:2207,fb:1628,d2a:1818,d2e:2204,d3a:1585,d3e:2332,dsa:5207,dse:4707};
 const bnVozK=b=>b.tp=="fb"?"fb":b.tp+(b.nos?"a":"e");
 function bnMeu(){return G.online?(G.me>=0?G.me:0):0}
-function bnOcupado(){return !!(BN.cur||BN.q.length||Date.now()<(BN.voz||0)-300)}
-function bnFecha(){BN.tm.forEach(clearTimeout);BN.tm=[];BN.cur=null;const o=document.getElementById("kbn");if(o)o.remove()}
+function bnOcupado(){return !!(BN.cur||BN.q.length||Date.now()<(BN.prox||0))}
+/* folga entre um banner e o proximo, e espera depois do abate antes do primeiro */
+const BNGAP=700,BNPRE=450;
+function bnFecha(){BN.tm.forEach(clearTimeout);BN.tm=[];BN.cur=null;BN.tok=(BN.tok||0)+1;try{if(BN.vh&&BN.vh.pause)BN.vh.pause()}catch(e){}BN.vh=null;const o=document.getElementById("kbn");if(o)o.remove()}
 function bnLimpa(){BN.q=[];bnFecha()}
-function bnNova(){BN.n++;BN.g=null;BN.voz=0;bnLimpa()}
+function bnNova(){BN.n++;BN.g=null;BN.prox=0;bnLimpa()}
 /* derrotas novas desde a ultima olhada viram banners: um por personagem que derrotou, na ordem em que cairam */
 function bnCheck(){if(G.scr!="p"||!G.u||!G.u.length){if(BN.g!==null||bnOcupado()){BN.g=null;bnLimpa()}return}
  const key=(G.gid||"")+"|"+BN.n;
@@ -11881,7 +11883,7 @@ function bnCheck(){if(G.scr!="p"||!G.u||!G.u.length){if(BN.g!==null||bnOcupado()
  const nv=G.u.filter(x=>x.ks&&!BN.seen.has(x.ks)).sort((a,b)=>a.ks-b.ks);if(!nv.length)return;
  nv.forEach(x=>BN.seen.add(x.ks));
  const gr=[];nv.forEach(v=>{const g=gr.find(z=>z.kb===v.kb&&z.kt===v.kt);if(g)g.v.push(v);else gr.push({kb:v.kb,kt:v.kt,v:[v]})});
- const me=bnMeu();
+ const me=bnMeu();if(!BN.cur&&!BN.q.length)BN.prox=Math.max(BN.prox||0,Date.now()+BNPRE);
  gr.forEach(g=>{const K=G.u[g.kb];if(!K)return;const nos=K.s===me?1:0,n=g.v.length,fb=g.v.some(v=>v.ks===1);
   if(fb)BN.q.push({tp:"fb",nos,K,V:g.v.find(v=>v.ks===1)});
   /* derrota com DESTRUICAO (golpe que destroi ou alvo marcado): banner proprio, no lugar da unica */
@@ -11889,11 +11891,20 @@ function bnCheck(){if(G.scr!="p"||!G.u||!G.u.length){if(BN.g!==null||bnOcupado()
   if(n>=2)BN.q.push({tp:n>=3?"d3":"d2",nos,K,V:g.v[n-1]});else if(!fb&&!ds.length)BN.q.push({tp:"s1",nos,K,V:g.v[0]})});
  bnTick()}
 /* espera os videos e os anuncios de tela cheia acabarem; nunca mais que 12 s */
-function bnLivre(){if(G.inOn||G.g2v||document.getElementById("g2v")||document.getElementById("vsi"))return false;
+function bnLivre(){if(G.inOn||G.g2v||RFZ||(G.holdT||0)>Date.now()||document.getElementById("g2v")||document.getElementById("vsi"))return false;
  const pa=document.getElementById("pann");if(pa&&/(^|\s)show(\s|$)/.test(pa.className)&&pa.dataset.k!=="win")return false;return true}
-function bnTick(){if(BN.cur||!BN.q.length)return;if(G.scr!="p"){bnLimpa();return}if(Date.now()<(BN.voz||0)-300)return;
- if(!bnLivre()){if(!BN.esp)BN.esp=Date.now();if(Date.now()-BN.esp<12000)return}
- BN.esp=0;bnMostra(BN.q.shift())}
+/* outra fala do narrador ainda tocando (fora a do proprio banner) */
+function bnFala(){try{for(const h of VOX){if(h&&!h.ended&&!h.paused&&h!==BN.vh)return true}}catch(e){}return false}
+function bnTick(){if(BN.cur||!BN.q.length)return;if(G.scr!="p"){bnLimpa();return}if(Date.now()<(BN.prox||0))return;
+ if(!bnLivre()||bnFala()){if(!BN.esp)BN.esp=Date.now();const w=Date.now()-BN.esp;if(!bnLivre()?w<12000:w<4000)return}
+ BN.esp=0;bnPrepara(BN.q.shift())}
+/* o banner so entra quando a voz ja esta decodificada: texto e voz comecam juntos.
+   se a voz nao ficar pronta em 1,5 s, o banner entra sem ela (nunca com a voz atrasada) */
+function bnPrepara(b){if(!b||!b.K||!b.V)return;BN.cur=b;const tok=BN.tok=(BN.tok||0)+1,src=BNAU[bnVozK(b)];let feito=0;
+ const vai=bf=>{if(feito||BN.tok!==tok)return;feito=1;if(G.scr!="p"){BN.cur=null;return}bnMostra(b,bf)};
+ if(!src)return vai(null);
+ try{vbuf(src).then(vai,()=>vai(null))}catch(e){vai(null)}
+ setTimeout(()=>vai(null),1500)}
 const bnFoto=u=>IMG[u.c+(u.fm?"_f2":"_f")]||IMG[u.c+"_f"]||"";
 /* lugar na tela: centro-alto do campo, sem cobrir habilidades nem as barras de Energia */
 function bnPos(o){const W=innerWidth,H=innerHeight,r=o.getBoundingClientRect(),w=r.width,h=r.height,x0=(W-w)/2,x1=x0+w;
@@ -11901,7 +11912,7 @@ function bnPos(o){const W=innerWidth,H=innerHeight,r=o.getBoundingClientRect(),w
  const livre=y=>!obs.some(b=>b.bottom>y-4&&b.top<y+h+4);
  const pref=Math.round(H*.2),cs=[];for(let y=Math.round(H*.08);y<=H-h-8;y+=6)cs.push(y);cs.sort((a,b)=>Math.abs(a-pref)-Math.abs(b-pref));
  const y=cs.find(livre);o.style.top=(y==null?pref:y)+"px"}
-function bnMostra(b){bnFecha();if(!b||!b.K||!b.V)return;
+function bnMostra(b,bf){bnFecha();if(!b||!b.K||!b.V)return;
  const esq=b.nos?b.K:b.V,dir=b.nos?b.V:b.K,tx=BNTX[b.nos][b.tp];
  const o=mk("div","");o.id="kbn";o.className=b.tp+(b.tp=="s1"?"":" big")+(b.nos?" az":" vm");
  o.setAttribute("role","status");o.setAttribute("aria-live","polite");
@@ -11910,10 +11921,11 @@ function bnMostra(b){bnFecha();if(!b||!b.K||!b.V)return;
  /* o texto nunca quebra linha: se nao couber, a fonte diminui */
  const t=o.querySelector(".kbt b");for(let i=0;i<30&&(o.getBoundingClientRect().width>innerWidth*.94||o.scrollWidth>o.clientWidth+1||t.parentNode.scrollWidth>t.parentNode.clientWidth+1||t.scrollWidth>t.clientWidth+1);i++){const f=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=(f-1)+"px"}
  bnPos(o);o.style.visibility="";o.classList.add("in");BN.cur=b;
- {const k=bnVozK(b);BN.voz=Date.now()+(BNAD[k]||0);try{if(BNAU[k])vox(BNAU[k])}catch(e){}}
- const ms=BNMS[b.tp]||2000;
+ /* a voz comeca no mesmo instante e o banner fica na tela ate ela terminar */
+ let fala=0;{const k=bnVozK(b);if(bf&&BNAU[k]){try{BN.vh=vox(BNAU[k])}catch(e){}fala=bf.duration*1000}}
+ const ms=Math.max(BNMS[b.tp]||2000,Math.round(fala)+400);
  BN.tm.push(setTimeout(()=>{o.classList.remove("in");o.classList.add("out")},ms));
- BN.tm.push(setTimeout(()=>{o.remove();BN.cur=null;BN.tm=[];bnTick()},ms+360))}
+ BN.tm.push(setTimeout(()=>{o.remove();BN.cur=null;BN.tm=[];BN.vh=null;BN.prox=Date.now()+BNGAP;bnTick()},ms+360))}
 if(typeof setInterval=="function")setInterval(()=>{try{if(G.scr!="p"){if(bnOcupado())bnLimpa();return}bnTick()}catch(e){}},200);
 
 
