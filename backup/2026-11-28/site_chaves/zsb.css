@@ -1,0 +1,53 @@
+.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
+.zlb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:10px;padding:11px 14px;font:700 15px system-ui;cursor:pointer;border:1.5px solid #ffffff33;background:#ffffff10;color:#fff}
+.zlb:hover{border-color:#ffd23f}.zl-google{background:#fff;color:#1f1f1f;border-color:#fff}.zl-discord{background:#5865f2;border-color:#5865f2}.zl-out{background:transparent;color:#ff8a80;border-color:#ff8a8066}
+
+.zlem{display:flex;flex-direction:column;gap:8px}.zlem input{background:#0b1020;border:1.5px solid #ffffff44;color:#fff;border-radius:10px;padding:11px 12px;font:600 16px system-ui;text-align:center;width:100%;box-sizing:border-box}
+.zlem input:focus{outline:none;border-color:#ffd23f}.zlem .nkok{padding:10px;font-size:14px}
+.zlcont{width:100%;margin-top:6px;background:transparent;color:#ffd23f;border:1.5px solid #ffd23f;border-radius:10px;padding:10px;font:800 14px system-ui;cursor:pointer}
+.zacc{display:flex;flex-direction:column;gap:8px;text-align:left}.zacc .zlem input{text-align:left}
+.zlst{margin:0;font-size:13.5px;line-height:1.45;color:#e6ecf8}.zlsm{margin:2px 0;font-size:12.5px;color:#9fb3e0}
+.zlother summary{cursor:pointer;color:#9fb3e0;font-size:13px;margin:6px 0}
+
+/* chave de convite (entrada e conta esperando chave) */
+.zlchave input{letter-spacing:.08em;text-transform:uppercase;font:800 17px ui-monospace,Menlo,Consolas,monospace}
+.zlok{color:#7dffb0}.nkbox .zlaviso{margin:0;color:#ff9b8f;font-weight:700}.zlgw{display:flex;flex-direction:column;gap:8px}.zlgw[hidden],.zlnova[hidden],.zlja[hidden],.zlchave[hidden]{display:none}
+.zlja{margin-top:2px}
+
+/* painel das chaves (admin) */
+#zchp{position:fixed;inset:0;z-index:130;background:radial-gradient(ellipse at center,#0b1f3a,#03060d) fixed #03060d;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.zchbox{width:min(980px,100%);margin:0 auto;color:#e6ecf8;font:14px system-ui;display:flex;flex-direction:column;gap:12px}
+.zchtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zchtop h2{margin:0;font:900 italic 22px system-ui;color:#ffd23f;text-transform:uppercase}
+.zchx{background:transparent;border:1.5px solid #ffffff44;color:#fff;border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.zchcnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.zchcnt div{background:#ffffff0d;border:1.5px solid #ffffff22;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+.zchcnt b{font:900 22px system-ui;color:#fff}.zchcnt span{font-size:12px;color:#9fb3e0}
+.zchsec{background:#ffffff08;border:1.5px solid #ffffff1f;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.zchsec h3{margin:0;font:800 15px system-ui;color:#ffd23f}
+.zchf{display:grid;grid-template-columns:110px 150px 1fr auto;gap:8px;align-items:end}
+.zchf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#9fb3e0}
+.zchf input,.zchbus,.zchsel,.zchta{background:#0b1020;border:1.5px solid #ffffff44;color:#fff;border-radius:10px;padding:9px 10px;font:600 14px system-ui;box-sizing:border-box;width:100%}
+.zchf input:focus,.zchbus:focus,.zchsel:focus{outline:none;border-color:#ffd23f}
+.zchf .nkok{padding:10px 18px;font-size:14px}
+.zchta{font:700 14px ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.zchfil{display:flex;gap:8px;flex-wrap:wrap}.zchbus{flex:1 1 220px;width:auto}.zchsel{flex:0 0 150px;width:auto}
+.zchbt{background:transparent;color:#ffd23f;border:1.5px solid #ffd23f;border-radius:10px;padding:8px 12px;font:800 13px system-ui;cursor:pointer;white-space:nowrap}
+.zchbt.zchrev{color:#ff8a80;border-color:#ff8a8099}.zchbt.zchvolta{color:#7dffb0;border-color:#7dffb099}
+.zchlst,.zchpen{display:flex;flex-direction:column;gap:6px}
+.zchrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:#ffffff0a;border:1px solid #ffffff1a;border-radius:10px;padding:8px 10px;font-size:13px}
+.zchrow code{font:800 14px ui-monospace,Menlo,Consolas,monospace;color:#fff;min-width:150px}
+.zchc{display:flex;flex-direction:column;min-width:96px;max-width:100%}.zchc2{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.zchc i{font-style:normal;color:#9fb3e0;font-size:11px}
+.zchrow .zchbt{margin-left:auto}
+.zchst{font-weight:800;font-size:12px;min-width:74px}.st-disponivel .zchst{color:#7dffb0}.st-usada .zchst{color:#6aa8ff}.st-revogada .zchst{color:#ff8a80}.st-expirada .zchst{color:#c9b27a}
+.zchrow.zchpr span:first-child{flex:1 1 200px;overflow-wrap:anywhere}
+.zchav{background:#ff8a8022;border:1.5px solid #ff8a80;color:#ffd6d1;border-radius:10px;padding:8px 12px;font-weight:700}.zchav.ok{background:#7dffb01a;border-color:#7dffb0;color:#d8ffe8}
+.zchcf{position:fixed;inset:0;z-index:131;background:#000a;display:grid;place-items:center;padding:16px}
+.zchcfb{width:min(420px,100%);background:linear-gradient(160deg,#16243f,#0a1122 70%);border:2px solid #ffd23f;border-radius:16px;padding:18px;color:#e6ecf8;display:flex;flex-direction:column;gap:12px;text-align:center}
+.zchcfb p{margin:0;line-height:1.5}.zchcfr{display:flex;gap:8px;justify-content:center}.zchcfr .nkok{padding:9px 18px;font-size:14px}
+.zchperigo{background:#ff6b5f;color:#1a0806}.zchperigo-t{color:#ff9b8f}
+@media(max-width:700px){
+ .zchf{grid-template-columns:1fr 1fr}.zchf .zchobs{grid-column:1/-1}.zchf .nkok{grid-column:1/-1}
+ .zchrow .zchbt{margin-left:0;flex:1 1 100%}
+}

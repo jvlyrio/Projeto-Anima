@@ -1,0 +1,372 @@
+diff --git a/src/zsb.css b/src/zsb.css
+index 87cb453..e259571 100644
+--- a/src/zsb.css
++++ b/src/zsb.css
+@@ -8,3 +8,46 @@
+ .zacc{display:flex;flex-direction:column;gap:8px;text-align:left}.zacc .zlem input{text-align:left}
+ .zlst{margin:0;font-size:13.5px;line-height:1.45;color:#e6ecf8}.zlsm{margin:2px 0;font-size:12.5px;color:#9fb3e0}
+ .zlother summary{cursor:pointer;color:#9fb3e0;font-size:13px;margin:6px 0}
++
++/* chave de convite (entrada e conta esperando chave) */
++.zlchave input{letter-spacing:.08em;text-transform:uppercase;font:800 17px ui-monospace,Menlo,Consolas,monospace}
++.zlok{color:#7dffb0}.nkbox .zlaviso{margin:0;color:#ff9b8f;font-weight:700}.zlgw{display:flex;flex-direction:column;gap:8px}.zlgw[hidden],.zlnova[hidden],.zlja[hidden],.zlchave[hidden]{display:none}
++.zlja{margin-top:2px}
++
++/* painel das chaves (admin) */
++#zchp{position:fixed;inset:0;z-index:130;background:radial-gradient(ellipse at center,#0b1f3a,#03060d) fixed #03060d;overflow-y:auto;overscroll-behavior:contain;padding:14px}
++.zchbox{width:min(980px,100%);margin:0 auto;color:#e6ecf8;font:14px system-ui;display:flex;flex-direction:column;gap:12px}
++.zchtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
++.zchtop h2{margin:0;font:900 italic 22px system-ui;color:#ffd23f;text-transform:uppercase}
++.zchx{background:transparent;border:1.5px solid #ffffff44;color:#fff;border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
++.zchcnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
++.zchcnt div{background:#ffffff0d;border:1.5px solid #ffffff22;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
++.zchcnt b{font:900 22px system-ui;color:#fff}.zchcnt span{font-size:12px;color:#9fb3e0}
++.zchsec{background:#ffffff08;border:1.5px solid #ffffff1f;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
++.zchsec h3{margin:0;font:800 15px system-ui;color:#ffd23f}
++.zchf{display:grid;grid-template-columns:110px 150px 1fr auto;gap:8px;align-items:end}
++.zchf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#9fb3e0}
++.zchf input,.zchbus,.zchsel,.zchta{background:#0b1020;border:1.5px solid #ffffff44;color:#fff;border-radius:10px;padding:9px 10px;font:600 14px system-ui;box-sizing:border-box;width:100%}
++.zchf input:focus,.zchbus:focus,.zchsel:focus{outline:none;border-color:#ffd23f}
++.zchf .nkok{padding:10px 18px;font-size:14px}
++.zchta{font:700 14px ui-monospace,Menlo,Consolas,monospace;resize:vertical}
++.zchfil{display:flex;gap:8px;flex-wrap:wrap}.zchbus{flex:1 1 220px;width:auto}.zchsel{flex:0 0 150px;width:auto}
++.zchbt{background:transparent;color:#ffd23f;border:1.5px solid #ffd23f;border-radius:10px;padding:8px 12px;font:800 13px system-ui;cursor:pointer;white-space:nowrap}
++.zchbt.zchrev{color:#ff8a80;border-color:#ff8a8099}.zchbt.zchvolta{color:#7dffb0;border-color:#7dffb099}
++.zchlst,.zchpen{display:flex;flex-direction:column;gap:6px}
++.zchrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:#ffffff0a;border:1px solid #ffffff1a;border-radius:10px;padding:8px 10px;font-size:13px}
++.zchrow code{font:800 14px ui-monospace,Menlo,Consolas,monospace;color:#fff;min-width:150px}
++.zchc{display:flex;flex-direction:column;min-width:96px;max-width:100%}.zchc2{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
++.zchc i{font-style:normal;color:#9fb3e0;font-size:11px}
++.zchrow .zchbt{margin-left:auto}
++.zchst{font-weight:800;font-size:12px;min-width:74px}.st-disponivel .zchst{color:#7dffb0}.st-usada .zchst{color:#6aa8ff}.st-revogada .zchst{color:#ff8a80}.st-expirada .zchst{color:#c9b27a}
++.zchrow.zchpr span:first-child{flex:1 1 200px;overflow-wrap:anywhere}
++.zchav{background:#ff8a8022;border:1.5px solid #ff8a80;color:#ffd6d1;border-radius:10px;padding:8px 12px;font-weight:700}.zchav.ok{background:#7dffb01a;border-color:#7dffb0;color:#d8ffe8}
++.zchcf{position:fixed;inset:0;z-index:131;background:#000a;display:grid;place-items:center;padding:16px}
++.zchcfb{width:min(420px,100%);background:linear-gradient(160deg,#16243f,#0a1122 70%);border:2px solid #ffd23f;border-radius:16px;padding:18px;color:#e6ecf8;display:flex;flex-direction:column;gap:12px;text-align:center}
++.zchcfb p{margin:0;line-height:1.5}.zchcfr{display:flex;gap:8px;justify-content:center}.zchcfr .nkok{padding:9px 18px;font-size:14px}
++.zchperigo{background:#ff6b5f;color:#1a0806}.zchperigo-t{color:#ff9b8f}
++@media(max-width:700px){
++ .zchf{grid-template-columns:1fr 1fr}.zchf .zchobs{grid-column:1/-1}.zchf .nkok{grid-column:1/-1}
++ .zchrow .zchbt{margin-left:0;flex:1 1 100%}
++}
+diff --git a/src/zsb.js b/src/zsb.js
+index 904ac5f..6d5e86f 100644
+--- a/src/zsb.js
++++ b/src/zsb.js
+@@ -13,6 +13,17 @@
+   var EMAIL = false;
+   var HOME = location.origin + location.pathname;
+   if (!window.supabase || !URL_ || !KEY) { console.warn("[ZSB] Supabase indisponível; jogo segue offline."); return; }
++  /* volta do Google com erro: conta bloqueada (chave revogada) ou cadastro recusado.
++     Lido antes de criar o cliente, que limparia o endereço. */
++  var ERRURL = (function () {
++    try {
++      var q = new URLSearchParams((location.hash || "").replace(/^#/, "") + "&" + (location.search || "").replace(/^\?/, ""));
++      if (!q.get("error")) return null;
++      var t = (q.get("error_code") || "") + " " + (q.get("error_description") || "");
++      try { history.replaceState(null, "", HOME) } catch (e) {}
++      return /banned/i.test(t) ? "bloqueada" : "erro";
++    } catch (e) { return null }
++  })();
+   var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "za_auth" } });
+   window.ZSB = sb;
+   window.ZSB_U = function () { return USER };
+@@ -151,7 +162,7 @@
+   }
+   var lastPush = "", pushing = false;
+   async function pushProfile(force) {
+-    if (!USER || pushing) return;
++    if (!USER || pushing || !convPode()) return;
+     var d = snapshotLocal(), s = JSON.stringify(d);
+     if (!force && s === lastPush) return;
+     if (s.length > 280000) return;
+@@ -164,6 +175,7 @@
+   async function onUserChanged() {
+     accRender();
+     if (!USER) return;
++    if (!(await convConfere())) return;
+     if (lsg("za_sync_uid") === USER.id) return;
+     // primeira vez desta conta neste aparelho: puxa o progresso salvo (se houver)
+     try {
+@@ -201,27 +213,147 @@
+     return {};
+   }
+   // Primeira tela (estilo jogo de celular). Retorna true se ela ficou na tela.
++  // Conta nova: a chave de convite abre o botão do Google. Quem já tem conta entra direto.
+   window.ZLOGIN = function (after) {
+     if (USER && !USER.is_anonymous) return false;
+     if (document.getElementById("nkm")) return true;
+     var ov = el("div", ""); ov.id = "nkm"; var bx = el("div", "nkbox zlbox");
+-    bx.innerHTML = "<div class='nkz'>Â</div><h2>Bem-vindo ao Projeto Ânima!</h2><p>Entre com a sua conta Google para jogar. O seu progresso fica salvo e vale em qualquer aparelho.</p>";
++    bx.innerHTML = "<div class='nkz'>Â</div><h2>Bem-vindo ao Projeto Ânima!</h2>";
++    var bloq = ERRURL === "bloqueada" || (function () { try { var v = sessionStorage.getItem("za_bloq"); sessionStorage.removeItem("za_bloq"); return v === "1" } catch (e) { return false } })();
++    if (bloq) bx.append(el("p", "nker zlaviso", "Esta conta foi bloqueada e não pode mais entrar."));
++    else if (ERRURL === "erro") bx.append(el("p", "nker zlaviso", "Não foi possível entrar agora. Tente de novo."));
+     var col = el("div", "zlcol");
+-    if (PROV.indexOf("google") >= 0) { var g = provBtn("google", "Entrar com Google"); g.onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HOME } }) }; col.append(g) }
+-    if (PROV.indexOf("discord") >= 0) { var d = provBtn("discord", "Entrar com Discord"); d.onclick = function () { sb.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: HOME } }) }; col.append(d) }
+-    var eb = null, em = el("div", "zlemw"); em.hidden = true;
+-    if (EMAIL) { eb = el("button", "zlb zl-mail", "✉️<span>Entrar com e-mail</span>"); eb.type = "button"; col.append(eb) }
++    /* conta nova: chave primeiro */
++    var nova = el("div", "zlnova");
++    nova.append(el("p", "zlst", "Para criar a sua conta, digite a sua <b>chave de convite</b>."));
++    var f = chaveForm("Usar chave", async function (cod) {
++      var r = await convChecar(cod);
++      if (r && r.ok) { chaveGuardada(cod); abreGoogle(true); return { ok: true } }
++      return r;
++    });
++    nova.append(f);
++    var gw = el("div", "zlgw"); gw.hidden = true;
++    var abreGoogle = function (comChave) {
++      gw.innerHTML = ""; gw.hidden = false;
++      if (comChave) { f.hidden = true; gw.append(el("p", "zlst zlok", "✅ Chave aceita! Agora entre com a sua conta Google.")) }
++      var g = provBtn("google", comChave ? "Criar conta com Google" : "Entrar com Google");
++      g.onclick = function () { if (!comChave) chaveGuardada(null); sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HOME } }) };
++      gw.append(g);
++      if (!comChave) gw.append(el("p", "zlsm", "Conta Google nova precisa de chave de convite antes de jogar."));
++    };
++    col.append(nova, gw);
++    /* quem já tem conta não precisa de chave */
++    var ja = el("button", "zlcont zlja", "Já tenho conta"); ja.type = "button";
++    ja.onclick = function () { ja.hidden = true; nova.hidden = true; abreGoogle(false) };
++    col.append(ja);
+     var done = false, fin = function () { if (done) return; done = true; lss("za_login", "1"); ov.remove(); if (after) after() };
+-    var go = el("button", "zlcont", "Continuar jogando"); go.type = "button"; go.onclick = async function () { go.disabled = true; try { await ensure() } catch (e) {} fin() };
+-    if (eb) eb.onclick = function () { em.hidden = !em.hidden; if (!em.childNodes.length) em.append(emailForm(sendMagic, null, function () { if (!go.isConnected) em.append(go) })); var i = em.querySelector("input"); if (i && !em.hidden) i.focus() };
+-    if (EMAIL) col.append(em);
+     bx.append(col); ov.append(bx); document.body.append(ov);
+-    // já tem sessão (ex.: voltou pelo link do e-mail)? fecha sozinho
++    // já tem sessão (ex.: voltou do Google)? fecha sozinho
+     sessP.then(function (u) { if (u && !u.is_anonymous && ov.isConnected) fin() });
+     sb.auth.onAuthStateChange(function (ev, s) { if (s && s.user && !s.user.is_anonymous && ev === "SIGNED_IN" && ov.isConnected) fin() });
+     return true;
+   };
+ 
++  /* ---------- chave de convite ----------
++     O servidor decide tudo (supabase: chaves_de_convite.sql). Aqui só as telas:
++     - conta nova pelo Google nasce "pendente" e cai na tela da chave;
++     - chave revogada derruba a conta (o servidor recusa tudo e encerra a sessão);
++     - se o servidor ainda não tiver o sistema, nada disso aparece. */
++  var CONV = { est: null };
++  function convPode() { return CONV.est !== "pendente" && CONV.est !== "bloqueada" }
++  function chaveGuardada(v) {
++    var st = null; try { st = window.sessionStorage } catch (e) {}
++    try {
++      if (v === undefined) return (st && st.getItem("za_chave")) || null;
++      if (v == null) { if (st) st.removeItem("za_chave") } else if (st) st.setItem("za_chave", v);
++    } catch (e) {}
++    return null;
++  }
++  var CHMSG = {
++    invalida: "Chave inválida. Confira as letras e os números.",
++    expirada: "Essa chave expirou.",
++    usada: "Essa chave já foi usada.",
++    revogada: "Essa chave foi cancelada.",
++    bloqueado: "Muitas tentativas erradas. Tente de novo em 24 horas.",
++    bloqueada: "Esta conta foi bloqueada.",
++    sessao: "Entre com o Google de novo."
++  };
++  function chMsg(r) {
++    if (!r) return "Não foi possível conferir agora. Tente de novo em instantes.";
++    var m = CHMSG[r.motivo] || "Não foi possível conferir agora. Tente de novo em instantes.";
++    if (r.motivo === "bloqueado" && r.ate) { try { var d = new Date(r.ate); m = "Muitas tentativas erradas. Tente de novo depois de " + d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + "." } catch (e) {} }
++    else if (r.ate && r.motivo !== "bloqueado") m += " Você errou 5 vezes: novas tentativas só em 24 horas.";
++    return m;
++  }
++  async function convRpc(nome, args) {
++    try { var r = await sb.rpc(nome, args || {}); if (r.error) return { erro: r.error }; return { data: r.data } } catch (e) { return { erro: e } }
++  }
++  async function convChecar(cod) { var r = await convRpc("convite_checar", { p_codigo: cod }); return r.data || null }
++  async function convUsar(cod) { var r = await convRpc("convite_usar", { p_codigo: cod }); return r.data || null }
++  async function convEstado() { var r = await convRpc("convite_minha"); return r.data && r.data.estado || null }
++  function chaveForm(rotulo, enviar) {
++    var f = el("form", "zlem zlchave"), i = el("input"); i.type = "text"; i.placeholder = "ANIMA-XXXX-XXXX";
++    i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); i.maxLength = 24; i.setAttribute("aria-label", "Chave de convite");
++    var b = el("button", "nkok", rotulo), m = el("small", "nker"); b.type = "submit";
++    f.append(i, b, m);
++    i.oninput = function () { var p = i.selectionStart, v = i.value.toUpperCase(); if (v !== i.value) { i.value = v; try { i.setSelectionRange(p, p) } catch (e) {} } m.textContent = "" };
++    f.onsubmit = async function (e) {
++      e.preventDefault(); var v = i.value.trim();
++      if (v.replace(/[^A-Za-z0-9]/g, "").length < 8) { m.textContent = "Digite a chave completa."; return }
++      b.disabled = true; m.style.color = "#9fb3e0"; m.textContent = "Conferindo…";
++      var r = await enviar(v); b.disabled = false; m.style.color = "";
++      m.textContent = r && r.ok ? "" : chMsg(r);
++    };
++    return f;
++  }
++  /* devolve true se a conta pode seguir para o jogo */
++  async function convConfere() {
++    if (!USER) return false;
++    var e = await convEstado(); CONV.est = e;
++    if (e === "pendente") {
++      var k = chaveGuardada();
++      if (k) { chaveGuardada(null); var r = await convUsar(k); if (r && r.ok) { location.replace(HOME); return false } telaChave(r); return false }
++      telaChave(null); return false;
++    }
++    if (e === "bloqueada") { contaBloqueada(); return false }
++    if (e) chaveGuardada(null);   /* conta antiga ou liberada: chave digitada não é gasta */
++    return true;
++  }
++  /* conta nova pelo Google sem chave: não sai daqui sem chave válida */
++  function telaChave(erro) {
++    var old = document.getElementById("nkm"); if (old) old.remove();
++    var ov = el("div", ""); ov.id = "nkm"; ov.className = "zlpend"; var bx = el("div", "nkbox zlbox");
++    bx.innerHTML = "<div class='nkz'>Â</div><h2>Chave de convite</h2><p>Esta conta Google ainda não foi liberada. Digite a sua chave de convite para começar a jogar.</p>";
++    var f = chaveForm("Liberar conta", async function (cod) {
++      var r = await convUsar(cod);
++      if (r && r.ok) { location.replace(HOME); return { ok: true } }
++      return r;
++    });
++    if (erro) f.querySelector(".nker").textContent = chMsg(erro);
++    var so = el("button", "zlb zl-out", "<span>Sair desta conta</span>"); so.type = "button";
++    so.onclick = function () { so.disabled = true; var vai = function () { lss("za_login", null); lss("za_sync_uid", null); location.replace(HOME) }; sb.auth.signOut({ scope: "local" }).then(vai, vai) };
++    var col = el("div", "zlcol"); col.append(f, so); bx.append(col); ov.append(bx); document.body.append(ov);
++    try { f.querySelector("input").focus() } catch (e) {}
++  }
++  /* chave revogada: sai da conta neste aparelho e avisa na tela de entrada */
++  var derrubando = false;
++  function contaBloqueada() {
++    if (derrubando) return; derrubando = true; CONV.est = "bloqueada";
++    try { sessionStorage.setItem("za_bloq", "1") } catch (e) {}
++    var sai = function () {
++      try { Object.keys(snapshotLocal()).forEach(function (k) { lss(k, null) }) } catch (e) {}
++      lss("za_sync_uid", null); lss("za_login", null);
++      try { location.replace(HOME) } catch (e) { location.href = HOME }
++    };
++    try { sb.auth.signOut({ scope: "local" }).then(sai, sai) } catch (e) { sai() }
++    setTimeout(sai, 4000);
++  }
++  /* o servidor confere a conta a cada 20 s: chave revogada derruba quem está jogando */
++  setInterval(function () {
++    if (!USER || derrubando || document.visibilityState === "hidden") return;
++    convEstado().then(function (e) { if (e) CONV.est = e; if (e === "bloqueada") contaBloqueada() });
++  }, 20000);
++
+   /* ---------- Opções → Conta ---------- */
+   var ACC = null;
+   /* Sair da conta. No celular a rede costuma estar pior, e qualquer falha no meio
+@@ -292,10 +424,124 @@
+       var so = el("button", "zlb zl-out", "<span>Sair da conta</span>"); so.type = "button";
+       so.onclick = function () { sairDaConta(so) };
+       col2.append(so); ACC.append(col2);
++      /* painel das chaves de convite: só aparece para o admin (o servidor confere de novo em cada ação) */
++      var accAqui = ACC;
++      sb.rpc("is_admin").then(function (r) {
++        if (!r || r.error || !r.data || !accAqui.isConnected || accAqui.querySelector(".zl-chv")) return;
++        var cb = el("button", "zlb zl-chv", "🔑<span>Chaves de convite</span>"); cb.type = "button";
++        cb.onclick = function () { painelChaves() };
++        col2.insertBefore(cb, so);
++      }, function () {});
+     }
+   }
+   async function link(p) { var r = await sb.auth.linkIdentity({ provider: p, options: { redirectTo: HOME } }); if (r && r.error) alertBox(/already|exists/i.test(r.error.message) ? ("Essa conta " + p + " já está ligada a outro jogador. " + (EMAIL ? "Use \"Entrar em outra conta\"." : "Saia desta conta e entre de novo com ela — o progresso de convidado deste aparelho será trocado pelo dela.")) : "Não foi possível vincular agora.") }
+   function alertBox(t) { if (!ACC) return; var m = el("p", "nker", t); ACC.append(m) }
++  /* ---------- painel das chaves de convite (admin) ---------- */
++  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
++  function dt(v, hora) { if (!v) return "—"; try { var d = new Date(v); return d.toLocaleDateString("pt-BR") + (hora ? " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "") } catch (e) { return "—" } }
++  var STN = { disponivel: "Disponível", usada: "Usada", revogada: "Revogada", expirada: "Expirada" };
++  function baixa(nome, texto) {
++    try { var b = new Blob(["\ufeff" + texto], { type: "text/csv;charset=utf-8" }), a = el("a"); a.href = URL.createObjectURL(b); a.download = nome; document.body.append(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove() }, 500) } catch (e) {}
++  }
++  function csv(linhas) { return linhas.map(function (l) { return l.map(function (c) { c = String(c == null ? "" : c); return /[",;\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c }).join(",") }).join("\r\n") }
++  function painelChaves() {
++    if (document.getElementById("zchp")) return;
++    var ov = el("div", ""); ov.id = "zchp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Chaves de convite");
++    var bx = el("div", "zchbox"); ov.append(bx); document.body.append(ov);
++    var LST = [], FL = "todas", BUSCA = "";
++    bx.innerHTML = "<div class='zchtop'><h2>Chaves de convite</h2><button type='button' class='zchx' aria-label='Fechar'>✕</button></div>"
++      + "<div class='zchcnt'></div>"
++      + "<section class='zchsec zchger'><h3>Gerar chaves</h3><form class='zchf'>"
++      + "<label>Quantidade<input name='q' type='number' min='1' max='500' value='10' required></label>"
++      + "<label>Validade (dias)<input name='d' type='number' min='1' max='3650' placeholder='sem validade'></label>"
++      + "<label class='zchobs'>Observação<input name='o' type='text' maxlength='200' placeholder='para quem vai entregar'></label>"
++      + "<button class='nkok' type='submit'>Gerar</button></form><div class='zchnov' hidden></div></section>"
++      + "<section class='zchsec'><h3>Chaves</h3><div class='zchfil'><input class='zchbus' type='search' placeholder='Buscar código, observação, conta…' aria-label='Buscar'>"
++      + "<select class='zchsel' aria-label='Filtro'><option value='todas'>Todas</option><option value='disponiveis'>Disponíveis</option><option value='usadas'>Usadas</option><option value='revogadas'>Revogadas</option><option value='expiradas'>Expiradas</option></select>"
++      + "<button type='button' class='zchbt zchcsv'>Exportar CSV</button></div><div class='zchlst'></div></section>"
++      + "<section class='zchsec'><h3>Contas esperando chave</h3><div class='zchpen'></div></section>";
++    var Q = function (c) { return bx.querySelector(c) };
++    Q(".zchx").onclick = function () { ov.remove() };
++    ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove() });
++    async function chama(nome, args) { var r = await sb.rpc(nome, args || {}); if (r.error) throw r.error; return r.data }
++    function aviso(t, ok) { var a = el("div", "zchav" + (ok ? " ok" : ""), esc(t)); bx.insertBefore(a, Q(".zchcnt")); setTimeout(function () { a.remove() }, 4500) }
++    async function resumo() {
++      try { var c = await chama("convite_admin_resumo");
++        Q(".zchcnt").innerHTML = [["Geradas", c.total], ["Disponíveis", c.disponiveis], ["Usadas", c.usadas], ["Revogadas", c.revogadas], ["Expiradas", c.expiradas], ["Esperando chave", c.pendentes]]
++          .map(function (x) { return "<div><b>" + (x[1] || 0) + "</b><span>" + x[0] + "</span></div>" }).join("");
++      } catch (e) { Q(".zchcnt").innerHTML = "<p class='nker'>Sem acesso ao painel.</p>" }
++    }
++    function confirma(texto, botao, fn) {
++      var m = el("div", "zchcf"), b = el("div", "zchcfb");
++      b.innerHTML = "<p>" + texto + "</p>";
++      var s1 = el("button", "nkok zchperigo", esc(botao)), s2 = el("button", "zchbt", "Cancelar"); s1.type = s2.type = "button";
++      s2.onclick = function () { m.remove() }; s1.onclick = function () { m.remove(); fn() };
++      var r = el("div", "zchcfr"); r.append(s2, s1); b.append(r); m.append(b); ov.append(m); s2.focus();
++    }
++    function linha(k) {
++      var st = k.expirada ? "expirada" : k.status, conta = k.email || k.nick ? esc(k.nick || "") + (k.nick && k.email ? " · " : "") + esc(k.email || "") : "—";
++      var d = el("div", "zchrow st-" + st);
++      d.innerHTML = "<code>" + esc(k.codigo) + "</code><span class='zchst'>" + STN[st] + "</span>"
++        + "<span class='zchc'><i>Validade</i>" + (k.expira_em ? dt(k.expira_em) : "sem validade") + "</span>"
++        + "<span class='zchc zchc2'><i>Observação</i>" + (esc(k.obs) || "—") + "</span>"
++        + "<span class='zchc zchc2'><i>Conta</i>" + conta + "</span>"
++        + "<span class='zchc'><i>Usada em</i>" + dt(k.usada_em, 1) + "</span>";
++      var b = el("button", "zchbt " + (k.status === "revogada" ? "zchvolta" : "zchrev"), k.status === "revogada" ? "Desrevogar" : "Revogar"); b.type = "button";
++      b.onclick = function () {
++        if (k.status === "revogada") {
++          confirma("Desrevogar <b>" + esc(k.codigo) + "</b>?" + (k.uid ? " A conta volta a entrar com tudo como estava." : " A chave volta a ficar disponível."), "Desrevogar", async function () {
++            try { await chama("convite_admin_desrevogar", { p_codigo: k.codigo }); aviso("Chave desrevogada.", 1); recarrega() } catch (e) { aviso("Não deu para desrevogar.") } });
++        } else {
++          confirma("Revogar <b>" + esc(k.codigo) + "</b>?" + (k.uid ? "<br><b class='zchperigo-t'>A conta " + (conta === "—" ? "que usou a chave" : conta) + " será derrubada na hora</b> e não consegue mais entrar. O progresso não é apagado." : " A chave deixa de funcionar."), "Revogar", async function () {
++            try { var r = await chama("convite_admin_revogar", { p_codigo: k.codigo }); aviso(r && r.derrubou ? "Chave revogada e conta derrubada." : "Chave revogada.", 1); recarrega() } catch (e) { aviso("Não deu para revogar.") } });
++        }
++      };
++      d.append(b); return d;
++    }
++    async function lista() {
++      var L = Q(".zchlst"); L.innerHTML = "<p class='zlsm'>Carregando…</p>";
++      try { LST = await chama("convite_admin_lista", { p_filtro: FL, p_busca: BUSCA }) || [] } catch (e) { LST = []; L.innerHTML = "<p class='nker'>Não deu para carregar.</p>"; return }
++      L.innerHTML = ""; if (!LST.length) { L.innerHTML = "<p class='zlsm'>Nenhuma chave aqui.</p>"; return }
++      LST.forEach(function (k) { L.append(linha(k)) });
++    }
++    async function pendentes() {
++      var P = Q(".zchpen"); var L;
++      try { L = await chama("convite_admin_pendentes") || [] } catch (e) { P.innerHTML = "<p class='nker'>Não deu para carregar.</p>"; return }
++      P.innerHTML = ""; if (!L.length) { P.innerHTML = "<p class='zlsm'>Nenhuma conta esperando.</p>"; return }
++      L.forEach(function (c) {
++        var d = el("div", "zchrow zchpr"); d.innerHTML = "<span>" + esc(c.email || "(sem e-mail)") + "</span><span class='zlsm'>" + esc(c.provedor || "") + " · desde " + dt(c.criada_em, 1) + "</span>";
++        var b = el("button", "zchbt zchvolta", "Liberar sem chave"); b.type = "button";
++        b.onclick = function () { confirma("Liberar <b>" + esc(c.email || "esta conta") + "</b> sem chave?", "Liberar", async function () {
++          try { var r = await chama("convite_admin_liberar", { p_uid: c.uid }); aviso(r && r.ok ? "Conta liberada." : "Essa conta já não estava esperando.", r && r.ok); recarrega() } catch (e) { aviso("Não deu para liberar.") } }) };
++        d.append(b); P.append(d);
++      });
++    }
++    function recarrega() { resumo(); lista(); pendentes() }
++    var tb = 0; Q(".zchbus").oninput = function (e) { clearTimeout(tb); tb = setTimeout(function () { BUSCA = e.target.value; lista() }, 300) };
++    Q(".zchsel").onchange = function (e) { FL = e.target.value; lista() };
++    Q(".zchcsv").onclick = function () {
++      baixa("chaves-" + FL + ".csv", csv([["codigo", "status", "validade", "observacao", "conta", "email", "usada_em", "criada_em"]].concat(LST.map(function (k) {
++        return [k.codigo, STN[k.expirada ? "expirada" : k.status], k.expira_em || "", k.obs || "", k.nick || "", k.email || "", k.usada_em || "", k.criada_em || ""] }))));
++    };
++    Q(".zchf").onsubmit = async function (e) {
++      e.preventDefault(); var f = e.target, bt = f.querySelector("button"), q = parseInt(f.q.value, 10), d = f.d.value ? parseInt(f.d.value, 10) : null;
++      bt.disabled = true;
++      try {
++        var r = await chama("convite_admin_gerar", { p_qtd: q, p_dias: d, p_obs: f.o.value || null }), cs = (r && r.codigos) || [];
++        var nv = Q(".zchnov"); nv.hidden = false; nv.innerHTML = "<p class='zlst'>" + cs.length + " chave(s) nova(s)" + (r.expira_em ? ", válidas até " + dt(r.expira_em) : ", sem validade") + ":</p>";
++        var ta = el("textarea", "zchta"); ta.readOnly = true; ta.value = cs.join("\n"); ta.rows = Math.min(8, Math.max(2, cs.length));
++        var cp = el("button", "zchbt", "Copiar"), dl = el("button", "zchbt", "Baixar CSV"); cp.type = dl.type = "button";
++        cp.onclick = function () { try { navigator.clipboard.writeText(ta.value).then(function () { cp.textContent = "Copiado!" }, function () { ta.select() }) } catch (x) { ta.select() } };
++        var obs = f.o.value || "";
++        dl.onclick = function () { baixa("chaves-novas.csv", csv([["codigo", "validade", "observacao"]].concat(cs.map(function (c) { return [c, r.expira_em || "", obs] })))) };
++        var rw = el("div", "zchfil"); rw.append(cp, dl); nv.append(ta, rw);
++        recarrega();
++      } catch (x) { aviso("Não deu para gerar: " + ((x && x.message) || "erro")) }
++      bt.disabled = false;
++    };
++    recarrega();
++  }
++
+   window.ZACC = function () { ACC = el("div", "zacc"); sessP.then(accRender); accRender(); return ACC };
+ 
+   /* sem conta de convidado: quem abre o jogo sem estar logado vê a tela do Google na hora */

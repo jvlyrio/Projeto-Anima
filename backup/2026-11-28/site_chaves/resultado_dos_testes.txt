@@ -1,0 +1,156 @@
+Projeto Ânima: chaves de convite. Resultado dos testes (01/12/2026)
+
+Onde os testes rodaram
+- Num Postgres local com a estrutura do jogo copiada da produção (só a estrutura, nenhum dado de jogador)
+  e uma imitação do Supabase: login com Google simulado e API simulada. Os pedidos passam pela trava
+  e pelas políticas igual na produção.
+- O servidor de produção não foi alterado. Só fiz consultas de leitura da estrutura.
+- Contas de teste: todas inventadas (@teste.local), num banco local que foi apagado no final.
+
+1) Testes direto na API (o que um jogador "esperto" tentaria): 86/86 ok
+OK   admin gera 12 chaves
+OK   formato ANIMA-XXXX-XXXX sem 0/O/1/I/L
+OK   códigos todos diferentes
+OK   chave sem validade
+OK   jogador comum NÃO gera chave
+OK   tabela de chaves não existe na API (jogador)
+OK   tabela de chaves não existe na API (sem login)
+OK   jogador comum não lista chaves pelo painel
+OK   sem login não lista chaves
+OK   papel authenticated no SQL direto: sem permissão no esquema
+OK   conta antiga: estado 'antiga'
+OK   conta antiga lê o próprio perfil
+OK   conta antiga grava documento
+OK   conta antiga: sessao_marca funciona
+OK   Google novo entra (sessão criada)
+OK   Google novo nasce pendente
+OK   pendente NÃO lê documentos (API)
+OK   pendente NÃO lê perfis
+OK   pendente NÃO cria perfil
+OK   pendente NÃO chama funções do jogo (doc_set)
+OK   pendente NÃO chama sessao_marca
+OK   pendente NÃO chama is_admin
+OK   pendente pelo tempo real (RLS, sem a trava da API): 0 documentos
+OK   conta antiga pelo tempo real continua vendo documentos
+OK   logar de novo com a mesma conta pendente: continua pendente
+OK   chave inventada: 'invalida'
+OK   chave expirada: 'expirada'
+OK   chave revogada (não usada): 'revogada'
+OK   depois de 3 erros continua pendente
+OK   chave válida (digitada minúscula e com espaço) libera a conta
+OK   estado agora 'liberada'
+OK   chave passou a 'usada' e ficou ligada à conta
+OK   conta liberada já lê documentos
+OK   conta liberada já grava documentos
+OK   segunda pessoa com chave já usada: 'usada'
+OK   segunda pessoa continua pendente
+OK   tela de entrada: chave usada já é recusada antes do Google
+OK   tela de entrada (sem login): chave boa aceita
+OK   conferir na entrada NÃO gasta a chave
+OK   mesma chave ao mesmo tempo: só uma conta passa
+OK   20 corridas de 5 contas pela mesma chave: sempre 1 vencedor
+OK   cadastro por e-mail pela API: recusado
+OK   cadastro por e-mail mesmo com chave nos dados: recusado
+OK   nenhuma conta foi criada
+OK   a chave do cadastro recusado não foi gasta
+OK   conta de convidado (anônima): recusada
+OK   5 erros: o quinto já avisa o bloqueio
+OK   depois de 5 erros, nem chave boa passa (bloqueado)
+OK   bloqueio de ~24 h
+OK   chave boa não foi gasta durante o bloqueio
+OK   outra conta no mesmo IP também fica bloqueada
+OK   tela de entrada: 5 erros no mesmo IP bloqueiam
+OK   outro IP continua podendo tentar
+OK   4 erros e depois acerto: libera e zera o contador
+OK   PvP: os dois gravam na sala antes da revogação
+OK   admin revoga a chave usada: derrubou a conta
+OK   sessões da conta encerradas no servidor
+OK   conta derrubada: estado 'bloqueada'
+OK   derrubada NÃO lê mais nada (na hora, com o token antigo)
+OK   PvP: derrubada não consegue mais marcar presença na sala
+OK   PvP: o oponente continua gravando (o abandono de 60 s do jogo dá a vitória a ele)
+OK   derrubada não se libera com outra chave
+OK   renovar a sessão com o token de renovação antigo: recusado
+OK   o servidor de login recusa o token antigo (sessão encerrada)
+OK   login de novo com o Google: negado (conta bloqueada)
+OK   progresso da conta derrubada NÃO foi apagado
+OK   admin desrevoga: a conta volta
+OK   login com o Google funciona de novo
+OK   estado 'liberada' de novo
+OK   dados intactos depois de desrevogar
+OK   chave voltou para 'usada'
+OK   desrevogar chave nunca usada: volta a 'disponivel'
+OK   conta antiga segue 'antiga' depois de tudo
+OK   conta antiga sem bloqueio no login
+OK   lista de pendentes mostra quem tentou entrar sem chave
+OK   liberação manual pelo painel
+OK   liberada à mão já acessa
+OK   nenhuma chave foi gasta na liberação manual
+OK   contador do painel bate com o banco
+OK   lista com filtro 'usadas' e busca pelo e-mail
+OK   filtro 'expiradas'
+OK   busca pela observação
+OK   rotina apaga a pendente de 8 dias
+OK   pendente de 6 dias continua
+OK   o mesmo e-mail pode tentar de novo depois (nova conta pendente)
+OK   rotina diária agendada no cron
+
+2) Testes nas telas (site montado com o zsb.js novo, navegador real): 52/52 ok
+OK   A tela de entrada mostra o campo da chave
+OK   A sem chave, o botão do Google não aparece
+OK   A chave inventada: mensagem "Chave inválida"
+OK   A chave expirada: mensagem "Essa chave expirou"
+OK   A chave boa abre o botão "Criar conta com Google"
+OK   A conferir na entrada não gasta a chave
+OK   A depois do Google a chave foi usada e a conta liberada
+OK   A conta nova segue para o jogo (pede o nick, sem tela de chave)
+OK   A sem erro de JS
+OK   B "Já tenho conta" mostra "Entrar com Google"
+OK   B Google novo sem chave cai na tela "Chave de convite"
+OK   B conta pendente: o servidor recusa ler o jogo
+OK   B mesmo tirando a tela pelo console, o servidor não grava nada
+OK   B recarregar a página volta para a tela da chave
+OK   B chave já usada: "Essa chave já foi usada."
+OK   B chave boa na tela: libera e entra no jogo
+OK   B sem erro de JS
+OK   C conta antiga entra direto (sem tela de chave)
+OK   C a chave digitada antes NÃO foi gasta pela conta antiga
+OK   C conta antiga lê o próprio perfil normalmente
+OK   C sem erro de JS
+OK   D conta liberada (B) entra normal
+OK   D admin revoga a chave da conta logada
+OK   D na hora: o servidor já recusa qualquer pedido da conta
+OK   D a tela derruba o jogador e mostra "Esta conta foi bloqueada" (em até 20 s)
+OK   D sessão local encerrada
+OK   D tentar entrar de novo com o Google: negado com o aviso
+OK   D progresso no servidor intacto
+OK   D depois de desrevogar, entra de novo
+OK   D o progresso volta para o aparelho (puxado do servidor)
+OK   D sem erro de JS
+OK   E depois de 5 erros, até a chave boa é recusada com o aviso de 24 h
+OK   E sem erro de JS
+OK   F[pc] Configurações › Conta mostra "Chaves de convite" para o admin
+OK   F gerar 3 chaves com validade e observação
+OK   F baixar CSV das chaves novas
+OK   F busca pela observação acha as 3
+OK   F filtro "Usadas" mostra as chaves usadas com a conta
+OK   F revogar pede confirmação e avisa que a conta cai
+OK   F cancelar não revoga
+OK   F confirmar revoga e derruba a conta
+OK   F desrevogar pelo painel devolve a conta
+OK   F lista de contas esperando chave mostra o e-mail
+OK   F liberar sem chave pelo painel
+OK   F contador do topo bate com o banco
+OK   F exportar a lista em CSV
+OK   F[pc] sem erro de JS
+OK   F[cel] Configurações › Conta mostra "Chaves de convite" para o admin
+OK   F[cel] painel cabe na largura do celular (sem rolagem para o lado)
+OK   F[cel] sem erro de JS
+OK   G jogador comum não vê o botão do painel
+OK   G jogador comum chamando o painel pelo console: recusado
+
+3) Desfazer: o bloco "Para desfazer tudo" no fim do SQL foi rodado e tirou tudo. Conta nova voltou a entrar
+   sem chave. Depois o SQL foi aplicado de novo por cima, sem erro.
+
+4) Regras de jogo: o arquivo do jogo (z-arena.html) não foi tocado (md5 igual ao de antes: 44cf945a…).
+   Só mudaram src/zsb.js e src/zsb.css, a camada de login do site.
