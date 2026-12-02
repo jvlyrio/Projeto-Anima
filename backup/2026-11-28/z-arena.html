@@ -5160,6 +5160,10 @@ body.legado.ph #dr .cfhd h2{font-size:clamp(20px,5.4vh,32px)}
 body.legado.ph #dr .cfabi{width:clamp(38px,6vh,50px)}
 body.legado.ph #dr .cfabi em{font-size:9px}
 body.legado.ph #dr .cfbox h3{font-size:clamp(16px,4vh,23px)}
+/* icone da habilidade aberta ao lado do nome */
+#dr .cfbox h3.cfh{display:flex;align-items:center;gap:.45em}
+#dr .cfbox h3.cfh img{width:1.6em;height:1.6em;flex:none;object-fit:cover;display:block;border:1.5px solid var(--a2ros2);background:#2b2430}
+#dr .cfbox h3.cfh span{min-width:0}
 body.legado.ph #dr .cftx{font-size:clamp(12px,2.9vh,15px)}
 body.legado.php #dr .cfR::after{background:linear-gradient(180deg,#0b102000 40%,#0b102099 74%,#0b1020 100%)!important}
 body.legado.ph #dr .cfR::after{background:linear-gradient(90deg,#0b1020 0%,#0b1020d9 14%,#0b10204d 42%,#0b102000 72%)!important}
@@ -7009,7 +7013,7 @@ function hit(sr,tg,b,ty="n",nb){
  let sxa=0;if(rsT||(ty!="f"&&ty!="d"&&(ty!="p"||has(tg,"PARM")))){const av=Math.max(0,arm(tg)-(tg.aru||0)),r=Math.min(d,av);tg.aru=(tg.aru||0)+r;d-=r;sxa+=r}
  const br0=tg.br;if(rsT||(ty!="f"&&ty!="d"&&(ty!="e"||pmUp(tg)))){const a=Math.min(tg.br,d);tg.br-=a;d-=a;sxa+=a}
  if(has(tg,"LIM")&&!fx&&sr.c!="tr")d=Math.min(d,Math.max(0,25-tg.rec));
- if(!fx)d=capShare(tg,sr,d);tg.rec+=d;tg.hp-=d;if(d>0&&tg.c=="eren"&&sr!==tg)erDano(tg,sr);
+ if(!fx)d=capShare(tg,sr,d);tg.rec+=d;tg.hp-=d;
  /* Karma Desperto: o dano que vem de um inimigo PROVOCADO volta como cura */
  if(d>0&&sr.s!=tg.s&&has(tg,"KDESP")&&has(sr,"PROV")){const gk=heal(tg,(tg.km||0)>=3?d:Math.floor(d/2));if(gk&&!G.sim){pst(tg,"kdesp",gk);log("Karma Desperto: "+C[tg.c].n+" recuperou "+gk+" de HP")}}if(tg.hp>0&&tg.hp<50&&!tg.lu1d&&cpn(tg,"lu1")){tg.lu1d=1;const g1=heal(tg,35);if(g1)log(C[tg.c].n+" recuperou "+g1+" de HP (Eco: Segundo Fôlego)")}if(!G.sim){if(sr.s!=tg.s){sx(sr,"dmg",d);sx(sr,"blk",sxa)}sx(tg,"tk",d,null);sx(tg,"abs",sxa,null)}if(d>0&&sr.s!=tg.s&&sr===G.su)G.ldd=1;let k=0;if(d>0&&G.lead[tg.s]=="gu")tg.ar+=5;
  if(sr.c=="gd"&&!np(sr)&&d>0&&sr.s!=tg.s){const hv=Math.floor(d/2);if(hv>0){pst(sr,"cs",heal(sr,hv));const l=low(sr);if(l)pst(sr,"ca",heal(l,hv))}}
@@ -7164,7 +7168,7 @@ function run(){const s=G.cur;G.rn=1;G.kkU=0;G.u.forEach(x=>x.nx=0);G.q.forEach(a
   if(has(u,"INVEST")){const it=tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]).filter(x=>x.alive):t&&t.s!=s?[t]:[];if(it.length){rm(u,"INVEST");G.su=u;G.ar=tgu(k,u)=="E"||k.tg=="2";it.forEach(x=>add(x,"ATORD",1))}}
   if(k.hc&&!u.sb){const hcv=hcOf(u,k);if(u.kfree){u.kfree=0;log("Kaioken x10!: "+C[u.c].n+" não consumiu HP");pst(u,"free")}else if(hcv>0){u.hp=Math.max(1,u.hp-hcv);pst(u,"hpc",hcv)}}
   G.kkb=0;if(G.lead[u.s]=="gbk"&&!G.kkU&&(a.kk||(G.kkc&&G.kkc[kkKey(u,a.i)]))&&kkDmg(k)&&u.hp>20){G.kkU=1;u.hp-=20;G.kkb=20;log("Kaioken do líder: "+C[u.c].n+" consumiu 20 de HP para +"+G.kkb+" de dano")}
-  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;log(C[u.c].n+" usa "+k.n);if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&x.s!=u.s);const PR=u.c=="tr"?[]:T0.filter(x=>((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;k.fn(u,a.ts||t,a);G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1})}G.ic=null;G.su=null;});G.rn=0}
+  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;log(C[u.c].n+" usa "+k.n);if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&x.s!=u.s);const PR=u.c=="tr"?[]:T0.filter(x=>((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;k.fn(u,a.ts||t,a);G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x))}G.ic=null;G.su=null;});G.rn=0}
 function fireReps(s){/* a anulacao do Cooler (uma armadura por acao) nao herda a marca da ultima acao nem das simulacoes do bot */G.nvpd=0;G.rep=G.rep.filter(r=>{if(r.u.s!=s||r.w==null)return true;if(r.fx&&!r.t.alive)return false;/* o dano fixo acaba com o alvo */
   if(r.u.alive&&r.t.alive&&(!has(r.t,"INV")||r.u.c=="tr")){G.ic=IMG[r.u.c+"_"+(r.i||0)];G.cl="A Distância";G.su=r.u;G.ski=r.i||0;G.nul=[];G.cp=[];G.ar=0;if(r.kr&&r.t.nxp===0)r.kg=(r.kg||0)+15;/* o dano acumula a cada turno parado */{const _rh=hit(r.u,r.t,(r.v||15)+(r.kg||0),r.ty||"e");if(r.dr&&r.u.c=="sak")sakDr(r.u,_rh.d)}G.ic=null;G.su=null;G.ski=null}
   return r.fx?r.u.alive:--r.n>0});}
@@ -7214,7 +7218,7 @@ const EVK={a:75,m:1.15,s:1.6,k:2,z:4};
 function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)));if(!al[1-s])return 1e6;if(!al[s])return -1e6;
  let v=EVK.z*(G.zk[s]-G.zk[1-s])+EVK.k*.75*(G.ki[s]-G.ki[1-s]);{/* limite de Energia: Energia que vai transbordar no próximo turno vale menos */const ov=t=>Math.max(0,G.ki[t]+G.u.filter(x=>x.s==t&&x.alive&&!semCorpo(x)).length-KIMAX);v-=EVK.k*.45*(ov(s)-ov(1-s))}
  G.u.forEach(x=>{if(!x.alive||semCorpo(x))return;/* sombra nao tem vida para pesar */const m=x.s==s?1:-EVK.m;let w=x.hp+.8*x.br+1.2*arm(x)+EVK.a;
-  if(x.c=="tu"&&!x.rv)w+=Math.min(x.mx,75)+20;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+4.5*Math.min(4,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv)w+=x.mx+20;if(x.c=="black"&&!x.im)w+=22;
+  if(x.c=="tu"&&!x.rv)w+=Math.min(x.mx,75)+20;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv)w+=x.mx+20;if(x.c=="black"&&!x.im)w+=22;
   if(x.hp<=30)w-=(30-x.hp)*.4;
   if(x.mx<100)w-=(100-x.mx)*.3;/* HP maximo perdido deixa o personagem mais fragil: o bot valoriza devolver */
   if(x.crc)w+=Math.min(100,x.crc)*.25;/* chance de CRITICO acumulada vale como poder de dano */
@@ -8021,7 +8025,7 @@ function pstat(u){const L=[],a=(t)=>L.push(t);switch(u.c){
  case"gi":a("Dano extra: <b>+"+u.bn+"</b> de 20 · esquivas na batalha: <b>"+pg(u,"aesq")+"</b>");a("Contra-ataques (Instinto Radiante): <b>"+pg(u,"rad")+"</b> · dano causado: <b>"+pg(u,"radd")+"</b>");break;
  case"rd":a("Marcas de Caos Brilhante aplicadas: <b>"+pg(u,"mk")+"</b>");a("Punições ativadas: <b>"+pg(u,"pun")+"</b> · dano causado: <b>"+pg(u,"pund")+"</b>");break;
  case"tr":a("Proteções inimigas ignoradas: <b>"+pg(u,"ign")+"</b>");break;
- case"eren":a("Forma: <b>"+(u.fm?"Titã":"Humana")+"</b>");a("Vezes que sofreu DANO: <b>"+Math.min(4,u.erh||0)+"</b> de 4");a("Titã de Ataque: <b>"+(u.fm?"ativo":u.ttU?"já usado":"ainda não ativado")+"</b>");break;
+ case"eren":a("Forma: <b>"+(u.fm?"Titã":"Humana")+"</b>");a("Vezes que foi alvo de habilidades inimigas: <b>"+Math.min(3,u.erh||0)+"</b> de 3");a("Titã de Ataque: <b>"+(u.fm?"ativo":u.ttU?"já usado":"ainda não ativado")+"</b>");break;
  case"lv":a("Abates: <b>"+(u.lvk||0)+"</b> · +"+(5*(u.lvk||0))+" de DANO e +"+(10*(u.lvk||0))+"% de REDUÇÃO DE DANO");
   if(G.lvki&&G.lvki[u.s])a("Líder Levi: equipe gerando <b>+"+G.lvki[u.s]+"</b> de Energia por turno");break;
  case"bo":a("Acúmulos de KARMA: <b>"+(u.km||0)+"</b> de "+BOKM+" · REDUÇÃO DE DANO do time: <b>+"+(5*(u.km||0))+"%</b>");if(pg(u,"abs2"))a("HP roubado: <b>"+pg(u,"abs2")+"</b>");if(pg(u,"kdesp"))a("HP devolvido pelo Karma Desperto: <b>"+pg(u,"kdesp")+"</b>");break;
@@ -8040,7 +8044,7 @@ const jwInvTip=n=>"<b>"+n+"</b><small>Invocação ativa · Jin Woo</small><p>"+(
 function pbadge(u){if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
   if(u.fm&&ti)return{c:"up",t:"Titã "+ti.t,h:"TITÃ DE ATAQUE ativo: as habilidades são as da Forma Titã por mais "+ti.t+" turno(s)."};
   if(u.ttU)return{c:"",t:"Titã ✓",h:"TITÃ DE ATAQUE já foi usado nesta batalha."};
-  const n=Math.min(4,u.erh||0);return{c:"",t:n+"/4",h:"Titã de Ataque: sofreu DANO "+n+" de 4 vezes. Na 4ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
+  const n=Math.min(3,u.erh||0);return{c:"",t:n+"/3",h:"Titã de Ataque: foi alvo de habilidades inimigas "+n+" de 3 vezes. Na 3ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
   return{c:cd?"":"up",t:"Sombra "+(cd?cd:"✓"),
    h:(cd?"Monarca das Sombras em recarga: faltam "+cd+" turno"+(cd>1?"s":"")+" da sua equipe para o próximo inimigo derrotado se levantar como sombra.":"Monarca das Sombras pronto: o próximo inimigo derrotado se levanta como sombra por "+SBT+" turnos.")+(I.length?" Invocações de pé: "+I.map(x=>x[1]).join(", ")+".":" Nenhuma invocação em campo.")}}
  if(u.c=="bo")return (u.km||0)?{c:"up",t:"\u0ca0"+u.km,h:"Karma: "+u.km+" de "+BOKM+" acúmulos · +"+(5*u.km)+"% de REDUÇÃO DE DANO para o time"}:null;if(u.c=="cl")return u.ar?{c:"up",t:"🛡"+u.ar,h:"Eu sou o imperador do universo!: "+u.ar+" de ARMADURA permanente acumulada. Ao chegar a 30, é dividida entre os aliados no início do turno."}:null;if(u.c=="bj"){const g=u.bjp!=null?G.u[u.bjp]:null;return g&&g.alive?{c:"up",t:"Escudo",h:"Morra por mim!: "+C[g.c].n+" recebe as habilidades inimigas de alvo único no lugar de Boujack."}:null}if(u.c=="g2")return u.gx?{c:"up",t:"▲+"+u.gx,h:"Golpe Explosivo! causa +"+u.gx+" de dano (acumulado por Chega!, Ataque do dragão! e Kamehameha!)."+(u.rv?" Já reviveu: imune a debuffs.":"")}:null;if(u.c=="sas")return{c:u.fm?"up":"",t:u.fm?"Susano":"Rinnegan",h:u.fm?"Susano Perfeito ativo: as habilidades do Susano estão em campo.":"Rinnegan: as habilidades INVISÍVEIS do time inimigo ficam desabilitadas."};if(u.c=="kir"){const esp=u.swc||0;return{c:u.dw?"up":"",t:(u.fm?"Dark Repulser":"Elucidator")+((u.crc||0)?" ·"+u.crc+"%":""),h:"Empunhadura Dupla: cada troca de espada dá +20% de chance de CRÍTICO (agora "+(u.crc||0)+"%)."+(esp?" "+esp+" espada(s) usada(s): Starburst Stream está com +"+(10*esp)+" de DANO.":"")}}if(u.c=="nar"){const z=Math.max(1,C.nar.sk[6].zk-(u.nz||0));return{c:(u.cln||u.fm)?"up":"",t:(u.fm?"Kurama":"Kurama "+z)+(u.cln?" ⟐":"")+(u.sage?" ✦":""),h:(u.fm?"Modo Kurama ativo: o kit trocou pelas habilidades da raposa.":"Vínculo com Kurama: “KURAMAAAAA!!!” custa "+z+" de Essência agora.")+(u.cln?" Clones das Sombras ligado: "+(uq(u,"uq_nar_1")?"":"−5 de DANO e ")+"todas as habilidades atingem todos os inimigos.":"")+(u.sage?" Modo Sábio: −1 de Energia em todas as habilidades.":"")}}if(u.c=="sak"){const n=sakSt(u);return{c:u.bya?"up":"",t:"Byakugou "+n+(u.bya?" ✦":""),h:"Byakugou: "+n+" de 4 acúmulos."+(u.bya?" Ligado: a próxima habilidade gasta 1 acúmulo e fica mais forte.":" Desligado: toque na passiva para ligar.")}}if(u.c=="gbk")return u.kfree?{c:"up",t:"Grátis",h:"Kaioken x10!: a próxima habilidade não consome HP (um inimigo com Sangramento foi derrotado)."}:null;if(u.c=="beast")return u.bn?{c:"up",t:"▲+"+u.bn,h:"+"+u.bn+" de dano em todas as habilidades, acumulado pela passiva (+10 a cada início de turno sem debuffs)."}:null;if(u.c=="ab"){const n=u.gk+u.gz;return{c:"up",t:"Energia "+u.gk+" · Z "+u.gz,h:"Já gerou "+u.gk+" de Energia e "+u.gz+" de Essência pela Energia Ilimitada. A Violência Extrema ganha +"+Math.min(30,15*n)+" de dano por isso (máx. +30)."}}if(u.c=="mv"){const t=G.tc[u.s];return t<=4?{c:"up",t:"▲"+(5-t),h:"Bônus de +5 de dano ativo. Restam "+(5-t)+" turno(s) antes de começar a perder dano."}:{c:"dn",t:"▼"+Math.min(20,10*(t-4)),h:"Perdendo "+Math.min(20,10*(t-4))+" de dano em todas as habilidades (-10 a mais a cada turno aliado, até o limite de -20)."}}if(u.c=="black"){const v=10*Math.floor((u.mx-u.hp)/30);if(v)return{c:"up",t:"▲+"+v,h:"+"+v+" de dano por "+(u.mx-u.hp)+" de HP perdido."}}if(u.bn)return{c:u.bn>0?"up":"dn",t:(u.bn>0?"▲+":"▼")+u.bn,h:(u.bn>0?"+":"")+u.bn+" de dano em todas as habilidades, acumulado pela passiva."};return null}
@@ -9391,7 +9395,7 @@ function showFicha(k){if(!C[k])return;G.scr="cf";CHSEL=k;
  const abas=mk("div","cfab"),box=mk("div","cfbox");
  const pinta=()=>{[...abas.children].forEach((b,i)=>b.classList.toggle("on",i===CFAB));
   const it=ITENS[CFAB];
-  box.innerHTML="<small class='cfr'>"+escH(it.r)+"</small><h3>"+escH(it.n)+"</h3>"
+  box.innerHTML="<small class='cfr'>"+escH(it.r)+"</small><h3 class='cfh'>"+(it.ic?"<img src='"+it.ic+"' alt=''>":"")+"<span>"+escH(it.n)+"</span></h3>"
    +(it.c?"<p class='cfcusto'>"+escH(it.c)+(it.cl?" · "+escH(it.cl):"")+"</p>":"")
    +"<div class='cftx'>"+skIcons(it.t,k)+"</div>"};
  ITENS.forEach((it,i)=>{const b=mk("button","cfabi"+(i===CFAB?" on":""),(it.ic?"<img src='"+it.ic+"' alt=''>":"<i class='cfnoic'></i>")+"<em>"+escH(it.ab||it.r)+"</em>");
@@ -9771,18 +9775,19 @@ const PATCH=[
   {i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'><img src='"+(IMG.st_RESTR||"")+"' alt='' style='width:26px;height:26px;border-radius:50%;margin-left:3px'>",hl:1,n:"Mais dois efeitos novos: DILACERAÇÃO e RESTRIÇÃO",t:"<b>DILACERAÇÃO</b> (debuff): no início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 5). Cada cura recebida tira 1 acúmulo, e o efeito dura até o fim da batalha: ele só sai com cura, não pode ser PURIFICADO e ignora IMUNIDADE. <b>RESTRIÇÃO</b> (debuff): o personagem não pode usar habilidades que não causam dano. Os dois chegam com a Mikasa Ackerman e já estão no Tutorial, em Buffs e debuffs."}],
  ch:[
   /* buff emergencial (01/12): entra no mesmo patch, na seção Buffs */
-  ["eren",{em:1,q:"O Eren precisava sofrer DANO 6 vezes para virar titã, e até lá a forma humana tinha pouco dano e nenhuma cura. Agora a transformação vem com 4, o Vou Exterminar Todos! bate bem mais, o Sacrifício Nobre cura a cada debuff que ele puxa do aliado e o Escudo de Ossos ficou mais barato. Na Forma Titã, o Soco Titã cura e ganha o bônus contra quem usou qualquer habilidade no turno anterior (antes só contra quem tinha causado dano nele), o Rugido Titã ficou mais barato e volta mais rápido, e a Esperança da Humanidade também dá ANULADOR ao time.",
-   it:[{i:"ps",ln:[["DANO sofrido para virar titã","6 vezes","4 vezes"]]},
+  ["eren",{em:1,q:"O Eren precisava sofrer DANO 6 vezes para virar titã, e o inimigo atrasava a transformação só de não bater nele. Agora ela vem depois de ser alvo de 3 habilidades inimigas, contando também as de área e as que não causam dano. Até lá a forma humana tinha pouco dano e nenhuma cura: o Vou Exterminar Todos! bate bem mais, o Sacrifício Nobre cura a cada debuff que ele puxa do aliado e o Escudo de Ossos também dá BARREIRA e ARMADURA ao time. Na Forma Titã, o Soco Titã cura e ganha o bônus contra quem usou qualquer habilidade no turno anterior (antes só contra quem tinha causado dano nele), o Rugido Titã ficou mais barato e volta mais rápido, e a Esperança da Humanidade também dá ANULADOR ao time.",
+   it:[{i:"ps",ln:[["Condição para virar titã","sofrer DANO 6 vezes","ser alvo de habilidades inimigas 3 vezes"]]},
     {i:0,ln:[["Dano","20","35"]]},
     {i:1,ln:[["Cura","não tinha","25 de HP para cada debuff que seria aplicado no aliado"]]},
-    {i:2,ln:[["Custo","2 de Energia","1 de Energia"]]},
+    {i:2,ln:[["BARREIRA","não tinha","20 em si mesmo e em todos os aliados por 2 turnos"],["ARMADURA","não tinha","20 em si mesmo e em todos os aliados por 2 turnos"]]},
     {i:4,ln:[["Condição do bônus","o inimigo causou dano no Eren no turno anterior","o inimigo usou alguma habilidade no turno anterior"],["Bônus","+10","+20"],["Cura","não tinha","20 de HP"]]},
     {i:5,ln:[["Custo","3 de Energia","2 de Energia"],["Recarga","5","3"]]},
     {i:6,ln:[["ANULADOR","não tinha","em todos os aliados por 1 turno"]]}]},"b"],
-  ["mik",{em:1,q:"A Mikasa montava a DILACERAÇÃO devagar: cada habilidade básica aplicava só 1 acúmulo, e a Dança das Lâminas custava 2 de Energia para 10 de dano em área. Agora a Dança e o Este Mundo é Cruel aplicam 2 acúmulos, a Dança ficou mais barata, volta mais rápido e bate mais, e a DILACERAÇÃO acumula até 6, o que deixa o Se Eu Vencer, Eu Vivo mais forte. Para ela aguentar enquanto prepara os acúmulos, o Este Mundo é Cruel também dá ESQUIVA a ela por 3 turnos, em troca de 1 turno a mais de recarga.",
+  ["mik",{em:1,q:"A Mikasa montava a DILACERAÇÃO devagar: cada habilidade básica aplicava só 1 acúmulo, e a Dança das Lâminas custava 2 de Energia para 10 de dano em área. Agora a Dança e o Este Mundo é Cruel aplicam 2 acúmulos, a Dança ficou mais barata, volta mais rápido e bate mais, e a DILACERAÇÃO acumula até 6, o que deixa o Se Eu Vencer, Eu Vivo mais forte. Para ela aguentar enquanto prepara os acúmulos, o Este Mundo é Cruel também dá ESQUIVA a ela por 3 turnos, em troca de 1 turno a mais de recarga. Pelo mesmo motivo, o Eco Despertado III da Dança das Lâminas cura o dobro por inimigo atingido.",
    it:[{i:1,ln:[["Recarga","3","4"],["DILACERAÇÃO","1 acúmulo","2 acúmulos"],["ESQUIVA","não tinha","em si mesma por 3 turnos, não pode ser removida"]]},
     {i:2,ln:[["Custo","2 de Energia","1 de Energia"],["Recarga","3","2"],["Dano","10 em todos","15 em todos"],["DILACERAÇÃO","1 acúmulo em cada","2 acúmulos em cada"]]},
-    {i:1,ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["Acúmulos no máximo","5","6"]]}]},"b"],
+    {i:1,ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["Acúmulos no máximo","5","6"]]},
+    {i:2,n:"Eco Despertado III · Dança das Lâminas",ln:[["Cura por inimigo atingido","5 de HP","10 de HP"]]}]},"b"],
   ["eren",{q:"<b>Personagem novo!</b> O segundo nome da collab com Attack on Titan chega como <b>Tanque / Lutador</b>. Depois de sofrer DANO 6 vezes, ele vira o <b>Titã de Ataque</b> por 5 turnos: PURIFICA os debuffs e troca as quatro habilidades pelas da Forma Titã. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e adianta a transformação. Como líder, aliados com metade do HP ou menos causam <b>+15 de DANO</b>.",
    it:[]},"nw"],
   ["mik",{q:"<b>Personagem nova!</b> O terceiro nome da collab com Attack on Titan chega como <b>Carregador / Debuffer</b>. As três habilidades básicas aplicam <b>DILACERAÇÃO</b>, que tira DANO FIXO no começo de cada turno do alvo, e a passiva <b>Eu sou extremamente forte</b> aumenta esse dano a cada turno que o alvo passa com o efeito. O <b>Se Eu Vencer, Eu Vivo</b> consome todos os acúmulos de uma vez, com o dobro do dano, e atrasa as habilidades de todos os inimigos atingidos. Como líder, cada debuff que um inimigo recebe causa <b>3 de DANO FIXO</b>.",
@@ -10759,7 +10764,7 @@ const CAP=[
 {i:"uq_eren_3",c:"un",ck:"eren",sk:7,rm:"III",n:"Fúria Descontrolada",t:"O DANO DIRETO em aliados passa de 25 para 15."},
 {i:"uq_mik_1",c:"un",ck:"mik",sk:1,rm:"I",n:"Este Mundo é Cruel",t:"A RESTRIÇÃO dura 3 turnos."},
 {i:"uq_mik_2",c:"un",ck:"mik",sk:0,rm:"II",n:"Corte Profundo",t:"Aplica 2 acúmulos de DILACERAÇÃO (em vez de 1)."},
-{i:"uq_mik_3",c:"un",ck:"mik",sk:2,rm:"III",n:"Dança das Lâminas",t:"Recupera 5 de HP para cada inimigo atingido."}
+{i:"uq_mik_3",c:"un",ck:"mik",sk:2,rm:"III",n:"Dança das Lâminas",t:"Recupera 10 de HP para cada inimigo atingido."}
 ];
 const CAPM={};CAP.forEach(x=>CAPM[x.i]=x); const CAPT=3;/* Ecos de "a cada turno seu" acumulam no maximo 3 turnos */
 /* valor de cada Eco de Combate (um de cada: os 2 slots nao repetem o mesmo Eco) */
@@ -11286,7 +11291,7 @@ const CAPREC={
  jw:{aw:"uq_jw_1",cl:"bl1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"As invocações são de uso único e custam o turno inteiro: o que decide a partida dele é sair dessa fila rápido. A Reserva Profunda paga uma invocação já no primeiro turno, e o Eco Despertado entrega o Igris de graça."},
  bo:{aw:"uq_bo_3",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Ele protege o time com os acúmulos de KARMA, e cada habilidade usada é um acúmulo: recarga curta vale mais que dano. O Elo de Dor dá o HP que ele gasta pagando as habilidades, e o Eco Despertado impede que a ultimate derrube a REDUÇÃO DE DANO de todo mundo."},
  mik:{aw:"uq_mik_2",cl:"de1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Acúmulos rápidos: as três habilidades básicas aplicam debuff, então o Toque Tóxico dispara em todas, e o Eco do Corte Profundo leva a DILACERAÇÃO ao máximo mais cedo."},
- eren:{aw:"uq_eren_1",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Vida e defesa: ele precisa aguentar 4 golpes para virar titã, e o Elo de Dor faz ele apanhar mais vezes no lugar do time."},
+ eren:{aw:"uq_eren_1",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Vida e defesa: ele precisa aguentar até ser alvo de 3 habilidades inimigas para virar titã, e o Elo de Dor dá 40 de HP a mais para segurar esse tempo."},
  lv:{aw:"uq_lv_1",cl:"ca1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano e recarga: tr\u00eas habilidades dele j\u00e1 passam pelas defesas, ent\u00e3o o que falta \u00e9 bater r\u00e1pido o bastante para come\u00e7ar a somar os abates."},
  kir:{aw:"uq_kir_3",cl:"as3",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano e execução: ele chega a 100% de crítico sozinho trocando de espada."}
 };
@@ -11804,12 +11809,12 @@ function erTita(u,por){if(!u||u.ttU)return;
  log(C.eren.n+" ativou TITÃ DE ATAQUE"+(por?" ("+por+")":"")+": as habilidades viraram as da Forma Titã")}
 function erVolta(u){u.fm=0;u.cd=u.cd.map(c=>c>=50?c:0);
  log(C.eren.n+" voltou à forma humana com as recargas zeradas")}
-/* cada vez que sofre dano: conta para a passiva */
-function erDano(u,sr){if(np(u)||u.ttU||u.hp<=0)return;
- u.erh=(u.erh||0)+1;if(u.erh>=4)erTita(u,"sofreu DANO 4 vezes")}
+/* cada vez que for alvo de uma habilidade inimiga (mesma regra da Arale e do Android 17 + 18): conta para a passiva */
+function erAlvo(u){if(!u||np(u)||u.ttU||!u.alive||u.hp<=0)return;
+ u.erh=(u.erh||0)+1;if(u.erh>=3)erTita(u,"foi alvo de habilidades inimigas 3 vezes")}
 C.eren={n:"Eren Yeager (AoT)",cl:"Tanque / Lutador",
  ld:"Aliados com metade do HP ou menos causam +15 de DANO.",
- ps:{n:"Titã de Ataque",t:"Após sofrer DANO 4 vezes, ativa TITÃ DE ATAQUE por 5 turnos.\nTITÃ DE ATAQUE: PURIFICA todos os debuffs de si mesmo e substitui todas as habilidades pelas da FORMA TITÃ. Quando o efeito acaba, volta para a forma humana com as recargas de todas as habilidades zeradas. (Uma vez por batalha)"},
+ ps:{n:"Titã de Ataque",t:"Após ser alvo de habilidades inimigas 3 vezes, ativa TITÃ DE ATAQUE por 5 turnos.\nTITÃ DE ATAQUE: PURIFICA todos os debuffs de si mesmo e substitui todas as habilidades pelas da FORMA TITÃ. Quando o efeito acaba, volta para a forma humana com as recargas de todas as habilidades zeradas. (Uma vez por batalha)"},
  sk:[
  {n:"Vou Exterminar Todos!",ki:1,cd:1,fm:0,cl:"Corpo a Corpo",tg:"e",
   t:"Causa 35 de DANO em um inimigo. Se tiver menos HP que o alvo, causa +10 de DANO.",
@@ -11817,9 +11822,9 @@ C.eren={n:"Eren Yeager (AoT)",cl:"Tanque / Lutador",
  {n:"Sacrifício Nobre",ki:2,cd:3,fm:0,cl:"Buff",tg:"A",iv:1,
   t:"Durante 1 turno, todos os debuffs que seriam aplicados em um aliado são aplicados em si mesmo.\nRecupera 25 de HP para cada debuff que seria aplicado no aliado.\nEssa habilidade é INVISÍVEL.",
   fn:(u,t)=>{if(!t||t===u)return;add(t,"SACN",1,G.u.indexOf(u));const y=t.st.find(z=>z.k=="SACN");if(y)y.iv=u.s}},
- {n:"Escudo de Ossos",ki:1,cd:4,fm:0,cl:"Buff",tg:"S",
-  t:"Concede RESISTÊNCIA a si mesmo e a todos os aliados por 2 turnos. (Não pode ser removido)",
-  fn:u=>ally(u).forEach(a=>{add(a,"RESIST",2);const y=a.st.find(z=>z.k=="RESIST");if(y)y.nr=1})},
+ {n:"Escudo de Ossos",ki:2,cd:4,fm:0,cl:"Buff",tg:"S",
+  t:"Concede 20 de BARREIRA, 20 de ARMADURA e RESISTÊNCIA (Não pode ser removido) a si mesmo e a todos os aliados por 2 turnos.",
+  fn:u=>ally(u).forEach(a=>{gvBr(a,20,2);add(a,"ARM",2,20);add(a,"RESIST",2);const y=a.st.find(z=>z.k=="RESIST");if(y)y.nr=1})},
  {n:"Tatakae!",zk:4,cd:99,fm:0,cl:"Corpo a Corpo",tg:"e",dn:1,
   t:"Causa DANO igual ao HP perdido em um inimigo. Depois, ativa TITÃ DE ATAQUE se ainda não tiver sido ativado. (Uso único)",
   dv:u=>Math.max(0,(u.mx||0)-Math.max(0,u.hp)),
@@ -11844,7 +11849,7 @@ C.eren={n:"Eren Yeager (AoT)",cl:"Tanque / Lutador",
    G.u.filter(x=>x.alive&&!semCorpo(x)&&x!==u&&x!==t).forEach(x=>{if(x.alive)hit(u,x,x.s==u.s?va:25,"d")})}}
  ]};
 ROS.push("eren");
-RES.eren={t:"Tanque que aguenta pancada para virar titã: depois de sofrer DANO 4 vezes, troca as quatro habilidades pelas da Forma Titã por 5 turnos. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e, se o titã ainda não tiver sido usado, adianta a transformação.",lg:"Aliados com metade do HP ou menos causam +15 de DANO.",dc:3};
+RES.eren={t:"Tanque que aguenta pancada para virar titã: depois de ser alvo de habilidades inimigas 3 vezes, troca as quatro habilidades pelas da Forma Titã por 5 turnos. O <b>Tatakae!</b> causa DANO igual ao HP que ele perdeu e, se o titã ainda não tiver sido usado, adianta a transformação.",lg:"Aliados com metade do HP ou menos causam +15 de DANO.",dc:3};
 CTR.eren=[["gg","Devolve o PAVOR do Rugido Titã enquanto estiver acima de 50 de HP."],["beast","LIMITADOR segura em 25 o golpe de 50 da Fúria Descontrolada e o Tatakae! num golpe só."],["kf","SOBRECARGA encarece o kit e atrasa as duas ultimates de 4 de Essência."]];
 /* bot: quanto vale cada efeito do Eren na conta da jogada */
 Object.assign(SV,{PAVOR:-18,RESIST:6,SACN:8,ERESP:12,TITA:10});
@@ -11901,7 +11906,7 @@ C.mik={n:"Mikasa Ackerman (AoT)",cl:"Carregador / Debuffer",
  {n:"Dança das Lâminas",ki:1,cd:2,cl:"Corpo a Corpo",tg:"E",
   t:"Causa 15 de DANO em todos os inimigos e aplica 2 acúmulos de DILACERAÇÃO em cada um.",
   fn:u=>{let n=0;foes(u).filter(x=>x.alive).forEach(x=>{if(!nl(x))n++;hit(u,x,15);if(x.alive)add(x,"DILAC",99,2)});
-   if(uq(u,"uq_mik_3")&&n&&u.alive){const g=heal(u,5*n);if(g)log(C.mik.n+" recuperou "+g+" de HP (Eco: Dança das Lâminas)")}}},
+   if(uq(u,"uq_mik_3")&&n&&u.alive){const g=heal(u,10*n);if(g)log(C.mik.n+" recuperou "+g+" de HP (Eco: Dança das Lâminas)")}}},
  {n:"Se Eu Vencer, Eu Vivo",zk:3,cd:5,cl:"Corpo a Corpo",tg:"E",dn:1,
   t:"Consome todos os acúmulos de DILACERAÇÃO de todos os inimigos, que causam o dobro do DANO na hora. Todas as habilidades dos inimigos que estavam sofrendo DILACERAÇÃO recebem +2 de recarga.",
   dpv:u=>{const L=foes(u).filter(x=>x.alive&&x.st.some(z=>z.k=="DILAC")).map(x=>shn(x.c)+" <b>"+mkUltV(x)+"</b>");return"<i class='skpvn'>"+(L.length?"Dano agora: "+L.join(" · ")+" (DANO FIXO).":"Nenhum inimigo com DILACERAÇÃO agora.")+"</i>"},
