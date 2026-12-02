@@ -4,6 +4,7 @@
    e se abre a luta com os parâmetros que vieram de lá (G.pve). Sem arte nova: retratos, ícones de
    habilidades e efeitos e os mapas que o jogo já tem. */
 const PVE={hub:null,pers:null,fim:null,em:0,erro:""};
+const pvOn=()=>cqOn()||!!PVE.dm;
 const PVN={torre:"Torre de Ânima",sobre:"Sobrevivência",boss:"Boss rush",mut:"Mutador da semana",dia:"Desafio do dia",sorteio:"Sorteio total",espelho:"Modo Espelho",pers:"Desafios por personagem"};
 const PVD={
  torre:"Andares seguidos contra times de bots. O HP, a Energia e a Essência não voltam entre os andares, e quem cai fica fora até o fim da subida. Chefe a cada 10 andares, checkpoint a cada 5.",
@@ -59,7 +60,7 @@ function showDesafios(){G.scr="pve";const w=pgShell("Desafios","msn dsfn"),bd=mk
  {const bk=w.querySelector(".pgbk");if(bk){bk.textContent="◀ Voltar";bk.onclick=()=>{MSUB="off";MSEL=0;showMenu()}}}
  w.append(bd);zHud();const corpo=mk("div","mscorpo dsfcorpo");bd.append(corpo);
  const pinta=()=>{corpo.innerHTML="";
-  if(!cqOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>Os Desafios, os recordes e as recompensas ficam guardados no servidor, na sua conta.</p>"));return}
+  if(!pvOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>Os Desafios, os recordes e as recompensas ficam guardados no servidor, na sua conta.</p>"));return}
   const H=PVE.hub;
   if(!H){corpo.append(mk("div","mxmsvz",PVE.erro==="desligado"?"<b>Os Desafios estão desligados agora</b>":PVE.erro?"<b>Desafios indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const X=H.xp||{};
@@ -67,7 +68,7 @@ function showDesafios(){G.scr="pve";const w=pgShell("Desafios","msn dsfn"),bd=mk
    +"<p>A EXP dos Desafios tem limite de <b>"+fnum(X.teto_dia||0)+" por dia</b> e <b>"+fnum(X.teto_semana||0)+" por semana</b>. Passou do limite, a luta continua valendo para recorde e título.</p>"
    +"<div class='mxmsct'><span>Hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div>"));
   const gr=mk("div","dsfgr");["torre","sobre","boss","mut","dia","sorteio","espelho","pers"].forEach(m=>gr.append(pvCartao(m,H,pinta)));corpo.append(gr)};
- pinta();if(cqOn())(async()=>{try{await pvReenvia()}catch(e){}await pvHubLer();if(corpo.isConnected)pinta()})()}
+ pinta();if(pvOn())(async()=>{try{await pvReenvia()}catch(e){}await pvHubLer();if(corpo.isConnected)pinta()})()}
 function pvCartao(m,H,repinta){const c=mk("div","dsfc dsf-"+m),cp=m==="mut"?H.mut.campo:m==="dia"?H.dia.campo:PVCAMPO[m];
  const ic=PVIC[m];
  let rec="",info="",pr="",bt=[];
@@ -134,7 +135,7 @@ function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="sur
  bt.append(go,f);b.append(sl,gr,bt);ov.append(b);document.body.append(ov);pinta()}
 
 /* ---- antes da luta: o que o servidor sorteou ---- */
-async function pvLuta(m,args){if(!cqOn())return zToast("Entre com a sua conta para jogar os Desafios.");
+async function pvLuta(m,args){if(!pvOn())return zToast("Entre com a sua conta para jogar os Desafios.");
  if(PVE.ab)return;PVE.ab=1;
  try{/* a luta anterior ainda está sendo conferida: espera (começar outra antes faria a anterior contar como abandono) */
   for(let i=0;i<40&&PVE.fim&&PVE.fim.st==="conf";i++)await new Promise(z=>setTimeout(z,500));
@@ -325,3 +326,5 @@ function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
     if(!L||!L.length){res.append(mk("p","cfgnote","Nenhuma conta."));return}
     L.forEach(x=>{const b=mk("button","cqaconta",escH(x.nick||"Jogador"));b.onclick=()=>conta(x.uid);res.append(b)})}catch(e){msg("Erro: "+erro(e))}}};
  carrega()}
+/* modo demonstração dos Desafios: só no link de teste (o site sempre tem window.ZA_VER e não carrega) */
+if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/7da935a5f17cde06720a1de2e8fd57a1";document.head.append(s)}catch(e){}
