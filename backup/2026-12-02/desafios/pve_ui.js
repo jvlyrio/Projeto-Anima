@@ -15,7 +15,14 @@ const PVD={
  espelho:"O bot joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo.",
  pers:"Três metas para cada personagem: 10 vitórias com ele, uma eliminação tripla dele e 3 vitórias sem ele ser derrotado. Cada meta dá pontos de Maestria uma vez."};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad",pers:"cell"};
-const PVIC={torre:"ui_rank",sobre:"st_REVV",boss:"ui_coroa",dia:"ui_hist",sorteio:"st_TRD",espelho:"ui_vs",pers:"ui_mxrk"};
+/* ícones dos Desafios (arte do dono; ficam no armazenamento do link de teste e em media/ no site) */
+Object.assign(IMG,{dsf_hub:"/_blob/7a72d71592eb39ee7e9319053fdc3ec9",dsf_torre:"/_blob/f5b3ff7c82d7e59ad31548c229496eb7",dsf_sobre:"/_blob/11d3e48c316e61b7b2a77b6f96c25006",
+ dsf_boss:"/_blob/90def38df54c4fb167c9a42d211e06ef",dsf_mut:"/_blob/49e611bf4fbb55feae30e24cee613cb8",dsf_dia:"/_blob/29cea59216cb916e9cc1c6c234ff1250",
+ dsf_sorteio:"/_blob/65a930de9d5a63e1145c8f4850c89503",dsf_espelho:"/_blob/81a25de11220b504758a6e385073f6ba",dsf_pers:"/_blob/d986718d903936f2a6f727bff4761679",
+ cq_ic_conq:"/_blob/f36c0d04bf8397d1b0df0a81e7dd3afb",cq_ic_miss:"/_blob/92278ffb586bb385b264870afc56f817",cq_ic_temp:"/_blob/1d51334d0aaec7c7d43830f71b1a05f0"});
+const PVIC={torre:"dsf_torre",sobre:"dsf_sobre",boss:"dsf_boss",mut:"dsf_mut",dia:"dsf_dia",sorteio:"dsf_sorteio",espelho:"dsf_espelho",pers:"dsf_pers"};
+/* o ícone do modo no alto das janelas */
+const pvTopo=m=>mk("div","dsfpopi",pvIc(PVIC[m]||"dsf_hub","dsfpopim"));
 /* modificadores de chefe e regras de mutador: o ícone do efeito que o jogo já usa */
 const PVMOD={br:["ui_bar",v=>"Começa com "+v+" de BARREIRA"],rd:["ui_arm",v=>"+"+v+"% de REDUÇÃO DE DANO"],ki:["ui_ki",v=>"+"+v+" de Energia por turno"],cura:["ui_hpr",v=>"Recupera "+v+" de HP por turno"],hpm:["ui_hpm",v=>"+"+v+" de HP máximo"]};
 const PVREG={meia_energia:"ui_ki",campo:"ui_tt_campo",um_anime:"ui_pers",sem_tanque:"ui_cls_tanque",meio_hp:"ui_hpm",recarga:"st_EXAU",dano20:"ui_dmg"};
@@ -56,13 +63,13 @@ function showDesafios(){G.scr="pve";const w=pgShell("Desafios","msn dsfn"),bd=mk
   const H=PVE.hub;
   if(!H){corpo.append(mk("div","mxmsvz",PVE.erro==="desligado"?"<b>Os Desafios estão desligados agora</b>":PVE.erro?"<b>Desafios indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const X=H.xp||{};
-  corpo.append(mk("div","mxmshd dsfhd","<div><small>Desafios</small><b>Recordes, sequências e recompensas</b>"
+  corpo.append(mk("div","mxmshd dsfhd",pvIc("dsf_hub","dsfhi")+"<div><small>Desafios</small><b>Recordes, sequências e recompensas</b>"
    +"<p>A EXP dos Desafios tem limite de <b>"+fnum(X.teto_dia||0)+" por dia</b> e <b>"+fnum(X.teto_semana||0)+" por semana</b>. Passou do limite, a luta continua valendo para recorde e título.</p>"
    +"<div class='mxmsct'><span>Hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div>"));
   const gr=mk("div","dsfgr");["torre","sobre","boss","mut","dia","sorteio","espelho","pers"].forEach(m=>gr.append(pvCartao(m,H,pinta)));corpo.append(gr)};
  pinta();if(cqOn())(async()=>{try{await pvReenvia()}catch(e){}await pvHubLer();if(corpo.isConnected)pinta()})()}
 function pvCartao(m,H,repinta){const c=mk("div","dsfc dsf-"+m),cp=m==="mut"?H.mut.campo:m==="dia"?H.dia.campo:PVCAMPO[m];
- const ic=m==="mut"?(PVREG[H.mut.regra]||"ui_coroa"):PVIC[m];
+ const ic=PVIC[m];
  let rec="",info="",pr="",bt=[];
  const jogar=(t,f,cl)=>bt.push([t,f,cl||""]);
  if(m==="torre"){const T=H.torre;rec=T.rec?"Recorde da temporada: <b>andar "+fnum(T.rec)+"</b>":"Ainda sem recorde nesta temporada";
@@ -113,7 +120,7 @@ function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="sur
  const pode=k=>{if(!C[k]||T.includes(k))return false;if(regra==="sem_tanque"&&cls(k).includes("Tanque"))return false;
   if(regra==="um_anime"){const u=T.find(x=>x);if(u&&cqUni(u)!==cqUni(k))return false}return true};
  if(T.some(k=>k&&!(()=>{const t=T;T=T.map(x=>x===k?null:x);const p=pode(k);T=t;return p})()))T=[null,null,null,null];
- b.append(mk("div","cqbadge",PVN[m]),mk("div","surt","Monte o seu time"));
+ b.append(pvTopo(m),mk("div","cqbadge",PVN[m]),mk("div","surt","Monte o seu time"));
  const nota=regra==="sem_tanque"?"Mutador da semana: nenhum Tanque.":regra==="um_anime"?"Mutador da semana: os 4 do time do mesmo anime.":m==="espelho"?"O bot vai jogar com este mesmo time e o mesmo líder.":"O time vale até o fim da corrida.";
  b.append(mk("p","surp",nota));
  const sl=mk("div","dsfslots"),gr=mk("div","dsfgrade"),bt=mk("div","qobt");
@@ -138,7 +145,7 @@ async function pvLuta(m,args){if(!cqOn())return zToast("Entre com a sua conta pa
  finally{PVE.ab=0}}
 function pvRodada(L){const m=L.modo;return m==="torre"?"Andar "+L.rodada+(L.chefe?" · Chefe":""):m==="sobre"?"Bot "+L.rodada:m==="boss"?"Chefe "+L.rodada+" de 5":m==="dia"?"Tentativa "+L.rodada:m==="mut"?"Semana de "+escH(L.semana||""):""}
 function pvPre(L,r){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpre");
- b.append(mk("div","cqbadge",PVN[L.modo]),mk("div","surt",pvRodada(L)+(L.chefe?"<br><small>"+escH(L.chefe)+"</small>":"")));
+ b.append(pvTopo(L.modo),mk("div","cqbadge",PVN[L.modo]),mk("div","surt",pvRodada(L)+(L.chefe?"<br><small>"+escH(L.chefe)+"</small>":"")));
  b.append(mk("p","surp","Nível do bot: "+pvBlv(L.blv)+" · Campo: <b>"+escH(pvCampo(L.campo))+"</b> · "+(L.cur===0?"Você começa":"O bot começa")));
  const md=pvMods(L);if(md)b.append(mk("div","dsfmodbox","<small>"+(L.mut?"Regra da semana":"Modificador")+"</small>"+md));
  if(L.modo==="dia"&&L.mtexto)b.append(mk("p","surp","Meta do dia: <b>"+escH(L.mtexto)+"</b>"+(r&&r.premiada===false?" · esta tentativa não vale recompensa":"")));
@@ -185,7 +192,7 @@ function pvResumo(p,curto){const L=[];const x=p.xp||{};
  return L.join(" ")}
 function pvResultado(p){if(!p||document.getElementById("surc"))return;const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfres");
  const t=p.estado==="v"?"Vitória":p.estado==="d"?"Derrota":p.estado==="e"?"Empate":p.estado==="abandono"?"Derrota":"Não valeu";
- b.append(mk("div","cqbadge",PVN[p.modo]||"Desafios"),mk("div","surt",t+(p.modo==="torre"?" · andar "+p.rodada:p.modo==="sobre"?" · bot "+p.rodada:p.modo==="boss"?" · chefe "+p.rodada+" de 5":"")));
+ b.append(pvTopo(p.modo),mk("div","cqbadge",PVN[p.modo]||"Desafios"),mk("div","surt",t+(p.modo==="torre"?" · andar "+p.rodada:p.modo==="sobre"?" · bot "+p.rodada:p.modo==="boss"?" · chefe "+p.rodada+" de 5":"")));
  const li=[];const x=p.xp||{};
  if(p.estado==="invalida")li.push(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.");
  if(x.ganho>0)li.push("<b>+"+fnum(x.ganho)+" de EXP</b> de conta"+(x.pedido>x.ganho?" (o resto passou do limite dos Desafios)":""));else if(x.pedido>0)li.push("Limite de EXP dos Desafios alcançado: a luta valeu só para recorde e título.");
@@ -206,7 +213,7 @@ function pvResultado(p){if(!p||document.getElementById("surc"))return;const ov=d
 
 /* ---- ranking do mutador ---- */
 async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox");
- b.append(mk("div","cqbadge","Ranking da semana"),mk("div","surt",escH((PVE.hub&&PVE.hub.mut&&PVE.hub.mut.nome)||"Mutador")));
+ b.append(pvTopo("mut"),mk("div","cqbadge","Ranking da semana"),mk("div","surt",escH((PVE.hub&&PVE.hub.mut&&PVE.hub.mut.nome)||"Mutador")));
  const ol=mk("ol","cqhall");if(r&&r.off)ol.append(mk("li","","<span>O ranking público está desligado: valem os recordes pessoais.</span>"));
  else (r&&r.lista||[]).forEach(x=>ol.append(mk("li",x.eu?"eu":"","<b>"+x.pos+"º</b><span>"+escH(x.nick)+"</span><small>"+fnum(x.turnos)+" turnos</small>")));
  if(r&&!r.off&&!(r.lista||[]).length)ol.append(mk("li","","<span>Ninguém venceu nesta semana ainda.</span>"));
@@ -219,7 +226,7 @@ function pvPersBloco(k,P){const x=(P&&P.lista||[]).find(y=>y.k===k)||{v:0,tri:0,
   return "<div class='msc dsfmt"+(ok?" ok":"")+"'><b>"+PVMT[m]+"</b><div class='cqbar'><i style='width:"+pc.toFixed(0)+"%'></i></div><div class='cqrod'><span>"+fnum(Math.min(v,meta))+" / "+meta+"</span><span class='cqpr'>"+(ok?"Concluída · ":"")+"+"+fnum(bon)+" de Maestria</span></div></div>"}).join("");
  return "<div class='dsfpers'>"+lin+"</div>"}
 async function pvPersAbre(){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpl");
- b.append(mk("div","cqbadge",PVN.pers),mk("div","surt","Metas de cada personagem"),mk("p","surp","Contam nas lutas dos Desafios, nas partidas contra o bot no nível Extremo e no PvP."));
+ b.append(pvTopo("pers"),mk("div","cqbadge",PVN.pers),mk("div","surt","Metas de cada personagem"),mk("p","surp","Contam nas lutas dos Desafios, nas partidas contra o bot no nível Extremo e no PvP."));
  const L=mk("div","dsfplist","<p class='surp'>Carregando…</p>");b.append(L);const bt=mk("div","qobt"),f=mk("button","","Fechar");f.onclick=()=>ov.remove();bt.append(f);b.append(bt);ov.append(b);document.body.append(ov);
  const P=await pvPersLer();L.innerHTML="";if(!P){L.append(mk("p","surp","Não deu para carregar agora."));return}
  ROS.filter(k=>C[k]).forEach(k=>{const x=P.lista.find(y=>y.k===k)||{feitas:[]};const it=mk("details","dsfpi","<summary>"+pvFace(k)+"<b>"+escH(C[k].n)+"</b><small>"+(x.feitas||[]).length+" de 3</small></summary>"+pvPersBloco(k,P));L.append(it)})}
@@ -227,9 +234,9 @@ async function pvPersAbre(){const ov=document.createElement("div");ov.id="surc";
 /* ---- recordes no perfil (o meu) ---- */
 function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySelector(".pfbot");if(!bt)return;
  const pinta=H=>{if(!H||!bt.isConnected)return;const o=bt.querySelector(".dsfpf");if(o)o.remove();
-  const L=[];if(H.torre.rec)L.push(["ui_rank","Torre de Ânima","Andar "+fnum(H.torre.rec)+" nesta temporada"]);if(H.sobre.rec)L.push(["st_REVV","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
-  if(H.boss.rec)L.push(["ui_coroa","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push([PVREG[H.mut.regra]||"ui_coroa","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
-  if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_hist","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
+  const L=[];if(H.torre.rec)L.push(["dsf_torre","Torre de Ânima","Andar "+fnum(H.torre.rec)+" nesta temporada"]);if(H.sobre.rec)L.push(["dsf_sobre","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
+  if(H.boss.rec)L.push(["dsf_boss","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["dsf_mut","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
+  if(H.dia.seq&&H.dia.seq.melhor)L.push(["dsf_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
   if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes dos Desafios"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
 

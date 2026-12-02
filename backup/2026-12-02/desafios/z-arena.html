@@ -5296,7 +5296,6 @@ body.php .cqarow,body.ph .cqarow{grid-template-columns:auto 1fr;}
 body.php .cqarow input[data-k=texto],body.ph .cqarow input[data-k=texto]{grid-column:1/-1}
 body.php .cqp,body.ph .cqp{width:calc(100% - 16px);margin-top:6px}
 body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
-/* ===== Desafios (PvE): hub do modo Offline ===== */
 .dsfgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .dsfc{position:relative;display:flex;flex-direction:column;gap:9px;padding:14px 14px 12px;overflow:hidden;color:var(--a2cre,#f6ecdf);
  background:var(--a2pan0,#1b111fcc);border:1px solid var(--a2lin,#c9a77a55);border-left:3px solid var(--a2ros2,#e46a8f)}
@@ -5329,7 +5328,6 @@ body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
 .dsfchefes span{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;text-align:center}
 .dsfchefes small{font:700 10px/1.15 system-ui}
 .dsfchefes span.ok .dsff{border-color:#9fe3a1;filter:grayscale(.7)}
-/* janelas (fundo claro das caixas do jogo) */
 .dsfov .surbox{width:min(94vw,560px)}
 .dsfov .dsff{border-color:#331e2455;background:#0002}
 .dsfov .dsfvs{justify-content:center;margin:10px 12px 0}
@@ -5344,7 +5342,6 @@ body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
 .dsfaviso{margin-top:8px;font-size:12.5px;opacity:.8}
 .dsflis{list-style:none;margin:10px 16px 0;padding:0;display:grid;gap:6px;text-align:left}
 .dsflis li{padding:7px 10px;background:#ffffff66;border-radius:8px;font:500 13.5px/1.4 system-ui}
-/* montar o time */
 .dsfslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 14px 0}
 .dsfslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:88px;padding:6px 4px;background:#ffffff66;
  border:2px solid #331e2466;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
@@ -5359,7 +5356,6 @@ body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
 .dsfpk small{font:700 10px/1.15 system-ui;text-align:center}
 .dsfpk.on{border-color:#7a2d00;background:#e9c1c9}
 .dsfpk.off{opacity:.32;cursor:default}
-/* metas de cada personagem */
 .dsfplist{margin:10px 14px 0;display:grid;gap:6px;max-height:min(56vh,520px);overflow:auto;text-align:left}
 .dsfpi{background:#ffffff59;border:1px solid #331e2433;border-radius:10px}
 .dsfpi summary{display:flex;align-items:center;gap:10px;padding:6px 10px;cursor:pointer;list-style:none}
@@ -5376,13 +5372,11 @@ body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
 .dsfov .dsfmt .cqrod,.dsfov .dsfmt .cqpr{color:#3f202a}
 .dsfchf .dsfmt{background:#ffffff0d}
 .dsfchf .dsfmt.ok>b::after{color:#9fe3a1}
-/* perfil: recordes dos Desafios */
 .dsfpf{display:flex;flex-direction:column;gap:6px}
 .dsfpfi{display:flex;align-items:center;gap:10px}
 .dsfpfi span{display:flex;flex-direction:column}
 .dsfpfi b{font:800 13px/1.2 system-ui}
 .dsfpfi small{font:600 12px/1.3 system-ui;opacity:.8}
-/* celular */
 body.ph .dsfc{padding:12px 12px 10px}
 body.ph .dsftop b{font-size:18px}
 body.ph .dsfslots{gap:5px;margin:8px 8px 0}
@@ -5392,6 +5386,16 @@ body.ph .dsfchefes span{width:54px}
 .pf .pfbot .dsfpf{min-width:0;color:var(--a2cre,#f6ecdf)}
 .pf .pfbot .dsfpf h3{margin:0}
 @media (max-width:560px){.dsfov .dsfvs{flex-direction:column;gap:4px}}
+.dsfpopi,.cqpopi{display:flex;justify-content:center;margin-top:14px}
+.dsfpopim,.cqpopi img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 6px #0006)}
+.dsfpopi+.cqbadge,.cqpopi+.cqbadge{margin-top:8px}
+.dsfci{width:56px;height:56px}
+.mxms .mxmshd>img.dsfhi,.mxms .mxmshd>img.cqhdi{position:relative;width:76px;height:76px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 10px #0008)}
+.cqhd .cqhdi{width:52px;height:52px;flex:none;object-fit:contain}
+.cqhd .cqtitw{display:flex;align-items:center;gap:12px}
+.cqab .cqabi{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:6px}
+body.ph .mxms .mxmshd>img.dsfhi,body.ph .mxms .mxmshd>img.cqhdi,body.php .mxms .mxmshd>img.dsfhi,body.php .mxms .mxmshd>img.cqhdi{width:54px;height:54px}
+@media (max-width:560px){.mxms .mxmshd>img.dsfhi,.mxms .mxmshd>img.cqhdi{width:54px;height:54px}}
 
 
 /* Draft no PC: tudo cabe na altura da tela e a pagina nao rola, entao o relogio fica sempre a vista.
@@ -7930,7 +7934,7 @@ function cqNovaMostra(){if(CQNON||!CQNQ.length)return;
  try{O.db.rpc("conq_vistas",{p_lista:[{id:a.id,nivel:a.nivel}]}).catch(()=>{})}catch(e){}
  const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov";const b=mk("div","surbox nim cqbox");
  const d=(CQ.lista||[]).find(x=>x.id===a.id),nn=d&&d.niveis&&d.niveis.length>1?" · nível "+a.nivel:"";
- b.append(mk("div","cqbadge","Conquista desbloqueada"),mk("div","surt",escH(a.nome)+nn),
+ b.append(mk("div","cqpopi","<img src='"+(IMG.cq_ic_conq||IMG.ui_marca)+"' alt=''>"),mk("div","cqbadge","Conquista desbloqueada"),mk("div","surt",escH(a.nome)+nn),
   mk("div","cqprm",cqPremioHTML(a.premios,a.rotulo)));
  const bt=mk("div","qobt"),eq=(a.premios||[]).find(x=>["ti","mo","ic","ba"].includes(x.tipo));
  const fecha=()=>{ov.remove();CQNON=0;setTimeout(cqNovaMostra,400)};
@@ -7944,7 +7948,7 @@ async function cqTempVer(){if(!cqOn())return;let L=null;try{L=await O.db.rpc("tp
 function cqTempMostra(L){if(!L.length)return;
  if(G.scr=="p"||G.scr=="d"||document.getElementById("surc")){setTimeout(()=>cqTempMostra(L),4000);return}
  const t=L[0];const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov";const b=mk("div","surbox nim cqbox cqtp");
- b.append(mk("div","cqbadge","Fim de temporada"),mk("div","surt","Recompensas da "+escH(t.nome||("Temporada "+t.sea))),
+ b.append(mk("div","cqpopi","<img src='"+(IMG.cq_ic_temp||IMG.ui_marca)+"' alt=''>"),mk("div","cqbadge","Fim de temporada"),mk("div","surt","Recompensas da "+escH(t.nome||("Temporada "+t.sea))),
   mk("p","surp","Faixa "+(CQFX[t.faixa]||"")+(t.hall?" · você entrou no <b>Hall da fama</b> em "+t.hall+"º":"")+". Fica no seu perfil para sempre."));
  const ul=mk("ul","cqpl cqtpl");(t.itens||[]).forEach(x=>{const li=mk("li","cqpi",cqPrevia(x.id,x.tipo)+"<span><small>"+({ti:"Título",mo:"Moldura",ic:"Ícone",ba:"Bandeira"}[x.tipo]||"")+"</small><b>"+escH(x.nome||cqNome(x.id))+"</b></span>");
   const e=mk("button","cqeq","Equipar");e.onclick=()=>cqEquipa(x);li.append(e);ul.append(li)});b.append(ul);
@@ -7979,7 +7983,7 @@ function cqPainel(){const p=mk("div","cqp");
  const pinta=()=>{corpo.innerHTML="";hd.innerHTML="";
   if(!CQ.lista){corpo.append(mk("div","cqvz",CQ.erro=="conta"?"<b>Entre com a sua conta</b><p>As conquistas ficam guardadas no servidor, na sua conta.</p>":CQ.erro?"<b>Não deu para carregar as conquistas</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const L=CQ.lista,ok=L.filter(cqFeitaTudo).length;
-  hd.append(mk("div","cqtit","<b>Conquistas</b><span>"+ok+" de "+L.length+" concluídas</span>"));
+  hd.append(mk("div","cqtitw",(IMG.cq_ic_conq?"<img class='cqhdi' src='"+IMG.cq_ic_conq+"' alt=''>":"")+"<div class='cqtit'><b>Conquistas</b><span>"+ok+" de "+L.length+" concluídas</span></div>"));
   const fl=mk("div","cqflt");[["todas","Todas"],["and","Em andamento"],["ok","Concluídas"]].forEach(([k,t])=>{const b=mk("button","cqfb"+(CQ.flt==k?" on":""),t);b.onclick=()=>{CQ.flt=k;pinta()};fl.append(b)});hd.append(fl);
   const cats=(CQ.cats&&CQ.cats.length?CQ.cats:CQCATS);let algum=0;
   cats.forEach(([k,t])=>{const D=L.filter(d=>d.cat==k).filter(d=>CQ.flt=="todas"||(CQ.flt=="ok"?cqFeitaTudo(d):!cqFeitaTudo(d)));if(!D.length)return;algum=1;
@@ -7996,7 +8000,7 @@ function cqPerfilExtra(w,V,op){if(!w||!w.isConnected)return;op=op||{};const ed=!
  if(!V&&!ed){try{pvPerfilBox(w)}catch(e){}}
  if(V||ed)return;
  const top=w.querySelector(".pftop");if(!top)return;
- const tb=mk("div","cqabas");[["pf","Perfil"],["cq","Conquistas"]].forEach(([k,t])=>{const b=mk("button","cqab"+(PFABA==k?" on":""),t);b.onclick=()=>{if(PFABA==k)return;PFABA=k;showPerfil()};tb.append(b)});
+ const tb=mk("div","cqabas");[["pf","Perfil"],["cq","Conquistas"]].forEach(([k,t])=>{const b=mk("button","cqab"+(PFABA==k?" on":""),(k=="cq"&&IMG.cq_ic_conq?"<img class='cqabi' src='"+IMG.cq_ic_conq+"' alt=''>":"")+t);b.onclick=()=>{if(PFABA==k)return;PFABA=k;showPerfil()};tb.append(b)});
  top.after(tb);
  if(PFABA=="cq"){w.classList.add("cqmodo");const m=w.querySelector(".pfmeio"),bt=w.querySelector(".pfbot");if(m)m.style.display="none";if(bt)bt.style.display="none";tb.after(cqPainel())}}
 
@@ -8005,7 +8009,7 @@ let MSTAB="sem",MSD=null,MSAT=0,MSRT=0;
 const MSTN={part:"Participação",var:"Variedade",obj:"Objetivo"};
 function msFalta(fim){const s=Math.max(0,Math.floor((new Date(fim).getTime()-Date.now()+(MSD&&MSD.dt||0))/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
  return (d?d+"d ":"")+(d||h?h+"h ":"")+m+"min"}
-function msAbas(bd){const tb=mk("div","cqabas msabas");[["sem","Semanais"],["mx","Maestria"]].forEach(([k,t])=>{const b=mk("button","cqab"+(MSTAB==k?" on":""),t);b.onclick=()=>{if(MSTAB==k)return;MSTAB=k;showMiss()};tb.append(b)});bd.prepend(tb)}
+function msAbas(bd){const tb=mk("div","cqabas msabas");[["sem","Semanais"],["mx","Maestria"]].forEach(([k,t])=>{const b=mk("button","cqab"+(MSTAB==k?" on":""),(k=="sem"&&IMG.cq_ic_miss?"<img class='cqabi' src='"+IMG.cq_ic_miss+"' alt=''>":"")+t);b.onclick=()=>{if(MSTAB==k)return;MSTAB=k;showMiss()};tb.append(b)});bd.prepend(tb)}
 function msSemanais(){G.scr="ms";const w=pgShell("Missões","msn"),bd=mk("div","msbd mxms mssem");
  {const bg=mk("div","ivbg");bg.style.backgroundImage="url('"+IMG.ui_ivbg+"')";const sky=w.querySelector(".mmsky");w.insertBefore(bg,sky?sky.nextSibling:w.firstChild)}
  w.append(bd);zHud();msAbas(bd);
@@ -8014,7 +8018,7 @@ function msSemanais(){G.scr="ms";const w=pgShell("Missões","msn"),bd=mk("div","
   if(!cqOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>As missões semanais e o progresso ficam guardados no servidor, na sua conta.</p>"));return}
   if(!MSD){corpo.append(mk("div","mxmsvz",MSD===false?"<b>Missões indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const L=MSD.lista||[],fe=L.filter(x=>x.feita).length;
-  corpo.append(mk("div","mxmshd mshd","<div><small>Missões semanais</small><b>"+fe+" de "+L.length+" concluídas</b>"
+  corpo.append(mk("div","mxmshd mshd",(IMG.cq_ic_miss?"<img class='cqhdi' src='"+IMG.cq_ic_miss+"' alt=''>":"")+"<div><small>Missões semanais</small><b>"+fe+" de "+L.length+" concluídas</b>"
    +"<p>Novas missões toda segunda-feira à 0h (Brasília). Cada missão concluída vale <b>"+fnum(MSD.exp||150)+" de EXP</b> de conta; as três juntas abrem o baú da semana.</p>"
    +"<div class='mxmsct'><span>Virada em <b class='msfal'>"+msFalta(MSD.fim)+"</b></span></div></div>"));
   const gr=mk("div","msgr");
@@ -14798,7 +14802,7 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
    const im=leg?null:(lst.children[MSEL]&&lst.children[MSEL].querySelector(".dbb img"));
    dic.innerHTML=im?"<img src='"+im.getAttribute("src")+"' alt=''>":""}[...lst.children].forEach((b,x)=>{b.classList.toggle("on",x===MSEL);b.setAttribute("aria-selected",x===MSEL?"true":"false");b.style.setProperty("--d",Math.abs(x-MSEL))});
   clearInterval(MTY);const t=IT[MSEL][1];if(!typ){dt.textContent=t;return}let n=0;dt.textContent="";MTY=setInterval(()=>{n+=2;dt.textContent=t.slice(0,n);if(n>=t.length)clearInterval(MTY)},18)};
- IT.forEach(([n,d,f,_,ic],x)=>{const b=mk("button","mmit",(ic=="gl"?glb():ic=="off"?glb("ui_off"):ic=="tr"?glb("ui_treino"):ic=="km"?glb("ui_kame"):ic=="op"?glb("ui_gear"):ic=="rk"?glb("ui_rank"):ic=="pa"?glb("ui_patch"):ic=="dr"?glb("ui_draft"):ic=="pe"?glb("ui_pers"):ic=="jg"?glb("ui_arc"):ic=="nw"?glb("ui_news"):ic=="iv"?glb("ui_inv"):ic=="bk"?glb("ui_back"):ic=="dl"?glb("ui_dl"):ic=="ds"?glb("ui_coroa"):dball(x%7+1))+"<b>"+n+"</b>"+(ic=="nw"?"<i class='mmnwb' hidden></i>":ic=="iv"?"<i class='mmnwb iv' hidden></i>":""));b.setAttribute("role","menuitem");if(ic=="iv"&&!ctLiberado("ecos")){b.classList.add("mmlk");b.querySelector("b").insertAdjacentHTML("afterbegin","<i class='mmcad' aria-hidden='true'>\ud83d\udd12</i>")}b.style.animationDelay=(.08*x+.15)+"s";{const n=IT.length,t=n>1?x/(n-1):.5;const a=Math.sin(Math.PI*t)*.123-t*.066+.066;b.style.setProperty("--arcn",(a/.156).toFixed(4))}
+ IT.forEach(([n,d,f,_,ic],x)=>{const b=mk("button","mmit",(ic=="gl"?glb():ic=="off"?glb("ui_off"):ic=="tr"?glb("ui_treino"):ic=="km"?glb("ui_kame"):ic=="op"?glb("ui_gear"):ic=="rk"?glb("ui_rank"):ic=="pa"?glb("ui_patch"):ic=="dr"?glb("ui_draft"):ic=="pe"?glb("ui_pers"):ic=="jg"?glb("ui_arc"):ic=="nw"?glb("ui_news"):ic=="iv"?glb("ui_inv"):ic=="bk"?glb("ui_back"):ic=="dl"?glb("ui_dl"):ic=="ds"?glb("dsf_hub"):dball(x%7+1))+"<b>"+n+"</b>"+(ic=="nw"?"<i class='mmnwb' hidden></i>":ic=="iv"?"<i class='mmnwb iv' hidden></i>":""));b.setAttribute("role","menuitem");if(ic=="iv"&&!ctLiberado("ecos")){b.classList.add("mmlk");b.querySelector("b").insertAdjacentHTML("afterbegin","<i class='mmcad' aria-hidden='true'>\ud83d\udd12</i>")}b.style.animationDelay=(.08*x+.15)+"s";{const n=IT.length,t=n>1?x/(n-1):.5;const a=Math.sin(Math.PI*t)*.123-t*.066+.066;b.style.setProperty("--arcn",(a/.156).toFixed(4))}
   b.onmouseenter=()=>{if(MSEL!==x)sel(x,1)};b.onfocus=()=>{if(MSEL!==x)sel(x,1)};b.onclick=()=>{clearInterval(MTY);dt.textContent=d;f()};lst.append(b)});
  up.onclick=()=>sel(MSEL-1,1);dn.onclick=()=>sel(MSEL+1,1);
  L.append(hd,up,lst,dn);/* as esferas saíram de baixo das opções do menu */w.append(art,L,ds);r.append(w);sel(MSEL,1);if(!nickOk())nickAsk();else rotAsk();if(BQ==null)BQ=bnBuild();{let pend=0;try{pend=CFG1P||RETROP||CTRETP||ECOAVP}catch(e){}/* avisos pendentes (retroativo, Ecos) abrem mesmo sem banner na fila */if((BQ.length||pend)&&!MSUB)setTimeout(bnNext,700)}nwBadge();invBadge();zHud();lsWarn();
@@ -15694,11 +15698,8 @@ function pveFimEst(){return{u:G.u.filter(x=>x.s===0&&!x.sb).map(x=>({c:x.c,hp:Ma
 function evPc(s,K){const o={},gr={};(K||[]).forEach(x=>{const u=G.u[x.b];if(!u||u.sb)return;const g=x.b+"|"+x.t;gr[g]=(gr[g]||0)+1});
  G.u.forEach((x,i)=>{if(x.s!==s||x.sb||!C[x.c])return;let tri=0;Object.keys(gr).forEach(g=>{if(+g.split("|")[0]===i&&gr[g]>=3)tri++});o[x.c]={tri,caiu:(!x.alive||x.ks)?1:0}});return o}
 {const _sc=srvConfere;srvConfere=function(P,opc){const p0=G.pve;try{return _sc(P,opc)}finally{G.pve=p0}}}
+/* ===== Desafios (PvE): telas ===== */
 
-/* ===== Desafios: hub do modo Offline (tela) =====
-   Quem sorteia, confere, conta e guarda tudo é o servidor (pve_*). Aqui só se desenha o que ele manda
-   e se abre a luta com os parâmetros que vieram de lá (G.pve). Sem arte nova: retratos, ícones de
-   habilidades e efeitos e os mapas que o jogo já tem. */
 const PVE={hub:null,pers:null,fim:null,em:0,erro:""};
 const PVN={torre:"Torre de Ânima",sobre:"Sobrevivência",boss:"Boss rush",mut:"Mutador da semana",dia:"Desafio do dia",sorteio:"Sorteio total",espelho:"Modo Espelho",pers:"Desafios por personagem"};
 const PVD={
@@ -15711,8 +15712,12 @@ const PVD={
  espelho:"O bot joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo.",
  pers:"Três metas para cada personagem: 10 vitórias com ele, uma eliminação tripla dele e 3 vitórias sem ele ser derrotado. Cada meta dá pontos de Maestria uma vez."};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad",pers:"cell"};
-const PVIC={torre:"ui_rank",sobre:"st_REVV",boss:"ui_coroa",dia:"ui_hist",sorteio:"st_TRD",espelho:"ui_vs",pers:"ui_mxrk"};
-/* modificadores de chefe e regras de mutador: o ícone do efeito que o jogo já usa */
+Object.assign(IMG,{dsf_hub:"/_blob/7a72d71592eb39ee7e9319053fdc3ec9",dsf_torre:"/_blob/f5b3ff7c82d7e59ad31548c229496eb7",dsf_sobre:"/_blob/11d3e48c316e61b7b2a77b6f96c25006",
+ dsf_boss:"/_blob/90def38df54c4fb167c9a42d211e06ef",dsf_mut:"/_blob/49e611bf4fbb55feae30e24cee613cb8",dsf_dia:"/_blob/29cea59216cb916e9cc1c6c234ff1250",
+ dsf_sorteio:"/_blob/65a930de9d5a63e1145c8f4850c89503",dsf_espelho:"/_blob/81a25de11220b504758a6e385073f6ba",dsf_pers:"/_blob/d986718d903936f2a6f727bff4761679",
+ cq_ic_conq:"/_blob/f36c0d04bf8397d1b0df0a81e7dd3afb",cq_ic_miss:"/_blob/92278ffb586bb385b264870afc56f817",cq_ic_temp:"/_blob/1d51334d0aaec7c7d43830f71b1a05f0"});
+const PVIC={torre:"dsf_torre",sobre:"dsf_sobre",boss:"dsf_boss",mut:"dsf_mut",dia:"dsf_dia",sorteio:"dsf_sorteio",espelho:"dsf_espelho",pers:"dsf_pers"};
+const pvTopo=m=>mk("div","dsfpopi",pvIc(PVIC[m]||"dsf_hub","dsfpopim"));
 const PVMOD={br:["ui_bar",v=>"Começa com "+v+" de BARREIRA"],rd:["ui_arm",v=>"+"+v+"% de REDUÇÃO DE DANO"],ki:["ui_ki",v=>"+"+v+" de Energia por turno"],cura:["ui_hpr",v=>"Recupera "+v+" de HP por turno"],hpm:["ui_hpm",v=>"+"+v+" de HP máximo"]};
 const PVREG={meia_energia:"ui_ki",campo:"ui_tt_campo",um_anime:"ui_pers",sem_tanque:"ui_cls_tanque",meio_hp:"ui_hpm",recarga:"st_EXAU",dano20:"ui_dmg"};
 const PVMT={v10:"Vença 10 partidas com ele",tripla:"Faça uma eliminação tripla com ele",intacto3:"Vença 3 partidas sem ele ser derrotado"};
@@ -15724,7 +15729,6 @@ const PVMOT={time:"Monte o time com o líder e 3 personagens.",personagem:"Esse 
 const pvIc=(k,cls)=>IMG[k]?"<img class='"+(cls||"dsfic")+"' src='"+IMG[k]+"' alt=''>":"";
 const pvFace=(k,cls)=>k&&k!=="none"&&C[k]?"<img class='dsff"+(cls?" "+cls:"")+"' src='"+IMG[k+"_f"]+"' alt='"+escH(shn(k))+"' title='"+escH(C[k].n)+"'>":"<span class='dsff dsff0"+(cls?" "+cls:"")+"' title='Sem líder'></span>";
 const pvCampo=k=>{const f=FDS.find(x=>x.k===k);return f?f.n:"Sem campo"};
-/* um time: líder (menor, com a coroa do texto) e os 3 personagens, com o HP que sobrou quando tem */
 function pvTime(t,hp){t=t||[];const L=t[0];let h="<div class='dsftm'><span class='dsfld' title='Líder'>"+pvFace(L,"dsffl")+"<small>Líder</small></span>";
  t.slice(1).forEach(k=>{const v=hp&&hp[k]!=null?"<i class='dsfhp'>"+fnum(hp[k])+" HP</i>":"";h+="<span class='dsfat'>"+pvFace(k)+v+"</span>"});return h+"</div>"}
 function pvMods(L){const it=[];if(!L)return "";const m=L.mods||{};
@@ -15735,14 +15739,11 @@ const pvBlv=v=>"<b style='color:"+BLVC[v]+"'>"+BLVN[v]+"</b>";
 const pvErro=r=>PVMOT[r&&r.motivo]||"Não deu para começar agora. Confira a conexão e tente de novo.";
 const pvVal=k=>((PVE.hub&&PVE.hub.xp&&PVE.hub.xp.valores)||{})[k]||0;
 
-/* ---- servidor ---- */
 async function pvHubLer(){if(!cqOn()){PVE.erro="conta";return null}if(PVE.em)return PVE.hub;PVE.em=1;
  try{const r=await O.db.rpc("pve_hub",{});if(r&&r.ok){PVE.hub=r;PVE.erro=""}else PVE.erro=(r&&r.motivo)||"servidor"}
- catch(e){/* sem as funções dos Desafios no servidor (SQL ainda não aplicado): fica como desligado */
-  PVE.erro=/could not find|schema cache|PGRST202|does not exist/i.test(String((e&&(e.message||e.code||e.hint))||e))?"desligado":"servidor"}finally{PVE.em=0}return PVE.hub}
+ catch(e){  PVE.erro=/could not find|schema cache|PGRST202|does not exist/i.test(String((e&&(e.message||e.code||e.hint))||e))?"desligado":"servidor"}finally{PVE.em=0}return PVE.hub}
 async function pvRpc(f,a){try{return await O.db.rpc(f,a||{})}catch(e){return{ok:false,motivo:"rede"}}}
 
-/* ---- o hub ---- */
 function showDesafios(){G.scr="pve";const w=pgShell("Desafios","msn dsfn"),bd=mk("div","msbd mxms dsfbd");
  {const bg=mk("div","ivbg");bg.style.backgroundImage="url('"+IMG.ui_ivbg+"')";const sky=w.querySelector(".mmsky");w.insertBefore(bg,sky?sky.nextSibling:w.firstChild)}
  {const bk=w.querySelector(".pgbk");if(bk){bk.textContent="◀ Voltar";bk.onclick=()=>{MSUB="off";MSEL=0;showMenu()}}}
@@ -15752,13 +15753,13 @@ function showDesafios(){G.scr="pve";const w=pgShell("Desafios","msn dsfn"),bd=mk
   const H=PVE.hub;
   if(!H){corpo.append(mk("div","mxmsvz",PVE.erro==="desligado"?"<b>Os Desafios estão desligados agora</b>":PVE.erro?"<b>Desafios indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const X=H.xp||{};
-  corpo.append(mk("div","mxmshd dsfhd","<div><small>Desafios</small><b>Recordes, sequências e recompensas</b>"
+  corpo.append(mk("div","mxmshd dsfhd",pvIc("dsf_hub","dsfhi")+"<div><small>Desafios</small><b>Recordes, sequências e recompensas</b>"
    +"<p>A EXP dos Desafios tem limite de <b>"+fnum(X.teto_dia||0)+" por dia</b> e <b>"+fnum(X.teto_semana||0)+" por semana</b>. Passou do limite, a luta continua valendo para recorde e título.</p>"
    +"<div class='mxmsct'><span>Hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div>"));
   const gr=mk("div","dsfgr");["torre","sobre","boss","mut","dia","sorteio","espelho","pers"].forEach(m=>gr.append(pvCartao(m,H,pinta)));corpo.append(gr)};
  pinta();if(cqOn())(async()=>{try{await pvReenvia()}catch(e){}await pvHubLer();if(corpo.isConnected)pinta()})()}
 function pvCartao(m,H,repinta){const c=mk("div","dsfc dsf-"+m),cp=m==="mut"?H.mut.campo:m==="dia"?H.dia.campo:PVCAMPO[m];
- const ic=m==="mut"?(PVREG[H.mut.regra]||"ui_coroa"):PVIC[m];
+ const ic=PVIC[m];
  let rec="",info="",pr="",bt=[];
  const jogar=(t,f,cl)=>bt.push([t,f,cl||""]);
  if(m==="torre"){const T=H.torre;rec=T.rec?"Recorde da temporada: <b>andar "+fnum(T.rec)+"</b>":"Ainda sem recorde nesta temporada";
@@ -15803,13 +15804,12 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsf-"+m),cp=m==="mut"?H.mu
 async function pvEncerra(m,repinta){if(!(await confirmaAdm(m==="torre"?"Encerrar a subida? O recorde fica, e o checkpoint pode ser usado uma vez por dia.":"Encerrar a corrida? O recorde fica.")))return;
  await pvRpc("pve_encerra",{p_modo:m});await pvHubLer();repinta()}
 
-/* ---- montar o time: líder + 3, com a regra do mutador quando tem ---- */
 function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfesc");
  let T=(()=>{try{const v=JSON.parse(localStorage.getItem("za_pve_time")||"null");return Array.isArray(v)&&v.length===4?v.map(k=>k&&C[k]?k:null):[null,null,null,null]}catch(e){return[null,null,null,null]}})();
  const pode=k=>{if(!C[k]||T.includes(k))return false;if(regra==="sem_tanque"&&cls(k).includes("Tanque"))return false;
   if(regra==="um_anime"){const u=T.find(x=>x);if(u&&cqUni(u)!==cqUni(k))return false}return true};
  if(T.some(k=>k&&!(()=>{const t=T;T=T.map(x=>x===k?null:x);const p=pode(k);T=t;return p})()))T=[null,null,null,null];
- b.append(mk("div","cqbadge",PVN[m]),mk("div","surt","Monte o seu time"));
+ b.append(pvTopo(m),mk("div","cqbadge",PVN[m]),mk("div","surt","Monte o seu time"));
  const nota=regra==="sem_tanque"?"Mutador da semana: nenhum Tanque.":regra==="um_anime"?"Mutador da semana: os 4 do time do mesmo anime.":m==="espelho"?"O bot vai jogar com este mesmo time e o mesmo líder.":"O time vale até o fim da corrida.";
  b.append(mk("p","surp",nota));
  const sl=mk("div","dsfslots"),gr=mk("div","dsfgrade"),bt=mk("div","qobt");
@@ -15822,11 +15822,9 @@ function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="sur
  go.onclick=()=>{if(T.some(x=>!x))return;try{localStorage.setItem("za_pve_time",JSON.stringify(T))}catch(e){}ov.remove();ok(T.slice())};f.onclick=()=>ov.remove();
  bt.append(go,f);b.append(sl,gr,bt);ov.append(b);document.body.append(ov);pinta()}
 
-/* ---- antes da luta: o que o servidor sorteou ---- */
 async function pvLuta(m,args){if(!cqOn())return zToast("Entre com a sua conta para jogar os Desafios.");
  if(PVE.ab)return;PVE.ab=1;
- try{/* a luta anterior ainda está sendo conferida: espera (começar outra antes faria a anterior contar como abandono) */
-  for(let i=0;i<40&&PVE.fim&&PVE.fim.st==="conf";i++)await new Promise(z=>setTimeout(z,500));
+ try{  for(let i=0;i<40&&PVE.fim&&PVE.fim.st==="conf";i++)await new Promise(z=>setTimeout(z,500));
   if(PVE.fim&&PVE.fim.st==="conf")return zToast("Ainda conferindo a última luta. Tente de novo em instantes.");
   await pvReenvia();
   const r=await pvRpc("pve_inicia",{p_modo:m,p_args:args||{}});
@@ -15834,7 +15832,7 @@ async function pvLuta(m,args){if(!cqOn())return zToast("Entre com a sua conta pa
  finally{PVE.ab=0}}
 function pvRodada(L){const m=L.modo;return m==="torre"?"Andar "+L.rodada+(L.chefe?" · Chefe":""):m==="sobre"?"Bot "+L.rodada:m==="boss"?"Chefe "+L.rodada+" de 5":m==="dia"?"Tentativa "+L.rodada:m==="mut"?"Semana de "+escH(L.semana||""):""}
 function pvPre(L,r){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpre");
- b.append(mk("div","cqbadge",PVN[L.modo]),mk("div","surt",pvRodada(L)+(L.chefe?"<br><small>"+escH(L.chefe)+"</small>":"")));
+ b.append(pvTopo(L.modo),mk("div","cqbadge",PVN[L.modo]),mk("div","surt",pvRodada(L)+(L.chefe?"<br><small>"+escH(L.chefe)+"</small>":"")));
  b.append(mk("p","surp","Nível do bot: "+pvBlv(L.blv)+" · Campo: <b>"+escH(pvCampo(L.campo))+"</b> · "+(L.cur===0?"Você começa":"O bot começa")));
  const md=pvMods(L);if(md)b.append(mk("div","dsfmodbox","<small>"+(L.mut?"Regra da semana":"Modificador")+"</small>"+md));
  if(L.modo==="dia"&&L.mtexto)b.append(mk("p","surp","Meta do dia: <b>"+escH(L.mtexto)+"</b>"+(r&&r.premiada===false?" · esta tentativa não vale recompensa":"")));
@@ -15844,23 +15842,18 @@ function pvPre(L,r){const ov=document.createElement("div");ov.id="surc";ov.class
  const bt=mk("div","qobt"),go=mk("button","","Lutar"),f=mk("button","","Voltar");
  go.onclick=async()=>{go.disabled=true;const c=await pvRpc("pve_comeca",{p_id:L.id});if(!c||!c.ok){go.disabled=false;zToast("Não deu para começar a luta. Confira a conexão.");return}ov.remove();pvComeca(L)};
  f.onclick=()=>ov.remove();bt.append(go,f);b.append(bt);ov.append(b);document.body.append(ov)}
-/* abre a batalha com o que veio do servidor */
 function pvComeca(L){PVE.fim=null;G.pve=JSON.parse(JSON.stringify(L));G._pveNovo=1;
  G.tm=JSON.parse(JSON.stringify(L.tm));G.bot=1;G.online=0;G.mode="d";G.tutp=0;G.sim=0;G.rkm=null;G.csm=null;G.rkBlv=null;
  const l0=L.tm[0][0],l1=L.tm[1][0];G.ann=(l0&&l0!=="none"&&l0===l1)?1:0;G.intro=1;
- /* o campo e quem começa vêm do servidor (G.fd fica: é o campo desta batalha) */
- G.fd=L.campo;G.curF=L.cur;try{newGame()}finally{G.curF=null}}
+  G.fd=L.campo;G.curF=L.cur;try{newGame()}finally{G.curF=null}}
 
-/* ---- fim da luta: o servidor confere e devolve o resultado ---- */
 function pvFila(){try{const a=JSON.parse(localStorage.getItem("za_pveq")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function pvFilaGrava(a){try{localStorage.setItem("za_pveq",JSON.stringify(a.slice(-8)))}catch(e){}}
 function pveFimLuta(id){PVE.fim={id,st:"conf",r:null};pvFilaGrava(pvFila().filter(x=>x!==id).concat([id]));
  (async()=>{let r=null;for(let i=0;i<4&&!r;i++){try{r=await recConfere(id)}catch(e){r=null;await new Promise(z=>setTimeout(z,2500*(i+1)))}}
   if(PVE.fim&&PVE.fim.id===id){PVE.fim.r=r;PVE.fim.st=r?"ok":"erro"}if(r)pvFilaGrava(pvFila().filter(x=>x!==id));PVE.hub=null;
   try{if(G.scr==="p"&&G.win!=null)endScreen();
-   /* já saiu da tela final para o hub: o resultado aparece lá */
-   else if(G.scr==="pve"&&PVE.fim&&PVE.fim.id===id&&!PVE.fim.visto&&r&&r.pve){PVE.fim.visto=1;showDesafios();setTimeout(()=>pvResultado(r.pve),250)}}catch(e){}})()}
-/* lutas que terminaram sem internet: manda de novo quando o hub abre */
+      else if(G.scr==="pve"&&PVE.fim&&PVE.fim.id===id&&!PVE.fim.visto&&r&&r.pve){PVE.fim.visto=1;showDesafios();setTimeout(()=>pvResultado(r.pve),250)}}catch(e){}})()}
 async function pvReenvia(){if(PVE.env)return;PVE.env=1;
  try{for(const id of pvFila()){if(PVE.fim&&PVE.fim.id===id&&PVE.fim.st==="conf")continue;
   if(!recLer(id)){pvFilaGrava(pvFila().filter(x=>x!==id));continue}try{const r=await recConfere(id);if(r)pvFilaGrava(pvFila().filter(x=>x!==id))}catch(e){}}}
@@ -15871,7 +15864,6 @@ function pveFimTxt(){const F=PVE.fim;if(!F)return "";if(F.st==="conf")return "Co
  return pvResumo(p,1)}
 function pveBotoesFim(){return[["Continuar",pveDepois,"go"]]}
 function pveDepois(){const F=PVE.fim;endClose();showDesafios();if(F&&F.r&&F.r.pve&&!F.visto){F.visto=1;setTimeout(()=>pvResultado(F.r.pve),250)}}
-/* o resultado em texto (tela final) */
 function pvResumo(p,curto){const L=[];const x=p.xp||{};
  if(p.estado==="v")L.push("Vitória conferida.");else if(p.estado==="d")L.push("Derrota.");else if(p.estado==="e")L.push("Empate.");else if(p.estado==="abandono")L.push("A luta contou como derrota (saída no meio).");
  if(x.ganho>0)L.push("+"+fnum(x.ganho)+" de EXP"+(x.pedido>x.ganho?" (limite dos Desafios)":"")+".");else if(x.pedido>0)L.push("Limite de EXP dos Desafios alcançado.");
@@ -15881,7 +15873,7 @@ function pvResumo(p,curto){const L=[];const x=p.xp||{};
  return L.join(" ")}
 function pvResultado(p){if(!p||document.getElementById("surc"))return;const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfres");
  const t=p.estado==="v"?"Vitória":p.estado==="d"?"Derrota":p.estado==="e"?"Empate":p.estado==="abandono"?"Derrota":"Não valeu";
- b.append(mk("div","cqbadge",PVN[p.modo]||"Desafios"),mk("div","surt",t+(p.modo==="torre"?" · andar "+p.rodada:p.modo==="sobre"?" · bot "+p.rodada:p.modo==="boss"?" · chefe "+p.rodada+" de 5":"")));
+ b.append(pvTopo(p.modo),mk("div","cqbadge",PVN[p.modo]||"Desafios"),mk("div","surt",t+(p.modo==="torre"?" · andar "+p.rodada:p.modo==="sobre"?" · bot "+p.rodada:p.modo==="boss"?" · chefe "+p.rodada+" de 5":"")));
  const li=[];const x=p.xp||{};
  if(p.estado==="invalida")li.push(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.");
  if(x.ganho>0)li.push("<b>+"+fnum(x.ganho)+" de EXP</b> de conta"+(x.pedido>x.ganho?" (o resto passou do limite dos Desafios)":""));else if(x.pedido>0)li.push("Limite de EXP dos Desafios alcançado: a luta valeu só para recorde e título.");
@@ -15900,43 +15892,38 @@ function pvResultado(p){if(!p||document.getElementById("surc"))return;const ov=d
  const eq=(p.itens||[]).find(i=>["ti","mo","ic","ba"].includes(i.tipo));if(eq){const e=mk("button","","Equipar");e.onclick=async()=>{await cqCosmLer();cqEquipa(eq)};bt.append(e)}
  const f=mk("button","","Fechar");f.onclick=()=>{ov.remove();const g=document.querySelector(".dsfcorpo");if(g)showDesafios()};bt.append(f);b.append(bt);ov.append(b);document.body.append(ov)}
 
-/* ---- ranking do mutador ---- */
 async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox");
- b.append(mk("div","cqbadge","Ranking da semana"),mk("div","surt",escH((PVE.hub&&PVE.hub.mut&&PVE.hub.mut.nome)||"Mutador")));
+ b.append(pvTopo("mut"),mk("div","cqbadge","Ranking da semana"),mk("div","surt",escH((PVE.hub&&PVE.hub.mut&&PVE.hub.mut.nome)||"Mutador")));
  const ol=mk("ol","cqhall");if(r&&r.off)ol.append(mk("li","","<span>O ranking público está desligado: valem os recordes pessoais.</span>"));
  else (r&&r.lista||[]).forEach(x=>ol.append(mk("li",x.eu?"eu":"","<b>"+x.pos+"º</b><span>"+escH(x.nick)+"</span><small>"+fnum(x.turnos)+" turnos</small>")));
  if(r&&!r.off&&!(r.lista||[]).length)ol.append(mk("li","","<span>Ninguém venceu nesta semana ainda.</span>"));
  b.append(ol);const bt=mk("div","qobt"),f=mk("button","","Fechar");f.onclick=()=>ov.remove();bt.append(f);b.append(bt);ov.append(b);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov)}
 
-/* ---- desafios por personagem ---- */
 async function pvPersLer(){if(!cqOn())return null;try{const r=await O.db.rpc("pve_pers",{});if(r&&Array.isArray(r.lista)){PVE.pers=r;PVE.persAt=Date.now()}}catch(e){}return PVE.pers}
 function pvPersBloco(k,P){const x=(P&&P.lista||[]).find(y=>y.k===k)||{v:0,tri:0,intacto:0,feitas:[]};const bon=(P&&P.bonus)||0;
  const lin=[["v10",x.v,10],["tripla",x.tri,1],["intacto3",x.intacto,3]].map(([m,v,meta])=>{const ok=(x.feitas||[]).includes(m),pc=Math.min(100,100*Math.min(v,meta)/meta);
   return "<div class='msc dsfmt"+(ok?" ok":"")+"'><b>"+PVMT[m]+"</b><div class='cqbar'><i style='width:"+pc.toFixed(0)+"%'></i></div><div class='cqrod'><span>"+fnum(Math.min(v,meta))+" / "+meta+"</span><span class='cqpr'>"+(ok?"Concluída · ":"")+"+"+fnum(bon)+" de Maestria</span></div></div>"}).join("");
  return "<div class='dsfpers'>"+lin+"</div>"}
 async function pvPersAbre(){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpl");
- b.append(mk("div","cqbadge",PVN.pers),mk("div","surt","Metas de cada personagem"),mk("p","surp","Contam nas lutas dos Desafios, nas partidas contra o bot no nível Extremo e no PvP."));
+ b.append(pvTopo("pers"),mk("div","cqbadge",PVN.pers),mk("div","surt","Metas de cada personagem"),mk("p","surp","Contam nas lutas dos Desafios, nas partidas contra o bot no nível Extremo e no PvP."));
  const L=mk("div","dsfplist","<p class='surp'>Carregando…</p>");b.append(L);const bt=mk("div","qobt"),f=mk("button","","Fechar");f.onclick=()=>ov.remove();bt.append(f);b.append(bt);ov.append(b);document.body.append(ov);
  const P=await pvPersLer();L.innerHTML="";if(!P){L.append(mk("p","surp","Não deu para carregar agora."));return}
  ROS.filter(k=>C[k]).forEach(k=>{const x=P.lista.find(y=>y.k===k)||{feitas:[]};const it=mk("details","dsfpi","<summary>"+pvFace(k)+"<b>"+escH(C[k].n)+"</b><small>"+(x.feitas||[]).length+" de 3</small></summary>"+pvPersBloco(k,P));L.append(it)})}
 
-/* ---- recordes no perfil (o meu) ---- */
 function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySelector(".pfbot");if(!bt)return;
  const pinta=H=>{if(!H||!bt.isConnected)return;const o=bt.querySelector(".dsfpf");if(o)o.remove();
-  const L=[];if(H.torre.rec)L.push(["ui_rank","Torre de Ânima","Andar "+fnum(H.torre.rec)+" nesta temporada"]);if(H.sobre.rec)L.push(["st_REVV","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
-  if(H.boss.rec)L.push(["ui_coroa","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push([PVREG[H.mut.regra]||"ui_coroa","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
-  if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_hist","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
+  const L=[];if(H.torre.rec)L.push(["dsf_torre","Torre de Ânima","Andar "+fnum(H.torre.rec)+" nesta temporada"]);if(H.sobre.rec)L.push(["dsf_sobre","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
+  if(H.boss.rec)L.push(["dsf_boss","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["dsf_mut","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
+  if(H.dia.seq&&H.dia.seq.melhor)L.push(["dsf_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
   if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes dos Desafios"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
 
-/* ---- metas do personagem na ficha (tela Personagens: ficha nova e a antiga) ---- */
 function pvPersFicha(k,dt){if(!(G.scr==="c"||G.scr==="cf")||!dt||!cqOn())return;dt.dataset.pvk=k;
  const put=P=>{if(!P||!dt.isConnected||dt.dataset.pvk!==k)return;const o=dt.querySelector(".dsfchf");if(o)o.remove();
   const x=(P.lista||[]).find(y=>y.k===k)||{feitas:[]};
   dt.append(mk("div","chun dsfchf","<small>Desafios do personagem · "+(x.feitas||[]).length+" de 3</small>"+pvPersBloco(k,P)))};
  if(PVE.pers&&Date.now()-(PVE.persAt||0)<60000)put(PVE.pers);else pvPersLer().then(put)}
 
-/* ---- painel de admin: Desafios ---- */
 const PVREGN={meia_energia:"Energia escassa",campo:"Campo fixo",um_anime:"Um anime só",sem_tanque:"Sem tanques",meio_hp:"Meia vida",recarga:"Recarga lenta",dano20:"Fúria"};
 const PVXPN={torre_andar:"Torre: por andar",torre_chefe:"Torre: por chefe",sobre_bot:"Sobrevivência: por bot",boss_luta:"Boss rush: por chefe",boss_zerar:"Boss rush: ao zerar",
  mut_vitoria:"Mutador: 1ª vitória da semana",dia_meta:"Desafio do dia: vitória com a meta",dia_vitoria:"Desafio do dia: só a vitória",sorteio:"Sorteio total (1 vez por dia)",
@@ -15957,14 +15944,12 @@ function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
    const r=mk("label","cqacf","<span>"+t+"</span><input type='number' min='0' max='100000' value='"+(C0[k]!=null?+C0[k]:p)+"'>");const b=mk("button","lam","Salvar");
    b.onclick=()=>cfg(k,Math.max(0,Math.floor(+r.querySelector("input").value||0)));r.append(b);cf.append(r)});
   box.append(cf);
-  /* EXP de cada recompensa */
-  box.append(mk("div","cfgsub","EXP de cada recompensa"));
+    box.append(mk("div","cfgsub","EXP de cada recompensa"));
   let X={};try{X=JSON.parse(C0.pve_xp||"{}")}catch(e){X={}}
   const xg=mk("div","cqacfg");Object.keys(PVXPN).forEach(k=>xg.append(mk("label","cqacf","<span>"+PVXPN[k]+"</span><input type='number' min='0' max='10000' data-k='"+k+"' value='"+(+X[k]||0)+"'>")));
   const xs=mk("button","lam lam-g","Salvar valores de EXP");xs.onclick=()=>{const o={};xg.querySelectorAll("input").forEach(i=>{o[i.dataset.k]=Math.max(0,Math.min(10000,Math.floor(+i.value||0)))});cfg("pve_xp",JSON.stringify(o),"Valores de EXP salvos.")};
   box.append(xg,xs);
-  /* mutadores */
-  box.append(mk("div","cfgsub","Mutadores (pool)"));
+    box.append(mk("div","cfgsub","Mutadores (pool)"));
   const mt=mk("div","cqatb");
   const lmut=x=>{const r=mk("div","cqarow");r.dataset.id=x.id;
    r.innerHTML="<label class='cqachk'><input type='checkbox' "+(x.ativo?"checked":"")+" data-k='ativo'>ativo</label>"
@@ -15976,8 +15961,7 @@ function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
    sv.onclick=async()=>{const L=[...mt.children].map((r,i)=>{const g=k=>r.querySelector("[data-k='"+k+"']");return{id:r.dataset.id,ativo:g("ativo").checked,regra:g("regra").value,nome:g("nome").value.trim(),descr:g("descr").value.trim(),ord:i}});
     try{await O.db.rpc("adm_pve_mut_salva",{p_lista:L});msg("Mutadores salvos. Valem para as próximas semanas sorteadas.");carrega()}catch(e){msg("Não salvou: "+erro(e))}};
    bx.append(nv,sv);box.append(bx)}
-  /* metas do desafio do dia */
-  box.append(mk("div","cfgsub","Metas do Desafio do dia"));
+    box.append(mk("div","cfgsub","Metas do Desafio do dia"));
   const me=mk("div","cqatb"),TPM=[["turnos","Vencer em até N turnos"],["sem_baixa","Vencer sem perder ninguém"],["hp","Vencer com N de HP somado"]];
   const lmeta=x=>{const r=mk("div","cqarow");r.dataset.id=x.id;
    r.innerHTML="<label class='cqachk'><input type='checkbox' "+(x.ativa?"checked":"")+" data-k='ativa'>ativa</label>"
@@ -15989,8 +15973,7 @@ function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
    sv.onclick=async()=>{const L=[...me.children].map((r,i)=>{const g=k=>r.querySelector("[data-k='"+k+"']");return{id:r.dataset.id,ativa:g("ativa").checked,tipo:g("tipo").value,texto:g("texto").value.trim(),n:Math.max(0,Math.min(1000,+g("n").value||0)),ord:i}});
     try{await O.db.rpc("adm_pve_meta_salva",{p_lista:L});msg("Metas salvas. Valem para os próximos dias sorteados.");carrega()}catch(e){msg("Não salvou: "+erro(e))}};
    bx.append(nv,sv);box.append(bx)}
-  /* forçar mutador e desafio do dia */
-  const S=A.semana||{},D=A.dia||{};
+    const S=A.semana||{},D=A.dia||{};
   box.append(mk("div","cfgsub","Semana e dia"));
   box.append(mk("p","cfgnote","Mutador desta semana: <b>"+escH((A.muts||[]).find(m=>m.id===S.mut)?((A.muts||[]).find(m=>m.id===S.mut).nome):(S.mut||""))+"</b>"+(S.forcado?" (forçado)":"")
    +" · Meta de hoje: <b>"+escH(((A.metas||[]).find(m=>m.id===D.meta)||{}).texto||D.meta||"")+"</b>"+(D.forcado?" (forçada)":"")));
@@ -15998,8 +15981,7 @@ function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
    const b=mk("button","lam","Forçar mutador da semana");b.onclick=async()=>{try{const x=await O.db.rpc("adm_pve_forca_mut",{p_semana:r.querySelector("input").value||null,p_mut:r.querySelector("select").value});msg("Mutador forçado para a semana de "+(x&&x.semana||""));carrega()}catch(e){msg("Não deu: "+erro(e))}};r.append(b);box.append(r)}
   {const r=mk("div","cqabus","<input type='date' value='"+hoje()+"'><select>"+(A.metas||[]).map(m=>"<option value='"+escH(m.id)+"'>"+escH(m.texto)+"</option>").join("")+"</select>");
    const b=mk("button","lam","Forçar desafio do dia");b.onclick=async()=>{try{await O.db.rpc("adm_pve_forca_dia",{p_dia:r.querySelector("input").value||null,p_meta:r.querySelector("select").value});msg("Desafio do dia forçado (times novos).");carrega()}catch(e){msg("Não deu: "+erro(e))}};r.append(b);box.append(r)}
-  /* recordes de uma conta: zerar e tirar do ranking */
-  box.append(mk("div","cfgsub","Recordes de uma conta"));
+    box.append(mk("div","cfgsub","Recordes de uma conta"));
   const bs=mk("div","cqabus","<input placeholder='Nick da conta' maxlength='30'>");const bb=mk("button","lam","Procurar");bs.append(bb);box.append(bs);
   const res=mk("div","cqares");box.append(res);
   const conta=async(uid)=>{res.innerHTML="";let c=null;try{c=await O.db.rpc("adm_pve_conta",{p_uid:uid})}catch(e){return msg("Erro: "+erro(e))}
