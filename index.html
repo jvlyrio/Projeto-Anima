@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#261b33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fpntdutdeisbbgiyjvjk.supabase.co wss://fpntdutdeisbbgiyjvjk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.ZCFG={"url": "https://fpntdutdeisbbgiyjvjk.supabase.co", "key": "sb_publishable_q4e8Cdn50xWHv98_mF98Nw_FqPe9rjB", "providers": ["google"], "email": false};</script><script>window.ZA_VER="3b17ef226044";</script><script src="lib/supabase.min.js"></script><style>.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#261b33"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fpntdutdeisbbgiyjvjk.supabase.co wss://fpntdutdeisbbgiyjvjk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>window.ZCFG={"url": "https://fpntdutdeisbbgiyjvjk.supabase.co", "key": "sb_publishable_q4e8Cdn50xWHv98_mF98Nw_FqPe9rjB", "providers": ["google"], "email": false};</script><script>window.ZA_VER="2809d955936d";</script><script src="lib/supabase.min.js"></script><style>.zlbox{gap:10px}.zlcol{display:flex;flex-direction:column;gap:8px;text-align:left}
 .zlb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:10px;padding:11px 14px;font:700 15px system-ui;cursor:pointer;border:1.5px solid #ffffff33;background:#ffffff10;color:#fff}
 .zlb:hover{border-color:#ffd23f}.zl-google{background:#fff;color:#1f1f1f;border-color:#fff}.zl-discord{background:#5865f2;border-color:#5865f2}.zl-out{background:transparent;color:#ff8a80;border-color:#ff8a8066}
 
@@ -5776,6 +5776,68 @@ body.legado.ph #dr .cfbox h3{font-size:clamp(16px,4vh,23px)}
 #dr .cfbox h3.cfh{display:flex;align-items:center;gap:.45em}
 #dr .cfbox h3.cfh img{width:1.6em;height:1.6em;flex:none;object-fit:cover;display:block;border:1.5px solid var(--a2ros2);background:#2b2430}
 #dr .cfbox h3.cfh span{min-width:0}
+/* Draft no PC: tudo cabe na altura da tela e a pagina nao rola, entao o relogio fica sempre a vista.
+   Os quadros das colunas encolhem; a grade encolhe os rostos; se ainda faltar espaco, o conteudo do
+   miolo diminui (dFitPC). Em tela baixa (.dbody.dcmp/.dtop.dbx) fica mais enxuto. Celular (body.ph/.php)
+   e janela estreita (<821px) ficam como eram. */
+@media (min-width:821px){
+body.dm:not(.ph):not(.php):has(#dr>.dtop) #dr{height:100vh;height:100dvh;min-height:0!important;display:flex!important;flex-direction:column;overflow:hidden}
+body.dm:not(.ph):not(.php) #dr>.dtop{flex:none}
+body.dm:not(.ph):not(.php) #dr>.dbody{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);padding-bottom:10px}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol{max-height:100%;min-height:0;overflow:hidden}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol>*{flex:none}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol>.dslot{flex:0 1 auto;min-height:42px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen{max-height:100%;min-height:min(480px,100%)!important;overflow:hidden}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen>*{flex:none}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen>.dgrid{flex:0 1 auto;min-height:0;overflow-y:auto;grid-template-columns:repeat(auto-fill,minmax(var(--dtw,78px),1fr))}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen>.dgrid.big{grid-template-columns:repeat(auto-fill,minmax(var(--dtw,140px),var(--dtx,180px)))}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen.dfmed>.dgrid{flex:none;overflow:visible}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen.drola{overflow-y:auto}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp{grid-template-columns:minmax(196px,min(318px,18vw)) minmax(0,1fr) minmax(196px,min(318px,18vw))}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp>.dcen{gap:8px;padding:10px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dhead{padding:5px 10px;font-size:12.5px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dtools{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dtools>input{order:0;flex:1 1 200px;width:auto;min-width:0;padding:6px 10px;font-size:13px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dtools>.dfx{order:1;flex:0 1 250px;width:auto}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dtools>.dflts{order:2;flex:1 1 100%;gap:4px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dflt{padding:3px 8px!important;font-size:11.5px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dcf{padding:9px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dgrid{gap:8px 6px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dch span{margin-top:3px;font-size:10.5px}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcen.dl1 .dch span{-webkit-line-clamp:1}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dfield{min-height:0}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dfield>div{padding:6px 10px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dfield b{font-size:15px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dfield p{font-size:11.5px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dres{margin:0;padding:5px 8px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dres img{width:34px;height:34px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dres p{font-size:12px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugb{margin:0;padding:6px 8px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugh{margin-bottom:2px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugi{padding:5px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugi img{width:34px;height:34px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugon{margin:0 auto}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dfield>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;padding:5px 10px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dfield small{display:none}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugi p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .sugi p+p{display:none}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .dres p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .fvg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .fvc{min-height:0!important}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .fvc .fvt{margin-top:clamp(52px,6vw,84px)!important;padding:7px 10px 9px!important;gap:3px}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .fvc .fvt b{font-size:15px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .fvc .fvt small{font-size:12px!important;line-height:1.3}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .pcard{width:min(22%,124px)}
+body.dm:not(.ph):not(.php) #dr>.dbody.dcmp .prv{gap:8px}
+body.dm:not(.ph):not(.php) #dr>.dtop.dbx{padding-top:4px!important;padding-bottom:4px!important}
+body.dm:not(.ph):not(.php) #dr>.dtop.dbx .dtm{font-size:42px!important}
+body.dm:not(.ph):not(.php) #dr>.dtop.dbx .dban{width:38px!important;height:38px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol.dsl>.dslot small{top:3px!important;font-size:9.5px!important;padding:0 6px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol.dsl>.dslot b{bottom:3px!important;font-size:12.5px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol.dsl>.dslot b.qm{font-size:26px!important;top:50%!important;bottom:auto!important}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol.l.dsl>.dslot b.qm{left:auto!important;right:16px!important}
+body.dm:not(.ph):not(.php) #dr>.dbody>.dcol.r.dsl>.dslot b.qm{right:auto!important;left:16px!important}
+}
 body.legado.ph #dr .cftx{font-size:clamp(12px,2.9vh,15px)}
 body.legado.php #dr .cfR::after{background:linear-gradient(180deg,#0b102000 40%,#0b102099 74%,#0b1020 100%)!important}
 body.legado.ph #dr .cfR::after{background:linear-gradient(90deg,#0b1020 0%,#0b1020d9 14%,#0b10204d 42%,#0b102000 72%)!important}
@@ -14928,7 +14990,7 @@ function dGrid(g){g.innerHTML="";const ph=D.ph,op=dOpts(),bt=isBot(D.who),q=D.q.
   const sp=!["pre","seq"].includes(ph),e=mk("div","dch"+(sp?" sp":"")+(en?"":" dis")+(D.sel.includes(k)?" sel":""),"<img src='"+(sp?(IMG[k+"_s"]||IMG[k+"_f"]):dFace(k))+"' alt=''><span>"+C[k].n+"</span>"+(tag?"<em>"+tag+"</em>":""));att(e,()=>["pre","lead","newlead"].includes(ph)?ldTip(k):card(k),en?()=>dToggle(k):null);g.append(e)});
  if(["pre","seq"].includes(ph)&&D.flt=="all"&&(!D.fx||D.fx=="all")&&!q)LCKV.filter(([k,n])=>!q||n.toLowerCase().includes(q)).forEach(([k,n])=>g.append(lkTile(k,n,"dch dis")));
  if(dNbOk())g.prepend(dNbCard());
- if(!g.children.length)g.append(mk("p","dnote","Nenhum personagem com esse filtro."))}
+ if(!g.children.length)g.append(mk("p","dnote","Nenhum personagem com esse filtro."));if(g.isConnected)dFitAgenda()}
 /* o pular-ban vira um card na grade: fica do tamanho de um personagem, em vez de uma barra solta */
 function dNbOk(){if(!D||D.ph!="seq")return 0;const st=D.seq[D.si];if(!st||st.t!="ban")return 0;
  if(isBot(D.who)||D.wait)return 0;if(D.on&&(D.spec||D.who!==O.seat))return 0;return 1}
@@ -15037,7 +15099,41 @@ function dRender(){if(!D)return showMenu();pannOff();if(typeof banSfx=="function
  top.append(banRow(0),mid,banRow(1));const body=mk("div","dbody"),cen=dCenter();if(ph!="field"&&D.fd){const f=FDS.find(x=>x.k==D.fd);if(f){const fc=mk("div","dfield");fc.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';fc.innerHTML="<div><small>Campo de batalha</small><b>"+f.n+"</b><p>"+f.d+"</p></div>";cen.append(fc)}else if(D.fd=="x"){cen.append(mk("div","dfield nf","<div><small>Campo de batalha</small><b>Sem campo</b></div>"))}}{/* no draft tambem: quem joga fica sempre na coluna da esquerda */
   const EU=(()=>{try{return (D.on&&typeof O!="undefined"&&O.seat!=null)?O.seat:0}catch(e){return 0}})();
   const ORD=(EU===1)?[1,0]:[0,1];
-  body.append(dCol(ORD[0],0),cen,dCol(ORD[1],1))}r.append(top,body);if(D.hide)r.append(passScreen());else phaseAnn(pkey())}
+  body.append(dCol(ORD[0],0),cen,dCol(ORD[1],1))}r.append(top,body);if(D.hide)r.append(passScreen());else phaseAnn(pkey());dFitPC()}
+/* Draft no PC: faz tudo caber na altura da tela, sem rolar a pagina (o relogio fica sempre a vista).
+   - tela baixa (menos de 800 px): o miolo fica enxuto (.dbody.dcmp; menos de 620 px, a barra de cima tambem: .dtop.dbx);
+   - cada coluna termina acima das barras que flutuam no pe da tela (Render-se, Som, chat, amigos);
+   - os quadros das colunas encolhem pelo CSS; se ainda sobrar, a coluna diminui por inteiro;
+   - no miolo, a grade encolhe os rostos; se faltar espaco, o resto do miolo diminui um pouco,
+     depois os rostos encolhem mais; so no fim a grade rola por dentro. */
+function dPcFit(){const b=document.body;return !!(D&&b&&b.classList.contains("dm")&&!b.classList.contains("ph")&&!b.classList.contains("php")&&innerWidth>=821)}
+function dFitPC(){try{const dr=document.getElementById("dr");if(!dr||!dr.querySelector(":scope>.dtop"))return;
+ const cols=[...dr.querySelectorAll(":scope>.dbody>.dcol")],cen=dr.querySelector(":scope>.dbody>.dcen"),g=cen&&cen.querySelector(":scope>.dgrid"),
+  kids=cen?[...cen.children].filter(x=>!x.matches(".dctop,.dgrid")):[],todos=cols.concat(cen?[cen]:[]);DFITS=dFitAss();
+ todos.forEach(c=>{c.style.maxHeight="";[...c.children].forEach(x=>x.style.zoom="")});
+ if(cen)cen.classList.remove("drola","dfmed","dl1");if(g){g.style.removeProperty("--dtw");g.style.removeProperty("--dtx")}
+ const top=dr.querySelector(":scope>.dtop"),bod=dr.querySelector(":scope>.dbody");
+ if(!dPcFit()){top.classList.remove("dbx");if(bod)bod.classList.remove("dcmp");cols.forEach(c=>c.classList.remove("dsl"));return}
+ top.classList.toggle("dbx",innerHeight<620);if(bod)bod.classList.toggle("dcmp",innerHeight<800);
+ /* o que flutua no pe da tela e passa por cima da coluna */
+ const fl=[...document.querySelectorAll("#och,#ofr,.surfix,#sndb,#fsb")].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.height<170&&r.top>innerHeight*.45);
+ todos.forEach(c=>{const r=c.getBoundingClientRect();let fim=innerHeight;fl.forEach(f=>{if(Math.min(f.right,r.right)-Math.max(f.left,r.left)>30)fim=Math.min(fim,f.top)});
+  if(fim<innerHeight)c.style.maxHeight=Math.max(160,Math.floor(fim-8-r.top))+"px"});
+ const sob=x=>x.scrollHeight-x.clientHeight;
+ cols.forEach(c=>{c.classList.remove("dsl");const k=[...c.children];for(let z=1;sob(c)>1&&z>.6;){z=+(z-.05).toFixed(2);k.forEach(x=>x.style.zoom=z)}
+  if([...c.querySelectorAll(":scope>.dslot")].some(x=>x.getBoundingClientRect().height<66))c.classList.add("dsl")});
+ if(!cen)return;cen.classList.add("dfmed");
+ let zz=1;const zk=ate=>{while(sob(cen)>1&&zz>ate){zz=+(zz-.05).toFixed(2);kids.forEach(x=>x.style.zoom=zz)}};
+ if(g){const big=g.classList.contains("big");let w=big?180:78;
+  const tile=ate=>{while(sob(cen)>1&&w>ate){w-=4;g.style.setProperty("--dtw",w+"px");if(big)g.style.setProperty("--dtx",w+"px")}};
+  tile(big?110:58);if(sob(cen)>1)cen.classList.add("dl1");tile(big?96:52);zk(.85);tile(big?76:42);zk(.75);tile(big?72:38);zk(.7)}
+ else zk(.7);
+ cen.classList.remove("dfmed");if(!g&&sob(cen)>1)cen.classList.add("drola")}catch(e){}}
+let DFITR=0;function dFitAgenda(){if(DFITR)return;DFITR=requestAnimationFrame(()=>{DFITR=0;if(G.scr=="d")dFitPC()})}
+try{addEventListener("resize",dFitAgenda,{passive:true})}catch(e){}
+/* o chat, os amigos e o Render-se aparecem e mudam de lugar depois do desenho: se mudarem, encaixa de novo */
+let DFITS="";function dFitAss(){return [...document.querySelectorAll("#och,#ofr,.surfix,#sndb,#fsb")].map(e=>{const r=e.getBoundingClientRect();return Math.round(r.left)+","+Math.round(r.top)+","+Math.round(r.right)}).join("|")+"|"+innerWidth+"x"+innerHeight}
+try{setInterval(()=>{try{if(G.scr=="d"&&D&&dPcFit()&&dFitAss()!==DFITS)dFitPC()}catch(e){}},600)}catch(e){}
 
 /* ===== Modo online (db compartilhado do artifact) ===== */
 const O={st:"off",db:null,user:null,pid:null,code:"",ref:null,unsub:null,d:null,seat:null,err:"",msg:"",team:[null,null,null,null],fd:"r",sending:0,retry:null,ask:null,slow:0,slowT:0,joinIn:""};
