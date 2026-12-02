@@ -15,6 +15,27 @@ const PVD={
  sorteio:"Os dois times são sorteados na hora e você joga contra o bot no nível Extremo. Dá para sortear de novo uma vez antes de aceitar.",
  espelho:"O bot joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo.",
  pers:"Três metas para cada personagem: 10 vitórias com ele, uma eliminação tripla dele e 3 vitórias sem ele ser derrotado. Cada meta dá pontos de Maestria uma vez."};
+const PVMS=["torre","sobre","boss","mut","dia","sorteio","espelho","pers"];
+const PVS={torre:"Suba andar por andar sem recuperar o time. Chefe a cada 10 andares.",sobre:"Quantos bots seguidos o seu time aguenta?",
+ boss:"Os 5 chefes em sequência, cada um com o seu modificador.",mut:"Uma regra nova toda segunda-feira, igual para todos, com ranking.",
+ dia:"Os mesmos times para todos, uma meta por dia e sequência de dias.",sorteio:"Os dois times sorteados na hora, contra o bot no Extremo.",
+ espelho:"O bot joga com o seu time e o seu líder.",pers:"Três metas para cada personagem, com pontos de Maestria."};
+const PVC={
+ torre:["Monte o time uma vez: líder e 3 personagens. Ele vale até o fim da subida.","HP, Energia e Essência passam de um andar para o outro; quem cai fica fora.",
+  "Andares 1 a 10 no nível Médio, 11 a 25 no Difícil, 26 em diante no Extremo.","A cada 10 andares, um chefe fixo com modificador.",
+  "A cada 5 andares, um checkpoint: se o time cair, dá para recomeçar dele com o time recuperado, uma vez por dia.","O recorde é o andar mais alto da temporada."],
+ sobre:["Fila sem fim de bots com o mesmo time, sem recuperar entre as lutas.","Bots 1 a 3 no Médio, 4 a 7 no Difícil, 8 em diante no Extremo.",
+  "A cada 5 bots vencidos, quem está de pé recupera 15% do HP máximo.","Do bot 11 em diante, o bot ganha REDUÇÃO DE DANO: +5% a cada 5 bots, até 30%.","O recorde é o número de bots vencidos."],
+ boss:["Os 5 chefes em ordem: Guerreiros Z, Deuses do Universo, Vila da Folha, Tropa de Exploração e Convidados.","Cada chefe tem um modificador, mostrado antes da luta. Todos no Extremo.",
+  "Um time só, montado antes, sem recuperar entre as lutas.","O recorde é o menor total de turnos para vencer os 5."],
+ mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O bot joga no Extremo.",
+  "Pode jogar quantas vezes quiser: vale o menor número de turnos seus para vencer.","Os 20 melhores da semana ficam no ranking."],
+ dia:["Um time seu e um time do bot, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O bot joga no Difícil.",
+  "A primeira tentativa do dia vale EXP; as outras são só para jogar.","Vencer dias seguidos forma uma sequência, com bônus em 3, 7, 14 e 30 dias. Uma falta por semana não quebra a sequência."],
+ sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O bot joga no Extremo. A primeira vitória do dia vale EXP."],
+ espelho:["Você monta o time e o bot joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O bot joga no Extremo.","A primeira vitória do dia vale EXP."],
+ pers:["Cada personagem tem 3 metas: 10 vitórias com ele, uma eliminação tripla dele e 3 vitórias sem ele ser derrotado.",
+  "Contam as lutas dos Desafios, as partidas contra o bot no Extremo e o PvP.","Cada meta concluída dá pontos de Maestria daquele personagem, uma vez."]};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad",pers:"cell"};
 /* ícones dos Desafios (arte do dono; ficam no armazenamento do link de teste e em media/ no site) */
 Object.assign(IMG,{dsf_hub:"/_blob/7a72d71592eb39ee7e9319053fdc3ec9",dsf_torre:"/_blob/f5b3ff7c82d7e59ad31548c229496eb7",dsf_sobre:"/_blob/11d3e48c316e61b7b2a77b6f96c25006",
@@ -55,21 +76,18 @@ async function pvHubLer(){if(!cqOn()){PVE.erro="conta";return null}if(PVE.em)ret
 async function pvRpc(f,a){try{return await O.db.rpc(f,a||{})}catch(e){return{ok:false,motivo:"rede"}}}
 
 /* ---- o hub ---- */
-function showDesafios(){G.scr="pve";const w=pgShell("Desafios","msn dsfn"),bd=mk("div","msbd mxms dsfbd");
+function showDesafios(m){m=m||PVE.modo;if(!PVN[m]){MSUB="dsf";MSEL=0;showMenu();return}PVE.modo=m;G.scr="pve";MSUB=null;
+ const w=pgShell(PVN[m],"msn dsfn"),bd=mk("div","msbd mxms dsfbd");
  {const bg=mk("div","ivbg");bg.style.backgroundImage="url('"+IMG.ui_ivbg+"')";const sky=w.querySelector(".mmsky");w.insertBefore(bg,sky?sky.nextSibling:w.firstChild)}
- {const bk=w.querySelector(".pgbk");if(bk){bk.textContent="◀ Voltar";bk.onclick=()=>{MSUB="off";MSEL=0;showMenu()}}}
+ {const bk=w.querySelector(".pgbk");if(bk){bk.textContent="◀ Desafios";bk.onclick=()=>{MSUB="dsf";MSEL=Math.max(0,PVMS.indexOf(m));showMenu()}}}
  w.append(bd);zHud();const corpo=mk("div","mscorpo dsfcorpo");bd.append(corpo);
  const pinta=()=>{corpo.innerHTML="";
   if(!pvOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>Os Desafios, os recordes e as recompensas ficam guardados no servidor, na sua conta.</p>"));return}
   const H=PVE.hub;
   if(!H){corpo.append(mk("div","mxmsvz",PVE.erro==="desligado"?"<b>Os Desafios estão desligados agora</b>":PVE.erro?"<b>Desafios indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
-  const X=H.xp||{};
-  corpo.append(mk("div","mxmshd dsfhd",pvIc("dsf_hub","dsfhi")+"<div><small>Desafios</small><b>Recordes, sequências e recompensas</b>"
-   +"<p>A EXP dos Desafios tem limite de <b>"+fnum(X.teto_dia||0)+" por dia</b> e <b>"+fnum(X.teto_semana||0)+" por semana</b>. Passou do limite, a luta continua valendo para recorde e título.</p>"
-   +"<div class='mxmsct'><span>Hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div>"));
-  const gr=mk("div","dsfgr");["torre","sobre","boss","mut","dia","sorteio","espelho","pers"].forEach(m=>gr.append(pvCartao(m,H,pinta)));corpo.append(gr)};
+  corpo.append(pvCartao(m,H,pinta))};
  pinta();if(pvOn())(async()=>{try{await pvReenvia()}catch(e){}await pvHubLer();if(corpo.isConnected)pinta()})()}
-function pvCartao(m,H,repinta){const c=mk("div","dsfc dsf-"+m),cp=m==="mut"?H.mut.campo:m==="dia"?H.dia.campo:PVCAMPO[m];
+function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut"?H.mut.campo:m==="dia"?H.dia.campo:PVCAMPO[m];
  const ic=PVIC[m];
  let rec="",info="",pr="",bt=[];
  const jogar=(t,f,cl)=>bt.push([t,f,cl||""]);
@@ -109,9 +127,14 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsf-"+m),cp=m==="mut"?H.mu
  else if(m==="espelho"){const E=H.espelho;rec=E.premio?"Recompensa de hoje já recebida":"Recompensa de hoje disponível";
   jogar("Montar o time",()=>pvEscolhe("espelho",null,t=>pvLuta("espelho",{time:t})),"lam-g");pr=fnum(pvVal("espelho"))+" de EXP na primeira vitória do dia"}
  else{rec=fnum((H.pers&&H.pers.feitas)||0)+" metas concluídas";jogar("Ver as metas",pvPersAbre,"lam-g");pr=fnum((H.pers&&H.pers.bonus)||0)+" pontos de Maestria por meta, uma vez cada"}
- c.innerHTML="<div class='dsfbg' style=\"background-image:url('"+(IMG["fd_"+cp]||"")+"')\"></div><div class='dsftop'>"+pvIc(ic,"dsfci")+"<div><b>"+PVN[m]+"</b><small>"+rec+"</small></div></div>"
-  +"<p class='dsfd'>"+PVD[m]+"</p>"+info+"<p class='dsfpr'><span>Recompensas</span> "+pr+"</p>";
- const row=mk("div","dsfbt");bt.forEach(([t,f,cl])=>{const b=mk("button","lam "+cl,t);b.onclick=f;row.append(b)});c.append(row);return c}
+ const X=H.xp||{};
+ c.innerHTML="<div class='dsfban'><div class='dsfbg' style=\"background-image:url('"+(IMG["fd_"+cp]||"")+"')\"></div>"+pvIc(ic,"dsfbi")
+  +"<div class='dsfbx'><small>Desafios</small><b>"+PVN[m]+"</b><p class='dsfd'>"+PVD[m]+"</p>"
+  +"<div class='mxmsct'><span>EXP dos Desafios hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div></div>"
+  +"<div class='dsfsecs'><div class='dsfsec'><h3>Seus pontos</h3><p class='dsfrec'>"+rec+"</p>"+(info?"<div class='dsfagora'>"+info+"</div>":"")+"</div>"
+  +"<div class='dsfsec'><h3>Como funciona</h3><ul class='dsfcf'>"+(PVC[m]||[]).map(x=>"<li>"+escH(x)+"</li>").join("")+"</ul>"
+  +"<h3>Recompensas</h3><p class='dsfpr'>"+pr+"</p></div></div>";
+ const row=mk("div","dsfbt");bt.forEach(([t,f,cl])=>{const b=mk("button","lam "+cl,t);b.onclick=f;row.append(b)});c.querySelector(".dsfbx").append(row);return c}
 async function pvEncerra(m,repinta){if(!(await confirmaAdm(m==="torre"?"Encerrar a subida? O recorde fica, e o checkpoint pode ser usado uma vez por dia.":"Encerrar a corrida? O recorde fica.")))return;
  await pvRpc("pve_encerra",{p_modo:m});await pvHubLer();repinta()}
 

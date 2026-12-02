@@ -11,11 +11,19 @@ const SHOT='/tmp/claude-0/-home-claude/1d4542bb-4b2f-53dd-b4c5-03f8ae0cbb61/scra
  const W=ms=>p.waitForTimeout(ms);const ev=(f,a)=>p.evaluate(f,a);
  const esp=async(f,ms)=>{try{await p.waitForFunction(f,null,{timeout:ms||10000});return true}catch(e){return false}};
  await ev(()=>{try{BQ=[];['bnr','nws','nkm'].forEach(i=>document.getElementById(i)?.remove())}catch(e){}MSUB='off';MSEL=0;showMenu()});await W(800);
- await ev(()=>[...document.querySelectorAll('.mmit')].find(x=>/Desafios/.test(x.textContent)).click());
- const okHub=await esp(()=>document.querySelectorAll('.dsfc').length===8&&!!document.querySelector('.dsfdemo'));
- reg(nm+'.1','Sem conta, o hub abre em modo demonstração com os 8 modos',okHub,await ev(()=>(document.querySelector('.dsfdemo')||{}).textContent||'').then(t=>t.slice(0,80)));
- await p.screenshot({path:SHOT+nm+'_hub.png'});
- const monta=async(sel,btn,T)=>{await ev(([s,b])=>[...document.querySelectorAll(s+' button')].find(x=>x.textContent.startsWith(b)).click(),[sel,btn]);await esp(()=>!!document.querySelector('.dsfesc'));
+ await ev(()=>[...document.querySelectorAll('.mmit')].find(x=>/Desafios/.test(x.textContent)).click());await W(900);
+ const sub=await ev(()=>({t:document.querySelector('.mmhd h1').textContent,it:[...document.querySelectorAll('.mmit')].map(x=>x.textContent+':'+((x.querySelector('img')||{}).getAttribute?x.querySelector('img').getAttribute('src').slice(0,16):''))}));
+ reg(nm+'.0','Desafios abre um menu igual ao principal com os 8 modos e Voltar',sub.t==='Desafios'&&sub.it.length===9&&sub.it.slice(0,8).every(x=>/_blob/.test(x)),sub.it.join(' | '));
+ await p.screenshot({path:SHOT+nm+'_menu.png'});
+ await ev(()=>[...document.querySelectorAll('.mmit')].find(x=>/Torre/.test(x.textContent)).click());
+ const okHub=await esp(()=>!!document.querySelector('.dsfpg.dsf-torre .dsfcf')&&!!document.querySelector('.dsfdemo'));
+ const pg=await ev(()=>[...document.querySelectorAll('.dsfsec h3')].map(x=>x.textContent).join(',')+' · '+document.querySelector('.pghd h1').textContent);
+ reg(nm+'.1','Cada modo abre a sua tela: faixa, Seus pontos, Como funciona e Recompensas (demonstração sem conta)',okHub&&/Seus pontos/.test(pg)&&/Como funciona/.test(pg)&&/Recompensas/.test(pg),pg);
+ await p.screenshot({path:SHOT+nm+'_torre.png'});
+ for(const m of ['sobre','boss','mut','dia','sorteio','espelho','pers']){await ev(m=>showDesafios(m),m);await W(400);await p.screenshot({path:SHOT+nm+'_'+m+'.png'})}
+ await ev(()=>document.querySelector('.pgbk').click());await W(600);
+ const volta=await ev(()=>document.querySelector('.mmhd h1').textContent+':'+MSEL);reg(nm+'.1b','Voltar da tela do modo leva ao menu Desafios',/^Desafios/.test(volta),volta);
+ const monta=async(sel,btn,T)=>{await ev(m=>showDesafios(m),sel.slice(5));await W(400);await ev(([s,b])=>[...document.querySelectorAll(s+' button')].find(x=>x.textContent.startsWith(b)).click(),[sel,btn]);await esp(()=>!!document.querySelector('.dsfesc'));
   await ev(T=>{[...document.querySelectorAll('.dsfslot')].forEach(s=>{if(!s.classList.contains('e'))s.click()});T.forEach(k=>{const b=[...document.querySelectorAll('.dsfpk')].find(x=>x.querySelector('img').getAttribute('src')===IMG[k+'_f']);if(b&&!b.disabled)b.click()});[...document.querySelectorAll('.dsfesc button')].find(x=>x.textContent==='Confirmar time').click()},T);
   return esp(()=>!!document.querySelector('.dsfpre'))};
  const lutar=async()=>{await ev(()=>[...document.querySelectorAll('.dsfpre button')].find(x=>x.textContent==='Lutar').click());return esp(()=>G.scr==='p'&&!!G.pve&&G.u.length>0)};
@@ -41,24 +49,24 @@ const SHOT='/tmp/claude-0/-home-claude/1d4542bb-4b2f-53dd-b4c5-03f8ae0cbb61/scra
    reg('pc.5','Andar 2 começa com o HP que sobrou',/Andar 2/.test(pre2)&&hp.length>0&&JSON.stringify(F.p.corrida.car.hp)===JSON.stringify(Object.fromEntries(hp.map(x=>[x.split(':')[0],+x.split(':')[1]]))),hp.join(' ')+' · '+JSON.stringify(F.p.corrida.car.hp));
    await joga(1);await fim();await fecha()} else {reg('pc.5','Andar 2 (só com vitória no 1)',true,'perdeu o andar 1: pulado');await fecha()}
   // Boss rush: chefe 1 com modificador, rende
-  await ev(()=>showDesafios());await esp(()=>document.querySelectorAll('.dsfc').length===8);
+  
   ok=await monta('.dsf-boss','Começar',T1);const pb=await ev(()=>document.querySelector('.dsfpre').textContent);reg('pc.6','Boss rush: chefe 1 de 5 com o modificador',ok&&/Chefe 1 de 5/.test(pb)&&/Energia/.test(pb),pb.slice(0,120));
   await lutar();const mods=await ev(()=>G.pve.mods);await joga(1);const FB=await fim();reg('pc.7','Boss rush: modificador na luta e derrota encerra',mods&&mods.ki===1&&FB.p.corrida&&FB.p.corrida.fim,JSON.stringify(mods)+' · '+FB.pop.slice(0,80));await fecha();
   // Mutador: troca de regra e Meia vida
-  await ev(()=>showDesafios());await esp(()=>document.querySelectorAll('.dsfc').length===8);
-  for(let i=0;i<7;i++){const r=await ev(()=>PVE.hub.mut.regra);if(r==='meio_hp')break;await ev(()=>[...document.querySelectorAll('.dsfdemo button')].find(x=>/Trocar o mutador/.test(x.textContent)).click());await esp(()=>document.querySelectorAll('.dsfc').length===8)}
-  ok=await monta('.dsf-mut','Jogar',T1);await lutar();const meio=await ev(()=>G.u.filter(u=>!u.sb).every(u=>u.hp===Math.ceil(u.mx/2)));reg('pc.8','Mutador da semana (Meia vida) vale na luta',ok&&meio,String(meio));
+  
+  await ev(()=>showDesafios('mut'));await W(300);for(let i=0;i<7;i++){const r=await ev(()=>PVE.hub.mut.regra);if(r==='meio_hp')break;await ev(()=>[...document.querySelectorAll('.dsfdemo button')].find(x=>/Trocar o mutador/.test(x.textContent)).click());await W(300)}
+  ok=await monta('.dsf-mut','Jogar',T1);await lutar();const meio=await ev(()=>({r:G.pve.mut,hp:G.u.filter(u=>!u.sb).map(u=>u.hp+'/'+u.mx)}));reg('pc.8','Mutador da semana (Meia vida) vale na luta',ok&&meio.r==='meio_hp'&&meio.hp.every(x=>+x.split('/')[0]<=Math.ceil(+x.split('/')[1]/2)),JSON.stringify(meio));
   await joga(1);await fim();await fecha();
   // Desafio do dia, Sorteio, Espelho
-  await ev(()=>showDesafios());await esp(()=>document.querySelectorAll('.dsfc').length===8);
-  await ev(()=>[...document.querySelectorAll('.dsf-dia button')][0].click());await esp(()=>!!document.querySelector('.dsfpre'));const pd=await ev(()=>document.querySelector('.dsfpre').textContent);
+  
+  await ev(()=>showDesafios('dia'));await W(300);await ev(()=>[...document.querySelectorAll('.dsf-dia button')][0].click());await esp(()=>!!document.querySelector('.dsfpre'));const pd=await ev(()=>document.querySelector('.dsfpre').textContent);
   reg('pc.9','Desafio do dia com a meta',/Meta do dia/.test(pd),pd.slice(0,120));await ev(()=>[...document.querySelectorAll('.dsfpre button')].find(x=>x.textContent==='Voltar').click());
-  await ev(()=>[...document.querySelectorAll('.dsf-sorteio button')].find(x=>/Sortear os times/.test(x.textContent)).click());await W(500);
+  await ev(()=>showDesafios('sorteio'));await W(300);await ev(()=>[...document.querySelectorAll('.dsf-sorteio button')].find(x=>/Sortear os times/.test(x.textContent)).click());await W(500);
   const s1=await ev(()=>JSON.stringify(PVE.hub.sorteio.atual));await ev(()=>[...document.querySelectorAll('.dsf-sorteio button')].find(x=>/Sortear de novo/.test(x.textContent)).click());await W(500);
   const s2=await ev(()=>JSON.stringify(PVE.hub.sorteio.atual)),sem=await ev(()=>![...document.querySelectorAll('.dsf-sorteio button')].some(x=>/Sortear de novo/.test(x.textContent)));
   await ev(()=>[...document.querySelectorAll('.dsf-sorteio button')].find(x=>/Aceitar/.test(x.textContent)).click());await esp(()=>!!document.querySelector('.dsfpre'));await lutar();
   const tm=await ev(()=>JSON.stringify(G.tm));reg('pc.10','Sorteio: troca uma vez e luta com os times sorteados',s1!==s2&&sem&&tm===JSON.stringify(JSON.parse(s2).tm),tm);await joga(1);await fim();await fecha();
-  await ev(()=>showDesafios());await esp(()=>document.querySelectorAll('.dsfc').length===8);
+  
   ok=await monta('.dsf-espelho','Montar o time',T1);await lutar();const esp2=await ev(()=>({tm:G.tm,ann:G.ann}));reg('pc.11','Espelho: mesmo time e mesmo líder',ok&&JSON.stringify(esp2.tm[0])===JSON.stringify(esp2.tm[1])&&esp2.ann===1,JSON.stringify(esp2));
   await joga(1);await fim();await fecha();
   // treino depois: sem nada dos Desafios

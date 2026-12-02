@@ -20,18 +20,20 @@ async function entra(b, email, ip, vp) {
   await limpaTela(P.p); return P;
 }
 // pelo menu: Jogar > Jogar Offline > Desafios
-async function abreHub(p) {
+async function abreHub(p, m) {
   for (let t = 0; t < 4; t++) {
     try {
       await limpaTela(p); await p.evaluate(() => { document.getElementById('surc')?.remove(); try { endClose() } catch (e) {} MSUB = 'off'; MSEL = 0; showMenu() });
       if (!(await espera(p, () => [...document.querySelectorAll('.mmit')].some(x => /Desafios/.test(x.textContent)), null, 6000))) { await W(2000); continue }
       await p.evaluate(() => [...document.querySelectorAll('.mmit')].find(x => /Desafios/.test(x.textContent)).click());
-      if (await espera(p, () => document.querySelectorAll('.dsfc').length === 8 && !document.querySelector('.dsfcorpo .mxmsvz'), null, 20000)) { await W(1200); await espera(p, () => !PVE.em && !PVE.env, null, 15000); await W(400); return true }
+      if (!(await espera(p, () => document.querySelectorAll('.mmit').length === 9, null, 6000))) continue;
+      await p.evaluate((m) => showDesafios(m || 'torre'), m);
+      if (await espera(p, () => !!document.querySelector('.dsfpg .dsfcf') && !document.querySelector('.dsfcorpo .mxmsvz'), null, 20000)) { await W(1200); await espera(p, () => !PVE.em && !PVE.env, null, 15000); await W(400); return true }
     } catch (e) { await W(2000) }
   }
   await p.screenshot({ path: SHOT + 'falha_hub.png' }); return false;
 }
-const botao = (p, sel, txt) => p.evaluate(([s, t]) => { const b = [...document.querySelectorAll(s + ' button')].find(x => x.textContent.trim().startsWith(t) && !x.disabled); if (b) { b.click(); return true } return false }, [sel, txt]);
+const botao = async (p, sel, txt) => { if (/^\.dsf-/.test(sel)) { await p.evaluate(m => { if (!document.querySelector('.dsfpg.dsf-' + m)) showDesafios(m) }, sel.slice(5)); await espera(p, (m) => !!document.querySelector('.dsfpg.dsf-' + m + ' .dsfbt button'), sel.slice(5), 15000); await W(300) } return p.evaluate(([s, t]) => { const b = [...document.querySelectorAll(s + ' button')].find(x => x.textContent.trim().startsWith(t) && !x.disabled); if (b) { b.click(); return true } return false }, [sel, txt]) };
 // monta o time na janela (clicando nos retratos)
 async function montaTime(p, tm) {
   await espera(p, () => !!document.querySelector('.dsfesc .dsfpk'), null, 8000);
@@ -85,13 +87,19 @@ const erros = (p) => (p._e || []).filter(x => !/ResizeObserver|AbortError|play\(
   if (roda('HUB')) {
     V = await entra(b, 't.veterano@teste.local', '10.40.0.2');
     const ok = await abreHub(V.p);
-    const cards = await V.p.evaluate(() => [...document.querySelectorAll('.dsfc')].map(c => ({ t: c.querySelector('.dsftop b').textContent, rec: c.querySelector('.dsftop small').textContent, d: c.querySelector('.dsfd').textContent.length, pr: c.querySelector('.dsfpr').textContent.length, bt: c.querySelectorAll('.dsfbt button').length, ic: !!c.querySelector('.dsfci') && c.querySelector('.dsfci').naturalWidth > 0, bg: /url\(/.test(c.querySelector('.dsfbg').style.backgroundImage) })));
-    reg('1.1', 'Desafios dentro de Jogar Offline abre o hub com os 8 modos', ok && cards.length === 8, cards.map(c => c.t).join(' | '));
-    reg('1.2', 'Cada modo tem descrição, recorde, recompensas, botão, ícone e mapa do jogo', cards.every(c => c.d > 40 && c.rec.length > 3 && c.pr > 10 && c.bt >= 1 && c.ic && c.bg), JSON.stringify(cards.filter(c => !(c.d > 40 && c.rec.length > 3 && c.pr > 10 && c.bt >= 1 && c.ic && c.bg))));
-    const hd = await V.p.evaluate(() => document.querySelector('.dsfhd').textContent);
-    reg('1.3', 'Topo do hub mostra os tetos de EXP (dia e semana)', /300 por dia/.test(hd) && /1\.500 por semana/.test(hd), hd.replace(/\s+/g, ' ').slice(0, 160));
-    const ic = await V.p.evaluate(() => { MSUB = 'off'; showMenu(); const it = [...document.querySelectorAll('.mmit')].find(x => /Desafios/.test(x.textContent)); const im = it && it.querySelector('img'); return im ? im.getAttribute('src') === IMG.ui_coroa : false });
-    reg('1.4', 'Entrada do menu usa um ícone que o jogo já tem (coroa)', ic, String(ic));
+    await V.p.evaluate(() => { MSUB = 'dsf'; MSEL = 0; showMenu() }); await W(1000);
+    const sub = await V.p.evaluate(() => ({ t: document.querySelector('.mmhd h1').textContent, it: [...document.querySelectorAll('.mmit')].map(x => x.textContent + ':' + ((x.querySelector('img') || {}).naturalWidth || 0)) }));
+    await V.p.screenshot({ path: SHOT + 'menu_pc.png' });
+    reg('1.1', 'Desafios abre um menu igual ao principal, com os 8 modos (ícones carregados) e Voltar', ok && sub.t === 'Desafios' && sub.it.length === 9 && sub.it.slice(0, 8).every(x => !/:0$/.test(x)), sub.it.join(' | '));
+    const pags = [];
+    for (const m of ['torre', 'sobre', 'boss', 'mut', 'dia', 'sorteio', 'espelho', 'pers']) { await V.p.evaluate(m => showDesafios(m), m); await espera(V.p, m => !!document.querySelector('.dsfpg.dsf-' + m + ' .dsfcf'), m, 10000);
+      pags.push(await V.p.evaluate(m => { const c = document.querySelector('.dsfpg.dsf-' + m); if (!c) return { m, ok: false }; return { m, ok: !!c.querySelector('.dsfbi') && c.querySelector('.dsfbi').naturalWidth > 0 && c.querySelector('.dsfd').textContent.length > 40 && c.querySelector('.dsfrec').textContent.length > 3 && c.querySelectorAll('.dsfcf li').length >= 3 && c.querySelector('.dsfpr').textContent.length > 10 && c.querySelectorAll('.dsfbt button').length >= 1 && /url\(/.test(c.querySelector('.dsfbg').style.backgroundImage) } }, m)) }
+    reg('1.2', 'Cada modo tem a sua tela: faixa com ícone e mapa, como funciona, seus pontos, recompensas e botão', pags.every(x => x.ok), JSON.stringify(pags.filter(x => !x.ok)) || '[]');
+    await V.p.evaluate(() => showDesafios('torre'));
+    const hd = await V.p.evaluate(() => document.querySelector('.dsfban').textContent);
+    reg('1.3', 'A faixa do modo mostra a EXP dos Desafios de hoje e da semana com os tetos', /0 \/ 300/.test(hd) && /0 \/ 1\.500/.test(hd), hd.replace(/\s+/g, ' ').slice(0, 160));
+    const ic = await V.p.evaluate(() => { MSUB = 'off'; showMenu(); const it = [...document.querySelectorAll('.mmit')].find(x => /Desafios/.test(x.textContent)); const im = it && it.querySelector('img'); return im ? im.getAttribute('src') === IMG.dsf_hub : false });
+    reg('1.4', 'Entrada Desafios no Jogar Offline com o ícone do hub', ic, String(ic));
     await abreHub(V.p); await V.p.screenshot({ path: SHOT + 'hub_pc.png' });
     const P2 = await pagina(b, CEL, '10.40.0.9'); await P2.c.close();
   }
@@ -192,7 +200,7 @@ const erros = (p) => (p._e || []).filter(x => !/ResizeObserver|AbortError|play\(
     await q('delete from pve.semana where semana = conq.semana(now())');
     await q("insert into pve.semana(semana, mut, campo, time_bot, forcado) select conq.semana(now()), 'meio_hp', pve.campo('t'), pve.time_bot('t','meio_hp',true), true");
     A = A || await entra(b, 't.dono@teste.local', '10.40.0.1');
-    await abreHub(V.p); await abreHub(A.p);
+    await abreHub(V.p, 'mut'); await abreHub(A.p, 'mut');
     const mv = await V.p.evaluate(() => document.querySelector('.dsf-mut .dsfreg').textContent + '|' + JSON.stringify(PVE.hub.mut.time_bot));
     const ma = await A.p.evaluate(() => document.querySelector('.dsf-mut .dsfreg').textContent + '|' + JSON.stringify(PVE.hub.mut.time_bot));
     reg('5.1', 'Mutador da semana igual para todas as contas (regra e time do bot)', mv === ma && /Meia vida/.test(mv), mv.replace(/\s+/g, ' ').slice(0, 140));
@@ -263,7 +271,7 @@ const erros = (p) => (p._e || []).filter(x => !/ResizeObserver|AbortError|play\(
     const id = await P.p.evaluate(() => G.pve.id); await W(3000);
     await P.c.close(); await q('delete from public.conta_sessao where uid=$1', [VET]);
     P = await entra(b, 't.veterano@teste.local', '10.40.0.2'); V = P;
-    await abreHub(P.p);
+    await abreHub(P.p, 'sobre');
     const card = await P.p.evaluate(() => document.querySelector('.dsf-sobre').textContent);
     await botao(P.p, '.dsf-sobre', 'Continuar'); await W(2500);
     const L = await luta1(id); const c = (await q("select estado from pve.corrida where uid=$1 and modo='sobre' order by inicio desc limit 1", [VET]))[0];

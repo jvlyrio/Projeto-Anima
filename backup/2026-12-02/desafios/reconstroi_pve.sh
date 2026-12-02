@@ -6,6 +6,7 @@ F=/mnt/user-data/outputs/z-arena.html
 cp backups/antes_desafios.html $F
 python3 aplicar_pve_motor.py $F
 python3 aplicar_pve_ui.py $F
+python3 aplicar_espaco.py $F
 python3 - <<'PY'
 import re
 s=open('/mnt/user-data/outputs/z-arena.html',encoding='utf-8').read()

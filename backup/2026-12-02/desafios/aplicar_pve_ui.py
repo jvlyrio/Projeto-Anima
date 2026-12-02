@@ -17,9 +17,12 @@ TIT=open('pve_tit.js',encoding='utf-8').read()
 troca('body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}','body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}'+CSS)
 # entrada "Desafios" no Jogar Offline (antes de Voltar) e o ícone dela (a coroa que o jogo já usa)
 troca('  ["Voltar","Voltar para a escolha de modo.",()=>go("play"),3,"bk"]]',
-      '  ["Desafios","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",leave(showDesafios),2,"ds"],\n'
+      '  ["Desafios","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"dsf_hub"],\n'
       '  ["Voltar","Voltar para a escolha de modo.",()=>go("play"),3,"bk"]]')
-troca('ic=="dl"?glb("ui_dl"):','ic=="dl"?glb("ui_dl"):ic=="ds"?glb("dsf_hub"):')
+troca('ic=="dl"?glb("ui_dl"):','ic=="dl"?glb("ui_dl"):/^dsf_/.test(ic)?glb(ic):')
+# submenu Desafios (igual ao menu principal): um item por modo e Voltar
+troca(' :[["Jogar","Escolha como quer jogar',' :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,"dsf_"+m]).concat([["Voltar","Voltar para Jogar Offline.",()=>go("off"),3,"bk"]])\n :[["Jogar","Escolha como quer jogar')
+troca('(MSUB=="play"?"Jogar":MSUB=="off"?"Jogar Offline":"Menu Principal")','(MSUB=="play"?"Jogar":MSUB=="off"?"Jogar Offline":MSUB=="dsf"?"Desafios":"Menu Principal")')
 # títulos dos Desafios: itens do Personalizar (mesmo caminho dos títulos de conquista)
 troca('const cqEhItem=v=>typeof v=="string"&&/^(cq[_:]|tp[_:]|bau_)[a-z0-9_:]{2,40}$/i.test(v);',
       'const cqEhItem=v=>typeof v=="string"&&/^(cq[_:]|tp[_:]|bau_|pve:)[a-z0-9_:]{2,40}$/i.test(v);')
