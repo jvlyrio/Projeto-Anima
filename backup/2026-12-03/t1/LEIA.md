@@ -30,3 +30,8 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - `antes_verificacao.html`: a v677. `z-arena.html` agora é a v678.
 - Correções na tela do narrador (só visual): as cartas diminuem até caber na altura da tela (celular deitado e PC de 720 a 768 px de altura com borda), espaço entre cartas com borda para elas não se encostarem e não cobrirem o nome do jogador, e prefers-reduced-motion para os raios 2 e 3 também (`scripts/t1_ui.js`, `scripts/t1_ui.css`).
 - `testes/verificacao/`: servidor (verif_sql.js), narrador (narr_t.js), imagens (img_t.js), modos antigos (smoke_t.js), combate antes x depois (igual2.js), console e rede (net_t.js), tempo de abertura (tempo_t.js) e as baterias adaptadas.
+
+## v679: conferência aceita o Byakugou da Sakura
+- `antes_byakugou.html`: a v678. Luta do Mutador recusada em produção com "turno 6: pre:u.bya": ligar o Byakugou (clique na passiva) antes de agir entrava no estado do turno, e a conferência só aceitava a escolha do Boujack (bjp). Valia para qualquer partida contra bot conferida e para o online.
+- `scripts/aplicar_bya.py` (rodar depois do aplicar_icones_t1.py): OVPREU ganha bya, só 0 ou 1 e só na Sakura do lado que joga o turno. A regra do Byakugou não muda.
+- `testes/verificacao/bya_t.js`: antes 3 recusadas, depois aceitas; Byakugou forjado num personagem do bot continua recusado.

@@ -15714,7 +15714,7 @@ let OAC=null;
 /* campos do personagem que nao contam (so tela: numeros flutuantes e marcas de animacao) */
 const OVSKIPU={sx:1,sxk:1};
 /* o que pode mudar antes do turno rodar (escolhas feitas na tela, fora da fila) */
-const OVPREU={bjp:1};
+const OVPREU={bjp:1,bya:1};
 function oAcQ(){const ix=x=>G.u.indexOf(x),un=v=>v&&typeof v=="object"&&G.u.includes(v)?{__u:ix(v)}:v;
  return (G.q||[]).map(a=>{const o={};Object.keys(a).forEach(k=>{const v=a[k];
   if(Array.isArray(v))o[k]=v.map(un);else if(v&&typeof v=="object"){if(G.u.includes(v))o[k]={__u:ix(v)}}
@@ -16570,7 +16570,7 @@ function oRefazTurno(base,a,cx){let A;try{A=JSON.parse(base)}catch(e){return{why
   const pre=a.pre||{};
   for(const k of Object.keys(pre)){if(k!=="u"){why="pre:"+k;break}}
   if(!why&&pre.u)for(const i of Object.keys(pre.u)){const u=G.u[+i];if(!u){why="pre:u";break}
-   for(const k of Object.keys(pre.u[i])){if(!OVPREU[k]){why="pre:u."+k;break}u[k]=pre.u[i][k]}if(why)break}
+   for(const k of Object.keys(pre.u[i])){if(!OVPREU[k]){why="pre:u."+k;break}if(k==="bya"&&(u.c!=="sak"||u.s!==A.cur||![0,1].includes(pre.u[i][k]))){why="pre:u."+k;break}u[k]=pre.u[i][k]}if(why)break}
   /* no refazer, quem joga e o dono do turno (ok() so deixa o jogador mexer nos proprios personagens) */
   if(!why){G.q=[];G.sel=null;G.qo=0;G.kkc={};const lado=A.cur;G.me=lado;
    for(const x of oAcQDes(a.q)){const u=x.u;if(!u||!G.u.includes(u)||u.s!==lado){why="fila:lado";break}
