@@ -41,3 +41,7 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - Quem dá a Maestria é o servidor (pve_resultado chama a função nova pve.mx_da com o time e o MVP/SVP que a Edge grava em partida_conf). Só os pontos sobem; partidas, vitórias, derrotas, MVP/SVP e os destaques da missão final do nível 10 continuam só da ranqueada. O SQL não vai para o GitHub.
 - `scripts/aplicar_mx.py` (rodar depois do aplicar_bya.py): resposta do servidor atualiza a Maestria do aparelho (prgAplica), linha "Maestria: ..." no resultado e no resumo da luta, Recompensas de cada modo e a ajuda da Maestria.
 - `testes/verificacao/conf_audit.js`: partidas reais contra o bot (relógio e animações rodando) com Byakugou, alvo do Boujack e Kaioken do líder; a conferência tem de aceitar. v678: 2 de 4 recusadas (pre:u.bya); v679/v680: 32 de 32 aceitas, os 29 personagens no time do jogador. `mx_ui_t.js`: textos e cópia local.
+
+## v681: introdução dublada da Mikasa
+- `antes_mikasa_dub.html`: a v680. Vídeo do dono (13 s, 720×720) com o áudio levado a -11 LUFS como os outros e comprimido (2,0 MB → 0,95 MB): `videos/923483b4cbf8443386888091b2e73526.mp4` (/_blob no link de teste; no site vai para media/).
+- `scripts/aplicar_mikdub.py` (depois do aplicar_mx.py): DUBBR liga ZAV.mikps (38aa715e…) ao dublado. A ultimate da Mikasa continua só em japonês. `testes/verificacao/mikdub_t.js`.
