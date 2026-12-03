@@ -22,7 +22,7 @@ troca(' if(LBM=="top"||LBM=="hist"||LBM=="mx"){\n  const pan=mk("div","lbpan");\
       ' if(LBM=="top"||LBM=="hist"||LBM=="mx"||LBM=="pm"){\n  const pan=mk("div","lbpan");\n  pan.append(LBM=="pm"?pmPainel():LBM=="top"?rkPainelTop(st,showLobby):LBM=="mx"?mxPainelRank():rkPainelHist(st,showLobby));')
 # moldura do mês: a arte que o dono mandar (sem arte: a padrão)
 troca('const pfMoSrc=mo=>!cqEhItem(mo)&&PFTEMA[mo]?IMG["pfm_"+mo]:IMG.pf_mold;',
-      'const pfMoSrc=mo=>(typeof pmMoArte=="function"&&pmMoArte(mo))||(!cqEhItem(mo)&&PFTEMA[mo]?IMG["pfm_"+mo]:IMG.pf_mold);')
+      'const pfMoSrc=mo=>(typeof pmMoArte=="function"&&pmMoArte(mo))||(typeof tpMoArte=="function"&&tpMoArte(mo))||(!cqEhItem(mo)&&PFTEMA[mo]?IMG["pfm_"+mo]:IMG.pf_mold);')
 # módulo depois dos encaixes dos Desafios
 troca('{const _ap=cqAdmPainel;cqAdmPainel=function(d){const r=_ap.apply(this,arguments);try{pvAdmPainel(d)}catch(e){}return r}}\n',
       '{const _ap=cqAdmPainel;cqAdmPainel=function(d){const r=_ap.apply(this,arguments);try{pvAdmPainel(d)}catch(e){}return r}}\n'+UI)

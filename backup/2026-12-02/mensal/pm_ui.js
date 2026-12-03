@@ -37,6 +37,15 @@ function pmMoArte(mo){if(!/^pve:pmo:\d{4}_\d{2}$/.test(mo||""))return null;const
    ((PM.pf&&PM.pf.lista)||[]).filter(z=>!z.moldura).forEach(z=>{const id="pve:pmo:"+z.chave;if(!tem(id))L.push({id,n:"Moldura de "+z.nome_mes,ok:0,cq:1,
     req:"Em breve: a arte desta moldura ainda não chegou. Quando chegar, ela vem para a sua conta sozinha."})})}}catch(e){}return L}}
 
+/* ===== Molduras da temporada ranqueada: uma por rank (2 Discípulo ... 7 Monarca/Classificação), arte do dono =====
+   O servidor dá só a do maior rank alcançado na temporada (adm_tp_fecha). Sem arte da temporada: a provisória com tom. */
+Object.assign(IMG,{tpmo_2026T4_2:"/_blob/36d5543be7cdf49f7c19a086f13d0f65",tpmo_2026T4_3:"/_blob/b308217fbbb8d0221fb4c1d723e1dd73",tpmo_2026T4_4:"/_blob/7ea2cfc4adedb776448224202cfff729",
+ tpmo_2026T4_5:"/_blob/1427c17027caf5685bf4ce9bc5d32321",tpmo_2026T4_6:"/_blob/bc8e097a2f79a36764635a11a50a17fe",tpmo_2026T4_7:"/_blob/3e9d531932f427514d654a442cb82a9c"});
+const tpMoId=id=>/^tp_(\d{4}T[1-4])_mo([2-7])$/.exec(id||"");
+function tpMoArte(mo){const m=tpMoId(mo);return m?IMG["tpmo_"+m[1]+"_"+m[2]]||null:null}
+{const _t=cqTp;cqTp=function(id){const m=tpMoId(id);if(m){const r=+m[2];return{tipo:"mo",nome:"Moldura da Temporada "+cqSea(m[1])+" ("+RKN[r-1]+")",f:r>=7?4:r>=5?3:2,rk:r,sea:m[1]}}return _t(id)}}
+{const _tm=cqTom;cqTom=function(id){if(tpMoArte(id))return "";return _tm(id)}}
+
 /* ---- tempo até a virada (relógio do servidor) ---- */
 function pmFalta(D){const ms=Date.parse(D.fim)-(Date.now()+(PM.dt||0));if(!(ms>0))return "agora";
  const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
