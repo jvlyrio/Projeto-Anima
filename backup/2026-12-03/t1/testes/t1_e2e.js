@@ -46,12 +46,12 @@ const rk = (u, r) => q(`insert into public.ranked(uid, sea, rank, div, n, hirank
     await rk(VET, r);
     await p.evaluate(() => { document.getElementById('surc')?.remove(); T1.conf = 0; showMenu() }); await W(2600);
     const a = await aviso(p); avisos.push(a && a.t);
-    if (r === 2 && a) { await p.screenshot({ path: PW + 'T1_aviso_evoluiu_pc.png' }); await p.evaluate(() => [...document.querySelectorAll('#surc button')].find(x => x.textContent === 'Equipar').click()); await W(1500); equipou = await p.evaluate(() => pfLer().mo); await p.evaluate(() => showMenu()); }
+    if (r === 2 && a) { await p.screenshot({ path: PW + 'T1_aviso_evoluiu_pc.png' }); await p.evaluate(() => [...document.querySelectorAll('#surc button')].find(x => x.textContent === 'Equipar moldura').click()); await W(1500); equipou = await p.evaluate(() => pfLer().mo); await p.evaluate(() => showMenu()); }
     else await fecha(p);
     await p.evaluate(() => { document.getElementById('surc')?.remove(); T1.conf = 0; showMenu() }); await W(2600);
     const de_novo = await aviso(p); if (de_novo) avisos.push('REPETIU ' + de_novo.t); await fecha(p);
   }
-  reg('B1', 'ranks 2 a 7: o aviso "evoluiu" aparece uma vez em cada etapa', JSON.stringify(avisos) === JSON.stringify(['Discípulo', 'Desafiante', 'Guardião', 'Conquistador', 'Ascendente', 'Monarca'].map(n => 'A sua moldura evoluiu: ' + n)), avisos);
+  reg('B1', 'ranks 2 a 7: o aviso "evoluiu" aparece uma vez em cada etapa', JSON.stringify(avisos) === JSON.stringify(['Discípulo', 'Desafiante', 'Guardião', 'Conquistador', 'Ascendente', 'Monarca'].map(n => 'A sua moldura e a sua borda evoluíram: ' + n)), avisos);
   reg('B2', 'Equipar no aviso equipa a moldura da etapa', equipou === 'tp_t1rk_2', equipou);
   await W(1500);
   const pub = (await q("select data->'pf'->>'mo' mo from public.docs where path = 'players/' || $1", [VET]))[0];
@@ -73,9 +73,9 @@ const rk = (u, r) => q(`insert into public.ranked(uid, sea, rank, div, n, hirank
   await q("select pve.t1_conta($1, 'espelho', 'l:e2e', null), pve.t1_confere($1)", [VET]);
   await p.evaluate(() => { document.getElementById('surc')?.remove(); T1.confD = 0; showDesafios() }); await W(3200);
   const av = await aviso(p);
-  reg('E2', 'liberou: aviso com a moldura e o botão Equipar', av && av.t === 'Moldura liberada: Espelho' && av.b === 'Temporada 1 · Desafios' && av.bts.includes('Equipar') && /media\/c716cd32/.test(av.src), av);
+  reg('E2', 'liberou: aviso com a moldura e o botão Equipar', av && av.t === 'Moldura e borda liberadas: Espelho' && av.b === 'Temporada 1 · Desafios' && av.bts.includes('Equipar moldura') && av.bts.includes('Equipar borda') && /media\/c716cd32/.test(av.src), av);
   await p.screenshot({ path: PW + 'T1_aviso_liberou_pc.png' });
-  await p.evaluate(() => [...document.querySelectorAll('#surc button')].find(x => x.textContent === 'Equipar').click()); await W(2500);
+  await p.evaluate(() => [...document.querySelectorAll('#surc button')].find(x => x.textContent === 'Equipar moldura').click()); await W(2500);
   const mo2 = await p.evaluate(() => pfLer().mo), pub2 = (await q("select data->'pf'->>'mo' mo from public.docs where path = 'players/' || $1", [VET]))[0];
   reg('E3', 'Equipar: a moldura do Espelho fica equipada e publicada', mo2 === 'pve:t1_espelho' && pub2.mo === 'pve:t1_espelho', [mo2, pub2]);
   await p.evaluate(() => { document.getElementById('surc')?.remove(); T1.confD = 0; showDesafios() }); await W(3200);
@@ -92,15 +92,44 @@ const rk = (u, r) => q(`insert into public.ranked(uid, sea, rank, div, n, hirank
   await p.evaluate(() => { const x = pfLer(); x.mo = 'tp_t1rk_7'; pfGrava(x) }); await W(2000);
   const visto2 = await p2.evaluate(async (u) => { const sn = await frDb().doc('players/' + u).get(); const d = sn.data ? sn.data() : sn; const V = pfLimpa(d.pf, d.n); showPerfil(V); await new Promise(r => setTimeout(r, 1000)); return { mo: V.mo, src: (document.querySelector('.pf .pfavm') || {}).src || '' } }, VET);
   reg('F2', 'e a da ranqueada na etapa dele (Monarca)', visto2.mo === 'tp_t1rk_7' && /media\/3e9d5319/.test(visto2.src), visto2);
+  // 6b. Borda do personagem: aba Borda, equipar, apresentação antes da partida
+  await p.evaluate(() => { document.getElementById('surc')?.remove(); PFED = null; PFTAB = 'bo'; showPerfil(null, { ed: 1 }) }); await W(2500);
+  const LB = await p.evaluate(() => [...document.querySelectorAll('.pfgr.t-bo > *')].map(e => e.classList.contains('pfgh') ? { h: e.textContent } : { n: e.querySelector('b').textContent.replace('🔒', ''), lk: e.classList.contains('lk'), sub: (e.querySelector('.t1sub') || {}).textContent || '', base: (e.querySelector('.t1bob') || {}).src || '', camadas: e.querySelectorAll('.t1bo img').length }));
+  const bR = LB.find(x => x.n === 'Temporada 1 · Ranqueada'), bE = LB.find(x => x.n === 'Espelho'), bT = LB.find(x => x.n === 'Torre');
+  reg('J1', 'aba Borda: "Sem borda", a da ranqueada (etapa 7, base + brilho + 3 raios) e as 8 dos Desafios (Espelho liberada)', LB[0].n === 'Sem borda' && bR && !bR.lk && bR.sub === 'Etapa 7 de 7 · Monarca' && bR.camadas === 5 && /media\/d0179a5e/.test(bR.base)
+    && bE && !bE.lk && /media\/9534fd44/.test(bE.base) && bT && bT.lk && LB.filter(x => x.h).length === 2, LB);
+  await p.screenshot({ path: PW + 'T1_borda_aba_pc.png' });
+  await p.evaluate(() => { [...document.querySelectorAll('.pfgr.t-bo .pfit')].find(e => /Ranqueada/.test(e.textContent)).click() }); await W(500);
+  await p.evaluate(() => [...document.querySelectorAll('.pfbt')].find(x => x.textContent === 'Salvar').click()); await W(2000);
+  const pub3 = (await q("select data->'pf'->>'bo' bo from public.docs where path = 'players/' || $1", [VET]))[0];
+  reg('J2', 'Salvar: a borda fica equipada e vai para o perfil publicado (servidor confere: tp_t1rk_7)', await p.evaluate(() => pfLer().bo) === 'tp_t1rk_7' && pub3 && pub3.bo === 'tp_t1rk_7', pub3);
+  const intro = async (pg) => pg.evaluate(async () => { document.getElementById('surc')?.remove(); G.pve = null; G.bot = 1; G.online = 0; G.ann = 0; G.intro = 0; G.mode = 'd'; G.tutp = 0; G.sim = 0; G.fd = 'konoha';
+    G.tm = [['none', 'nar', 'sas', 'sak'], ['none', 'gu', 'tu', 'kf']]; G.cur = 0; newGame(); G.scr = 'p'; playIntro(() => {}); await new Promise(r => setTimeout(r, 2500));
+    const h = s => [...document.querySelectorAll('#vsi .vhalf.t' + s + ' .vcd')].map(c => ({ bo: !!c.querySelector('.t1vw.t1com'), n: c.querySelectorAll('.t1bo img').length }));
+    return { eu: h(0), bot: h(1) } });
+  const I = await intro(p);
+  reg('J3', 'apresentação: a borda equipada em volta dos 3 personagens do jogador; o bot sem borda', I.eu.length === 3 && I.eu.every(x => x.bo && x.n === 5) && I.bot.every(x => !x.bo), I);
+  await p.evaluate(() => { document.querySelectorAll('#vsi .vcd').forEach(c => c.classList.add('in')) }); await W(600);
+  await p.screenshot({ path: PW + 'T1_borda_apresentacao_pc.png' });
+  await p.evaluate(() => { try { inEnd() } catch (e) {} document.getElementById('vsi')?.remove(); G.scr = 'm'; showMenu() }); await W(800);
+  const ra = await p.evaluate(() => { const st = getComputedStyle(document.body); return 1 });
   // celular: Personalizar do Dono (etapa 1, nada liberado) e aviso
   await abreMo(p2); await W(2500); await p2.screenshot({ path: PW + 'T1_personalizar_cel.png', fullPage: true });
   const Lc = await itensMo(p2);
   reg('G1', 'celular: os dois grupos aparecem com a etapa 1 e as 8 bloqueadas', Lc.filter(x => x.h).length >= 2 && Lc.filter(x => x.t1 && x.lk).length === 8 && Lc.some(x => x.sub === 'Etapa 1 de 7 · Aprendiz'), Lc.filter(x => x.t1 || x.h));
   const larg = await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   reg('G2', 'celular: sem rolagem para o lado', larg);
-  await rk(DONO, 3); await p2.evaluate(() => { document.getElementById('surc')?.remove(); T1.conf = 0; showMenu() }); await W(2800);
+  await rk(DONO, 3); await p2.evaluate(() => { document.getElementById('surc')?.remove(); T1.conf = 0; showMenu() }); await espera(p2, () => !!document.querySelector('#surc .t1ok'), null, 15000); await W(400);
   const avc = await aviso(p2); await p2.screenshot({ path: PW + 'T1_aviso_evoluiu_cel.png' });
-  reg('G3', 'celular: aviso de etapa (Dono pulou do 1 para o 3: um aviso só, da etapa 3)', avc && avc.t === 'A sua moldura evoluiu: Desafiante', avc);
+  reg('G3', 'celular: aviso de etapa (Dono pulou do 1 para o 3: um aviso só, da etapa 3)', avc && avc.t === 'A sua moldura e a sua borda evoluíram: Desafiante' && avc.bts.join() === 'Equipar moldura,Equipar borda,Fechar', avc);
+  // adversário: a borda do Veterano aparece do lado dele na apresentação do Dono (sala simulada com o perfil publicado do Veterano)
+  const op = await p2.evaluate(async (u) => { const sn = await frDb().doc('players/' + u).get(); const d = sn.data ? sn.data() : sn; const o0 = O.d, on0 = G.online, me0 = G.me;
+    try { O.d = { p0: FR.pid, p1: u, mem: { [okey(u)]: { n: 'Veterano', pf: d.pf } } }; G.online = 1; G.me = 0; return { lado1: t1BoLado(1), html: t1BoVim(1, 'gu').includes('t1bob'), meu: t1BoLado(0) } }
+    finally { O.d = o0; G.online = on0; G.me = me0 } }, VET);
+  reg('G4', 'o adversário vê a borda do Veterano do lado dele (e o Dono, sem borda, fica sem)', op.lado1 === 'tp_t1rk_7' && op.html && op.meu === '', op);
+  const I2 = await intro(p2); await p2.evaluate(() => { document.querySelectorAll('#vsi .vcd').forEach(c => c.classList.add('in')) }); await W(500);
+  await p2.screenshot({ path: PW + 'T1_borda_apresentacao_cel.png' }); await p2.evaluate(() => { try { inEnd() } catch (e) {} document.getElementById('vsi')?.remove(); G.scr = 'm' });
+  reg('G5', 'celular: apresentação sem borda continua como era', I2.eu.every(x => !x.bo) && I2.eu.length === 3, I2);
   await fecha(p2);
   // 7. fim da Temporada 1 (simulado: a temporada configurada vira passado)
   await q("update public.cfg set valor = '2026-T3' where chave = 'tp_t1_sea'");

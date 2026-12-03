@@ -5310,6 +5310,30 @@ body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
 .t1dl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.t1dl>span{font:700 12px/1.3 system-ui;margin-right:4px}
 .t1dl .lam{padding:4px 9px;font-size:11.5px}.t1dl .lam.on{outline:2px solid #e9c98f}
 @media (max-width:560px){.pmokr .t1okm{width:76px;height:76px;margin:12px 14px}}
+.t1vw{position:relative;display:block;width:100%}
+.t1vw.t1com{aspect-ratio:.6957}
+.t1vw.t1com .vim{position:absolute;left:13.2%;top:16%;width:74%!important;height:69.2%;aspect-ratio:auto!important;border:0!important;border-radius:3px!important;box-shadow:none!important;z-index:1;overflow:hidden;background:#000}
+.t1vw .vim img{width:100%;height:100%;object-fit:cover;display:block}
+.t1bo{position:absolute;z-index:2;left:-7.5%;top:0;width:115%;height:100%;pointer-events:none}
+.t1bo img{position:absolute;left:0;top:0;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;filter:none!important}
+.t1bobr{animation:t1br 1.6s ease-in-out infinite}
+.t1bor{opacity:0;animation:t1ra 2.6s step-end infinite}
+.t1bor.r2{animation-name:t1rb}.t1bor.r3{animation-name:t1rc}
+@keyframes t1br{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes t1ra{0%{opacity:1}4%{opacity:0}46%{opacity:1}50%{opacity:0}}
+@keyframes t1rb{0%{opacity:0}4%{opacity:1}8%{opacity:0}50%{opacity:1}54%{opacity:0}}
+@keyframes t1rc{0%{opacity:0}8%{opacity:1}12%{opacity:0}54%{opacity:1}58%{opacity:0}}
+body.lite .t1bobr,body.lite .t1bor{animation:none}body.lite .t1bobr{opacity:1}
+@media (prefers-reduced-motion:reduce){.t1bobr,.t1bor{animation:none}.t1bobr{opacity:1}}
+.t1mini{width:64px}
+.t1mini:not(.t1com) .vim{border-radius:6px;margin-top:10px}
+.pf .pfgr.t-bo{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+#dr .pf .pfit.t1lk .t1bo img{filter:brightness(.42)!important}
+.pmokr.t1okr{gap:12px}
+.t1okr .t1mini{width:80px;flex:0 0 auto}
+@media (max-width:560px){.t1okr .t1mini{width:58px}}
+.pfth .t1mini{width:80px}
+@media (orientation:landscape) and (max-height:560px){.t1ok .pmokr p{display:none}.t1ok .dsfpopi{display:none}.t1okr .t1mini{width:50px}.pmokr .t1okm{width:60px;height:60px;margin:8px 10px}}
 
 .pmpan{gap:8px}
 .pmtopo{display:flex;align-items:center;gap:12px;flex:0 0 auto}
@@ -7798,7 +7822,7 @@ function pfVal(p){p=Object.assign({},PFDEF,p||{});
  if(p.ba&&!PFTEMA[p.ba])p.ba="";
  if(p.ba&&!kitTem(p.ba))p.ba="";if(p.mo&&!kitTem(p.mo))p.mo="pad";if(p.fu&&!kitTem(kitDe(p.fu)))p.fu="";
  return p}
-function pfGrava(p){p=pfVal(p);ls("za_perfil",JSON.stringify({ic:p.ic,ti:p.ti,mo:p.mo,fu:p.fu,ba:p.ba}));
+function pfGrava(p){p=pfVal(p);ls("za_perfil",JSON.stringify({ic:p.ic,ti:p.ti,mo:p.mo,fu:p.fu,ba:p.ba,bo:p.bo||""}));
  try{if(typeof pfPublica=="function")pfPublica()}catch(e){}}
 const pfTitTxt=ti=>{if(!ti)return"";if(cqEhItem(ti))return cqTitTxt(ti);const [k,n]=String(ti).split(":");return C[k]?mxTitulo(k,+n):""};
 const pfIcSrc=ic=>cqEhItem(ic)?cqIcSrc(ic):(ic&&IMG[ic+"_f"]?IMG[ic+"_f"]:IMG.ui_marca);
@@ -7897,6 +7921,7 @@ function pfEditor(){const p=mk("div","pfed");
   else if(PFTAB=="mo")h="<span class='pfth'>"+pfAv(PFED.ic,it.id,"pfgi")+"</span>";
   else if(PFTAB=="fu")h="<span class='pfth pffu'><img src='"+it.img+"' alt=''></span>";
   else if(PFTAB=="ba")h="<span class='pfth pfbaim"+(cqEhItem(it.id)?" bt-"+cqTom(it.id):"")+"' style=\"background-image:url('"+it.img+"')\"></span>";
+  else if(PFTAB=="bo")h="<span class='pfth'>"+t1BoMini(it.id)+"</span>";
   else h="";
   const b=mk("button","pfit"+(on?" on":"")+(it.ok?"":" lk")+(it.cls?" "+it.cls:""),h+"<b>"+(it.ok?"":"<i class='mmcad' aria-hidden='true'>🔒</i>")+escH(it.n)+"</b>"+(PFTAB=="ti"?(it.pr?"<small class='pfpres'>Presente</small>":"")+(it.ok?"":"<small>"+escH(it.req)+"</small>"):"<span class='pfetq'>"+(it.pr?"<small class='pfpres'>Presente</small>":"")+(it.ok?"":"<small>"+escH(it.req)+"</small>")+(typeof pfExtra=="function"?pfExtra(it):"")+"</span>"));
   b.title=it.ok?(it.pr?it.n+" · presente de comemoração do Perfil, liberado para todos":it.n):it.req;
@@ -9732,7 +9757,7 @@ function playIntro(cb){const old=document.getElementById("vsi");if(old)old.remov
     adversario vem da sala (cada um publica a sua) ou, contra a populacao da
     ranqueada, das partidas que aquela conta ja jogou */
  const seloDe=(s,k)=>{const v=mxDoLado(s,k);return v?mxSeloV(v[0],v[1],v[2]):""};
- const half=s=>{const w=mk("div","vhalf t"+s),hd=mk("div","vhd",nm(s)),row=mk("div","vrow");w.append(hd,row);T(s).forEach(u=>{const mv=mxDoLado(s,u.c),c=mk("div","vcd"+(mv&&mxNivel(mv[0],mv[1])>=9?" mxent":""));c.innerHTML="<div class='vim'><img src='"+(IMG[u.c+"_s"]||IMG[u.c+"_f"])+"' alt=''></div>"+seloDe(s,u.c)+"<b>"+C[u.c].n+"</b>";row.append(c)});return w};
+ const half=s=>{const w=mk("div","vhalf t"+s),hd=mk("div","vhd",nm(s)),row=mk("div","vrow");w.append(hd,row);T(s).forEach(u=>{const mv=mxDoLado(s,u.c),c=mk("div","vcd"+(mv&&mxNivel(mv[0],mv[1])>=9?" mxent":""));c.innerHTML=(typeof t1BoVim=="function"?t1BoVim(s,u.c):"<div class='vim'><img src='"+(IMG[u.c+"_s"]||IMG[u.c+"_f"])+"' alt=''></div>")+seloDe(s,u.c)+"<b>"+C[u.c].n+"</b>";row.append(c)});return w};
  const H=[half(0),null,half(1)],V=mk("div","vsb","<img src='"+IMG.ui_vs+"' alt='VS'>");H[1]=V;st.append(H[0],V,H[2]);
  const side=(s,k)=>{if(!IN)return;const w=H[s?2:0],L=T(s),row=w.querySelector(".vrow");w.classList.add("on");
   const step=i=>{if(!IN)return;[...st.querySelectorAll(".vcd")].forEach(x=>x.classList.remove("cur"));if(i>=L.length)return k();const c=row.children[i];/* a apresentacao de uma partida anterior que ficou no ar (outra partida ja comecou): para quieta */if(!c||!row.isConnected)return;c.classList.add("in","cur");inSay(AUK[L[i].c]||[L[i].c],()=>step(i+1))};step(0)};
@@ -16335,6 +16360,8 @@ Object.assign(IMG,{pfm_t1_1:"/_blob/36d5543be7cdf49f7c19a086f13d0f65",pfm_t1_2:"
  pfm_t1_pve_boss_rush:"/_blob/7a075a331e79f48a2278d6c619d56a4c",pfm_t1_pve_mutadores:"/_blob/2d1e963b1e367bd2537621c5a00e2854",
  pfm_t1_pve_desafio_do_dia:"/_blob/395334f621424c3dfb729a236fd4d264",pfm_t1_pve_sorteio_total:"/_blob/fba538233cd6b99f9db9eb0ddae8c52a",
  pfm_t1_pve_espelho:"/_blob/c716cd3234eb5e37dc6a692a93ed7114",pfm_t1_pve_desafios_por_personagem:"/_blob/a86e718939052177caaa9ff81ebfe6d8"});
+Object.assign(IMG,{pfc_t1_3_brilho:"/_blob/21425d2069e13d5320a4e55e29a277b9",pfc_t1_4_brilho:"/_blob/ba95dd67e99eae144fb02901d32bc2fa",pfc_t1_5_brilho:"/_blob/87730a6925e4ffc0652e6baab7dae3f6",pfc_t1_6_brilho:"/_blob/458ead61a9be1c4678251f2200ae6733",pfc_t1_6_raio1:"/_blob/e5f7f6a8402fc0a2e17cab0114d53a5c",pfc_t1_6_raio2:"/_blob/a2904c7657aca08813602a6f85f229d1",pfc_t1_6_raio3:"/_blob/1b0628d36b14796453411c70aa4c57af",pfc_t1_7:"/_blob/d0179a5e421dfe4d5621fc98d02e5455",pfc_t1_7_brilho:"/_blob/cfaab73e8e8be5572cc052c836d1827c",pfc_t1_7_raio1:"/_blob/7dd5f688d0741d951ca6d7939d0dd1ae",pfc_t1_7_raio2:"/_blob/94e5ba7f3caf63199926383216a4543e",pfc_t1_7_raio3:"/_blob/88e5e4e29d7062097ab74fe6cb0503dd",pfc_t1_pve_boss_rush:"/_blob/ff2778e01ea61e0a881500260aa774b1",pfc_t1_pve_desafio_do_dia:"/_blob/b6733d1fa7aed9412ebcb36f35534e4e",pfc_t1_pve_desafios_por_personagem:"/_blob/54d9e6ceeef5bd8b40ba7fd0538b61bb",pfc_t1_pve_espelho:"/_blob/9534fd44f86ec9a37e6e83a96d2f15c1",pfc_t1_pve_mutadores:"/_blob/6d67ce79c6aed146227b3b8fd62b5c3b",pfc_t1_pve_sobrevivencia:"/_blob/8f507eba2ca3f577797a7007520a4ade",pfc_t1_pve_sorteio_total:"/_blob/c737e2a164f037ebcddb7aa3db135add",pfc_t1_pve_torre:"/_blob/b156ab4d14b55281f4817e6d99c230ee"});
+[1,2,3,4,5,6].forEach(n=>{if(!IMG["pfc_t1_"+n])IMG["pfc_t1_"+n]=IMG.pfc_t1_7});
 const T1={rk:null,pv:null,atRk:0,atPv:0,emRk:0,emPv:0,off:0,demo:null,av:{}};
 try{const v=JSON.parse(localStorage.getItem("za_t1rk")||"null");if(v&&typeof v=="object")T1.rk=v}catch(e){}
 const T1PV=[["torre","Torre","pfm_t1_pve_torre","torre",n=>"Chegue ao andar "+n+" da Torre"],
@@ -16350,6 +16377,13 @@ const t1Rk=mo=>{const m=/^tp_t1rk_([1-7])$/.exec(mo||"");return m?+m[1]:0};
 const t1Pv=mo=>{const m=/^pve:t1_([a-z]+)$/.exec(mo||"");return m?T1PV.find(x=>x[0]===m[1])||null:null};
 const t1EhMo=mo=>!!(t1Rk(mo)||t1Pv(mo));
 const t1Etapa=()=>T1.rk&&typeof T1.rk.etapa=="number"?T1.rk.etapa:null;
+function t1BoArte(id){const r=t1Rk(id);if(r){const L=[1,2,3].map(i=>IMG["pfc_t1_"+r+"_raio"+i]).filter(Boolean);
+  return IMG["pfc_t1_"+r]?{b:IMG["pfc_t1_"+r],br:IMG["pfc_t1_"+r+"_brilho"]||null,ra:L.length==3?L:null}:null}
+ const p=t1Pv(id);return p&&IMG[p[2].replace("pfm_","pfc_")]?{b:IMG[p[2].replace("pfm_","pfc_")],br:null,ra:null}:null}
+function t1BoHTML(id){const A=t1BoArte(id);if(!A)return "";
+ return "<span class='t1bo' aria-hidden='true'><img class='t1bob' src='"+A.b+"' alt=''>"+(A.br?"<img class='t1bobr' src='"+A.br+"' alt=''>":"")
+  +(A.ra?A.ra.map((x,i)=>"<img class='t1bor r"+(i+1)+"' src='"+x+"' alt=''>").join(""):"")+"</span>"}
+function t1BoCarta(id,img,cls){return "<span class='t1vw"+(id&&t1BoArte(id)?" t1com":"")+(cls?" "+cls:"")+"'><span class='vim'><img src='"+img+"' alt=''></span>"+(id?t1BoHTML(id):"")+"</span>"}
 function t1MoArte(mo){const r=t1Rk(mo);if(r)return IMG["pfm_t1_"+r]||null;const p=t1Pv(mo);return p?IMG[p[2]]||null:null}
 
 async function t1Rpc(f,a){if(T1.demo)return T1.demo(f,a||{});return O.db.rpc(f,a||{})}
@@ -16361,59 +16395,79 @@ async function t1RkLer(f,de){if(!t1Pode()||T1.emRk)return T1.rk;if(!f&&T1.rk&&Da
 async function t1PvLer(f,de){if(!t1Pode()||T1.emPv)return T1.pv;if(!f&&T1.pv&&Date.now()-T1.atPv<20000)return T1.pv;T1.emPv=1;let falta=0;
  try{const r=await t1Rpc("pve_t1");if(r&&Array.isArray(r.lista)){T1.pv=r;T1.atPv=Date.now()}}catch(e){if(pmFaltaErro(e)){T1.off=1;falta=1}}finally{T1.emPv=0}
  if(falta&&!de&&T1.demo)return t1PvLer(1,1);return T1.pv}
-function t1Sobe(){try{const e=t1Etapa(),p=pfLer();if(e>=1&&t1Rk(p.mo)&&t1Rk(p.mo)!==e&&!T1.demo){p.mo="tp_t1rk_"+e;pfGrava(p)}}catch(e){}}
+function t1Sobe(){try{const e=t1Etapa(),p=pfLer();let m=0;if(!(e>=1)||T1.demo)return;
+  ["mo","bo"].forEach(k=>{if(t1Rk(p[k])&&t1Rk(p[k])!==e){p[k]="tp_t1rk_"+e;m=1}});if(m)pfGrava(p)}catch(e){}}
 
 {const _n=cqNome;cqNome=function(id){const r=t1Rk(id);if(r)return "Temporada 1 · Ranqueada ("+RKN[r-1]+")";const p=t1Pv(id);if(p)return "Temporada 1 · "+p[1];return _n(id)}}
 
-{const _v=pfVal;pfVal=function(p){const mo=p&&p.mo;if(!t1EhMo(mo))return _v(p);
-  const r=_v(Object.assign({},p,{mo:"pad"}));
-  if(t1Rk(mo)){const e=t1Etapa();r.mo=e==null?mo:e>=1?"tp_t1rk_"+e:"pad"}
-  else r.mo=cqTem(mo)||(T1.pv&&(T1.pv.lista||[]).some(x=>x.id===mo&&x.tem))?mo:"pad";
-  return r}}
-{const _g=pfGrava;pfGrava=function(p){if(T1.demo&&p&&t1EhMo(p.mo)){const a=pfLer().mo;p=Object.assign({},p,{mo:t1EhMo(a)?"pad":a});
-  try{zToast("Demonstração: a moldura da Temporada 1 não é salva na conta.")}catch(e){}}return _g(p)}}
+const t1Tem=id=>cqTem(id)||!!(T1.pv&&(T1.pv.lista||[]).some(x=>x.id===id&&x.tem));
+function t1Valido(id,nada){if(t1Rk(id)){const e=t1Etapa();return e==null?id:e>=1?"tp_t1rk_"+e:nada}return t1Tem(id)?id:nada}
+{const _v=pfVal;pfVal=function(p){const mo=p&&p.mo,bo=p&&p.bo;const r=_v(t1EhMo(mo)?Object.assign({},p,{mo:"pad"}):p);
+  if(t1EhMo(mo))r.mo=t1Valido(mo,"pad");
+  r.bo=t1EhMo(bo)?t1Valido(bo,""):"";return r}}
+{const _l=pfLer;pfLer=function(){const p=_l.apply(this,arguments);if(T1.demo)p.bo=T1.demoBo||"";return p}}
+{const _g=pfGrava;pfGrava=function(p){if(T1.demo&&p){const a=pfLer().mo,nb=t1EhMo(p.bo)?p.bo:"";
+  if(nb!==(T1.demoBo||"")){T1.demoBo=nb;if(nb)try{zToast("Demonstração: a borda vale só neste aparelho.")}catch(e){}}
+  if(t1EhMo(p.mo)){try{zToast("Demonstração: a moldura da Temporada 1 não é salva na conta.")}catch(e){}p=Object.assign({},p,{mo:t1EhMo(a)?"pad":a})}
+  p=Object.assign({},p,{bo:""})}
+ return _g(p)}}
+function t1BoMeu(){try{if(T1.demo)return t1EhMo(T1.demoBo)?t1Valido(T1.demoBo,""):"";return pfVal(pfLer()).bo||""}catch(e){return ""}}
+{const _m=pfMini;pfMini=function(){const r=_m.apply(this,arguments);r.bo=T1.demo?"":t1BoMeu();return r}}
+{const _pp=pfPacote;pfPacote=function(){const r=_pp.apply(this,arguments);r.bo=T1.demo?"":t1BoMeu();return r}}
+{const _pl=pfLimpa;pfLimpa=function(p,nick){const o=_pl(p,nick);o.bo=p&&t1EhMo(p.bo)?p.bo:"";return o}}
 
-function t1ItensMo(){const L=[],e=t1Etapa(),R=T1.rk,ativa=R?R.ativa!==false:true;
+function t1ItensMo(tab){const L=[],e=t1Etapa(),R=T1.rk,ativa=R?R.ativa!==false:true,q=tab=="bo"?"borda":"moldura";
  L.push({hdr:"Temporada 1 · Ranqueada"});
  if(e>=1)L.push({id:"tp_t1rk_"+e,n:"Temporada 1 · Ranqueada",ok:1,sub:"Etapa "+e+" de 7 · "+RKN[e-1],cls:"t1it"});
  else L.push({id:"tp_t1rk_1",n:"Temporada 1 · Ranqueada",ok:0,cls:"t1it t1lk",
-  req:!t1Pode()?"Entre com a sua conta para ver a sua etapa.":ativa?"Jogue a ranqueada na Temporada 1.":"A Temporada 1 acabou: esta moldura ficou com quem jogou a ranqueada nela."});
+  req:!t1Pode()?"Entre com a sua conta para ver a sua etapa.":ativa?"Jogue a ranqueada na Temporada 1.":"A Temporada 1 acabou: esta "+q+" ficou com quem jogou a ranqueada nela."});
  L.push({hdr:"Temporada 1 · Desafios"});
  const S=T1.pv,ativ=S?S.ativa!==false:true;
  T1PV.forEach(([m,nome,arte,ic,txt])=>{const x=S&&(S.lista||[]).find(y=>y.modo===m)||{},id="pve:t1_"+m,tem=!!x.tem||cqTem(id),n=x.meta||T1META[m],v=Math.min(n,x.valor||0);
   L.push(tem?{id,n:nome,ok:1,cls:"t1it"}
-   :{id,n:nome,ok:0,cls:"t1it t1lk",req:!t1Pode()?"Entre com a sua conta para liberar.":ativ?txt(n)+" na Temporada 1.":"A Temporada 1 acabou: esta moldura não pode mais ser liberada.",pg:ativ&&t1Pode()?{v,n}:null})});
+   :{id,n:nome,ok:0,cls:"t1it t1lk",req:!t1Pode()?"Entre com a sua conta para liberar.":ativ?txt(n)+" na Temporada 1.":"A Temporada 1 acabou: esta "+q+" não pode mais ser liberada.",pg:ativ&&t1Pode()?{v,n}:null})});
  return L}
-{const _pi=pfItens;pfItens=function(tab){let L=_pi(tab);if(tab!="mo")return L;
-  if((!T1.pv||Date.now()-T1.atPv>20000)&&t1Pode()&&!T1.emPv)t1PvLer(1).then(d=>{if(d&&G.scr=="pf"&&PFED&&PFTAB=="mo")showPerfil(null,{ed:1,keep:1})});
-  if((!T1.atRk)&&t1Pode()&&!T1.emRk)t1RkLer(1).then(d=>{if(d&&G.scr=="pf"&&PFED&&PFTAB=="mo")showPerfil(null,{ed:1,keep:1})});
-  L=L.filter(x=>!t1EhMo(x.id));return T1.off&&!T1.demo?L:L.concat(t1ItensMo())}}
+PFABAS.push(["bo","Borda"]);
+{const _pi=pfItens;pfItens=function(tab){if(tab!="mo"&&tab!="bo")return _pi(tab);let L=tab=="bo"?[{id:"",n:"Sem borda",ok:1,def:1}]:_pi(tab);
+  const re=()=>{if(G.scr=="pf"&&PFED&&PFTAB==tab)showPerfil(null,{ed:1,keep:1})};
+  if((!T1.pv||Date.now()-T1.atPv>20000)&&t1Pode()&&!T1.emPv)t1PvLer(1).then(d=>{if(d)re()});
+  if((!T1.atRk)&&t1Pode()&&!T1.emRk)t1RkLer(1).then(d=>{if(d)re()});
+  L=L.filter(x=>!t1EhMo(x.id));return T1.off&&!T1.demo?L:L.concat(t1ItensMo(tab))}}
+function t1BoMini(id){let k="nar";try{const t=pfTop();if(t[0]&&C[t[0][0]])k=t[0][0]}catch(e){}return t1BoCarta(id,IMG[k+"_s"]||IMG[k+"_f"],"t1mini")}
+function t1BoLado(s){try{const on=G.online||(typeof D!="undefined"&&D&&D.on),eu=on?s===pfEuLado():s===0&&(G.bot||rkEmJogo());
+  if(eu)return t1BoMeu();if(!on)return "";const pp=pfDoLado(s);return pp&&t1EhMo(pp.bo)?pp.bo:""}catch(e){return ""}}
+function t1BoVim(s,k){const img=IMG[k+"_s"]||IMG[k+"_f"],bo=t1BoLado(s);
+ return bo&&t1BoArte(bo)?t1BoCarta(bo,img,"t1vint"):"<div class='vim'><img src='"+img+"' alt=''></div>"}
 function pfExtra(it){let h="";if(it.sub)h+="<small class='t1sub'>"+escH(it.sub)+"</small>";
  if(it.pg){const pc=Math.min(100,100*it.pg.v/it.pg.n);h+="<span class='t1pg'><span class='cqbar'><i style='width:"+pc.toFixed(0)+"%'></i></span><small>"+fnum(it.pg.v)+" / "+fnum(it.pg.n)+"</small></span>"}
  return h}
 
 const t1Ocupado=()=>!!document.getElementById("surc")||(G.scr==="p"&&G.win==null)||G.scr==="d";
-function t1Aviso(topo,badge,tit,mo,txt,equipa,aoFechar){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";
+function t1Aviso(topo,badge,tit,mo,txt,bts,aoFechar){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";
  const b=mk("div","surbox nim cqbox pmok t1ok");b.append(topo,mk("div","cqbadge",badge),mk("div","surt",escH(tit)));
  const ic=(()=>{try{return pfLer().ic||""}catch(e){return ""}})();
- b.append(mk("div","pmokr","<span class='pmmo pmokm t1okm'>"+pfAv(ic,mo,"")+"</span><div>"+txt+"</div>"));
+ b.append(mk("div","pmokr t1okr","<span class='pmmo pmokm t1okm'>"+pfAv(ic,mo,"")+"</span>"+t1BoMini(mo)+"<div>"+txt+"</div>"));
  const bt=mk("div","qobt");
- if(equipa){const e=mk("button","","Equipar");e.onclick=()=>{equipa();ov.remove();aoFechar&&aoFechar()};bt.append(e)}
+ (bts||[]).forEach(([t,f])=>{const e=mk("button","",t);e.onclick=()=>{f();ov.remove();aoFechar&&aoFechar()};bt.append(e)});
  const f=mk("button","","Fechar");f.onclick=()=>{ov.remove();aoFechar&&aoFechar()};bt.append(f);b.append(bt);ov.append(b);document.body.append(ov);
  try{sfx("achou")}catch(e){}}
-function t1EquipaRk(){const e=t1Etapa();if(!(e>=1))return;if(T1.demo){PFED=Object.assign(pfVal(pfLer()),{mo:"tp_t1rk_"+e});PFTAB="mo";showPerfil(null,{ed:1,keep:1});return}const p=pfLer();p.mo="tp_t1rk_"+e;pfGrava(p);if(!T1.demo)zToast("Equipada: "+cqNome(p.mo));if(G.scr=="pf")showPerfil()}
+async function t1Equipa(id,k){if(T1.demo){if(k=="mo"){PFED=Object.assign(pfVal(pfLer()),{mo:id});PFTAB="mo";showPerfil(null,{ed:1,keep:1})}
+  else{T1.demoBo=id;try{zToast("Demonstração: borda equipada neste aparelho.")}catch(e){}}return}
+ if(t1Pv(id)&&!cqTem(id)){try{await cqCosmLer()}catch(e){}if(!cqTem(id))return zToast("Ainda não chegou na sua conta. Tente de novo em instantes.")}
+ const p=pfLer();p[k]=id;pfGrava(p);zToast((k=="bo"?"Borda equipada: ":"Moldura equipada: ")+cqNome(id));if(G.scr=="pf")showPerfil()}
+const t1Bts=(id,usa)=>[["Equipar moldura",()=>t1Equipa(id,"mo")],["Equipar borda",()=>t1Equipa(id,"bo")]].filter((x,i)=>!usa[i]);
 async function t1RkConfere(f){if(!t1Pode()||t1Ocupado())return;const R=await t1RkLer(!!f);if(!R||t1Ocupado())return;
  const e=R.etapa;if(!(e>=2)||R.visto>=e||T1.av["rk"+e])return;T1.av["rk"+e]=1;
- const usa=t1Rk(pfLer().mo)>0;
- t1Aviso(mk("div","dsfpopi",IMG["rk_"+e+"_1"]?"<img class='dsfpopim' src='"+IMG["rk_"+e+"_1"]+"' alt=''>":""),"Temporada 1 · Ranqueada","A sua moldura evoluiu: "+RKN[e-1],"tp_t1rk_"+e,
-  "<small>Etapa</small><b>"+e+" de 7</b><p>A moldura acompanha o maior rank que você alcançar na Temporada 1. Cair de rank não tira a etapa, e no fim da temporada ela fica na sua conta.</p>"
-  +(usa?"<p>Ela já está equipada: o seu perfil mostra a etapa nova.</p>":""),usa?null:t1EquipaRk,()=>setTimeout(()=>t1PvConfere(),400));
+ const p0=pfLer(),usa=[t1Rk(p0.mo)>0,t1Rk(T1.demo?T1.demoBo:p0.bo)>0],id="tp_t1rk_"+e;
+ t1Aviso(mk("div","dsfpopi",IMG["rk_"+e+"_1"]?"<img class='dsfpopim' src='"+IMG["rk_"+e+"_1"]+"' alt=''>":""),"Temporada 1 · Ranqueada","A sua moldura e a sua borda evoluíram: "+RKN[e-1],id,
+  "<small>Etapa</small><b>"+e+" de 7</b><p>As duas acompanham o maior rank que você alcançar na Temporada 1. Cair de rank não tira a etapa, e no fim da temporada ela fica na sua conta. A borda aparece em volta dos seus personagens antes da partida.</p>"
+  +(usa[0]||usa[1]?"<p>"+(usa[0]&&usa[1]?"As duas já estão equipadas":usa[0]?"A moldura já está equipada":"A borda já está equipada")+" e mudaram de etapa sozinhas.</p>":""),t1Bts(id,usa),()=>setTimeout(()=>t1PvConfere(),400));
  try{await t1Rpc("t1rk_visto",{p_etapa:e});R.visto=e}catch(x){}}
 async function t1PvConfere(f){if(!t1Pode()||t1Ocupado())return;const S=await t1PvLer(!!f);if(!S||t1Ocupado())return;
  const x=(S.lista||[]).find(y=>y.tem&&y.visto===false&&!T1.av[y.id]);if(!x)return;T1.av[x.id]=1;const d=T1PV.find(y=>y[0]===x.modo);if(!d)return;
- t1Aviso(pvTopo(d[3]),"Temporada 1 · Desafios","Moldura liberada: "+d[1],x.id,
-  "<small>Como liberou</small><b>"+escH(d[4](x.meta||T1META[d[0]]))+"</b><p>A moldura fica na sua conta para sempre.</p>",
-  ()=>{if(T1.demo){const p=pfLer();PFED=Object.assign(pfVal(p),{mo:x.id});PFTAB="mo";showPerfil(null,{ed:1,keep:1});return}pmEquipa(x.id,"mo")},()=>setTimeout(()=>t1PvConfere(),400));
+ t1Aviso(pvTopo(d[3]),"Temporada 1 · Desafios","Moldura e borda liberadas: "+d[1],x.id,
+  "<small>Como liberou</small><b>"+escH(d[4](x.meta||T1META[d[0]]))+"</b><p>A moldura (perfil) e a borda (em volta dos seus personagens antes da partida) ficam na sua conta para sempre.</p>",
+  t1Bts(x.id,[0,0]),()=>setTimeout(()=>t1PvConfere(),400));
  try{await t1Rpc("pve_t1_visto",{p_item:x.id});x.visto=true}catch(e){}}
 function t1Confere(f){setTimeout(()=>{t1RkConfere(f).catch(()=>{}).then(()=>t1PvConfere(f)).catch(()=>{})},900)}
 
@@ -16421,7 +16475,7 @@ function t1Confere(f){setTimeout(()=>{t1RkConfere(f).catch(()=>{}).then(()=>t1Pv
 {const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.conf||0)>15000){T1.conf=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sl=showLobby;showLobby=function(){const r=_sl.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confL||0)>8000){T1.confL=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sd=showDesafios;showDesafios=function(){const r=_sd.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confD||0)>5000){T1.confD=Date.now();t1Confere(1)}}catch(e){}return r}}
-if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/11dfdea9d98f00003074007d9aab23e2";document.head.append(s)}catch(e){}
+if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/98386b877d7d0993db5330b2a19ccf05";document.head.append(s)}catch(e){}
 
 /* ===== Eventos da partida para Conquistas e Missoes (so observa: nunca muda a partida) =====
    Ligado na conferencia do servidor (srvConfere) e, no PvP, nos dois aparelhos durante a batalha.

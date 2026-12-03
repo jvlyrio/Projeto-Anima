@@ -14,3 +14,28 @@
 .t1dl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.t1dl>span{font:700 12px/1.3 system-ui;margin-right:4px}
 .t1dl .lam{padding:4px 9px;font-size:11.5px}.t1dl .lam.on{outline:2px solid #e9c98f}
 @media (max-width:560px){.pmokr .t1okm{width:76px;height:76px;margin:12px 14px}}
+/* ===== Borda do personagem (Temporada 1): carta com a borda por cima, no espaço da coluna ===== */
+.t1vw{position:relative;display:block;width:100%}
+.t1vw.t1com{aspect-ratio:.6957}
+.t1vw.t1com .vim{position:absolute;left:13.2%;top:16%;width:74%!important;height:69.2%;aspect-ratio:auto!important;border:0!important;border-radius:3px!important;box-shadow:none!important;z-index:1;overflow:hidden;background:#000}
+.t1vw .vim img{width:100%;height:100%;object-fit:cover;display:block}
+.t1bo{position:absolute;z-index:2;left:-7.5%;top:0;width:115%;height:100%;pointer-events:none}
+.t1bo img{position:absolute;left:0;top:0;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;filter:none!important}
+.t1bobr{animation:t1br 1.6s ease-in-out infinite}
+.t1bor{opacity:0;animation:t1ra 2.6s step-end infinite}
+.t1bor.r2{animation-name:t1rb}.t1bor.r3{animation-name:t1rc}
+@keyframes t1br{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes t1ra{0%{opacity:1}4%{opacity:0}46%{opacity:1}50%{opacity:0}}
+@keyframes t1rb{0%{opacity:0}4%{opacity:1}8%{opacity:0}50%{opacity:1}54%{opacity:0}}
+@keyframes t1rc{0%{opacity:0}8%{opacity:1}12%{opacity:0}54%{opacity:1}58%{opacity:0}}
+body.lite .t1bobr,body.lite .t1bor{animation:none}body.lite .t1bobr{opacity:1}
+@media (prefers-reduced-motion:reduce){.t1bobr,.t1bor{animation:none}.t1bobr{opacity:1}}
+.t1mini{width:64px}
+.t1mini:not(.t1com) .vim{border-radius:6px;margin-top:10px}
+.pf .pfgr.t-bo{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+#dr .pf .pfit.t1lk .t1bo img{filter:brightness(.42)!important}
+.pmokr.t1okr{gap:12px}
+.t1okr .t1mini{width:80px;flex:0 0 auto}
+@media (max-width:560px){.t1okr .t1mini{width:58px}}
+.pfth .t1mini{width:80px}
+@media (orientation:landscape) and (max-height:560px){.t1ok .pmokr p{display:none}.t1ok .dsfpopi{display:none}.t1okr .t1mini{width:50px}.pmokr .t1okm{width:60px;height:60px;margin:8px 10px}}

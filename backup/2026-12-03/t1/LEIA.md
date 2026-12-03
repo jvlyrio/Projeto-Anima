@@ -1,4 +1,4 @@
-# Backup 03/12/2026: molduras da Temporada 1 (link de teste v672)
+# Backup 03/12/2026: molduras e bordas da Temporada 1 (link de teste v673)
 
 - `antes_t1.html`: o arquivo de antes (v671, md5 71143eef…).
 - `z-arena.html`: o arquivo novo (v672, md5 fded7444…).
@@ -8,3 +8,8 @@
 - `testes/`: SQL (réplica local), telas (réplica local), demonstração e desfazer.
 
 O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
+
+## v673: borda do personagem
+- `antes_bordas.html`: a v672. `z-arena.html` agora é a v673.
+- `bordas_t1/`: bordas em 540×675 (as 8 dos Desafios reduzidas de 1080×1350; a da ranqueada etapa 7 com brilho e raios; brilho das etapas 3 a 6; raios da 6). `ids.txt` liga cada arquivo ao /_blob do link de teste.
+- Demonstração nova: `/_blob/98386b877d7d0993db5330b2a19ccf05`.

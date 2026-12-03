@@ -67,6 +67,11 @@ const cosm = async (u, item) => +(await q('select count(*) n from conq.cosm wher
   ok('API: etapa abaixo da alcançada sobe sozinha para a atual (uma moldura só)', await equipa(B, 'tp_t1rk_1') === 'tp_t1rk_3');
   await rk(B, 5);
   ok('subiu de rank: salvar o perfil de novo já mostra a etapa nova', await equipa(B, 'tp_t1rk_3') === 'tp_t1rk_5');
+  var equipaBo; equipaBo = async (u, bo) => { const r = await como(u, `insert into public.docs(path, parent, id, data, owner) values ('players/'||$1, 'players', $1, jsonb_build_object('pf', jsonb_build_object('mo', 'pad', 'bo', $2::text)), $1::uuid)
+    on conflict (path) do update set data = public.docs.data || jsonb_build_object('pf', coalesce(public.docs.data->'pf', '{}'::jsonb) || jsonb_build_object('bo', $2::text)) returning data->'pf'->>'bo' bo`, [u, bo]); return r.erro ? { erro: r.erro } : r.rows[0].bo };
+  ok('borda: etapa acima da alcançada é recusada', await equipaBo(B, 'tp_t1rk_7') === '');
+  ok('borda: etapa abaixo sobe para a atual', await equipaBo(B, 'tp_t1rk_2') === 'tp_t1rk_5');
+  ok('borda: valor que não é da Temporada 1 é recusado', await equipaBo(B, 'cq_muralha') === '' && await equipaBo(B, 'qualquer') === '');
   const lido = await um(C, "select data->'pf'->>'mo' from public.docs where path = 'players/' || $1", [B]);
   ok('outro jogador lê a moldura equipada no perfil publicado', lido === 'tp_t1rk_5', lido);
   ok('sem sessão não lê a etapa', (await como(null, 'select public.t1rk_minha()', [], 'anon')).erro);
@@ -135,6 +140,7 @@ const cosm = async (u, item) => +(await q('select count(*) n from conq.cosm wher
   ok('Sorteio: 19 vitórias não liberam, a 20ª libera', ls.slice(0, 19).every(x => !x.t1) && JSON.stringify(ls[19].t1) === '["pve:t1_sorteio"]', ls.map(x => x.t1));
   ls = []; for (let i = 0; i < 15; i++) ls.push(await luta(P, 'espelho'));
   ok('Espelho: a 15ª vitória libera', ls.slice(0, 14).every(x => !x.t1) && JSON.stringify(ls[14].t1) === '["pve:t1_espelho"]', ls.map(x => x.t1));
+  ok('borda dos Desafios: sem ter é recusada, com a liberada funciona', await equipaBo(Q, 'pve:t1_espelho') === '' && await equipaBo(P, 'pve:t1_espelho') === 'pve:t1_espelho');
   ok('API: com a moldura liberada, equipar funciona', await equipa(P, 'pve:t1_espelho') === 'pve:t1_espelho');
   // Desafios por personagem: um mês completo (pelo mesmo caminho das partidas)
   const M = await um(P, 'select public.pve_mes()');
