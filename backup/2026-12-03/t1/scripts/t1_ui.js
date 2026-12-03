@@ -108,6 +108,14 @@ function t1BoLado(s){try{const on=G.online||(typeof D!="undefined"&&D&&D.on),eu=
   if(eu)return t1BoMeu();if(!on)return "";const pp=pfDoLado(s);return pp&&t1EhMo(pp.bo)?pp.bo:""}catch(e){return ""}}
 function t1BoVim(s,k){const img=IMG[k+"_s"]||IMG[k+"_f"],bo=t1BoLado(s);
  return bo&&t1BoArte(bo)?t1BoCarta(bo,img,"t1vint"):"<div class='vim'><img src='"+img+"' alt=''></div>"}
+/* apresentação: se os dois times, o VS e os nomes não cabem na altura da tela (celular deitado, ou cartas com borda,
+   que são mais altas), as cartas diminuem até caber. Quando já cabe, nada muda. */
+function vsiFit(){const o=document.getElementById("vsi");if(!o)return;o.style.removeProperty("--vcw");o.classList.add("vfit");
+ try{const c=o.querySelector(".vcd");if(!c)return;let w=c.getBoundingClientRect().width;const ok=()=>o.scrollHeight<=o.clientHeight+1&&o.scrollWidth<=o.clientWidth+1;
+  let n=0;while(!ok()&&w>36&&n++<60){w=Math.floor(w*.95);o.style.setProperty("--vcw",w+"px")}}
+ finally{o.classList.remove("vfit")}}
+{const _pi=playIntro;playIntro=function(){const r=_pi.apply(this,arguments);try{vsiFit()}catch(e){}return r}}
+try{let tf=0;addEventListener("resize",()=>{clearTimeout(tf);tf=setTimeout(()=>{try{if(document.getElementById("vsi"))vsiFit()}catch(e){}},120)})}catch(e){}
 /* o que o pfEditor desenha a mais num item: a etapa e a barra de progresso */
 function pfExtra(it){let h="";if(it.sub)h+="<small class='t1sub'>"+escH(it.sub)+"</small>";
  if(it.pg){const pc=Math.min(100,100*it.pg.v/it.pg.n);h+="<span class='t1pg'><span class='cqbar'><i style='width:"+pc.toFixed(0)+"%'></i></span><small>"+fnum(it.pg.v)+" / "+fnum(it.pg.n)+"</small></span>"}

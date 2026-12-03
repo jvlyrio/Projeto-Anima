@@ -5324,7 +5324,7 @@ body.ph .cqab,body.php .cqab{padding:6px 16px 6px 12px;font-size:13px}
 @keyframes t1rb{0%{opacity:0}4%{opacity:1}8%{opacity:0}50%{opacity:1}54%{opacity:0}}
 @keyframes t1rc{0%{opacity:0}8%{opacity:1}12%{opacity:0}54%{opacity:1}58%{opacity:0}}
 body.lite .t1bobr,body.lite .t1bor{animation:none}body.lite .t1bobr{opacity:1}
-@media (prefers-reduced-motion:reduce){.t1bobr,.t1bor{animation:none}.t1bobr{opacity:1}}
+@media (prefers-reduced-motion:reduce){.t1bobr,.t1bor{animation:none!important}.t1bobr{opacity:1}}
 .t1mini{width:64px}
 .t1mini:not(.t1com) .vim{border-radius:6px;margin-top:10px}
 .pf .pfgr.t-bo{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
@@ -5342,6 +5342,10 @@ body.lite .t1bobr,body.lite .t1bor{animation:none}body.lite .t1bobr{opacity:1}
 .t1bnc .t1vw .vim img{object-position:50% 12%}
 @media (max-width:820px){.t1bnc{top:5%}.t1bnc.c0,.t1bnc.c2{top:9%;width:28%}.t1bnc.c1{width:33%;left:33.5%;top:2%}}
 body.ph .t1bnc.c0,body.ph .t1bnc.c2{top:10%}body.ph .t1bnc.c1{top:4%}
+#vsi .vcd{width:var(--vcw,min(20vw,22vh))}
+#vsi.vfit .vcd{display:flex!important}
+#vsi .vrow:has(.t1com){gap:calc(clamp(10px,2vw,28px) + var(--vcw,min(20vw,22vh)) * .2)}
+#vsi .vhalf:has(.t1com){gap:calc(8px + var(--vcw,min(20vw,22vh)) * .06)}
 
 .pmpan{gap:8px}
 .pmtopo{display:flex;align-items:center;gap:12px;flex:0 0 auto}
@@ -16445,6 +16449,12 @@ function t1BoLado(s){try{const on=G.online||(typeof D!="undefined"&&D&&D.on),eu=
   if(eu)return t1BoMeu();if(!on)return "";const pp=pfDoLado(s);return pp&&t1EhMo(pp.bo)?pp.bo:""}catch(e){return ""}}
 function t1BoVim(s,k){const img=IMG[k+"_s"]||IMG[k+"_f"],bo=t1BoLado(s);
  return bo&&t1BoArte(bo)?t1BoCarta(bo,img,"t1vint"):"<div class='vim'><img src='"+img+"' alt=''></div>"}
+function vsiFit(){const o=document.getElementById("vsi");if(!o)return;o.style.removeProperty("--vcw");o.classList.add("vfit");
+ try{const c=o.querySelector(".vcd");if(!c)return;let w=c.getBoundingClientRect().width;const ok=()=>o.scrollHeight<=o.clientHeight+1&&o.scrollWidth<=o.clientWidth+1;
+  let n=0;while(!ok()&&w>36&&n++<60){w=Math.floor(w*.95);o.style.setProperty("--vcw",w+"px")}}
+ finally{o.classList.remove("vfit")}}
+{const _pi=playIntro;playIntro=function(){const r=_pi.apply(this,arguments);try{vsiFit()}catch(e){}return r}}
+try{let tf=0;addEventListener("resize",()=>{clearTimeout(tf);tf=setTimeout(()=>{try{if(document.getElementById("vsi"))vsiFit()}catch(e){}},120)})}catch(e){}
 function pfExtra(it){let h="";if(it.sub)h+="<small class='t1sub'>"+escH(it.sub)+"</small>";
  if(it.pg){const pc=Math.min(100,100*it.pg.v/it.pg.n);h+="<span class='t1pg'><span class='cqbar'><i style='width:"+pc.toFixed(0)+"%'></i></span><small>"+fnum(it.pg.v)+" / "+fnum(it.pg.n)+"</small></span>"}
  return h}

@@ -25,3 +25,8 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 
 ## v677: banner de novidade (Desafios e Temporada 1)
 - `antes_banner_t1.html`: a v676. FEAT "t1desafios" no t1_ui.js; bnBuild põe depois das notas do patch.
+
+## v678: verificação geral antes da Postagem 19
+- `antes_verificacao.html`: a v677. `z-arena.html` agora é a v678.
+- Correções na tela do narrador (só visual): as cartas diminuem até caber na altura da tela (celular deitado e PC de 720 a 768 px de altura com borda), espaço entre cartas com borda para elas não se encostarem e não cobrirem o nome do jogador, e prefers-reduced-motion para os raios 2 e 3 também (`scripts/t1_ui.js`, `scripts/t1_ui.css`).
+- `testes/verificacao/`: servidor (verif_sql.js), narrador (narr_t.js), imagens (img_t.js), modos antigos (smoke_t.js), combate antes x depois (igual2.js), console e rede (net_t.js), tempo de abertura (tempo_t.js) e as baterias adaptadas.
