@@ -10,6 +10,7 @@ python3 aplicar_espaco.py $F >/dev/null
 python3 aplicar_pm_motor.py $F >/dev/null
 python3 aplicar_pm_ui.py $F >/dev/null
 python3 aplicar_t1_ui.py $F >/dev/null
+python3 aplicar_icones_t1.py $F >/dev/null
 python3 - "$F" <<'PY'
 import re,sys
 s=open(sys.argv[1],encoding='utf-8').read()

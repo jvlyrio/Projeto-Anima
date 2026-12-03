@@ -19,3 +19,6 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 
 ## v675: etapa = rank atual (sobe e desce)
 - `antes_rank_atual.html`: a v674. Demonstração nova: `/_blob/2b5dfa8fdb76d8bd0279b66bf6eaa356`.
+
+## v676: 16 ícones (138 px) e moldura Monarca
+- `antes_icones_monarca.html`: a v675. `icones_138/` com os nomes do comando e os /_blob (ids.txt). pfm_t1_7 /_blob/c6cc30f317c479945e3f09d0ce3fd52f.

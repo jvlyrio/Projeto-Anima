@@ -8077,7 +8077,7 @@ function cqNovaMostra(){if(CQNON||!CQNQ.length)return;
  try{O.db.rpc("conq_vistas",{p_lista:[{id:a.id,nivel:a.nivel}]}).catch(()=>{})}catch(e){}
  const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov";const b=mk("div","surbox nim cqbox");
  const d=(CQ.lista||[]).find(x=>x.id===a.id),nn=d&&d.niveis&&d.niveis.length>1?" · nível "+a.nivel:"";
- b.append(mk("div","cqpopi","<img src='"+(IMG.cq_ic_conq||IMG.ui_marca)+"' alt=''>"),mk("div","cqbadge","Conquista desbloqueada"),mk("div","surt",escH(a.nome)+nn),
+ b.append(mk("div","cqpopi","<img src='"+(IMG.ui_pvp_conquistas||IMG.ui_marca)+"' alt=''>"),mk("div","cqbadge","Conquista desbloqueada"),mk("div","surt",escH(a.nome)+nn),
   mk("div","cqprm",cqPremioHTML(a.premios,a.rotulo)));
  const bt=mk("div","qobt"),eq=(a.premios||[]).find(x=>["ti","mo","ic","ba"].includes(x.tipo));
  const fecha=()=>{ov.remove();CQNON=0;setTimeout(cqNovaMostra,400)};
@@ -8091,7 +8091,7 @@ async function cqTempVer(){if(!cqOn())return;let L=null;try{L=await O.db.rpc("tp
 function cqTempMostra(L){if(!L.length)return;
  if(G.scr=="p"||G.scr=="d"||document.getElementById("surc")){setTimeout(()=>cqTempMostra(L),4000);return}
  const t=L[0];const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov";const b=mk("div","surbox nim cqbox cqtp");
- b.append(mk("div","cqpopi","<img src='"+(IMG.cq_ic_temp||IMG.ui_marca)+"' alt=''>"),mk("div","cqbadge","Fim de temporada"),mk("div","surt","Recompensas da "+escH(t.nome||("Temporada "+t.sea))),
+ b.append(mk("div","cqpopi","<img src='"+(IMG.ui_pvp_recompensa_de_temporada||IMG.ui_marca)+"' alt=''>"),mk("div","cqbadge","Fim de temporada"),mk("div","surt","Recompensas da "+escH(t.nome||("Temporada "+t.sea))),
   mk("p","surp","Faixa "+(CQFX[t.faixa]||"")+(t.hall?" · você entrou no <b>Hall da fama</b> em "+t.hall+"º":"")+". Fica no seu perfil para sempre."));
  const ul=mk("ul","cqpl cqtpl");(t.itens||[]).forEach(x=>{const li=mk("li","cqpi",cqPrevia(x.id,x.tipo)+"<span><small>"+({ti:"Título",mo:"Moldura",ic:"Ícone",ba:"Bandeira"}[x.tipo]||"")+"</small><b>"+escH(x.nome||cqNome(x.id))+"</b></span>");
   const e=mk("button","cqeq","Equipar");e.onclick=()=>cqEquipa(x);li.append(e);ul.append(li)});b.append(ul);
@@ -8126,7 +8126,7 @@ function cqPainel(){const p=mk("div","cqp");
  const pinta=()=>{corpo.innerHTML="";hd.innerHTML="";
   if(!CQ.lista){corpo.append(mk("div","cqvz",CQ.erro=="conta"?"<b>Entre com a sua conta</b><p>As conquistas ficam guardadas no servidor, na sua conta.</p>":CQ.erro?"<b>Não deu para carregar as conquistas</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const L=CQ.lista,ok=L.filter(cqFeitaTudo).length;
-  hd.append(mk("div","cqtitw",(IMG.cq_ic_conq?"<img class='cqhdi' src='"+IMG.cq_ic_conq+"' alt=''>":"")+"<div class='cqtit'><b>Conquistas</b><span>"+ok+" de "+L.length+" concluídas</span></div>"));
+  hd.append(mk("div","cqtitw",(IMG.ui_pvp_conquistas?"<img class='cqhdi' src='"+IMG.ui_pvp_conquistas+"' alt=''>":"")+"<div class='cqtit'><b>Conquistas</b><span>"+ok+" de "+L.length+" concluídas</span></div>"));
   const fl=mk("div","cqflt");[["todas","Todas"],["and","Em andamento"],["ok","Concluídas"]].forEach(([k,t])=>{const b=mk("button","cqfb"+(CQ.flt==k?" on":""),t);b.onclick=()=>{CQ.flt=k;pinta()};fl.append(b)});hd.append(fl);
   const cats=(CQ.cats&&CQ.cats.length?CQ.cats:CQCATS);let algum=0;
   cats.forEach(([k,t])=>{const D=L.filter(d=>d.cat==k).filter(d=>CQ.flt=="todas"||(CQ.flt=="ok"?cqFeitaTudo(d):!cqFeitaTudo(d)));if(!D.length)return;algum=1;
@@ -8143,7 +8143,7 @@ function cqPerfilExtra(w,V,op){if(!w||!w.isConnected)return;op=op||{};const ed=!
  if(!V&&!ed){try{pvPerfilBox(w)}catch(e){}}
  if(V||ed)return;
  const top=w.querySelector(".pftop");if(!top)return;
- const tb=mk("div","cqabas");[["pf","Perfil"],["cq","Conquistas"]].forEach(([k,t])=>{const b=mk("button","cqab"+(PFABA==k?" on":""),(k=="cq"&&IMG.cq_ic_conq?"<img class='cqabi' src='"+IMG.cq_ic_conq+"' alt=''>":"")+t);b.onclick=()=>{if(PFABA==k)return;PFABA=k;showPerfil()};tb.append(b)});
+ const tb=mk("div","cqabas");[["pf","Perfil"],["cq","Conquistas"]].forEach(([k,t])=>{const b=mk("button","cqab"+(PFABA==k?" on":""),(k=="cq"&&IMG.ui_pvp_conquistas?"<img class='cqabi' src='"+IMG.ui_pvp_conquistas+"' alt=''>":"")+t);b.onclick=()=>{if(PFABA==k)return;PFABA=k;showPerfil()};tb.append(b)});
  top.after(tb);
  if(PFABA=="cq"){w.classList.add("cqmodo");const m=w.querySelector(".pfmeio"),bt=w.querySelector(".pfbot");if(m)m.style.display="none";if(bt)bt.style.display="none";tb.after(cqPainel())}}
 
@@ -8152,7 +8152,7 @@ let MSTAB="sem",MSD=null,MSAT=0,MSRT=0;
 const MSTN={part:"Participação",var:"Variedade",obj:"Objetivo"};
 function msFalta(fim){const s=Math.max(0,Math.floor((new Date(fim).getTime()-Date.now()+(MSD&&MSD.dt||0))/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
  return (d?d+"d ":"")+(d||h?h+"h ":"")+m+"min"}
-function msAbas(bd){const tb=mk("div","cqabas msabas");[["sem","Semanais"],["mx","Maestria"]].forEach(([k,t])=>{const b=mk("button","cqab"+(MSTAB==k?" on":""),(k=="sem"&&IMG.cq_ic_miss?"<img class='cqabi' src='"+IMG.cq_ic_miss+"' alt=''>":"")+t);b.onclick=()=>{if(MSTAB==k)return;MSTAB=k;showMiss()};tb.append(b)});bd.prepend(tb)}
+function msAbas(bd){const tb=mk("div","cqabas msabas");[["sem","Semanais"],["mx","Maestria"]].forEach(([k,t])=>{const b=mk("button","cqab"+(MSTAB==k?" on":""),(k=="sem"&&IMG.ui_pvp_missoes_semanais?"<img class='cqabi' src='"+IMG.ui_pvp_missoes_semanais+"' alt=''>":"")+t);b.onclick=()=>{if(MSTAB==k)return;MSTAB=k;showMiss()};tb.append(b)});bd.prepend(tb)}
 function msSemanais(){G.scr="ms";const w=pgShell("Missões","msn"),bd=mk("div","msbd mxms mssem");
  {const bg=mk("div","ivbg");bg.style.backgroundImage="url('"+IMG.ui_ivbg+"')";const sky=w.querySelector(".mmsky");w.insertBefore(bg,sky?sky.nextSibling:w.firstChild)}
  w.append(bd);zHud();msAbas(bd);
@@ -8161,7 +8161,7 @@ function msSemanais(){G.scr="ms";const w=pgShell("Missões","msn"),bd=mk("div","
   if(!cqOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>As missões semanais e o progresso ficam guardados no servidor, na sua conta.</p>"));return}
   if(!MSD){corpo.append(mk("div","mxmsvz",MSD===false?"<b>Missões indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   const L=MSD.lista||[],fe=L.filter(x=>x.feita).length;
-  corpo.append(mk("div","mxmshd mshd",(IMG.cq_ic_miss?"<img class='cqhdi' src='"+IMG.cq_ic_miss+"' alt=''>":"")+"<div><small>Missões semanais</small><b>"+fe+" de "+L.length+" concluídas</b>"
+  corpo.append(mk("div","mxmshd mshd",(IMG.ui_pvp_missoes_semanais?"<img class='cqhdi' src='"+IMG.ui_pvp_missoes_semanais+"' alt=''>":"")+"<div><small>Missões semanais</small><b>"+fe+" de "+L.length+" concluídas</b>"
    +"<p>Novas missões toda segunda-feira à 0h (Brasília). Cada missão concluída vale <b>"+fnum(MSD.exp||150)+" de EXP</b> de conta; as três juntas abrem o baú da semana.</p>"
    +"<div class='mxmsct'><span>Virada em <b class='msfal'>"+msFalta(MSD.fim)+"</b></span></div></div>"));
   const gr=mk("div","msgr");
@@ -14379,7 +14379,7 @@ const LBIT=[
  ["hist","Histórico","Suas últimas partidas","ui_hist"],
  ["top","Classificação","Os melhores da temporada","ui_rank"],
  ["mx","Rank de Maestria","Os mestres de cada personagem","ui_mxrk"],
- ["pm","Desafios do mês","Personagens em destaque","dsf_pers"]];
+ ["pm","Desafios do mês","Personagens em destaque","ui_pve_desafios_por_personagem"]];
 /* a coluna de modos se acomoda acima do chat, sem brigar por espaço */
 function lbPos(){const R=document.querySelector(".lbR"),W=document.querySelector(".lbw"),L=document.querySelector(".lbL");
  if(!R||!W||!L)return;
@@ -14922,9 +14922,9 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
   ["Voltar","Voltar ao menu principal.",()=>go(null),3,"bk"]]
  :MSUB=="off"?[["Modo Draft","Partida competitiva: votação e sorteio do campo, pré-líderes às cegas, bans, picks em dupla e ban final.",leave(()=>mmVs("Modo Draft",startDraft)),4,"dr"],
   ["Modo Treino","Monte os dois times como quiser, escolha o campo e teste combinações.",leave(()=>mmVs("Modo Treino",()=>{G.mode="t";G.scr="b";build()})),1,"tr"],
-  ["Desafios","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"dsf_hub"],
+  ["Desafios","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"ui_pve_desafios"],
   ["Voltar","Voltar para a escolha de modo.",()=>go("play"),3,"bk"]]
- :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,"dsf_"+m]).concat([["Voltar","Voltar para Jogar Offline.",()=>go("off"),3,"bk"]])
+ :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,PVIC[m]]).concat([["Voltar","Voltar para Jogar Offline.",()=>go("off"),3,"bk"]])
  :[["Jogar","Escolha como quer jogar: offline no seu aparelho ou online na arena.",()=>go("play"),4,"jg"],
   ["Notícias","Novos personagens, o que vem por aí, balanceamentos e eventos.",()=>nwOpen(),0,"nw"],["Personagens","Conheça todos os lutadores: habilidades, passivas e habilidades de líder.",showChars,2,"pe"],
   (ctLiberado("ecos")?["Ecos","Equipe Ecos nos seus personagens e deixe o time mais forte.",showInv,1,"iv"]:["Ecos","Desbloqueia no nível 5. Você ganha EXP de conta em toda partida, em qualquer modo.",()=>zToast("Desbloqueia no nível 5"),1,"iv"]),
@@ -14947,7 +14947,7 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
    const im=leg?null:(lst.children[MSEL]&&lst.children[MSEL].querySelector(".dbb img"));
    dic.innerHTML=im?"<img src='"+im.getAttribute("src")+"' alt=''>":""}[...lst.children].forEach((b,x)=>{b.classList.toggle("on",x===MSEL);b.setAttribute("aria-selected",x===MSEL?"true":"false");b.style.setProperty("--d",Math.abs(x-MSEL))});
   clearInterval(MTY);const t=IT[MSEL][1];if(!typ){dt.textContent=t;return}let n=0;dt.textContent="";MTY=setInterval(()=>{n+=2;dt.textContent=t.slice(0,n);if(n>=t.length)clearInterval(MTY)},18)};
- IT.forEach(([n,d,f,_,ic],x)=>{const b=mk("button","mmit",(ic=="gl"?glb():ic=="off"?glb("ui_off"):ic=="tr"?glb("ui_treino"):ic=="km"?glb("ui_kame"):ic=="op"?glb("ui_gear"):ic=="rk"?glb("ui_rank"):ic=="pa"?glb("ui_patch"):ic=="dr"?glb("ui_draft"):ic=="pe"?glb("ui_pers"):ic=="jg"?glb("ui_arc"):ic=="nw"?glb("ui_news"):ic=="iv"?glb("ui_inv"):ic=="bk"?glb("ui_back"):ic=="dl"?glb("ui_dl"):/^dsf_/.test(ic)?glb(ic):dball(x%7+1))+"<b>"+n+"</b>"+(ic=="nw"?"<i class='mmnwb' hidden></i>":ic=="iv"?"<i class='mmnwb iv' hidden></i>":""));b.setAttribute("role","menuitem");if(ic=="iv"&&!ctLiberado("ecos")){b.classList.add("mmlk");b.querySelector("b").insertAdjacentHTML("afterbegin","<i class='mmcad' aria-hidden='true'>\ud83d\udd12</i>")}b.style.animationDelay=(.08*x+.15)+"s";{const n=IT.length,t=n>1?x/(n-1):.5;const a=Math.sin(Math.PI*t)*.123-t*.066+.066;b.style.setProperty("--arcn",(a/.156).toFixed(4))}
+ IT.forEach(([n,d,f,_,ic],x)=>{const b=mk("button","mmit",(ic=="gl"?glb():ic=="off"?glb("ui_off"):ic=="tr"?glb("ui_treino"):ic=="km"?glb("ui_kame"):ic=="op"?glb("ui_gear"):ic=="rk"?glb("ui_rank"):ic=="pa"?glb("ui_patch"):ic=="dr"?glb("ui_draft"):ic=="pe"?glb("ui_pers"):ic=="jg"?glb("ui_arc"):ic=="nw"?glb("ui_news"):ic=="iv"?glb("ui_inv"):ic=="bk"?glb("ui_back"):ic=="dl"?glb("ui_dl"):/^ui_pv[ep]_/.test(ic)?glb(ic):dball(x%7+1))+"<b>"+n+"</b>"+(ic=="nw"?"<i class='mmnwb' hidden></i>":ic=="iv"?"<i class='mmnwb iv' hidden></i>":""));b.setAttribute("role","menuitem");if(ic=="iv"&&!ctLiberado("ecos")){b.classList.add("mmlk");b.querySelector("b").insertAdjacentHTML("afterbegin","<i class='mmcad' aria-hidden='true'>\ud83d\udd12</i>")}b.style.animationDelay=(.08*x+.15)+"s";{const n=IT.length,t=n>1?x/(n-1):.5;const a=Math.sin(Math.PI*t)*.123-t*.066+.066;b.style.setProperty("--arcn",(a/.156).toFixed(4))}
   b.onmouseenter=()=>{if(MSEL!==x)sel(x,1)};b.onfocus=()=>{if(MSEL!==x)sel(x,1)};b.onclick=()=>{clearInterval(MTY);dt.textContent=d;f()};lst.append(b)});
  up.onclick=()=>sel(MSEL-1,1);dn.onclick=()=>sel(MSEL+1,1);
  L.append(hd,up,lst,dn);/* as esferas saíram de baixo das opções do menu */w.append(art,L,ds);r.append(w);sel(MSEL,1);if(!nickOk())nickAsk();else rotAsk();if(BQ==null)BQ=bnBuild();{let pend=0;try{pend=CFG1P||RETROP||CTRETP||ECOAVP}catch(e){}/* avisos pendentes (retroativo, Ecos) abrem mesmo sem banner na fila */if((BQ.length||pend)&&!MSUB)setTimeout(bnNext,700)}nwBadge();invBadge();zHud();lsWarn();
@@ -15878,12 +15878,9 @@ const PVC={
  sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O bot joga no Extremo. A primeira vitória do dia vale EXP."],
  espelho:["Você monta o time e o bot joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O bot joga no Extremo.","A primeira vitória do dia vale EXP."]};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad"};
-Object.assign(IMG,{dsf_hub:"/_blob/7a72d71592eb39ee7e9319053fdc3ec9",dsf_torre:"/_blob/f5b3ff7c82d7e59ad31548c229496eb7",dsf_sobre:"/_blob/11d3e48c316e61b7b2a77b6f96c25006",
- dsf_boss:"/_blob/90def38df54c4fb167c9a42d211e06ef",dsf_mut:"/_blob/49e611bf4fbb55feae30e24cee613cb8",dsf_dia:"/_blob/29cea59216cb916e9cc1c6c234ff1250",
- dsf_sorteio:"/_blob/65a930de9d5a63e1145c8f4850c89503",dsf_espelho:"/_blob/81a25de11220b504758a6e385073f6ba",dsf_pers:"/_blob/d986718d903936f2a6f727bff4761679",
- cq_ic_conq:"/_blob/f36c0d04bf8397d1b0df0a81e7dd3afb",cq_ic_miss:"/_blob/92278ffb586bb385b264870afc56f817",cq_ic_temp:"/_blob/1d51334d0aaec7c7d43830f71b1a05f0"});
-const PVIC={torre:"dsf_torre",sobre:"dsf_sobre",boss:"dsf_boss",mut:"dsf_mut",dia:"dsf_dia",sorteio:"dsf_sorteio",espelho:"dsf_espelho",pers:"dsf_pers"};
-const pvTopo=m=>mk("div","dsfpopi",pvIc(PVIC[m]||"dsf_hub","dsfpopim"));
+Object.assign(IMG,{ui_pve_desafios:"/_blob/dd21929f9c7346d54c8b5a78c7f8b53b",ui_pve_torre:"/_blob/e866479c8eac965be16ce9c5ad82cc14",ui_pve_sobrevivencia:"/_blob/9519867a163eb2de00068875c3f3894d",ui_pve_boss_rush:"/_blob/fdfd5c1c05282e499dba80d7f517d942",ui_pve_mutadores:"/_blob/78eee7eaea5ddb876c45dbe22a4c59b3",ui_pve_desafio_do_dia:"/_blob/fa38c2c1fff91e7bac810a2cc2e99824",ui_pve_sorteio_total:"/_blob/3f417b3ddec81a5a36a693974c3c679f",ui_pve_espelho:"/_blob/2d729bd9f5ee98f0c02524fea9b90f60",ui_pve_desafios_por_personagem:"/_blob/a708741d88bb35948b48cf6f4be4bc28",ui_pvp_honra:"/_blob/418a9d0a7e816e1e03d8267f93e6bc40",ui_pvp_serie_de_promocao:"/_blob/6bf87d7ce773d20b60183c161089c168",ui_pvp_ranking_por_personagem:"/_blob/481c3ca3bbb7f5dcadcd8bdfaace8bc9",ui_pvp_inatividade:"/_blob/081887fc1038152b79f55cbf0fe102e7",ui_pvp_conquistas:"/_blob/93183f995ca4a0dc8aedb28f0b6fc02f",ui_pvp_missoes_semanais:"/_blob/f7d60b732e764fc518f5f560d0bc13eb",ui_pvp_recompensa_de_temporada:"/_blob/c374f30bdd3aee57f90a990085772212"});
+const PVIC={torre:"ui_pve_torre",sobre:"ui_pve_sobrevivencia",boss:"ui_pve_boss_rush",mut:"ui_pve_mutadores",dia:"ui_pve_desafio_do_dia",sorteio:"ui_pve_sorteio_total",espelho:"ui_pve_espelho",pers:"ui_pve_desafios_por_personagem"};
+const pvTopo=m=>mk("div","dsfpopi",pvIc(PVIC[m]||"ui_pve_desafios","dsfpopim"));
 const PVMOD={br:["ui_bar",v=>"Começa com "+v+" de BARREIRA"],rd:["ui_arm",v=>"+"+v+"% de REDUÇÃO DE DANO"],ki:["ui_ki",v=>"+"+v+" de Energia por turno"],cura:["ui_hpr",v=>"Recupera "+v+" de HP por turno"],hpm:["ui_hpm",v=>"+"+v+" de HP máximo"]};
 const PVREG={meia_energia:"ui_ki",campo:"ui_tt_campo",um_anime:"ui_pers",sem_tanque:"ui_cls_tanque",meio_hp:"ui_hpm",recarga:"st_EXAU",dano20:"ui_dmg"};
 const PVMOT={time:"Monte o time com o líder e 3 personagens.",personagem:"Esse personagem não está disponível.",repetido:"O mesmo personagem não pode entrar duas vezes.",lider:"O líder não pode ser um dos 3 personagens.",
@@ -16067,9 +16064,9 @@ async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});co
 
 function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySelector(".pfbot");if(!bt)return;
  const pinta=H=>{if(!H||!bt.isConnected)return;const o=bt.querySelector(".dsfpf");if(o)o.remove();
-  const L=[];if(H.torre.rec)L.push(["dsf_torre","Torre de Ânima","Andar "+fnum(H.torre.rec)+" nesta temporada"]);if(H.sobre.rec)L.push(["dsf_sobre","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
-  if(H.boss.rec)L.push(["dsf_boss","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["dsf_mut","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
-  if(H.dia.seq&&H.dia.seq.melhor)L.push(["dsf_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
+  const L=[];if(H.torre.rec)L.push(["ui_pve_torre","Torre de Ânima","Andar "+fnum(H.torre.rec)+" nesta temporada"]);if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
+  if(H.boss.rec)L.push(["ui_pve_boss_rush","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["ui_pve_mutadores","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
+  if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_pve_desafio_do_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
   if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes dos Desafios"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
 
@@ -16210,7 +16207,7 @@ function pmPainel(){const t=mk("div","rktop pmpan");
   const ag=()=>{if(PM.em)return setTimeout(ag,300);if(PM.d){if(G.scr=="lb"&&LBM=="pm")showLobby()}else pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm")showLobby()})};ag();return t}
  if(Date.now()-PM.at>20000&&!PM.em)pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm"&&PM.at)showLobby()});
  const pc=D.total?Math.round(100*D.feitos/D.total):0;
- t.append(mk("div","pmtopo",pvIc("dsf_pers","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas dos Desafios, contra o bot no nível Extremo e no PvP.</p></div>"
+ t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas dos Desafios, contra o bot no nível Extremo e no PvP.</p></div>"
   +"<div class='pmcont'><b>"+D.feitos+"/"+D.total+"</b><small>desafios</small></div>"));
  t.append(mk("div","pmbarra","<div class='cqbar'><i style='width:"+pc+"%'></i></div><span>Vira em <b class='pmfalta'>"+pmFalta(D)+"</b> (dia 1, 0h de Brasília)</span><span>Cada desafio: <b>+"+fnum(D.bonus)+"</b> de Maestria do personagem</span>"));
  if(D.aviso)t.append(mk("p","pmaviso","Faltam "+pmDias(D)+" para a virada. O progresso não passa para o mês seguinte."));
@@ -16355,7 +16352,7 @@ function pmAdmPainel(d){const box=mk("div","cqadm dsfadm pmadm");d.append(box);
 /* ===== Temporada 1 ===== */
 Object.assign(IMG,{pfm_t1_1:"/_blob/36d5543be7cdf49f7c19a086f13d0f65",pfm_t1_2:"/_blob/b308217fbbb8d0221fb4c1d723e1dd73",pfm_t1_3:"/_blob/7ea2cfc4adedb776448224202cfff729",
  pfm_t1_4:"/_blob/1427c17027caf5685bf4ce9bc5d32321",pfm_t1_5:"/_blob/bc8e097a2f79a36764635a11a50a17fe",pfm_t1_6:"/_blob/3e9d531932f427514d654a442cb82a9c",
- pfm_t1_7:"/_blob/3e9d531932f427514d654a442cb82a9c",
+ pfm_t1_7:"/_blob/c6cc30f317c479945e3f09d0ce3fd52f",
  pfm_t1_pve_torre:"/_blob/c9597f394c032a1b915c587e77fdc22c",pfm_t1_pve_sobrevivencia:"/_blob/db1d6f08846393a1ee6b6437e832b957",
  pfm_t1_pve_boss_rush:"/_blob/7a075a331e79f48a2278d6c619d56a4c",pfm_t1_pve_mutadores:"/_blob/2d1e963b1e367bd2537621c5a00e2854",
  pfm_t1_pve_desafio_do_dia:"/_blob/395334f621424c3dfb729a236fd4d264",pfm_t1_pve_sorteio_total:"/_blob/fba538233cd6b99f9db9eb0ddae8c52a",

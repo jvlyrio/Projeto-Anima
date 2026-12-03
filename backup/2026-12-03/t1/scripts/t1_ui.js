@@ -2,10 +2,10 @@
    Arte do dono, sem filtro de cor. Quem libera ganha as duas: a moldura (perfil) e a borda (em volta dos
    personagens na apresentação antes da partida). Quem diz a etapa, o progresso e o que a conta tem é o
    servidor (t1rk_minha, pve_t1); aqui só se desenha. Ranqueada: a etapa é o rank atual (sobe e desce); o aparelho
-   publica só "tp_t1rk" e o servidor põe a etapa. Arte que ainda não chegou: moldura 7 usa a da 6. */
+   publica só "tp_t1rk" e o servidor põe a etapa. */
 Object.assign(IMG,{pfm_t1_1:"/_blob/36d5543be7cdf49f7c19a086f13d0f65",pfm_t1_2:"/_blob/b308217fbbb8d0221fb4c1d723e1dd73",pfm_t1_3:"/_blob/7ea2cfc4adedb776448224202cfff729",
  pfm_t1_4:"/_blob/1427c17027caf5685bf4ce9bc5d32321",pfm_t1_5:"/_blob/bc8e097a2f79a36764635a11a50a17fe",pfm_t1_6:"/_blob/3e9d531932f427514d654a442cb82a9c",
- pfm_t1_7:"/_blob/3e9d531932f427514d654a442cb82a9c",
+ pfm_t1_7:"/_blob/c6cc30f317c479945e3f09d0ce3fd52f",
  pfm_t1_pve_torre:"/_blob/c9597f394c032a1b915c587e77fdc22c",pfm_t1_pve_sobrevivencia:"/_blob/db1d6f08846393a1ee6b6437e832b957",
  pfm_t1_pve_boss_rush:"/_blob/7a075a331e79f48a2278d6c619d56a4c",pfm_t1_pve_mutadores:"/_blob/2d1e963b1e367bd2537621c5a00e2854",
  pfm_t1_pve_desafio_do_dia:"/_blob/395334f621424c3dfb729a236fd4d264",pfm_t1_pve_sorteio_total:"/_blob/fba538233cd6b99f9db9eb0ddae8c52a",
