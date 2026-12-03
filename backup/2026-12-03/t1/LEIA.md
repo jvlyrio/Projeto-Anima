@@ -35,3 +35,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - `antes_byakugou.html`: a v678. Luta do Mutador recusada em produção com "turno 6: pre:u.bya": ligar o Byakugou (clique na passiva) antes de agir entrava no estado do turno, e a conferência só aceitava a escolha do Boujack (bjp). Valia para qualquer partida contra bot conferida e para o online.
 - `scripts/aplicar_bya.py` (rodar depois do aplicar_icones_t1.py): OVPREU ganha bya, só 0 ou 1 e só na Sakura do lado que joga o turno. A regra do Byakugou não muda.
 - `testes/verificacao/bya_t.js`: antes 3 recusadas, depois aceitas; Byakugou forjado num personagem do bot continua recusado.
+
+## v680: Maestria nos Desafios (Postagem 20)
+- `antes_maestria.html`: a v679. Pedido do dono: Maestria nos modos Desafio, metade da ranqueada (vitória 45, derrota 28, MVP +18, SVP +13), em toda luta conferida.
+- Quem dá a Maestria é o servidor (pve_resultado chama a função nova pve.mx_da com o time e o MVP/SVP que a Edge grava em partida_conf). Só os pontos sobem; partidas, vitórias, derrotas, MVP/SVP e os destaques da missão final do nível 10 continuam só da ranqueada. O SQL não vai para o GitHub.
+- `scripts/aplicar_mx.py` (rodar depois do aplicar_bya.py): resposta do servidor atualiza a Maestria do aparelho (prgAplica), linha "Maestria: ..." no resultado e no resumo da luta, Recompensas de cada modo e a ajuda da Maestria.
+- `testes/verificacao/conf_audit.js`: partidas reais contra o bot (relógio e animações rodando) com Byakugou, alvo do Boujack e Kaioken do líder; a conferência tem de aceitar. v678: 2 de 4 recusadas (pre:u.bya); v679/v680: 32 de 32 aceitas, os 29 personagens no time do jogador. `mx_ui_t.js`: textos e cópia local.
