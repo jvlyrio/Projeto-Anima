@@ -1,0 +1,16 @@
+
+/* ===== Temporada 1 (Personalizar) ===== */
+#dr .pf .pfgh{grid-column:1/-1;margin:10px 0 0;padding:6px 2px 4px;border-bottom:1px solid #ffffff1f;font:900 12px/1.2 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#e9c98f}
+#dr .pf .pfit.t1lk{opacity:1}
+#dr .pf .pfit.t1lk img{filter:brightness(.42)}
+#dr .pf .pfit.t1lk b{color:#cdb0bd}
+.pf .pfit .t1sub{color:#e9c98f!important}
+.pf .t1pg{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;margin-top:2px}
+.pf .t1pg .cqbar{margin:0;height:5px}
+.pf .t1pg small{font:700 10.5px/1.2 system-ui;color:#e9c98f!important}
+.pmokr .t1okm{width:110px;height:110px;flex:0 0 auto;margin:16px 18px}
+.t1demo{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px dashed #e9c98f88;background:#e9c98f0d}
+.t1dt b{display:block;font:900 13px/1.3 system-ui;color:#e9c98f}.t1dt small{font:600 11.5px/1.3 system-ui;opacity:.75}
+.t1dl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.t1dl>span{font:700 12px/1.3 system-ui;margin-right:4px}
+.t1dl .lam{padding:4px 9px;font-size:11.5px}.t1dl .lam.on{outline:2px solid #e9c98f}
+@media (max-width:560px){.pmokr .t1okm{width:76px;height:76px;margin:12px 14px}}
