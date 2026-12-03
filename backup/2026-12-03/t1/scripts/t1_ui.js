@@ -154,3 +154,21 @@ function t1Confere(f){setTimeout(()=>{t1RkConfere(f).catch(()=>{}).then(()=>t1Pv
 {const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.conf||0)>15000){T1.conf=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sl=showLobby;showLobby=function(){const r=_sl.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confL||0)>8000){T1.confL=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sd=showDesafios;showDesafios=function(){const r=_sd.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confD||0)>5000){T1.confD=Date.now();t1Confere(1)}}catch(e){}return r}}
+
+/* ---- banner de novidade ao abrir o jogo depois do patch: Desafios, cosméticos e skins ranqueadas ----
+   Mesmo banner "Novidade" do jogo (FEAT): entra na fila logo depois das notas do patch e fica nas Notícias.
+   A arte da esquerda é montada com as bordas da Temporada 1 em volta de personagens do jogo. */
+function t1BnDeco(){const d=mk("div","t1bnd");
+ [["pve:t1_torre","mik","c0"],["tp_t1rk_7","gg","c1"],["pve:t1_espelho","jw","c2"]].forEach(([id,k,c])=>{const w=mk("div","t1bnc "+c);
+  w.innerHTML=t1BoCarta(id,IMG[k+"_s"]||IMG[k+"_f"],"t1com");d.append(w)});return d}
+FEAT.unshift({k:"t1desafios",n:"Desafios",d:"03/12/2026",sb:"Novo modo PvE · Temporada 1",im:"fd_makai",h:"Desafios e Temporada 1",
+ tx:"Em Jogar Offline, o menu <b>Desafios</b> traz sete modos contra o bot, com recordes e recompensas que ficam na sua conta.",
+ li:[[icHTML("ui_pve_desafios","tti",""),"<b>Desafios</b>: Torre de Ânima, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia, Sorteio total e Modo Espelho"],
+  [icHTML("ui_pve_desafios_por_personagem","tti",""),"<b>Desafios do mês</b>, no lobby da ranqueada: personagens em destaque, Maestria e um título por mês"],
+  [icHTML("ui_pvp_conquistas","tti",""),"<b>Conquistas</b> e <b>Missões semanais</b>, com títulos, ícones, molduras e bandeiras"],
+  [icHTML("ui_pvp_recompensa_de_temporada","tti",""),"<b>Skins ranqueadas da Temporada 1</b>: moldura de perfil e borda do personagem que acompanham o seu rank, do Aprendiz ao Monarca"],
+  [icHTML("ui_pve_torre","tti",""),"<b>Moldura e borda de cada Desafio</b>, liberadas só durante a Temporada 1"]],
+ ft:"A borda aparece em volta dos seus personagens na apresentação antes da partida. Para equipar: Perfil › Personalizar.",deco:t1BnDeco,
+ vm:"Ir para os Desafios",ir:()=>{try{BQ=[];MSUB="dsf";MSEL=0;showMenu()}catch(e){}}});
+{const _bb=bnBuild;bnBuild=function(){const q=_bb();try{const f=FEAT.find(x=>x.k==="t1desafios");
+  if(f&&!bnSeen("ft_"+f.k)){const i=q.findIndex(x=>x.ty=="news");q.splice(i<0?q.length:i,0,{ty:"ft",k:f.k,f})}}catch(e){}return q}}

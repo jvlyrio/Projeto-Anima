@@ -5334,6 +5334,14 @@ body.lite .t1bobr,body.lite .t1bor{animation:none}body.lite .t1bobr{opacity:1}
 @media (max-width:560px){.t1okr .t1mini{width:58px}}
 .pfth .t1mini{width:80px}
 @media (orientation:landscape) and (max-height:560px){.t1ok .pmokr p{display:none}.t1ok .dsfpopi{display:none}.t1okr .t1mini{width:50px}.pmokr .t1okm{width:60px;height:60px;margin:8px 10px}}
+.t1bnd{position:absolute;inset:0;z-index:1;pointer-events:none}
+.t1bnc{position:absolute;top:20%;width:33%}
+.t1bnc.c0{left:3%;top:22%;transform:rotate(-9deg)}
+.t1bnc.c1{left:28.5%;width:43%;top:12%;z-index:2}
+.t1bnc.c2{right:3%;top:22%;transform:rotate(9deg)}
+.t1bnc .t1vw .vim img{object-position:50% 12%}
+@media (max-width:820px){.t1bnc{top:5%}.t1bnc.c0,.t1bnc.c2{top:9%;width:28%}.t1bnc.c1{width:33%;left:33.5%;top:2%}}
+body.ph .t1bnc.c0,body.ph .t1bnc.c2{top:10%}body.ph .t1bnc.c1{top:4%}
 
 .pmpan{gap:8px}
 .pmtopo{display:flex;align-items:center;gap:12px;flex:0 0 auto}
@@ -11142,7 +11150,7 @@ function bnShow(b){const ids=b.ty=="pt"?["pt_"+b.p.t]:b.ty=="nw"?["nw_"+b.k]:b.t
  if(b.ty=="pt"){/* banner das notas da atualização: a mesma capa da aba Patch */
   const w=mk("div","bnptw");w.append(pcCover(b.p,0));bx.append(w)}
  else if(b.ty=="ft"){const F=b.f,art=mk("div","bnart");art.style.backgroundImage='url("'+IMG[F.im]+'")';
-  art.append(mk("div","bntag","Novidade"),mk("div","bnnm","<small>Novo no jogo</small><h2>"+F.n+"</h2><span>"+(F.sb||"")+"</span>"));
+  art.append(mk("div","bntag","Novidade"),mk("div","bnnm","<small>Novo no jogo</small><h2>"+F.n+"</h2><span>"+(F.sb||"")+"</span>"));if(typeof F.deco=="function")try{art.append(F.deco())}catch(e){}
   const inf=mk("div","bninf");inf.append(mk("h3","","Novidade no Projeto Ânima!"),mk("div","ftnm",F.h),mk("p","sntx",scic(F.tx)),mk("ul","ftli",F.li.map(x=>"<li><span>"+x[0]+"</span><p>"+x[1]+"</p></li>").join("")),mk("p","snsb",F.ft));bx.append(art,inf)}
  else if(b.ty=="co"){const Q=b.c,art=mk("div","bnart");art.style.backgroundImage='url("'+IMG[Q.im]+'")';art.append(mk("div","bntag co","Collab"));
    const inf=mk("div","bninf");inf.append(mk("h3","","Collab anunciada!"),mk("div","conm",Q.n),mk("p","sntx",Q.tx),mk("small","bnsl","Chegando ao Projeto Ânima"),(()=>{const ch=mk("div","coch",Q.ch.map(n=>{const r=coRel(n);const z=r?null:coTz(n);
@@ -11182,8 +11190,8 @@ function bnShow(b){const ids=b.ty=="pt"?["pt_"+b.p.t]:b.ty=="nw"?["nw_"+b.k]:b.t
    E.sort((a,c)=>["nw","b","n","r"].indexOf(a[2]||"r")-["nw","b","n","r"].indexOf(c[2]||"r")).forEach(([k,L,t])=>{const ty=t||"r",e=mk("div","bnch "+ty,"<span class='ptf'><img src='"+IMG[k+"_f"]+"' alt=''>"+ptIco(ty)+"</span><b>"+shn(k)+"</b><small>"+(ty=="nw"?"Personagem novo":L.length+" mudança"+(L.length>1?"s":""))+"</small>");
     e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-expanded","false");e.onclick=()=>pick(k,e,L,ty);e.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();pick(k,e,L,ty)}};gr.append(e)});
    sec.append(gr,dtp);if(P.sy&&P.sy.length)sec.append(mk("div","bnsys","<b>⚙️ Sistema</b><ul>"+P.sy.map(x=>"<li>"+skIcons(x)+"</li>").join("")+"</ul>"));top.append(sec)});bx.append(top)}
- const ft=mk("div","bnft"),vm=mk("button","bnvm",b.ty=="pt"?"Ver patch completo":b.ty=="ft"?"Ver no Patch":"Ver mais"),fc=mk("button","bnfc","Fechar");
- vm.onclick=()=>{close();if(b.ty=="nw")chPop(b.k,()=>setTimeout(bnNext,250));else{MSUB=null;showPatch()}};fc.onclick=()=>{close();setTimeout(bnNext,250)};
+ const ft=mk("div","bnft"),vm=mk("button","bnvm",b.ty=="pt"?"Ver patch completo":b.ty=="ft"?(b.f&&b.f.vm||"Ver no Patch"):"Ver mais"),fc=mk("button","bnfc","Fechar");
+ vm.onclick=()=>{close();if(b.ty=="nw")chPop(b.k,()=>setTimeout(bnNext,250));else if(b.ty=="ft"&&b.f&&typeof b.f.ir=="function")b.f.ir();else{MSUB=null;showPatch()}};fc.onclick=()=>{close();setTimeout(bnNext,250)};
  ft.append(cb,mk("span","bnsp"),fc);if(b.ty!="sn"&&b.ty!="co")ft.append(vm);bx.append(ft);document.body.append(ov);document.addEventListener("keydown",esc,true);(b.ty=="sn"||b.ty=="co"?fc:vm).focus()}
 /* ===== Notícias (estilo painel de notícias de jogo de celular) ===== */
 const NWT=[["pers","Novos personagens e Em breve"],["bal","Balanceamentos"],["ev","Eventos"]];
@@ -16477,6 +16485,21 @@ function t1Confere(f){setTimeout(()=>{t1RkConfere(f).catch(()=>{}).then(()=>t1Pv
 {const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.conf||0)>15000){T1.conf=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sl=showLobby;showLobby=function(){const r=_sl.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confL||0)>8000){T1.confL=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sd=showDesafios;showDesafios=function(){const r=_sd.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confD||0)>5000){T1.confD=Date.now();t1Confere(1)}}catch(e){}return r}}
+
+function t1BnDeco(){const d=mk("div","t1bnd");
+ [["pve:t1_torre","mik","c0"],["tp_t1rk_7","gg","c1"],["pve:t1_espelho","jw","c2"]].forEach(([id,k,c])=>{const w=mk("div","t1bnc "+c);
+  w.innerHTML=t1BoCarta(id,IMG[k+"_s"]||IMG[k+"_f"],"t1com");d.append(w)});return d}
+FEAT.unshift({k:"t1desafios",n:"Desafios",d:"03/12/2026",sb:"Novo modo PvE · Temporada 1",im:"fd_makai",h:"Desafios e Temporada 1",
+ tx:"Em Jogar Offline, o menu <b>Desafios</b> traz sete modos contra o bot, com recordes e recompensas que ficam na sua conta.",
+ li:[[icHTML("ui_pve_desafios","tti",""),"<b>Desafios</b>: Torre de Ânima, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia, Sorteio total e Modo Espelho"],
+  [icHTML("ui_pve_desafios_por_personagem","tti",""),"<b>Desafios do mês</b>, no lobby da ranqueada: personagens em destaque, Maestria e um título por mês"],
+  [icHTML("ui_pvp_conquistas","tti",""),"<b>Conquistas</b> e <b>Missões semanais</b>, com títulos, ícones, molduras e bandeiras"],
+  [icHTML("ui_pvp_recompensa_de_temporada","tti",""),"<b>Skins ranqueadas da Temporada 1</b>: moldura de perfil e borda do personagem que acompanham o seu rank, do Aprendiz ao Monarca"],
+  [icHTML("ui_pve_torre","tti",""),"<b>Moldura e borda de cada Desafio</b>, liberadas só durante a Temporada 1"]],
+ ft:"A borda aparece em volta dos seus personagens na apresentação antes da partida. Para equipar: Perfil › Personalizar.",deco:t1BnDeco,
+ vm:"Ir para os Desafios",ir:()=>{try{BQ=[];MSUB="dsf";MSEL=0;showMenu()}catch(e){}}});
+{const _bb=bnBuild;bnBuild=function(){const q=_bb();try{const f=FEAT.find(x=>x.k==="t1desafios");
+  if(f&&!bnSeen("ft_"+f.k)){const i=q.findIndex(x=>x.ty=="news");q.splice(i<0?q.length:i,0,{ty:"ft",k:f.k,f})}}catch(e){}return q}}
 if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/2b5dfa8fdb76d8bd0279b66bf6eaa356";document.head.append(s)}catch(e){}
 
 /* ===== Eventos da partida para Conquistas e Missoes (so observa: nunca muda a partida) =====

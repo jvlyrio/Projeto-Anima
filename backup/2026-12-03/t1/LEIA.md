@@ -22,3 +22,6 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 
 ## v676: 16 ícones (138 px) e moldura Monarca
 - `antes_icones_monarca.html`: a v675. `icones_138/` com os nomes do comando e os /_blob (ids.txt). pfm_t1_7 /_blob/c6cc30f317c479945e3f09d0ce3fd52f.
+
+## v677: banner de novidade (Desafios e Temporada 1)
+- `antes_banner_t1.html`: a v676. FEAT "t1desafios" no t1_ui.js; bnBuild põe depois das notas do patch.

@@ -21,6 +21,12 @@ troca('(it.ok?"":"<small>"+escH(it.req)+"</small>")+"</span>"));','(it.ok?"":"<s
 troca('\n  else h="";','\n  else if(PFTAB=="bo")h="<span class=\'pfth\'>"+t1BoMini(it.id)+"</span>";\n  else h="";')
 troca('ls("za_perfil",JSON.stringify({ic:p.ic,ti:p.ti,mo:p.mo,fu:p.fu,ba:p.ba}));','ls("za_perfil",JSON.stringify({ic:p.ic,ti:p.ti,mo:p.mo,fu:p.fu,ba:p.ba,bo:p.bo||""}));')
 troca('c.innerHTML="<div class=\'vim\'><img src=\'"+(IMG[u.c+"_s"]||IMG[u.c+"_f"])+"\' alt=\'\'></div>"+seloDe(s,u.c)','c.innerHTML=(typeof t1BoVim=="function"?t1BoVim(s,u.c):"<div class=\'vim\'><img src=\'"+(IMG[u.c+"_s"]||IMG[u.c+"_f"])+"\' alt=\'\'></div>")+seloDe(s,u.c)')
+# banner de novidade: a arte pode trazer um enfeite montado (F.deco)
+troca('art.append(mk("div","bntag","Novidade"),mk("div","bnnm","<small>Novo no jogo</small><h2>"+F.n+"</h2><span>"+(F.sb||"")+"</span>"));',
+      'art.append(mk("div","bntag","Novidade"),mk("div","bnnm","<small>Novo no jogo</small><h2>"+F.n+"</h2><span>"+(F.sb||"")+"</span>"));if(typeof F.deco=="function")try{art.append(F.deco())}catch(e){}')
+# o botão do banner de novidade pode levar a outro lugar (F.vm, F.ir) em vez das notas do patch
+troca('vm=mk("button","bnvm",b.ty=="pt"?"Ver patch completo":b.ty=="ft"?"Ver no Patch":"Ver mais")','vm=mk("button","bnvm",b.ty=="pt"?"Ver patch completo":b.ty=="ft"?(b.f&&b.f.vm||"Ver no Patch"):"Ver mais")')
+troca('vm.onclick=()=>{close();if(b.ty=="nw")chPop(b.k,()=>setTimeout(bnNext,250));else{MSUB=null;showPatch()}};','vm.onclick=()=>{close();if(b.ty=="nw")chPop(b.k,()=>setTimeout(bnNext,250));else if(b.ty=="ft"&&b.f&&typeof b.f.ir=="function")b.f.ir();else{MSUB=null;showPatch()}};')
 troca('{const _ap=pvAdmPainel;pvAdmPainel=function(d){_ap(d);try{pmAdmPainel(d)}catch(e){}}}\n','{const _ap=pvAdmPainel;pvAdmPainel=function(d){_ap(d);try{pmAdmPainel(d)}catch(e){}}}\n'+UI)
 open(F,'w',encoding='utf-8').write(s)
 print('ok')
