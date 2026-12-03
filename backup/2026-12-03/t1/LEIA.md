@@ -13,3 +13,6 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - `antes_bordas.html`: a v672. `z-arena.html` agora é a v673.
 - `bordas_t1/`: bordas em 540×675 (as 8 dos Desafios reduzidas de 1080×1350; a da ranqueada etapa 7 com brilho e raios; brilho das etapas 3 a 6; raios da 6). `ids.txt` liga cada arquivo ao /_blob do link de teste.
 - Demonstração nova: `/_blob/98386b877d7d0993db5330b2a19ccf05`.
+
+## v674: bases das bordas 1 a 6
+- `antes_bases16.html`: a v673. Bases pfc_t1_1..6 do dono em `bordas_t1/` (ids no `ids.txt`).
