@@ -39,48 +39,96 @@ const it = (L, m) => (L.lista || []).find(x => x.modo === m) || {};
 const cosm = async (u, item) => +(await q('select count(*) n from conq.cosm where uid = $1 and item = $2', [u, item]))[0].n;
 
 (async () => {
-  // ===================== Ranqueada =====================
+  // ===================== Ranqueada: etapa = rank atual =====================
   const A = await nova('t1a'), B = await nova('t1b'), C = await nova('t1c');
-  const m0 = await um(A, 'select public.t1rk_minha()');
-  ok('conta nova na Temporada 1: etapa 1 (Aprendiz), aviso ainda não visto', m0.ativa === true && m0.etapa === 1 && m0.visto === 0 && m0.sea === '2026-T4', m0);
-  ok('conta nova equipa a etapa 1', await equipa(A, 'tp_t1rk_1') === 'tp_t1rk_1');
-  const etapas = [];
-  for (let r = 1; r <= 7; r++) { await rk(A, r); etapas.push((await um(A, 'select public.t1rk_minha()')).etapa); }
-  ok('ranks 1 a 7: a etapa acompanha o maior rank (1..7)', JSON.stringify(etapas) === '[1,2,3,4,5,6,7]', etapas);
-  // aviso: marcar a etapa 7 como vista e conferir que não passa da alcançada
-  const vB = await um(B, 'select public.t1rk_visto(7)');
-  ok('marcar aviso de etapa não alcançada fica limitado à etapa da conta', vB.visto === 1, vB);
-  await um(A, 'select public.t1rk_visto(3)'); const vA = await um(A, 'select public.t1rk_minha()');
-  ok('aviso visto fica gravado por etapa (3 de 7: faltam os avisos 4..7)', vA.visto === 3 && vA.etapa === 7, vA);
-  await um(A, 'select public.t1rk_visto(2)');
-  ok('aviso visto não volta para trás', (await um(A, 'select public.t1rk_minha()')).visto === 3);
-  // cair de rank
-  await q("update public.ranked set rank = 2, div = 5, hirank = 2 where uid = $1", [A]);
-  ok('cair de rank (até com o maior rank menor) não reduz a etapa', (await um(A, 'select public.t1rk_minha()')).etapa === 7);
-  // Classificação (pc) conta como Monarca
-  await rk(C, 3, { pc: 40 });
-  ok('quem entrou na Classificação fica com a etapa 7', (await um(C, 'select public.t1rk_minha()')).etapa === 7);
+  const minha = (u) => um(u, 'select public.t1rk_minha()');
+  const visto = (u, e) => um(u, 'select public.t1rk_visto($1)', [e || 0]);
+  const m0 = await minha(A);
+  ok('conta nova na Temporada 1: etapa 1 (Aprendiz), nenhum aviso pendente de subida', m0.ativa === true && m0.etapa === 1 && m0.visto === 0 && m0.sea === '2026-T4', m0);
+  ok('equipar "Temporada 1 · Ranqueada" (o aparelho manda tp_t1rk): o servidor põe a etapa atual', await equipa(A, 'tp_t1rk') === 'tp_t1rk_1');
+  await visto(A, 0);
+  const sobe = [], avS = [];
+  for (let r = 1; r <= 7; r++) { await rk(A, r); const m = await minha(A); sobe.push(m.etapa); if (m.etapa > m.visto) { avS.push(m.etapa); await visto(A) } }
+  ok('subida do rank 1 ao 7: a etapa acompanha o rank', JSON.stringify(sobe) === '[1,2,3,4,5,6,7]', sobe);
+  ok('um aviso de subida em cada rank novo (2 a 7)', JSON.stringify(avS) === '[2,3,4,5,6,7]', avS);
+  const desce = [], avD = [];
+  for (let r = 6; r >= 1; r--) { await q('update public.ranked set rank = $2, div = 1, pc = null where uid = $1', [A, r]); const m = await minha(A); desce.push(m.etapa); if (m.etapa < m.visto) { avD.push(m.etapa); await visto(A) } }
+  ok('queda do 7 ao 1: a cada rank que cai, volta uma etapa', JSON.stringify(desce) === '[6,5,4,3,2,1]', desce);
+  ok('um aviso de queda em cada rank (6 a 1)', JSON.stringify(avD) === '[6,5,4,3,2,1]', avD);
+  await rk(A, 4); await visto(A);
+  const at0 = (await q('select at from conq.t1rk where uid = $1', [A]))[0].at;
+  for (const d of [5, 3, 1, 2]) await q('update public.ranked set div = $2 where uid = $1', [A, d]);
+  const at1 = (await q('select at from conq.t1rk where uid = $1', [A]))[0].at;
+  ok('mudar só a divisão (V, III, I, II): a etapa fica (4) e nada é regravado', (await minha(A)).etapa === 4 && +at0 === +at1);
+  // o caminho do jogo: o resultado da ranqueada (rk_aplica_em -> rk_apply)
+  await q("update public.ranked set rank = 4, div = 2, pr = 99, pc = null, prot = 0, dprot = 0, pen = 0 where uid = $1", [A]);
+  await q("select public.rk_aplica_em($1, 'rk-t1-a', true, 1000, false)", [A]);
+  const dv = await q('select rank, div from public.ranked where uid = $1', [A]);
+  ok('vitória que só troca a divisão (II -> I) pelo resultado do jogo: etapa 4', dv[0].rank === 4 && dv[0].div === 1 && (await minha(A)).etapa === 4, dv);
+  await q("update public.ranked set pr = 119 where uid = $1", [A]);
+  await q("select public.rk_aplica_em($1, 'rk-t1-b', true, 1000, false)", [A]);
+  const up = await q('select rank from public.ranked where uid = $1', [A]);
+  ok('vitória que sobe de rank pelo resultado do jogo: etapa 5 na hora', up[0].rank === 5 && (await minha(A)).etapa === 5, up);
+  await q("update public.ranked set div = 5, pr = 0, prot = 0, dprot = 0, pen = 9 where uid = $1", [A]);
+  await q("select public.rk_aplica_em($1, 'rk-t1-c', false, 1000, false)", [A]);
+  const dn = await q('select rank from public.ranked where uid = $1', [A]);
+  ok('derrota que faz cair de rank pelo resultado do jogo: etapa 4 na hora', dn[0].rank === 4 && (await minha(A)).etapa === 4, dn);
+  await q("select public.rk_desfaz($1, 'rk-t1-c')", [A]);
+  ok('servidor desfaz a partida (rank volta): etapa volta junto (5)', (await minha(A)).etapa === 5);
+  // Classificação (pc) = Monarca
+  await rk(C, 7, { pc: 40 });
+  ok('Classificação conta como Monarca (7)', (await minha(C)).etapa === 7);
+  // várias mudanças sem abrir o jogo: um aviso só, do estado atual
+  await rk(B, 3); await visto(B);
+  for (const r of [5, 2, 4]) await rk(B, r);
+  const mo1 = await minha(B);
+  ok('3 -> 5 -> 2 -> 4 sem abrir o jogo: um aviso só, da etapa atual (4)', mo1.etapa === 4 && mo1.visto === 3, mo1);
+  await visto(B); for (const r of [6, 4]) await rk(B, r);
+  const mo2 = await minha(B);
+  ok('subiu e voltou para a mesma etapa antes de abrir: nenhum aviso', mo2.etapa === 4 && mo2.visto === 4, mo2);
+  const vf = await visto(B, 7);
+  ok('o aparelho não escolhe a etapa do aviso (pediu 7, o servidor grava a atual)', vf.visto === 4, vf);
+  ok('o aparelho não grava a etapa direto', !!(await como(B, 'update conq.t1rk set etapa = 7')).erro && !!(await como(B, 'select conq.t1rk_publica($1, 7)', [B])).erro);
   // equipar pela API
   await rk(B, 3);
-  ok('API: equipar etapa acima da alcançada é recusado (volta à padrão)', await equipa(B, 'tp_t1rk_5') === 'pad');
-  ok('API: equipar etapa alcançada funciona', await equipa(B, 'tp_t1rk_3') === 'tp_t1rk_3');
-  ok('API: etapa abaixo da alcançada sobe sozinha para a atual (uma moldura só)', await equipa(B, 'tp_t1rk_1') === 'tp_t1rk_3');
-  await rk(B, 5);
-  ok('subiu de rank: salvar o perfil de novo já mostra a etapa nova', await equipa(B, 'tp_t1rk_3') === 'tp_t1rk_5');
+  ok('API: etapa acima da atual é recusada', await equipa(B, 'tp_t1rk_5') === 'pad');
+  ok('API: etapa antiga (abaixo da atual) também é recusada', await equipa(B, 'tp_t1rk_2') === 'pad');
+  ok('API: a etapa atual passa', await equipa(B, 'tp_t1rk_3') === 'tp_t1rk_3');
   var equipaBo; equipaBo = async (u, bo) => { const r = await como(u, `insert into public.docs(path, parent, id, data, owner) values ('players/'||$1, 'players', $1, jsonb_build_object('pf', jsonb_build_object('mo', 'pad', 'bo', $2::text)), $1::uuid)
     on conflict (path) do update set data = public.docs.data || jsonb_build_object('pf', coalesce(public.docs.data->'pf', '{}'::jsonb) || jsonb_build_object('bo', $2::text)) returning data->'pf'->>'bo' bo`, [u, bo]); return r.erro ? { erro: r.erro } : r.rows[0].bo };
-  ok('borda: etapa acima da alcançada é recusada', await equipaBo(B, 'tp_t1rk_7') === '');
-  ok('borda: etapa abaixo sobe para a atual', await equipaBo(B, 'tp_t1rk_2') === 'tp_t1rk_5');
+  ok('borda: etapa diferente da atual é recusada (acima e abaixo)', await equipaBo(B, 'tp_t1rk_7') === '' && await equipaBo(B, 'tp_t1rk_1') === '');
+  ok('borda: tp_t1rk vira a etapa atual', await equipaBo(B, 'tp_t1rk') === 'tp_t1rk_3');
   ok('borda: valor que não é da Temporada 1 é recusado', await equipaBo(B, 'cq_muralha') === '' && await equipaBo(B, 'qualquer') === '');
+  // quem vê o jogador: perfil publicado, presença e sala
+  await equipa(B, 'tp_t1rk'); await equipaBo(B, 'tp_t1rk');
+  await como(B, `insert into public.docs(path, parent, id, data, owner) values ('pres/'||$1, 'pres', $1, jsonb_build_object('n', 'B', 'pf', jsonb_build_object('mo', 'tp_t1rk', 'bo', 'tp_t1rk')), $1::uuid)
+    on conflict (path) do update set data = excluded.data`, [B]);
+  const kB = 'm_' + B, kC = 'm_' + C.replace(/-/g, '_');
+  await q(`insert into public.docs(path, parent, id, data, owner) values ('rooms/T1RK', 'rooms', 'T1RK', $1::jsonb, $2::uuid)`, [JSON.stringify({ ph: 'lobby', p0: B, p1: C, mem: { [kB]: { n: 'B', pf: { mo: 'tp_t1rk', bo: 'tp_t1rk' } }, [kC]: { n: 'C', pf: { mo: 'tp_t1rk', bo: '' } } } }), B]);
+  const sala0 = (await q("select data->'mem' m from public.docs where path = 'rooms/T1RK'"))[0].m;
+  ok('na sala, o servidor põe a etapa de cada um (B 3, C 7)', sala0[kB].pf.mo === 'tp_t1rk_3' && sala0[kC].pf.mo === 'tp_t1rk_7', sala0);
+  await rk(B, 5);
+  const vis = await q("select path, data->'pf' pf, data->'mem' mem from public.docs where path in ('players/' || $1, 'pres/' || $1, 'rooms/T1RK') order by path", [B]);
+  const P1 = vis.find(x => x.path.startsWith('players')).pf, P2 = vis.find(x => x.path.startsWith('pres')).pf, S1 = vis.find(x => x.path.startsWith('rooms')).mem;
+  ok('B subiu para 5: perfil publicado, presença e sala já mostram a etapa 5 (moldura e borda)', P1.mo === 'tp_t1rk_5' && P1.bo === 'tp_t1rk_5' && P2.mo === 'tp_t1rk_5' && P2.bo === 'tp_t1rk_5' && S1[kB].pf.mo === 'tp_t1rk_5' && S1[kB].pf.bo === 'tp_t1rk_5', vis);
+  ok('o lugar do outro jogador na sala não muda (C segue 7)', S1[kC].pf.mo === 'tp_t1rk_7' && S1[kC].pf.bo === '', S1[kC]);
+  await rk(B, 2);
+  const vis2 = (await q("select data->'pf' pf from public.docs where path = 'players/' || $1", [B]))[0].pf;
+  ok('B caiu para 2: o perfil publicado mostra a etapa 2 nas duas', vis2.mo === 'tp_t1rk_2' && vis2.bo === 'tp_t1rk_2', vis2);
+  { const c = await pool.connect(); await c.query('begin'); await c.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: C, role: 'authenticated' })]);
+    await c.query('update public.ranked set rank = 4 where uid = $1', [B]);
+    const r = (await c.query("select auth.uid()::text eu, (select data->'pf'->>'mo' from public.docs where path = 'players/' || $1) mo", [B])).rows[0]; await c.query('commit'); c.release();
+    ok('mudança de rank feita na sessão de outra conta: publica a etapa de B e a sessão volta igual', r.eu === C && r.mo === 'tp_t1rk_4', r) }
+  await rk(B, 2);
   const lido = await um(C, "select data->'pf'->>'mo' from public.docs where path = 'players/' || $1", [B]);
-  ok('outro jogador lê a moldura equipada no perfil publicado', lido === 'tp_t1rk_5', lido);
+  ok('outro jogador lê a etapa nova no perfil publicado', lido === 'tp_t1rk_2', lido);
   ok('sem sessão não lê a etapa', (await como(null, 'select public.t1rk_minha()', [], 'anon')).erro);
-  // carga inicial: quem já jogou a Temporada 1 antes do SQL
-  const D = await nova('t1d');
-  await q(`set session_replication_role = replica; insert into public.ranked(uid, sea, rank, div, n, hirank, hidiv) values ('${D}', '2026-T4', 4, 2, 9, 4, 2); set session_replication_role = origin;`);
-  await q(`insert into conq.t1rk(uid, etapa) select r.uid, case when r.pc is not null then 7 else least(7, greatest(1, coalesce(r.hirank, 1))) end
-    from public.ranked r where r.sea = conq.t1_sea() and (r.n > 0 or r.pc is not null) on conflict (uid) do nothing`);
-  ok('carga inicial do SQL: quem já jogou a temporada entra com o maior rank', (await um(D, 'select public.t1rk_minha()')).etapa === 4);
+  await q("delete from public.docs where path = 'rooms/T1RK'");
+  // carga inicial: a etapa do rank atual de quem já jogou a Temporada 1 antes do SQL
+  const D = await nova('t1d'), D2 = await nova('t1d2');
+  await q(`set session_replication_role = replica; insert into public.ranked(uid, sea, rank, div, n, hirank, hidiv) values ('${D}', '2026-T4', 4, 2, 9, 6, 2), ('${D2}', '2026-T4', 3, 2, 9, 3, 2); insert into conq.t1rk(uid, etapa) values ('${D2}', 7); set session_replication_role = origin;`);
+  await q(`insert into conq.t1rk(uid, etapa) select r.uid, conq.t1rk_de(r) from public.ranked r where r.sea = conq.t1_sea() on conflict (uid) do update set etapa = excluded.etapa`);
+  ok('carga inicial do SQL: etapa do rank atual (rank 4 com maior rank 6 = 4; etapa antiga 7 com rank 3 = 3)', (await minha(D)).etapa === 4 && (await minha(D2)).etapa === 3);
   // fim de temporada da ranqueada: sem moldura por rank
   const DONO = '11111111-1111-4111-8111-111111111111';
   await q(`set session_replication_role = replica; insert into auth.users(id, aud, role, email, raw_app_meta_data) values ('${DONO}','authenticated','authenticated','t.dono@teste.local','{"provider":"google"}') on conflict do nothing; set session_replication_role = origin; insert into public.admins(uid) values ('${DONO}') on conflict do nothing;`);
@@ -161,10 +209,10 @@ const cosm = async (u, item) => +(await q('select count(*) n from conq.cosm wher
   await q("update public.cfg set valor = '2026-T3' where chave = 'tp_t1_sea'");   // a Temporada 1 vira passado
   const F = await nova('t1f');
   const mA = await um(A, 'select public.t1rk_minha()'), mF = await um(F, 'select public.t1rk_minha()');
-  ok('fim da temporada: a etapa máxima fica (7) e conta nova não ganha etapa', mA.ativa === false && mA.etapa === 7 && mF.etapa === 0, [mA, mF]);
-  await rk(B, 7);
-  ok('fim da temporada: ranqueada nova não mexe mais na etapa', (await um(B, 'select public.t1rk_minha()')).etapa === 5);
-  ok('fim da temporada: quem tem continua equipando a etapa dela', await equipa(A, 'tp_t1rk_7') === 'tp_t1rk_7');
+  ok('fim da temporada: fica a etapa do rank em que fechou (A fechou no rank 5) e conta nova não ganha etapa', mA.ativa === false && mA.etapa === 5 && mF.etapa === 0, [mA, mF]);
+  await q("update public.ranked set sea = '2027-T1', rank = 1, div = 5, pr = 0, pc = null where uid = $1", [B]); await rk(B, 7);
+  ok('temporada nova (rank redefinido, depois sobe): a etapa da Temporada 1 fica guardada (B fechou no 2)', (await um(B, 'select public.t1rk_minha()')).etapa === 2);
+  ok('fim da temporada: a etapa guardada continua equipável (permanente)', await equipa(A, 'tp_t1rk') === 'tp_t1rk_5' && await equipa(A, 'tp_t1rk_7') === 'pad');
   ok('fim da temporada: conta sem etapa não equipa', await equipa(F, 'tp_t1rk_1') === 'pad');
   r = await luta(Q, 'espelho');
   ok('fim da temporada: 15ª vitória no Espelho não libera mais nem conta', !r.t1 && it(await t1(Q), 'espelho').valor === 14 && !it(await t1(Q), 'espelho').tem, [r.t1, it(await t1(Q), 'espelho')]);

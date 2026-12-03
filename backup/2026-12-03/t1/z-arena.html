@@ -16373,9 +16373,11 @@ const T1PV=[["torre","Torre","pfm_t1_pve_torre","torre",n=>"Chegue ao andar "+n+
  ["espelho","Espelho","pfm_t1_pve_espelho","espelho",n=>"Vença "+n+" lutas no Espelho"],
  ["pm","Desafios por personagem","pfm_t1_pve_desafios_por_personagem","pers",n=>n>1?"Complete todos os Desafios por personagem de "+n+" meses":"Complete todos os Desafios por personagem de um mês"]];
 const T1META={torre:25,sobre:25,boss:1,mut:4,dia:14,sorteio:20,espelho:15,pm:1};
-const t1Rk=mo=>{const m=/^tp_t1rk_([1-7])$/.exec(mo||"");return m?+m[1]:0};
+const t1Rk=mo=>{if(mo==="tp_t1rk"){const e=T1.rk&&T1.rk.etapa;return e>=1&&e<=7?e:1}const m=/^tp_t1rk_([1-7])$/.exec(mo||"");return m?+m[1]:0};
 const t1Pv=mo=>{const m=/^pve:t1_([a-z]+)$/.exec(mo||"");return m?T1PV.find(x=>x[0]===m[1])||null:null};
-const t1EhMo=mo=>!!(t1Rk(mo)||t1Pv(mo));
+const t1EhRk=mo=>/^tp_t1rk(_[1-7])?$/.test(mo||"");
+const t1EhMo=mo=>!!(t1EhRk(mo)||t1Pv(mo));
+const t1Pub=id=>t1EhRk(id)?"tp_t1rk":id;
 const t1Etapa=()=>T1.rk&&typeof T1.rk.etapa=="number"?T1.rk.etapa:null;
 function t1BoArte(id){const r=t1Rk(id);if(r){const L=[1,2,3].map(i=>IMG["pfc_t1_"+r+"_raio"+i]).filter(Boolean);
   return IMG["pfc_t1_"+r]?{b:IMG["pfc_t1_"+r],br:IMG["pfc_t1_"+r+"_brilho"]||null,ra:L.length==3?L:null}:null}
@@ -16396,12 +16398,12 @@ async function t1PvLer(f,de){if(!t1Pode()||T1.emPv)return T1.pv;if(!f&&T1.pv&&Da
  try{const r=await t1Rpc("pve_t1");if(r&&Array.isArray(r.lista)){T1.pv=r;T1.atPv=Date.now()}}catch(e){if(pmFaltaErro(e)){T1.off=1;falta=1}}finally{T1.emPv=0}
  if(falta&&!de&&T1.demo)return t1PvLer(1,1);return T1.pv}
 function t1Sobe(){try{const e=t1Etapa(),p=pfLer();let m=0;if(!(e>=1)||T1.demo)return;
-  ["mo","bo"].forEach(k=>{if(t1Rk(p[k])&&t1Rk(p[k])!==e){p[k]="tp_t1rk_"+e;m=1}});if(m)pfGrava(p)}catch(e){}}
+  ["mo","bo"].forEach(k=>{if(t1EhRk(p[k])&&t1Rk(p[k])!==e){p[k]="tp_t1rk_"+e;m=1}});if(m)pfGrava(p)}catch(e){}}
 
 {const _n=cqNome;cqNome=function(id){const r=t1Rk(id);if(r)return "Temporada 1 · Ranqueada ("+RKN[r-1]+")";const p=t1Pv(id);if(p)return "Temporada 1 · "+p[1];return _n(id)}}
 
 const t1Tem=id=>cqTem(id)||!!(T1.pv&&(T1.pv.lista||[]).some(x=>x.id===id&&x.tem));
-function t1Valido(id,nada){if(t1Rk(id)){const e=t1Etapa();return e==null?id:e>=1?"tp_t1rk_"+e:nada}return t1Tem(id)?id:nada}
+function t1Valido(id,nada){if(t1EhRk(id)){const e=t1Etapa();return e==null?(t1Rk(id)?id:"tp_t1rk_1"):e>=1?"tp_t1rk_"+e:nada}return t1Tem(id)?id:nada}
 {const _v=pfVal;pfVal=function(p){const mo=p&&p.mo,bo=p&&p.bo;const r=_v(t1EhMo(mo)?Object.assign({},p,{mo:"pad"}):p);
   if(t1EhMo(mo))r.mo=t1Valido(mo,"pad");
   r.bo=t1EhMo(bo)?t1Valido(bo,""):"";return r}}
@@ -16412,13 +16414,13 @@ function t1Valido(id,nada){if(t1Rk(id)){const e=t1Etapa();return e==null?id:e>=1
   p=Object.assign({},p,{bo:""})}
  return _g(p)}}
 function t1BoMeu(){try{if(T1.demo)return t1EhMo(T1.demoBo)?t1Valido(T1.demoBo,""):"";return pfVal(pfLer()).bo||""}catch(e){return ""}}
-{const _m=pfMini;pfMini=function(){const r=_m.apply(this,arguments);r.bo=T1.demo?"":t1BoMeu();return r}}
-{const _pp=pfPacote;pfPacote=function(){const r=_pp.apply(this,arguments);r.bo=T1.demo?"":t1BoMeu();return r}}
+{const _m=pfMini;pfMini=function(){const r=_m.apply(this,arguments);r.mo=t1Pub(r.mo);r.bo=T1.demo?"":t1Pub(t1BoMeu());return r}}
+{const _pp=pfPacote;pfPacote=function(){const r=_pp.apply(this,arguments);r.mo=t1Pub(r.mo);r.bo=T1.demo?"":t1Pub(t1BoMeu());return r}}
 {const _pl=pfLimpa;pfLimpa=function(p,nick){const o=_pl(p,nick);o.bo=p&&t1EhMo(p.bo)?p.bo:"";return o}}
 
 function t1ItensMo(tab){const L=[],e=t1Etapa(),R=T1.rk,ativa=R?R.ativa!==false:true,q=tab=="bo"?"borda":"moldura";
  L.push({hdr:"Temporada 1 · Ranqueada"});
- if(e>=1)L.push({id:"tp_t1rk_"+e,n:"Temporada 1 · Ranqueada",ok:1,sub:"Etapa "+e+" de 7 · "+RKN[e-1],cls:"t1it"});
+ if(e>=1)L.push({id:"tp_t1rk_"+e,n:"Temporada 1 · Ranqueada",ok:1,sub:"Etapa "+e+" de 7 · "+RKN[e-1]+(ativa?"":" · permanente"),cls:"t1it"});
  else L.push({id:"tp_t1rk_1",n:"Temporada 1 · Ranqueada",ok:0,cls:"t1it t1lk",
   req:!t1Pode()?"Entre com a sua conta para ver a sua etapa.":ativa?"Jogue a ranqueada na Temporada 1.":"A Temporada 1 acabou: esta "+q+" ficou com quem jogou a ranqueada nela."});
  L.push({hdr:"Temporada 1 · Desafios"});
@@ -16457,12 +16459,15 @@ async function t1Equipa(id,k){if(T1.demo){if(k=="mo"){PFED=Object.assign(pfVal(p
  const p=pfLer();p[k]=id;pfGrava(p);zToast((k=="bo"?"Borda equipada: ":"Moldura equipada: ")+cqNome(id));if(G.scr=="pf")showPerfil()}
 const t1Bts=(id,usa)=>[["Equipar moldura",()=>t1Equipa(id,"mo")],["Equipar borda",()=>t1Equipa(id,"bo")]].filter((x,i)=>!usa[i]);
 async function t1RkConfere(f){if(!t1Pode()||t1Ocupado())return;const R=await t1RkLer(!!f);if(!R||t1Ocupado())return;
- const e=R.etapa;if(!(e>=2)||R.visto>=e||T1.av["rk"+e])return;T1.av["rk"+e]=1;
- const p0=pfLer(),usa=[t1Rk(p0.mo)>0,t1Rk(T1.demo?T1.demoBo:p0.bo)>0],id="tp_t1rk_"+e;
- t1Aviso(mk("div","dsfpopi",IMG["rk_"+e+"_1"]?"<img class='dsfpopim' src='"+IMG["rk_"+e+"_1"]+"' alt=''>":""),"Temporada 1 · Ranqueada","A sua moldura e a sua borda evoluíram: "+RKN[e-1],id,
-  "<small>Etapa</small><b>"+e+" de 7</b><p>As duas acompanham o maior rank que você alcançar na Temporada 1. Cair de rank não tira a etapa, e no fim da temporada ela fica na sua conta. A borda aparece em volta dos seus personagens antes da partida.</p>"
+  const e=R.etapa,v=R.visto||0;if(!(e>=1)||e===v||(v===0&&e===1)||T1.av["rk"+v+"_"+e])return;T1.av["rk"+v+"_"+e]=1;
+ const p0=pfLer(),usa=[t1EhRk(p0.mo),t1EhRk(T1.demo?T1.demoBo:p0.bo)],id="tp_t1rk_"+e,caiu=e<v;
+ const topo=mk("div","dsfpopi",IMG["rk_"+e+"_1"]?"<img class='dsfpopim' src='"+IMG["rk_"+e+"_1"]+"' alt=''>":"");
+ if(caiu)t1Aviso(topo,"Temporada 1 · Ranqueada","A sua moldura e a sua borda voltaram para "+RKN[e-1],id,
+  "<small>Etapa</small><b>"+e+" de 7</b><p>Você caiu para "+RKN[e-1]+" na ranqueada, e as duas voltaram para a etapa "+e+".</p>",[],()=>setTimeout(()=>t1PvConfere(),400));
+ else t1Aviso(topo,"Temporada 1 · Ranqueada","A sua moldura e a sua borda subiram: "+RKN[e-1],id,
+  "<small>Etapa</small><b>"+e+" de 7</b><p>As duas acompanham o seu rank atual na Temporada 1: sobem e descem com ele. A borda aparece em volta dos seus personagens antes da partida.</p>"
   +(usa[0]||usa[1]?"<p>"+(usa[0]&&usa[1]?"As duas já estão equipadas":usa[0]?"A moldura já está equipada":"A borda já está equipada")+" e mudaram de etapa sozinhas.</p>":""),t1Bts(id,usa),()=>setTimeout(()=>t1PvConfere(),400));
- try{await t1Rpc("t1rk_visto",{p_etapa:e});R.visto=e}catch(x){}}
+ try{const x=await t1Rpc("t1rk_visto",{p_etapa:e});R.visto=(x&&x.visto)||e}catch(x){}}
 async function t1PvConfere(f){if(!t1Pode()||t1Ocupado())return;const S=await t1PvLer(!!f);if(!S||t1Ocupado())return;
  const x=(S.lista||[]).find(y=>y.tem&&y.visto===false&&!T1.av[y.id]);if(!x)return;T1.av[x.id]=1;const d=T1PV.find(y=>y[0]===x.modo);if(!d)return;
  t1Aviso(pvTopo(d[3]),"Temporada 1 · Desafios","Moldura e borda liberadas: "+d[1],x.id,
@@ -16475,7 +16480,7 @@ function t1Confere(f){setTimeout(()=>{t1RkConfere(f).catch(()=>{}).then(()=>t1Pv
 {const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.conf||0)>15000){T1.conf=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sl=showLobby;showLobby=function(){const r=_sl.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confL||0)>8000){T1.confL=Date.now();t1Confere(1)}}catch(e){}return r}}
 {const _sd=showDesafios;showDesafios=function(){const r=_sd.apply(this,arguments);try{if(t1Pode()&&Date.now()-(T1.confD||0)>5000){T1.confD=Date.now();t1Confere(1)}}catch(e){}return r}}
-if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/98386b877d7d0993db5330b2a19ccf05";document.head.append(s)}catch(e){}
+if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/2b5dfa8fdb76d8bd0279b66bf6eaa356";document.head.append(s)}catch(e){}
 
 /* ===== Eventos da partida para Conquistas e Missoes (so observa: nunca muda a partida) =====
    Ligado na conferencia do servidor (srvConfere) e, no PvP, nos dois aparelhos durante a batalha.

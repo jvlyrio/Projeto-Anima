@@ -3,7 +3,7 @@
 avisos (evoluiu / liberou, com Equipar) e a demonstração do link de teste. Roda depois de aplicar_pm_ui.py."""
 import sys,re
 F=sys.argv[1]
-DEMO='98386b877d7d0993db5330b2a19ccf05'   # t1_demo.js no armazenamento do link de teste
+DEMO='2b5dfa8fdb76d8bd0279b66bf6eaa356'   # t1_demo.js no armazenamento do link de teste
 s=open(F,encoding='utf-8').read()
 def troca(a,b,n=1):
     global s

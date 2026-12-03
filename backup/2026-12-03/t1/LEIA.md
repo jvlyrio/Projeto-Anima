@@ -16,3 +16,6 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 
 ## v674: bases das bordas 1 a 6
 - `antes_bases16.html`: a v673. Bases pfc_t1_1..6 do dono em `bordas_t1/` (ids no `ids.txt`).
+
+## v675: etapa = rank atual (sobe e desce)
+- `antes_rank_atual.html`: a v674. Demonstração nova: `/_blob/2b5dfa8fdb76d8bd0279b66bf6eaa356`.
