@@ -45,3 +45,8 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 ## v681: introdução dublada da Mikasa
 - `antes_mikasa_dub.html`: a v680. Vídeo do dono (13 s, 720×720) com o áudio levado a -11 LUFS como os outros e comprimido (2,0 MB → 0,95 MB): `videos/923483b4cbf8443386888091b2e73526.mp4` (/_blob no link de teste; no site vai para media/).
 - `scripts/aplicar_mikdub.py` (depois do aplicar_mx.py): DUBBR liga ZAV.mikps (38aa715e…) ao dublado. A ultimate da Mikasa continua só em japonês. `testes/verificacao/mikdub_t.js`.
+
+## v682: Aprender jogando travava no passo 3
+- `antes_tut_guiado.html`: a v681. O roteiro do 1º turno pedia Chega! (hoje custa 2 de Energia), Barreira Giratória e Não me faça perder tempo, com números antigos no texto (10 de dano, grátis, 25 de barreira). O turno 1 tem 2 de Energia: depois do Chega! o Android 17 ficava sem Energia e o guia não andava.
+- `scripts/aplicar_tut.py` (depois do aplicar_mikdub.py): 1º turno com Ataque do dragão! (1) e Barreira Giratória (1), 4 passos; nome, primeira frase do texto e custo saem do kit em uso (cTx, cCu, cNm, cPt). O passo da Energia explica que o Gohan Ultimate fica sem golpe quando a Energia acaba. Saltos do coach() ajustados aos índices novos.
+- `testes/verificacao/tut_run.js`: segue o guia clicando no que ele destaca; v681 parava no passo 3, v682 vai até "Sua vez de novo!".

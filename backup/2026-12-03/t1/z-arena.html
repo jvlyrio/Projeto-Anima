@@ -10424,16 +10424,18 @@ const cSk=(c,i)=>{const u=cU(c);return u?u.querySelectorAll(".sk .w")[i+1]:null}
 const cQ=(c,i)=>(G.q||[]).some(a=>a.u&&a.u.c==c&&a.u.s==0&&(i==null||a.i==i));
 const cS=(c,i)=>G.sel&&G.sel.u&&G.sel.u.c==c&&G.sel.i==i;
 const cTg=s=>[...document.querySelectorAll("#b .row.t"+s+" .u.tg")];
+const cTx=(c,i)=>{const t=String((C[c].sk[i]||{}).t||"").replace(/<[^>]+>/g,"").trim(),m=t.match(/^[^.]*\./);return escH(m?m[0]:t)};
+const cCu=(c,i)=>{const k=C[c].sk[i],u=G.u.find(x=>x.s==0&&x.c==c);let n=k.ki||0;try{if(u)n=ck(u,k)}catch(e){}return n?"custa <b>"+n+" de Energia</b>":"<b>não custa Energia</b>"};
+const cNm=(c,i)=>escH(C[c].sk[i].n);
+const cPt=(c,i)=>/[.!?]$/.test(C[c].sk[i].n)?" ":". ";
 const CSTEP=[
- {id:"intro",t:()=>"<b>Bem-vindo ao treino guiado!</b> Vou te acompanhar numa partida inteira, do primeiro clique ao fim. Seus lutadores são <b class='tgrn'>Gohan SSJ2</b>, <b class='tgrn'>Android 17</b> e <b class='tgrn'>Gohan Ultimate</b>; os inimigos estão do outro lado. Na sua vez, cada lutador usa <b>1 habilidade</b>.",btn:"Começar",done:T=>T.go},
+ {id:"intro",t:()=>"<b>Bem-vindo ao treino guiado!</b> Vou te acompanhar numa partida inteira, do primeiro clique ao fim. Seus lutadores são <b class='tgrn'>Gohan SSJ2</b>, <b class='tgrn'>Android 17</b> e <b class='tgrn'>Gohan Ultimate</b>; os inimigos estão do outro lado. Na sua vez, cada lutador pode usar <b>1 habilidade</b>, se tiver Energia para pagar.",btn:"Começar",done:T=>T.go},
  {id:"hp",el:()=>[...document.querySelectorAll("#b .row.t0 .u")],t:()=>"Este é o seu time. Cada lutador tem uma barra de <b>HP</b>: quando ela zera, ele sai da partida. <b>Barreira</b> e <b>armadura</b> aparecem ao lado do HP e seguram o dano antes dele.",btn:"Entendi",done:T=>T.hp},
- {id:"sk1",el:()=>cSk("g2",0),t:()=>"<b>Passo 1 de 6</b> · Toque na habilidade que está brilhando no <b>Gohan SSJ2</b>: <b>Chega!</b> Ela causa <b>10 de dano</b> e <b>não custa Energia</b>.",done:()=>cS("g2",0)||cQ("g2")},
- {id:"tg1",el:()=>cTg(1),t:()=>"<b>Passo 2 de 6</b> · Agora toque num <b>inimigo</b> com contorno <b class='tred'>vermelho</b>. É nele que o golpe vai acertar.",done:()=>cQ("g2")},
- {id:"sk2",el:()=>cSk("a17",2),t:()=>"<b>Passo 3 de 6</b> · Muito bem! Agora o <b>Android 17</b>: toque em <b>Barreira Giratória</b>. Ela dá <b>25 de BARREIRA</b> (um escudo) e custa <b>1 de Energia</b>.",done:()=>cS("a17",2)||cQ("a17")},
- {id:"tg2",el:()=>cTg(0),t:()=>"<b>Passo 4 de 6</b> · Habilidades de ajuda miram <b>aliados</b>: o contorno fica <b class='tgrn'>verde</b>. Toque em um dos seus lutadores para protegê-lo.",done:()=>cQ("a17")},
- {id:"sk3",el:()=>cSk("gu",1),t:()=>"<b>Passo 5 de 6</b> · Por último o <b>Gohan Ultimate</b>: toque em <b>Não me faça perder tempo.</b> Ela causa <b>15 de dano</b> e ainda dá <b>10 de ARMADURA</b> aos outros dois.",done:()=>cS("gu",1)||cQ("gu")},
- {id:"tg3",el:()=>cTg(1),t:()=>"<b>Passo 6 de 6</b> · Escolha o inimigo que o Gohan Ultimate vai atacar.",done:()=>cQ("gu")},
- {id:"ki",el:()=>document.querySelector("#bar .rsbar"),t:()=>"Os três já têm um golpe. Aqui ficam os seus recursos. A <b>Energia</b> paga os golpes do dia a dia: você começou com 2 e gastou 2. A cada turno seu chega <b>1 de Energia por lutador vivo</b>, e sobra guardado até 6. A <b>Essência</b> vem de 1 em 1 por turno e só serve para as <b>ultimates</b>.",btn:"Entendi",done:T=>T.ki},
+ {id:"sk1",el:()=>cSk("g2",1),t:()=>"<b>Passo 1 de 4</b> · Toque na habilidade que está brilhando no <b>Gohan SSJ2</b>: <b>"+cNm("g2",1)+"</b>"+cPt("g2",1)+cTx("g2",1)+" Ela "+cCu("g2",1)+".",done:()=>cS("g2",1)||cQ("g2")},
+ {id:"tg1",el:()=>cTg(1),t:()=>"<b>Passo 2 de 4</b> · Agora toque num <b>inimigo</b> com contorno <b class='tred'>vermelho</b>. É nele que o golpe vai acertar.",done:()=>cQ("g2")},
+ {id:"sk2",el:()=>cSk("a17",2),t:()=>"<b>Passo 3 de 4</b> · Muito bem! Agora o <b>Android 17</b>: toque em <b>"+cNm("a17",2)+"</b>"+cPt("a17",2)+cTx("a17",2)+" A <b>BARREIRA</b> é um escudo. Ela "+cCu("a17",2)+".",done:()=>cS("a17",2)||cQ("a17")},
+ {id:"tg2",el:()=>cTg(0),t:()=>"<b>Passo 4 de 4</b> · Habilidades de ajuda miram <b>aliados</b>: o contorno fica <b class='tgrn'>verde</b>. Toque em um dos seus lutadores para protegê-lo.",done:()=>cQ("a17")},
+ {id:"ki",el:()=>document.querySelector("#bar .rsbar"),t:()=>{let r=0;try{r=G.ki[0]-spent()[0]}catch(e){}return "Aqui ficam os seus recursos. A <b>Energia</b> paga os golpes do dia a dia: no primeiro turno você tem 2. "+(r>0?"Ainda sobra "+r+": se quiser, escolha um golpe para o <b>Gohan Ultimate</b>.":"Ela acabou, então o <b>Gohan Ultimate</b> fica sem golpe neste turno.")+" A cada turno seu chega <b>1 de Energia por lutador vivo</b>, e sobra guardado até 6. A <b>Essência</b> vem de 1 em 1 por turno e só serve para as <b>ultimates</b>."},btn:"Entendi",done:T=>T.ki},
  {id:"vovo",el:()=>document.querySelector("#bar .pvb"),t:()=>"Quer ver o resultado antes de confirmar? Toque na <b>Vovó Uranai</b>: ela mostra como o turno vai terminar e não gasta nada. Use sempre que estiver na dúvida.",btn:"Pular",done:T=>T.vv},
  {id:"end",el:()=>document.querySelector("#bar .endt"),t:()=>"Tudo pronto! Toque em <b>Encerrar turno</b> para confirmar. Até apertar aqui, nada aconteceu — dá para desfazer à vontade.",done:()=>!!document.getElementById("qord")||G.cur!=0||G.t>1},
  {id:"ord",el:()=>document.querySelector("#qord .qobox")||document.getElementById("qord"),t:()=>"Esta é a <b>ordem dos golpes</b>: eles acontecem da esquerda para a direita. A ordem importa — atordoar antes, quebrar a barreira antes do golpe forte. Dá para arrastar e trocar. Toque em <b>OK</b>.",top:1,done:()=>G.cur!=0||G.t>1},
@@ -10449,8 +10451,8 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
  let k,t,btn=null,el=null,top=0;
  if(G.win!=null){k="win";t=empate()?"<b>Empate!</b> Ninguém conseguiu abrir vantagem.":G.win==me?"🎉 <b>Você venceu!</b> Agora você já sabe jogar. Dois próximos passos: suba o bot para <b>Fácil</b> no Modo Treino, e jogue partidas para chegar ao <b>nível 5</b> e liberar os <b>Ecos</b> e a <b>Fila Casual</b>.":"Não foi dessa vez, e tudo bem: cada partida ensina alguma coisa. Tente de novo: cada partida também dá EXP, e no <b>nível 5</b> liberam os <b>Ecos</b>, para deixar o seu time mais forte, e a <b>Fila Casual</b>."}
  else{let i=T.si||0;while(i<CSTEP.length&&CSTEP[i].done(T))i++;
-  if(i<3&&cQ("g2"))i=Math.max(i,3);if(i<5&&cQ("a17"))i=Math.max(i,5);if(i<7&&(G.q||[]).filter(a=>a.u&&a.u.s==0).length>=3)i=Math.max(i,7);
-  if(i<9&&(document.getElementById("qord")||G.cur!=0))i=Math.max(i,9);while(i<CSTEP.length&&CSTEP[i].done(T))i++;T.si=i;
+  if(i<3&&cQ("g2"))i=Math.max(i,3);if(i<5&&cQ("a17"))i=Math.max(i,5);
+  if(i<7&&(document.getElementById("qord")||G.cur!=0))i=Math.max(i,7);while(i<CSTEP.length&&CSTEP[i].done(T))i++;T.si=i;
   if(i<CSTEP.length){const S=CSTEP[i];k=S.id;t=S.t();btn=S.btn||null;el=S.el?S.el():null;top=S.top||0}
   else{const mine=G.u.filter(u=>u.s==me&&u.alive),qd=(G.q||[]).filter(a=>a.u&&a.u.s==me).length,ord=!!document.getElementById("qord");
    if(G.cur!=me){k="bot";t=rkEmJogo()?("⏳ Vez de "+pn(1)+". Acompanhe o histórico para ver o que ele fez."):"🤖 Vez do bot. Acompanhe o histórico para ver o que ele fez."}
