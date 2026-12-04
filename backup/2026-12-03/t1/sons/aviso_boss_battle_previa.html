@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aviso Boss Battle · prévia</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#17101d;color:#ecdcc6;font:14px system-ui,sans-serif;overflow:hidden}
+/* fundo só para a prévia: o jogo mostra o aviso por cima da tela que estiver aberta */
+.mock{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,#4a2b55 0%,#2a1832 55%,#150d1b 100%);display:grid;place-items:center}
+.mock p{font:600 15px Georgia,serif;letter-spacing:.34em;color:#ecdcc680}
+#rep{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;font:700 14px Georgia,serif;letter-spacing:.08em;color:#2a1608;background:linear-gradient(#f4dc9b,#d9ab4d);border:2px solid #7a5518;border-radius:10px;padding:10px 22px;cursor:pointer;box-shadow:0 4px 14px #0009}
+#rep:active{transform:translateX(-50%) translateY(1px)}
+
+/* ===== AVISO DE CHEFE ===== */
+#bba{position:fixed;inset:0;z-index:80;overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  --verm:#e0142a;--vermesc:#6b0612;--ouro:#f4dc9b;--ouro2:#d9ab4d;--roxo:#2a1832}
+#bba[hidden]{display:none}
+/* tela piscando: 2 piscadas por segundo, abaixo do limite de segurança */
+#bba .pisca{position:absolute;inset:0;background:radial-gradient(ellipse at center,#ff2a3f 0%,#c2091f 45%,#4a0410 100%);opacity:0}
+#bba.p1 .pisca{animation:bbpisca .5s ease-in-out 4}
+@keyframes bbpisca{0%{opacity:.08}18%{opacity:.92}100%{opacity:.08}}
+#bba .fundo{position:absolute;inset:0;background:#0c0610;opacity:0;transition:opacity .25s}
+#bba.p1 .fundo,#bba.p2 .fundo{opacity:.55}
+#bba .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000d 100%);pointer-events:none}
+/* faixas de alerta em cima e embaixo, correndo em sentidos opostos */
+#bba .fx{position:absolute;left:-10%;width:120%;height:clamp(34px,7vh,64px);opacity:0;
+  background:repeating-linear-gradient(-45deg,#14080a 0 22px,var(--verm) 22px 44px);border-block:3px solid var(--ouro2);box-shadow:0 0 24px #000c}
+#bba .fx.c{top:9%}#bba .fx.b{bottom:9%}
+#bba.p1 .fx{opacity:1;animation:bbfx .9s linear infinite}
+#bba.p1 .fx.b{animation-direction:reverse}
+@keyframes bbfx{to{background-position:88px 0}}
+#bba.p2 .fx{opacity:.35;transition:opacity .4s}
+
+.cena{position:relative;display:grid;place-items:center;text-align:center;width:100%;padding:0 4vw}
+.cena>*{grid-area:1/1}
+
+/* PERIGO!!! */
+#bba .perigo{font:900 min(14vw,36vh)/.9 Georgia,'Times New Roman',serif;letter-spacing:.03em;color:#fff3dc;
+  -webkit-text-stroke:clamp(4px,.7vw,10px) #3a0208;paint-order:stroke fill;
+  text-shadow:0 0 .12em #ff2a3f,0 0 .35em #ff2a3f,0 .05em 0 #7a0a18,0 .1em .18em #000;opacity:0;white-space:nowrap}
+#bba.p1 .perigo{animation:bbperigo .22s cubic-bezier(.2,1.6,.4,1) forwards,bbtrem .09s linear .22s 20}
+@keyframes bbperigo{from{opacity:0;transform:scale(2.6)}to{opacity:1;transform:scale(1)}}
+@keyframes bbtrem{0%{translate:0 0}25%{translate:-.012em .01em}50%{translate:.012em -.01em}75%{translate:-.01em -.012em}100%{translate:0 0}}
+#bba.p2 .perigo{opacity:0}
+
+/* BOSS BATTLE */
+#bba .boss{display:grid;gap:.08em;justify-items:center;opacity:0}
+#bba .boss b{display:block;font:900 min(20vw,30vh)/.92 Georgia,'Times New Roman',serif;letter-spacing:.06em;white-space:nowrap;
+  color:var(--ouro);background:linear-gradient(180deg,#fff6d6 0%,#f4dc9b 34%,#d9ab4d 62%,#8a5d17 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .03em 0 #2a1608) drop-shadow(0 0 .02em #2a1608) drop-shadow(0 .1em .14em #000d) drop-shadow(0 0 .3em #ff2a3f88)}
+#bba .boss small{display:block;width:min(70%,900px);height:clamp(3px,.5vw,6px);border-radius:4px;background:linear-gradient(90deg,transparent,#ff2a3f 20%,#fff3dc 50%,#ff2a3f 80%,transparent);box-shadow:0 0 18px #ff2a3f}
+#bba.p2 .boss{opacity:1}
+#bba.p2 .boss b:nth-child(1){animation:bbbate1 .45s cubic-bezier(.15,1.4,.4,1) both}
+#bba.p2 .boss small{animation:bblinha .5s .25s ease-out both}
+#bba.p2 .boss b:nth-child(3){animation:bbbate2 .45s .18s cubic-bezier(.15,1.4,.4,1) both}
+@keyframes bbbate1{from{opacity:0;transform:translateX(-60vw) scale(1.3)}to{opacity:1;transform:none}}
+@keyframes bbbate2{from{opacity:0;transform:translateX(60vw) scale(1.3)}to{opacity:1;transform:none}}
+@keyframes bblinha{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+/* clarão no impacto e brilho que passa pelas letras */
+#bba .clarao{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#bba.p2 .clarao{animation:bbclarao .35s ease-out}
+@keyframes bbclarao{0%{opacity:.75}100%{opacity:0}}
+
+#bba.p3{animation:bbsai .45s ease-in forwards}
+@keyframes bbsai{to{opacity:0;transform:scale(1.06)}}
+
+@media(prefers-reduced-motion:reduce){
+  #bba.p1 .pisca{animation:none;opacity:.55}
+  #bba.p1 .perigo,#bba.p2 .boss b,#bba.p2 .boss small{animation:none;opacity:1}
+  #bba .fx{animation:none!important}#bba.p2 .clarao{animation:none;opacity:0}
+}
+</style></head><body>
+<div class="mock"><p>ÂNIMA</p></div>
+
+<div id="bba" hidden aria-live="assertive" role="alert">
+  <div class="fundo"></div><div class="pisca"></div><div class="vig"></div>
+  <div class="fx c"></div><div class="fx b"></div>
+  <div class="cena">
+    <div class="perigo">PERIGO!!!</div>
+    <div class="boss"><b>BOSS</b><small></small><b>BATTLE</b></div>
+  </div>
+  <div class="clarao"></div>
+</div>
+<button id="rep" type="button">▶ Repetir aviso</button>
+
+<script>
+/* bossAviso(aoFim): mostra o aviso e chama aoFim() quando acaba. Toque na tela pula. */
+function bossAviso(aoFim){
+  const el=document.getElementById("bba");let fim=false,T=[];
+  const quando=(ms,f)=>T.push(setTimeout(f,ms));
+  const reduz=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const encerra=()=>{if(fim)return;fim=true;T.forEach(clearTimeout);el.classList.add("p3");
+    setTimeout(()=>{el.hidden=true;el.className="";el.onclick=null;if(aoFim)aoFim()},reduz?0:450)};
+  el.className="";el.hidden=false;void el.offsetWidth;
+  el.onclick=encerra;
+  el.classList.add("p1");
+  quando(reduz?1200:2300,()=>{el.classList.remove("p1");el.classList.add("p2")});
+  quando(reduz?3200:4700,encerra);
+}
+document.getElementById("rep").onclick=()=>bossAviso();
+bossAviso();
+</script>
+</body></html>

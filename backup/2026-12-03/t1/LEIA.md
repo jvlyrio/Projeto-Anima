@@ -67,3 +67,8 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - `antes_rankings.html`: a v684. Pedido do dono: ranking dos 100 primeiros que completaram em todos os Desafios; uns 15 bots completando ao longo do dia; todo mundo que completa ganha as recompensas, em qualquer posição. Decisões: diários (meta do dia, Sorteio, Espelho), semanal (Mutador), temporada (Torre zerada, Boss rush zerado, Sobrevivência 25 bots), mensal (Desafios por personagem completos); bots = 15 mais fortes da população da ranqueada; Mestre do Mutador para todo mundo que vence.
 - `scripts/aplicar_rank.py` (depois do aplicar_torre.py): pvRank (tela), pvRkBots (nomes), botão Ranking nos 7 Desafios e no painel do mês, textos do Mutador sem posição por turnos, "Como funciona" da Torre (15 andares) e do Boss rush (cura e melhorias, que tinham ficado de fora da v683).
 - Servidor (fora do GitHub) pronto, esperando OK. Testes: réplica (rk_test.py), tela (`rk_ui_t.js`), ponta a ponta local 5/5; pve_motor 25/25, bu 17/17, t15 11/11, bya ok.
+
+## v686 (04/12/2026): som do aviso de chefe
+- antes_som_boss.html = v685 (antes da mudança).
+- scripts/aplicar_som.py aplica sobre a v685: som "bossalerta" (sons/bossalerta.mp3, 4,8 s) cadastrado em AU/SSRC, aviso PERIGO!!! / BOSS BATTLE com a arte e os tempos da prévia do dono (sons/aviso_boss_battle_previa.html), pré-carga do som na tela de apresentação da luta de chefe.
+- Testes: testes/verificacao/som_t.js (17 verificações) e som_vis.js (capturas).
