@@ -72,3 +72,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - antes_som_boss.html = v685 (antes da mudança).
 - scripts/aplicar_som.py aplica sobre a v685: som "bossalerta" (sons/bossalerta.mp3, 4,8 s) cadastrado em AU/SSRC, aviso PERIGO!!! / BOSS BATTLE com a arte e os tempos da prévia do dono (sons/aviso_boss_battle_previa.html), pré-carga do som na tela de apresentação da luta de chefe.
 - Testes: testes/verificacao/som_t.js (17 verificações) e som_vis.js (capturas).
+
+## v687 (04/12/2026): vídeos dublados da Kefla
+- antes_kefla_dub.html = v686 (antes da mudança).
+- scripts/aplicar_kefla.py aplica sobre a v686: entrada (ZAV.kfps), Aura Incontrolável (ZAV.kfcampo, legenda "usa a habilidade de campo") e ultimate (ZAV.kfult). Só existem dublados: DUBSO faz tocarem também em japonês e, na Personalizada, o japonês da Kefla fica trancado.
+- videos/: os três mp4 (720×720, x264 veryfast CRF 23, áudio ~-11,5 LUFS), com o id do /_blob/ no nome. No site vão em media/<id>.mp4 na postagem.
+- Testes: testes/verificacao/kf_t.js (13 ok); rota2.js serve /_blob com Range (sem Range o Chromium de teste dava erro de decodificação no vídeo de campo pré-carregado; com Range, igual aos servidores reais, toca inteiro).
