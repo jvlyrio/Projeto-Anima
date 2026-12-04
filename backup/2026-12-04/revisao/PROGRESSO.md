@@ -85,5 +85,8 @@ Medidas finais: rel/medidas_final_gzip.json (menu em 4,6 a 4,9 s no 4G lento com
 6. B04: no celular em pé estreito, "Lista de amigos" e "Chat geral" cobrem parte do menu. Recomendo mostrar só o ícone deles abaixo de 420 px. Sem resposta: fica igual.
 7. Aplicar outputs/revisao/servidor/B08_nick_sem_tags.sql (tira < e > do nick). Recomendo aplicar. Sem resposta: não aplica.
 
+## Link de teste
+Continua na v693 (1796379133-45db). A tentativa de subir o jogo corrigido foi negada pela permissão automática; fica para quando o dono pedir.
+
 ## O que achei estranho e não mexi
 - site/src/projeto-anima.html (que o README chama de fonte) está na Postagem 21; as Postagens 22 e 23 foram montadas direto do arquivo de trabalho.

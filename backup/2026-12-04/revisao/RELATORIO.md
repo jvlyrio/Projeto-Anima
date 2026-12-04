@@ -109,4 +109,4 @@ Nenhuma. Ficou para conferir num aparelho real: o modo leve automático e a paus
 - Antes de publicar, o main do site está em ec93712 (Postagem 23) e há cópia intacta em `/home/claude/revisao/original/site`.
 - Se algo der errado depois de publicar: `git revert` do commit da revisão (ou `git push origin ec93712:main --force-with-lease`) volta o site para a Postagem 23. Os arquivos novos de media/b64 não atrapalham a versão antiga, e o service worker troca de versão sozinho (versao.json).
 - Servidor: nada mudou. Se o script B08 for aplicado e precisar voltar, o desfazer está no fim do próprio arquivo.
-- Link de teste: a versão anterior é a v693 (`original/jogo_v693.html`).
+- Link de teste: continua na v693. Tentei subir o jogo corrigido nele e a permissão foi negada; subo quando você pedir (arquivo: `trabalho/src/projeto-anima.html`).
