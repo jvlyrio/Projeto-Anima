@@ -50,3 +50,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - `antes_tut_guiado.html`: a v681. O roteiro do 1º turno pedia Chega! (hoje custa 2 de Energia), Barreira Giratória e Não me faça perder tempo, com números antigos no texto (10 de dano, grátis, 25 de barreira). O turno 1 tem 2 de Energia: depois do Chega! o Android 17 ficava sem Energia e o guia não andava.
 - `scripts/aplicar_tut.py` (depois do aplicar_mikdub.py): 1º turno com Ataque do dragão! (1) e Barreira Giratória (1), 4 passos; nome, primeira frase do texto e custo saem do kit em uso (cTx, cCu, cNm, cPt). O passo da Energia explica que o Gohan Ultimate fica sem golpe quando a Energia acaba. Saltos do coach() ajustados aos índices novos.
 - `testes/verificacao/tut_run.js`: segue o guia clicando no que ele destaca; v681 parava no passo 3, v682 vai até "Sua vez de novo!".
+
+## v683: Boss rush com melhorias e modificador dentro da luta
+- `antes_boss_melhorias.html`: a v682. Pedido do dono: modificador do chefe visível na luta; ao passar de fase o time recupera 50% do HP máximo; escolher 1 melhoria entre 3, com 1 sorteio novo por fase; 20 melhorias (lista aprovada pelo dono).
+- Servidor (fora do GitHub; aplicado em produção com o OK do dono): pve.corrida.up/.of, pve.up_oferta, public.pve_melhoria (ver/sortear/escolher), luta_corrida manda par.up (Quebra-regra tira o modificador, Iniciativa põe cur=0, as duas saem depois), pve_resultado cura 50% (+20% por Fôlego extra) e sorteia a oferta.
+- `scripts/aplicar_bu.py` (depois do aplicar_tut.py): efeitos no motor (pveAplica, pveInicio, hit, redSrc, die), chips na luta (pveChips/pveChipTip), tela de escolha (pvEscolheUp), Continuar do hub (pvBossSegue), pré-luta e resultado.
+- Testes: `bu_motor_t.js` 17/17 efeitos; `bu_vis_t.js` telas no computador e no celular deitado. Ponta a ponta na réplica (Edge local refazendo a luta com par.up): 10/10. pve_motor 25/25, bya_t, tut_run ok.
