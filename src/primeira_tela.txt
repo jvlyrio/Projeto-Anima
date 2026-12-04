@@ -1,0 +1,29 @@
+# chaves do mapa IMG que a primeira tela (menu) usa; o build.py coloca cada uma como <link rel="preload"> no <head>.
+# Gerado pela revisão de 04/12 (testes/primeira_tela.js): pc, celular em pé e deitado.
+gbk_f
+g2_f
+beast_f
+black_f
+gi_f
+gd_f
+kf_f
+mg_f
+mv_f
+tr_f
+tu_f
+za_f
+ui_kame
+ui_gear
+ui_marca
+ui_chat
+ui_snd
+ui_fs
+ui_patch
+ui_pers
+ui_arc
+cl_f
+cl_f2
+ui_mbm
+pf_mold
+ui_inv
+ui_news

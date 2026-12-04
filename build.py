@@ -21,9 +21,11 @@ SUPABASE_LOCAL = os.path.join(ROOT, "src", "supabase.min.js")
 
 # Mídia embutida (data:...;base64,...) vira arquivo em media/b64/.
 # O arquivo de trabalho continua com tudo dentro; quem emagrece é só o site.
-# Abaixo deste tamanho a mídia fica embutida: são os ícones da interface, que
-# precisam aparecer junto com a tela, sem esperar rede.
-B64_LIMITE = 4096
+# Revisão 04/12: tudo de 1 KB para cima sai do HTML (antes era 4 KB). Os ícones da
+# primeira tela vão no <head> como preload (src/primeira_tela.txt), então chegam
+# junto com a página; o resto carrega quando a tela abre. O HTML do site caiu de
+# 1,1 MB para cerca de 0,5 MB com gzip.
+B64_LIMITE = 1024
 B64_DIR = "media/b64"
 B64_EXT = {"image/webp": "webp", "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif",
            "image/svg+xml": "svg", "audio/mpeg": "mp3", "audio/ogg": "ogg", "audio/wav": "wav",
@@ -82,6 +84,26 @@ def tira_embutidas(s):
     return s
 
 
+def minifica(s):
+    """Minifica o JS e o CSS embutidos (terser e lightningcss, via src/minifica.js).
+    Sem node ou sem os pacotes, o site sai sem minificar e o build avisa.
+    Os fontes legíveis continuam em src/projeto-anima.html."""
+    import subprocess, tempfile
+    js = os.path.join(ROOT, "src", "minifica.js")
+    if os.environ.get("SEM_MINIFICAR") or not os.path.exists(js):
+        print("AVISO: sem minificar (SEM_MINIFICAR ou src/minifica.js ausente)")
+        return s
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "in.html"), os.path.join(d, "out.html")
+        open(a, "w", encoding="utf-8").write(s)
+        r = subprocess.run(["node", js, a, b], capture_output=True, text=True)
+        if r.returncode != 0:
+            print("AVISO: minificacao falhou, site sem minificar:\n" + (r.stderr or r.stdout)[-800:])
+            return s
+        print(r.stdout.strip())
+        return open(b, encoding="utf-8").read()
+
+
 def main(src):
     s = open(src, encoding="utf-8").read()
     i = s.find('<!DOCTYPE html><html lang="pt-BR">')
@@ -110,7 +132,18 @@ def main(src):
         sys.exit("build: esperava uma ocorrencia de 'const SYOFF=1;' e achei %d"
                  % s.count("const SYOFF=1;"))
 
+    chaves_1a = []
+    p1 = os.path.join(ROOT, "src", "primeira_tela.txt")
+    if os.path.exists(p1):
+        chaves_1a = [l.strip() for l in open(p1, encoding="utf-8") if l.strip() and not l.startswith("#")]
     s = tira_embutidas(s)
+    # caminho de cada chave da primeira tela no mapa IMG (depois de tirar o base64)
+    preload = []
+    for k in chaves_1a:
+        m = re.search(r'(?:["\']?' + re.escape(k) + r'["\']?\s*:|IMG\.' + re.escape(k) + r'\s*=)\s*["\'](media/[^"\']+\.(?:webp|png))["\']', s)
+        if m and m.group(1) not in preload:
+            preload.append(m.group(1))
+    print("preload da primeira tela: %d de %d chaves" % (len(preload), len(chaves_1a)))
     import json
     zjs = open(os.path.join(ROOT, "src", "zsb.js"), encoding="utf-8").read()
     zcss = open(os.path.join(ROOT, "src", "zsb.css"), encoding="utf-8").read()
@@ -160,6 +193,7 @@ def main(src):
         '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
         '<meta http-equiv="Content-Security-Policy" content="' + csp + '">'
         '<meta name="referrer" content="strict-origin-when-cross-origin">'
+        + "".join('<link rel="preload" as="image" href="' + u + '">' for u in preload) +
         "<script>window.ZCFG=" + json.dumps(CFG) + ";</script>"
         + sblib +
         "<style>" + zcss + "</style>"
@@ -179,6 +213,10 @@ def main(src):
     # troca o nome do cache e o aparelho do jogador larga o conteúdo antigo.
     # A mesma versão vai para a página (window.ZA_VER) e para versao.json:
     # a página compara as duas e obriga o jogador a recarregar quando mudar.
+    # motor para o servidor: sai do código legível, antes de minificar
+    jogo = max(re.findall(r"<script>(.*?)</script>", s, re.S), key=len)
+    jogo = re.sub(r"data:([a-z]+/[a-z0-9.+-]+);base64,[A-Za-z0-9+/=]+", r"data:\1;base64,", jogo)
+    s = minifica(s)
     versao = hashlib.sha1(s.encode("utf-8")).hexdigest()[:12]
     s = s.replace(sblib, "<script>window.ZA_VER=" + json.dumps(versao) + ";</script>" + sblib, 1)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(s)
@@ -186,8 +224,6 @@ def main(src):
     # motor do jogo sem imagens, para a conferencia das partidas contra bot no servidor (funcao
     # conferir-partida): o servidor refaz a partida com o motor da mesma versao que o jogador jogou.
     # Ficam as 6 ultimas versoes (quem ainda esta com a pagina antiga aberta continua sendo conferido).
-    jogo = max(re.findall(r"<script>(.*?)</script>", s, re.S), key=len)
-    jogo = re.sub(r"data:([a-z]+/[a-z0-9.+-]+);base64,[A-Za-z0-9+/=]+", r"data:\1;base64,", jogo)
     if "function srvConfere(" not in jogo:
         sys.exit("build: o motor nao tem srvConfere")
     mdir = os.path.join(ROOT, "motor")
