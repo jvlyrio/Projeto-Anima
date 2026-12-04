@@ -7743,7 +7743,7 @@ function tgts(u,k){if(k.tg=="A")return ally(u);let f=(k.ii||(k.iiq&&uq(u,k.iiq))
 function qpush(a){if(a.o==null)a.o=++G.qo;G.q.push(a);G.q.sort((x,y)=>(x.o||0)-(y.o||0))}
 const nrm=s=>String(s).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9 ]/g,"").trim();
 function reqIdx(c,i){const k=C[c].sk[i];if(!k||!k.rq)return -1;const m=/“([^”]+)”/.exec(k.t);if(!m)return -1;const w=nrm(m[1]);return C[c].sk.findIndex((s,j)=>j!==i&&nrm(s.n)===w)}
-function pick(u,i){if(G.online&&G.me<0)return;G.qo=G.qo||0;const qi=G.q.findIndex(a=>a.u==u&&a.i==i);if(qi>=0&&!(G.bot&&u.s==1)){G.q.splice(qi,1);render();return}if(!ok(u,i)){const k0=C[u.c].sk[i];if(k0&&k0.rq&&!k0.rq(u)&&u.s===G.cur){const j=reqIdx(u.c,i);if(j>=0&&!G.q.some(a=>a.u==u&&a.i==j)&&ok(u,j)){G.rqf={u:G.u.indexOf(u),i:j,t:Date.now()};return pick(u,j)}}return}const k=C[u.c].sk[i];if((k.tg=="S"||tgu(k,u)=="E")&&G.bot&&u.s==1){qpush({u,i});if(G.sel&&G.sel.u==u)G.sel=null}else G.sel=G.sel&&G.sel.u==u&&G.sel.i==i?null:Object.assign({u,i,o:++G.qo},k.vz?{z:1}:{});render()}
+function pick(u,i){if(G.online&&G.me<0)return;if(falTrava())return;G.qo=G.qo||0;const qi=G.q.findIndex(a=>a.u==u&&a.i==i);if(qi>=0&&!(G.bot&&u.s==1)){G.q.splice(qi,1);render();return}if(!ok(u,i)){const k0=C[u.c].sk[i];if(k0&&k0.rq&&!k0.rq(u)&&u.s===G.cur){const j=reqIdx(u.c,i);if(j>=0&&!G.q.some(a=>a.u==u&&a.i==j)&&ok(u,j)){G.rqf={u:G.u.indexOf(u),i:j,t:Date.now()};return pick(u,j)}}return}const k=C[u.c].sk[i];if((k.tg=="S"||tgu(k,u)=="E")&&G.bot&&u.s==1){qpush({u,i});if(G.sel&&G.sel.u==u)G.sel=null}else G.sel=G.sel&&G.sel.u==u&&G.sel.i==i?null:Object.assign({u,i,o:++G.qo},k.vz?{z:1}:{});render()}
 const LK={tr:"Trunks do Futuro SSJ (Z)",rd:"Raditz",ar:"Arale (C)",kf:"Kefla SSJ2",za:"Zamasu Fundido",gg:"Gogeta Blue",mg:"Mini Goku SSJ4 (D)",tu:"Turles",gd:"Goku SSJ Deus (S)",gi:"Goku Instinto Superior Completo (S)"},ROS=["beast","gu","a17","black","mv"].concat(Object.keys(LK));
 GL.PURIFICAR="Remove a quantidade de debuffs indicada na habilidade (por exemplo, PURIFICA 2 debuffs). Se forem mais debuffs que o número, saem os que mais atrapalham. Debuffs que não podem ser removidos ficam.";GL.PERFURANTE="Dano que ignora a armadura.";GL.ENERGIZADO="Dano que ignora a BARREIRA, mas continua sendo reduzido pela ARMADURA.";GL.DIRETO="Dano que ignora a REDUÇÃO DE DANO, a ARMADURA e a BARREIRA e vai direto para a vida.";GL["CRÍTICO"]="Dano multiplicado por 1,5. Alguns Ecos e personagens dão chance de CRÍTICO; a Guarda de Ferro impede que o time receba um.";GL.FIXO="Dano que atinge diretamente a vida do alvo, ignorando redução de dano, barreira e armadura, e só é parado se o alvo atingido ou quem causou a habilidade for derrotado.";
 
@@ -10030,7 +10030,17 @@ const FALINI=[
    Enquanto não existir, toca o dublado também com a dublagem japonesa escolhida. */
 const FALJA={};
 const FALGAP=300;
-const FALS={on:0,k:null,tm:[],h:null};
+const FALS={on:0,k:null,tm:[],h:null,tr:0,trk:null,ate:0,iv:0};
+/* começo da partida com diálogo: da fala do Black até a última fala ninguém joga.
+   O relógio fica parado e o bot espera (holdT); as habilidades ficam apagadas.
+   Limite de segurança: 25 s até a primeira fala e 30 s depois dela. */
+const FALTINI=25000,FALTDLG=30000;
+function falTrava(){return !!(FALS.tr&&!G.sim&&FALS.trk===falChave()&&Date.now()<FALS.ate&&G.scr=="p"&&G.win==null)}
+function falTravaLiga(k){FALS.tr=1;FALS.trk=k;FALS.ate=Date.now()+FALTINI;try{clearInterval(FALS.iv)}catch(e){}
+ const segura=()=>{if(falTrava()){G.holdT=Math.max(G.holdT||0,Date.now()+700);return}falTravaFim()};
+ segura();FALS.iv=setInterval(segura,200);setTimeout(()=>{try{if(falTrava())render()}catch(e){}},0)}
+function falTravaFim(semTela){if(!FALS.tr)return;FALS.tr=0;try{clearInterval(FALS.iv)}catch(e){}FALS.iv=0;
+ if(semTela||G.sim||G.scr!="p"||G.win!=null)return;try{render()}catch(e){}try{if(typeof botPlay=="function")botPlay()}catch(e){}}
 /* id da partida: online = id da sala; offline com registro = id do registro (os dois servem para não repetir ao
    voltar para a partida); sem id próprio, o contador de partidas desta aba */
 const falChave=()=>G.online&&G.gid?"o:"+G.gid:(G.rsOff&&G.gid?"l:"+G.gid:"n"+((typeof BN!="undefined"&&BN.n)||0));
@@ -10052,20 +10062,20 @@ function falEscolhe(){if(!G.tm||!G.u||!G.u.length)return null;
 function falSrc(src,c){try{let l=dubGet();if(l==="pc")l=dubCGet()[c]==="ja"?"ja":"br";return l==="ja"&&FALJA[src]?FALJA[src]:src}catch(e){return src}}
 function falVisto(k,marca){try{const m=JSON.parse(localStorage.getItem("za_falini")||"{}")||{};if(!marca)return !!m[k];m[k]=Date.now();
  const ks=Object.keys(m).sort((a,b)=>m[b]-m[a]).slice(0,40),n={};ks.forEach(x=>n[x]=m[x]);localStorage.setItem("za_falini",JSON.stringify(n))}catch(e){return false}}
-function falIniPara(){FALS.on=0;FALS.tm.forEach(clearTimeout);FALS.tm=[];try{FALS.h&&FALS.h.pause&&FALS.h.pause()}catch(e){}FALS.h=null;
+function falIniPara(){falTravaFim(1);FALS.on=0;FALS.tm.forEach(clearTimeout);FALS.tm=[];try{FALS.h&&FALS.h.pause&&FALS.h.pause()}catch(e){}FALS.h=null;
  balFechaTodos()}
 /* chamada logo depois da fala do Black no começo da partida: o diálogo entra quando a voz dele terminar */
 function falIniDepois(vh){if(G.sim||G.scr!="p"||G.t>1)return;const k=falChave();if(FALS.k===k||G._falK===k)return;
  const fixa=k[0]!=="n";if(fixa&&falVisto(k))return;
- const D=falEscolhe();G._falK=k;if(!D)return;if(fixa)falVisto(k,1);
+ const D=falEscolhe();G._falK=k;if(!D)return;if(fixa)falVisto(k,1);falTravaLiga(k);
  FALS.k=k;D.falas.forEach(F=>{try{vbuf(falSrc(F.audio,G.u[F.u].c)).catch(()=>{})}catch(e){}});
- let foi=0;const vai=()=>{if(foi)return;foi=1;if(falChave()!==k||G.scr!="p"||G.win!=null)return;FALS.on=1;balVigia();falToca(D,0,k)};
+ let foi=0;const vai=()=>{if(foi)return;foi=1;if(falChave()!==k||G.scr!="p"||G.win!=null){if(FALS.trk===k)falTravaFim(1);return}FALS.on=1;FALS.ate=Date.now()+FALTDLG;balVigia();falToca(D,0,k)};
  if(vh&&!vh.ended){const a=vh.onended,b=vh.onerror;vh.onended=function(){try{a&&a.apply(this,arguments)}catch(e){}setTimeout(vai,FALGAP)};
   vh.onerror=function(){try{b&&b.apply(this,arguments)}catch(e){}setTimeout(vai,FALGAP)};
   /* trava de segurança caso a voz do Black não avise o fim (nada toca antes dela, só se ela travar) */
   setTimeout(vai,20000)}
  else setTimeout(vai,FALGAP)}
-function falToca(D,n,k){if(!FALS.on||falChave()!==k)return;if(n>=D.falas.length){FALS.on=0;return}
+function falToca(D,n,k){if(!FALS.on||falChave()!==k)return;if(n>=D.falas.length){FALS.on=0;falTravaFim();return}
  const F=D.falas[n],u=G.u[F.u];if(!u||!u.alive)return falToca(D,n+1,k);
  const src=falSrc(F.audio,u.c),txt=F.partes||[{em:0,texto:F.texto}];let fim=0;
  /* o balão fecha logo depois da voz e a próxima fala entra 0,3 s depois do fim desta */
@@ -10353,9 +10363,9 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
    if(u.free&&u.alive&&!fogHid(u.s)){const e=mk("div","si sk2","<img src='"+IMG.black_f+"' alt=''><em>0</em>");att(e,()=>"<b>Líder Goku Black: próxima habilidade grátis</b><small>Até usar uma habilidade</small><p>Um personagem morreu em batalha: a próxima habilidade deste personagem não custa Energia nem Essência.</p>",tc);cs.append(e)}
    if(u.c=="nar"&&u.cln&&u.alive&&!fogHid(u.s)){const e=mk("div","si sk2","<img src='"+IMG.nar_0+"' alt=''><em>∞</em>");att(e,()=>"<b>Clones das Sombras</b><small>Buff · ligada até ser desligada</small><p>As habilidades de Naruto "+(uq(u,"uq_nar_1")?"passam a atingir <b>todos os inimigos</b>, sem perder DANO.":"causam −5 de DANO e passam a atingir <b>todos os inimigos</b>.")+" Pode ser desligada a qualquer momento.</p>",tc);cs.append(e)}
    if(u.c=="tu"&&u.alive&&(!u.rv||u.rvt===G.t)){const e=mk("div","si rv im","<img src='"+IMG.st_REVV+"' alt=''><em>∞</em>");att(e,()=>"<b>Reviver</b><small>"+(u.rv?"Ativo até o fim deste turno":"Buff · permanente")+"</small><p>"+(u.rv?"Já reviveu: ignora o dano e os debuffs restantes deste turno. ":"")+"Ao ser derrotado, volta limpo à batalha com metade do HP máximo (uma vez), sem sofrer dano nem debuffs pelo resto do mesmo turno. Os efeitos do Fruto da Árvore do Poder passam a valer o dobro.</p>",tc);cs.append(e)}if(u.c=="g2"&&u.alive&&(!u.rv||u.rvt===G.t)){const e=mk("div","si rv im","<img src='"+IMG.st_REVV+"' alt=''><em>∞</em>");att(e,()=>"<b>Reviver</b><small>"+(u.rv?"Ativo até o fim deste turno":"Buff · permanente · não pode ser removido")+"</small><p>"+(u.rv?"Já reviveu: ignora o dano restante deste turno. ":"")+"Ao ser derrotado, volta à batalha com o HP completo (uma vez) e fica imune a debuffs pelo resto da batalha.</p>",tc);cs.append(e)}{const n=cs.children.length;if(n>4)cs.classList.add(n>5?"lots":"many");const bz=k.querySelector(".bars");if(bz&&document.body.classList.contains("bt")&&innerWidth>=900&&!document.body.classList.contains("ph")&&!document.body.classList.contains("php"))bz.prepend(cs);else k.append(cs)}
-   const sk=mk("div","sk"+(HID?" fog":"")),pwr=mk("div","w pv"),pw=mk("img","ic p"),pb=HID?null:pbadge(u);pw.src=IMG[u.c+(u.c=="eren"&&u.fm&&IMG.eren_p2?"_p2":"_p")];pwr.append(pw);if(pb)pwr.append(mk("span","pb "+pb.c,pb.t));att(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(!HID)hovTip(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(u.c=="bj"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();bjPick(u)}}if(u.c=="sak"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();if(!u.bya&&sakSt(u)<1){log("Sakura está sem acúmulos de Byakugou");render();return}u.bya=u.bya?0:1;render()}}sk.append(pwr);
+   const sk=mk("div","sk"+(HID?" fog":"")),pwr=mk("div","w pv"),pw=mk("img","ic p"),pb=HID?null:pbadge(u);pw.src=IMG[u.c+(u.c=="eren"&&u.fm&&IMG.eren_p2?"_p2":"_p")];pwr.append(pw);if(pb)pwr.append(mk("span","pb "+pb.c,pb.t));att(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(!HID)hovTip(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(u.c=="bj"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null&&!falTrava()){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();bjPick(u)}}if(u.c=="sak"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null&&!falTrava()){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();if(!u.bya&&sakSt(u)<1){log("Sakura está sem acúmulos de Byakugou");render();return}u.bya=u.bya?0:1;render()}}sk.append(pwr);
    if(HID&&fogRes(u.s)){sk.innerHTML="";const nb=ch.sk.filter(kk=>kk.fm==null||kk.fm===u.fm).length;sk.append(mk("div","w pv fogs"));for(let n=0;n<nb;n++)sk.append(mk("div","w fogs"));sk.onclick=()=>eInfo(u);sk.title="Ver habilidades";}
-   else skOrd(ch,u).forEach(i=>{const kk=ch.sk[i];const _wu=(typeof upSk=="function"&&upSk(u,i));const w=mk("div","w"+(_wu?" wup":"")+(kk.pv?" pv":"")+(kk.zn?" zn":"")+(G.rqf&&G.rqf.u===G.u.indexOf(u)&&G.rqf.i===i&&Date.now()-G.rqf.t<1500?" rqf":""));w.dataset.i=i;w.dataset.c=u.c,qd=G.q.some(a=>a.u==u&&a.i==i),im=mk("img","ic"+(qd?" q on":ok(u,i)?" on":" off"));im.src=IMG[u.c+"_"+i];w.append(im);if(kk.dv&&u.alive&&!fogHid(u.s)){const dvn=kk.dv(u);w.append(mk("span","skdv",dvn+" <small>dano</small>"));w.title=""}if(_wu)w.append(mk("span","wupm","<img src='"+(IMG.ui_eco||"")+"' alt='Eco Despertado'>"));if(qd)w.append(mk("span","qn",String(G.q.findIndex(a=>a.u==u&&a.i==i)+1)));if(u.cd[i]>0)w.append(mk("em","",u.cd[i]>=50?"✖":u.cd[i]));if(cfBloq(u,kk))w.append(mk("span","blqf","<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9.3' fill='#0007' stroke='#ff3b30' stroke-width='2.8'/><path d='M5.6 5.6l12.8 12.8' stroke='#ff3b30' stroke-width='2.8' stroke-linecap='round'/></svg>"));if(kk.vz){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.find(a=>a.u==u&&a.i==i);if(sl||qa)w.append(zStep(u,kk,sl?G.sel:qa,!!qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&G.bot&&u.s==1&&G.q.some(a=>a.u==u&&a.i==i&&a.kk))w.append(mk("span","kkt on","Kaioken ✓"));if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&!(G.bot&&u.s==1)&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(sl||qa)w.append(kkTog(u,i))}att(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""),()=>pick(u,i));hovTip(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""));sk.append(w)});
+   else skOrd(ch,u).forEach(i=>{const kk=ch.sk[i];const _wu=(typeof upSk=="function"&&upSk(u,i));const w=mk("div","w"+(_wu?" wup":"")+(kk.pv?" pv":"")+(kk.zn?" zn":"")+(G.rqf&&G.rqf.u===G.u.indexOf(u)&&G.rqf.i===i&&Date.now()-G.rqf.t<1500?" rqf":""));w.dataset.i=i;w.dataset.c=u.c,qd=G.q.some(a=>a.u==u&&a.i==i),im=mk("img","ic"+(qd?" q on":ok(u,i)&&!falTrava()?" on":" off"));im.src=IMG[u.c+"_"+i];w.append(im);if(kk.dv&&u.alive&&!fogHid(u.s)){const dvn=kk.dv(u);w.append(mk("span","skdv",dvn+" <small>dano</small>"));w.title=""}if(_wu)w.append(mk("span","wupm","<img src='"+(IMG.ui_eco||"")+"' alt='Eco Despertado'>"));if(qd)w.append(mk("span","qn",String(G.q.findIndex(a=>a.u==u&&a.i==i)+1)));if(u.cd[i]>0)w.append(mk("em","",u.cd[i]>=50?"✖":u.cd[i]));if(cfBloq(u,kk))w.append(mk("span","blqf","<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9.3' fill='#0007' stroke='#ff3b30' stroke-width='2.8'/><path d='M5.6 5.6l12.8 12.8' stroke='#ff3b30' stroke-width='2.8' stroke-linecap='round'/></svg>"));if(kk.vz){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.find(a=>a.u==u&&a.i==i);if(sl||qa)w.append(zStep(u,kk,sl?G.sel:qa,!!qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&G.bot&&u.s==1&&G.q.some(a=>a.u==u&&a.i==i&&a.kk))w.append(mk("span","kkt on","Kaioken ✓"));if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&!(G.bot&&u.s==1)&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(sl||qa)w.append(kkTog(u,i))}att(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""),()=>pick(u,i));hovTip(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""));sk.append(w)});
    if(sbU)k.append(sbTira(u0,sbU,u));
    k.append(sk);us.append(k)});row.append(us);b.append(row)});
  const bar=$("#bar");bar.innerHTML="";const p=spent();
@@ -10364,7 +10374,7 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
  if(tAtiva()){const tb=mk("div","tmrb");tb.id="tmrb";tb.hidden=true;bar.append(tb);setTimeout(()=>{try{tPinta()}catch(e){}},0)}
  if(G.win!=null)bar.append(mk("b","",empate()?"Empate!":ehEu(G.win)?"Você venceu!":pn(G.win)+" venceu!"));
  else{tbhd.append(mk("span","tvez"+(ehEu(G.cur)?" eu":""),(G.online&&G.me<0?"Assistindo · vez de <b>"+pn(G.cur)+"</b>":ehEu(G.cur)?"<b>Sua vez!</b>":"Vez de <b>"+pn(G.cur)+"</b>"+(G.online?" · aguardando":""))));{const vw=fogView(),rs=vw==null?G.cur:vw;bar.append(resBar(rs,rs===G.cur?p:[0,0]))}
-  if(!(G.bot&&G.cur==1)&&!(G.online&&(G.cur!==G.me||O.sending||O.retry))){const d=mk("button","g","↩ Desfazer"),e=mk("button","endt","Encerrar turno");
+  if(!(G.bot&&G.cur==1)&&!(G.online&&(G.cur!==G.me||O.sending||O.retry))&&!falTrava()){const d=mk("button","g","↩ Desfazer"),e=mk("button","endt","Encerrar turno");
    /* a fila escolhida aparece no proprio painel, nomeada, como na arte */
    if(G.q&&G.q.length&&!fogHid(G.cur)){const fl=mk("div","qfila","<small class='qflb'>Fila de ações</small>");
     G.q.forEach(a=>{if(!a.u||!C[a.u.c])return;
@@ -15458,7 +15468,7 @@ function pwaAjudaIOS(){
  document.addEventListener("keydown",function k(e){if(e.key=="Escape"){fecha();document.removeEventListener("keydown",k)}});}
 
 function showMenu(){
- try{if(FALS.on||balAtivos.size)falIniPara()}catch(e){}
+ try{if(FALS.on||FALS.tr||balAtivos.size)falIniPara()}catch(e){}
  try{rvxLimpa()}catch(e){}
  try{oInit()}catch(e){}
  setTimeout(()=>{try{if(G.scr=="m"&&!termosOk())termosShow()}catch(e){}},350);   /* para reconectar sozinho numa partida que ficou aberta */
