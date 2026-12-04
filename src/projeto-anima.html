@@ -7515,7 +7515,7 @@ const arm=u=>u.ar+u.st.filter(x=>x.k=="ARM").reduce((a,x)=>a+x.v,0);
    redSrc() devolve a lista de fontes, no mesmo formato do dm() dos danos, para
    o jogador ver de onde vem cada pedaco ao segurar o clique na barra. */
 const RDMAX=50;
-function redSrc(u){const L=[];if(!u||!u.alive||u.sb)return L;if(G.pve&&u.s===1&&G.pve.mods&&G.pve.mods.rd>0)L.push({v:G.pve.mods.rd,src:"Desafio: "+(G.pve.mnome||"Redução de dano")});if(G.pve&&u.s===0&&pvUn(G.pve,"pel"))L.push({v:10*pvUn(G.pve,"pel"),src:"Melhoria: Pele dura"});if(pveBm(u,"cou"))L.push({v:20,src:"Chefe: Couraça"});
+function redSrc(u){const L=[];if(!u||!u.alive||u.sb)return L;if(G.pve&&u.s===1&&G.pve.mods&&G.pve.mods.rd>0)L.push({v:G.pve.mods.rd,src:"Desafio: "+(G.pve.mnome||"Redução de dano")});if(G.pve&&u.s===0&&pvUn(G.pve,"pel"))L.push({v:20*pvUn(G.pve,"pel"),src:"Melhoria: Pele dura"});if(pveBm(u,"cou"))L.push({v:20,src:"Chefe: Couraça"});
  if(G.lead&&G.lead[u.s]=="bo"){const b=G.u.find(x=>x.c=="bo"&&x.s==u.s);
   if(b&&b.alive&&!np(b))L.push({v:20,src:"Líder: Otsutsuki Boruto"})}
  const bo=G.u.find(x=>x.c=="bo"&&x.s==u.s&&x.alive&&!np(x)&&!x.sb);
@@ -11177,7 +11177,7 @@ const TUT=[
   "<div class='tcards'><button class='tcard hot' data-go='"+tIdx("Draft em 1 minuto")+"'><span>🏆</span><b>Aprender o Draft</b><small>7 tópicos curtos com vídeos e imagens de cada fase.</small></button><button class='tcard' data-go='"+tIdx("Em poucas palavras e Sugestão")+"'><span>💡</span><b>Em poucas palavras e Sugestão</b><small>Como escolher bem sem ler o kit inteiro.</small></button></div>"+tTip("Antes do Draft, jogue algumas partidas de Treino para conhecer os personagens.")},
  {g:"Modos de jogo",i:"🌐",n:"Jogar online",f:()=>tSum("Crie uma sala, mande o código para um amigo e joguem cada um na sua tela.")+
   "<ol><li>No menu, entre em <b>Jogar → Jogar Online</b>, escolha seu apelido e crie uma sala.</li><li>Mande o <b>código da sala</b>. Seu amigo entra em Jogar Online e digita o código.</li><li>A sala tem <b>2 lugares de jogador</b> e <b>6 de espectador</b>. O dono da sala pode trocar as pessoas de lugar, mudar as regras e até colocar um bot.</li><li>Os dois apertam <b>Pronto</b> e o draft começa.</li></ol><p><b>Espectadores</b> veem os dois times e acompanham cada clique ao vivo.</p><h3>Assistir um amigo</h3><p>Na <b>lista de amigos</b>, quem está jogando aparece como <b>Em partida</b> e ganha o botão <b>Assistir</b>. Você entra direto na sala dele, sem precisar de código, e uma faixa no alto mostra de quem é a partida.</p><p>A diferença para entrar pelo código: por ali <b>você vê só as jogadas do seu amigo</b>. No turno do adversário, o que ele está montando só aparece depois de confirmado — do mesmo jeito que o próprio amigo enxerga.</p><h3>Sair no meio da partida</h3><p>Se você fechar o jogo, perder a conexão ou largar a partida, tem <b>1 minuto</b> para voltar. Depois disso a partida acaba e a vitória vai para o adversário, também na Fila Ranqueada. Se for o adversário que sumir, aparece um aviso e, passado o minuto, a vitória é sua. Numa partida contra o computador, se a página recarregar ou o jogo fechar sem querer, ao abrir de novo a partida volta do começo do turno em que estava.</p>"},
- {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas dos <b>Desafios</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
+ {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas do <b>Modo PvE</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
  {g:"Modos de jogo",i:"⭐",n:"Nível da conta",f:()=>tSum("A sua conta tem um <b>nível</b>, sem limite. Ele sobe com a EXP que você ganha em <b>toda partida</b>, em qualquer modo: Treino, Draft, contra o Bot e Online.")+
   "<ul><li><b>Vitória:</b> 275 de EXP.</li><li><b>Derrota ou empate:</b> 195 de EXP.</li><li>O tutorial não dá EXP.</li></ul>"+
   "<h3>Quanto falta para subir</h3><p>Do nível 1 para o 2 são 100 de EXP. Cada nível pede 25 a mais que o anterior: 125, 150, 175…</p>"+
@@ -15726,13 +15726,13 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
  const go=sub=>{MSUB=sub;MSEL=0;showMenu()},leave=f=>()=>{MSUB=null;MSEL=0;f()};
  const IT=MSUB=="play"?[["Jogar Offline","Sozinho ou com alguém no mesmo aparelho: Modo Draft e Modo Treino.",()=>go("off"),4,"off"],
   ["Jogar Online","O lobby da arena: entre na Fila Casual, na Fila Ranqueada valendo rank, ou crie uma sala para jogar com um amigo.",leave(showLobby),7,"gl"],
+  ["Modo PvE","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"ui_pve_desafios"],
   ["Voltar","Voltar ao menu principal.",()=>go(null),3,"bk"]]
  :MSUB=="off"?[["Modo Draft","Partida competitiva: votação e sorteio do campo, pré-líderes às cegas, bans, picks em dupla e ban final.",leave(()=>mmVs("Modo Draft",startDraft)),4,"dr"],
   ["Modo Treino","Monte os dois times como quiser, escolha o campo e teste combinações.",leave(()=>mmVs("Modo Treino",()=>{G.mode="t";G.scr="b";build()})),1,"tr"],
-  ["Desafios","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"ui_pve_desafios"],
   ["Voltar","Voltar para a escolha de modo.",()=>go("play"),3,"bk"]]
- :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,PVIC[m]]).concat([["Voltar","Voltar para Jogar Offline.",()=>go("off"),3,"bk"]])
- :[["Jogar","Escolha como quer jogar: offline no seu aparelho ou online na arena.",()=>go("play"),4,"jg"],
+ :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,PVIC[m]]).concat([["Voltar","Voltar para Jogar.",()=>{MSUB="play";MSEL=2;showMenu()},3,"bk"]])
+ :[["Jogar","Escolha como quer jogar: offline no seu aparelho, online na arena ou no Modo PvE contra o bot.",()=>go("play"),4,"jg"],
   ["Notícias","Novos personagens, o que vem por aí, balanceamentos e eventos.",()=>nwOpen(),0,"nw"],["Personagens","Conheça todos os lutadores: habilidades, passivas e habilidades de líder.",showChars,2,"pe"],
   (ctLiberado("ecos")?["Ecos","Equipe Ecos nos seus personagens e deixe o time mais forte.",showInv,1,"iv"]:["Ecos","Desbloqueia no nível 5. Você ganha EXP de conta em toda partida, em qualquer modo.",()=>zToast("Desbloqueia no nível 5"),1,"iv"]),
   ["Patch de Balanceamento","Todas as mudanças nos personagens e nas regras do jogo, da mais nova para a mais antiga.",showPatch,6,"pa"],
@@ -15745,7 +15745,7 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
  if(MSEL>=IT.length)MSEL=0;
  const w=mk("div","mm2");w.innerHTML="<div class='mmcam'><div class='mmbgi' style=\"background-image:url('"+IMG.ui_mbg+"')\"></div></div><div class='mmshaft'></div><div class='mmvig'></div>";mbAnim(w.querySelector(".mmbgi"));
  const art=mk("div","mmart","<img src='"+IMG.ui_poster+"' alt=''>");
- const L=mk("div","mml"),hd=mk("div","mmhd","<span class='mmem'>"+icHTML("ui_marca","","Projeto Ânima")+"</span><h1>"+(MSUB=="play"?"Jogar":MSUB=="off"?"Jogar Offline":MSUB=="dsf"?"Desafios":"Menu Principal")+"</h1>");
+ const L=mk("div","mml"),hd=mk("div","mmhd","<span class='mmem'>"+icHTML("ui_marca","","Projeto Ânima")+"</span><h1>"+(MSUB=="play"?"Jogar":MSUB=="off"?"Jogar Offline":MSUB=="dsf"?"Modo PvE":"Menu Principal")+"</h1>");
  const up=mk("button","mmar u","<span>︿</span>"),dn=mk("button","mmar d","<span>﹀</span>");up.setAttribute("aria-label","Opção anterior");dn.setAttribute("aria-label","Próxima opção");
  const lst=mk("div","mmlist"+(IT.length>6?" many":""));lst.setAttribute("role","menu");
  const ds=mk("div","mmdesc"),dt=mk("p","");const dic=mk("i","mmdic");ds.append(dic,dt);
@@ -16626,8 +16626,8 @@ function pveRng(seed){let h=2166136261>>>0;const t=String(seed);for(let i=0;i<t.
 function pveBotPensa(){const r0=Math.random;Math.random=pveRng(G.gid+":"+G.t);try{botBj();botPlan(1)}finally{Math.random=r0}}
 /* começo da luta (fim do newGame, antes do primeiro turno) */
 function pveAplica(){const P=G.pve;if(!P)return;const m=P.mods||{},mut=P.mut||"";const un=k=>pvUn(P,k);
- /* Boss rush, Corpo resistente: +10 de HP máximo (e de HP) por vez, antes do HP guardado da luta anterior */
- if(un("hpm"))G.u.forEach(u=>{if(u.s!==0||u.sb)return;u.mx+=10*un("hpm");u.hp+=10*un("hpm")});
+ /* Boss rush, Corpo resistente: +40 de HP máximo (e de HP) por vez, antes do HP guardado da luta anterior */
+ if(un("hpm"))G.u.forEach(u=>{if(u.s!==0||u.sb)return;u.mx+=40*un("hpm");u.hp+=40*un("hpm")});
  /* o que sobrou da luta anterior: HP de cada personagem, Energia e Essência do time do jogador */
  const car=P.car;if(car){const hp=car.hp||{};G.u.forEach(u=>{if(u.s!==0||u.sb)return;const h=hp[u.c];if(Number.isFinite(h))u.hp=Math.max(1,Math.min(u.mx,Math.floor(h)))});
   if(Number.isInteger(car.ki))G.ki[0]=Math.max(0,Math.min(KIMAX,car.ki));
@@ -16638,11 +16638,11 @@ function pveAplica(){const P=G.pve;if(!P)return;const m=P.mods||{},mut=P.mut||""
  G.u.forEach(u=>{if(u.s!==1||u.sb)return;if(m.hpm>0){u.mx+=m.hpm;u.hp+=m.hpm}if(m.br>0)gvBr(u,m.br,99)});
  /* melhorias do Boss rush que valem no começo de cada luta */
  G.u.forEach(u=>{if(u.sb)return;
-  if(u.s===0){if(un("esc"))gvBr(u,20*un("esc"),99);if(un("cou"))add(u,"ARM",3,10*un("cou"));if(un("imu"))add(u,"IMUN",1)}
-  else{if(un("cfr")){const d=15*un("cfr");u.mx=Math.max(1,u.mx-d);u.hp=Math.max(1,Math.min(u.mx,u.hp-d))}if(un("gol"))add(u,"EXP",1);
+  if(u.s===0){if(un("esc"))gvBr(u,50*un("esc"),99);if(un("cou"))add(u,"ARM",4,20*un("cou"));if(un("imu"))add(u,"IMUN",2)}
+  else{if(un("cfr")){const d=40*un("cfr");u.mx=Math.max(1,u.mx-d);u.hp=Math.max(1,Math.min(u.mx,u.hp-d))}if(un("gol"))add(u,"EXP",2);
    /* chefes da Torre: imune a debuffs (andar 15), Escudo e Armadura */
    if(m.imu>0)add(u,"IMUN",999);if(pveBm(u,"esc"))gvBr(u,40,99);if(pveBm(u,"arm"))add(u,"ARM",99,15)}});
- if(un("eng"))G.ki[0]=Math.min(KIMAX,G.ki[0]+un("eng"));if(un("ess"))G.zk[0]+=un("ess")}
+ if(un("eng"))G.ki[0]=Math.min(KIMAX,G.ki[0]+2*un("eng"));if(un("ess"))G.zk[0]+=2*un("ess")}
 /* quantas vezes a melhoria foi escolhida (o servidor já limita; aqui só não passa do máximo) */
 /* modificador de um personagem do chefe da Torre (par.bm: {personagem: [modificadores]}) */
 function pveBm(u,k){const B=G.pve&&G.pve.bm;if(!B||!u||u.s!==1||u.sb)return false;const L=B[u.c];return Array.isArray(L)&&L.includes(k)}
@@ -16650,20 +16650,20 @@ function pveBm(u,k){const B=G.pve&&G.pve.bm;if(!B||!u||u.s!==1||u.sb)return fals
 function pveBmDano(sr,d){if(pveBm(sr,"fur"))d*=1.2;if(pveBm(sr,"ira")&&sr.hp*2<sr.mx)d*=1.3;return d}
 function pvUn(P,k){const U=P&&P.up;if(!U)return 0;const v=U[k];return Number.isInteger(v)&&v>0?Math.min(v,PVUPMAX[k]||1):0}
 /* Boss rush, Força, Primeiro golpe e Carrasco: só nos golpes do jogador contra o time do chefe */
-function pveUpDano(sr,tg,d){const P=G.pve,f=pvUn(P,"for");if(f)d*=1+0.1*f;if(pvUn(P,"pri")&&G.cur===0&&G.tc[0]===1)d*=1.25;if(pvUn(P,"crr")&&tg.hp<=30)d+=10;return d}
+function pveUpDano(sr,tg,d){const P=G.pve,f=pvUn(P,"for");if(f)d*=1+0.25*f;if(pvUn(P,"pri")&&G.cur===0&&G.tc[0]===1)d*=1.5;if(pvUn(P,"crr")&&tg.hp<=40)d+=25;return d}
 /* chefes da Torre, Vampiro: recupera 30% do dano que o golpe causou */
 {const _h=hit;hit=function(sr,tg,b,ty,nb){const r=_h(sr,tg,b,ty,nb);try{if(r&&r.d>0&&sr&&sr.alive&&tg&&tg.s!==sr.s&&pveBm(sr,"vam")){const su=G.su;G.su=null;
  try{const g=heal(sr,r.d*0.3);if(g&&!G.sim)log(C[sr.c].n+" recuperou "+g+" de HP (Vampiro)")}finally{G.su=su}}}catch(e){}return r}}
 /* Boss rush, Abate revigorante: inimigo derrotado cura o time do jogador */
 function pveAbate(u){if(!G.pve||u.s!==1||u.sb||!pvUn(G.pve,"aba"))return;const su=G.su;G.su=null;
- try{G.u.forEach(x=>{if(x.s===0&&x.alive&&!x.sb){const g=heal(x,10);if(g&&!G.sim)log(C[x.c].n+" recuperou "+g+" de HP (Abate revigorante)")}})}finally{G.su=su}}
+ try{G.u.forEach(x=>{if(x.s===0&&x.alive&&!x.sb){const g=heal(x,30);if(g&&!G.sim)log(C[x.c].n+" recuperou "+g+" de HP (Abate revigorante)")}})}finally{G.su=su}}
 /* começo de cada turno (logo depois de a Energia entrar) */
 function pveInicio(s,k0){const P=G.pve;if(!P)return;const m=P.mods||{};
  if(P.mut==="meia_energia"&&G.tc[s]===1){const g=G.ki[s]-k0;if(g>0)G.ki[s]=k0+Math.floor(g/2)}
  if(s===0&&P.up){const vv=G.u.filter(u=>u.s===0&&u.alive&&!u.sb),su=G.su;G.su=null;
-  try{const r=pvUn(P,"reg");if(r)vv.forEach(u=>{const g=heal(u,4*r);if(g&&!G.sim)log(C[u.c].n+" recuperou "+g+" de HP (Cura contínua)")});
-   if(pvUn(P,"soc")){const w=vv.filter(u=>u.hp<u.mx).sort((a,b)=>a.hp-b.hp||G.u.indexOf(a)-G.u.indexOf(b))[0];if(w){const g=heal(w,10);if(g&&!G.sim)log(C[w.c].n+" recuperou "+g+" de HP (Socorro)")}}
-   if(pvUn(P,"brt"))vv.forEach(u=>gvBr(u,5,1))}finally{G.su=su}}
+  try{const r=pvUn(P,"reg");if(r)vv.forEach(u=>{const g=heal(u,10*r);if(g&&!G.sim)log(C[u.c].n+" recuperou "+g+" de HP (Cura contínua)")});
+   if(pvUn(P,"soc")){const w=vv.filter(u=>u.hp<u.mx).sort((a,b)=>a.hp-b.hp||G.u.indexOf(a)-G.u.indexOf(b))[0];if(w){const g=heal(w,30);if(g&&!G.sim)log(C[w.c].n+" recuperou "+g+" de HP (Socorro)")}}
+   if(pvUn(P,"brt"))vv.forEach(u=>gvBr(u,15,1))}finally{G.su=su}}
  if(s!==1)return;
  /* Regeneração dos chefes da Torre */
  if(P.bm){const su=G.su;G.su=null;try{G.u.forEach(u=>{if(u.s===1&&u.alive&&pveBm(u,"reg")){const g=heal(u,10);if(g&&!G.sim)log(C[u.c].n+" recuperou "+g+" de HP (Regeneração)")}})}finally{G.su=su}}
@@ -16708,7 +16708,7 @@ const PVC={
   "A cada 5 bots vencidos, quem está de pé recupera 15% do HP máximo.","Do bot 11 em diante, o bot ganha REDUÇÃO DE DANO: +5% a cada 5 bots, até 30%.","O recorde é o número de bots vencidos."],
  boss:["Os 5 chefes em ordem: Guerreiros Z, Deuses do Universo, Vila da Folha, Tropa de Exploração e Convidados.","Cada chefe tem um modificador, mostrado antes da luta. Todos no Extremo.",
   "Um time só, montado antes. Ao vencer um chefe, quem está de pé recupera 50% do HP máximo; quem caiu fica fora.",
-  "Depois de cada chefe vencido, escolha 1 melhoria entre 3 (dá para sortear de novo 1 vez). Ela vale até o fim da corrida.","O recorde é o menor total de turnos para vencer os 5."],
+  "Antes do primeiro chefe e depois de cada chefe vencido, escolha 1 melhoria entre 3 (dá para sortear de novo 1 vez). Ela vale até o fim da corrida.","O recorde é o menor total de turnos para vencer os 5."],
  mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O bot joga no Extremo.",
   "Pode jogar quantas vezes quiser: o seu recorde é o menor número de turnos para vencer.","Quem vence ganha o título Mestre do Mutador e entra no ranking da semana, na ordem de chegada."],
  dia:["Um time seu e um time do bot, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O bot joga no Difícil.",
@@ -16716,7 +16716,7 @@ const PVC={
  sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O bot joga no Extremo. A primeira vitória do dia vale EXP."],
  espelho:["Você monta o time e o bot joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O bot joga no Extremo.","A primeira vitória do dia vale EXP."]};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad"};
-Object.assign(IMG,{ui_pve_desafios:"/_blob/dd21929f9c7346d54c8b5a78c7f8b53b",ui_pve_torre:"/_blob/e866479c8eac965be16ce9c5ad82cc14",ui_pve_sobrevivencia:"/_blob/9519867a163eb2de00068875c3f3894d",ui_pve_boss_rush:"/_blob/fdfd5c1c05282e499dba80d7f517d942",ui_pve_mutadores:"/_blob/78eee7eaea5ddb876c45dbe22a4c59b3",ui_pve_desafio_do_dia:"/_blob/fa38c2c1fff91e7bac810a2cc2e99824",ui_pve_sorteio_total:"/_blob/3f417b3ddec81a5a36a693974c3c679f",ui_pve_espelho:"/_blob/2d729bd9f5ee98f0c02524fea9b90f60",ui_pve_desafios_por_personagem:"/_blob/a708741d88bb35948b48cf6f4be4bc28",ui_pvp_honra:"/_blob/418a9d0a7e816e1e03d8267f93e6bc40",ui_pvp_serie_de_promocao:"/_blob/6bf87d7ce773d20b60183c161089c168",ui_pvp_ranking_por_personagem:"/_blob/481c3ca3bbb7f5dcadcd8bdfaace8bc9",ui_pvp_inatividade:"/_blob/081887fc1038152b79f55cbf0fe102e7",ui_pvp_conquistas:"/_blob/93183f995ca4a0dc8aedb28f0b6fc02f",ui_pvp_missoes_semanais:"/_blob/f7d60b732e764fc518f5f560d0bc13eb",ui_pvp_recompensa_de_temporada:"/_blob/c374f30bdd3aee57f90a990085772212"});
+Object.assign(IMG,{ui_pve_desafios:"/_blob/c72e14f3e242af224294ed217f035141",ui_pve_torre:"/_blob/e866479c8eac965be16ce9c5ad82cc14",ui_pve_sobrevivencia:"/_blob/9519867a163eb2de00068875c3f3894d",ui_pve_boss_rush:"/_blob/fdfd5c1c05282e499dba80d7f517d942",ui_pve_mutadores:"/_blob/78eee7eaea5ddb876c45dbe22a4c59b3",ui_pve_desafio_do_dia:"/_blob/fa38c2c1fff91e7bac810a2cc2e99824",ui_pve_sorteio_total:"/_blob/3f417b3ddec81a5a36a693974c3c679f",ui_pve_espelho:"/_blob/2d729bd9f5ee98f0c02524fea9b90f60",ui_pve_desafios_por_personagem:"/_blob/a708741d88bb35948b48cf6f4be4bc28",ui_pvp_honra:"/_blob/418a9d0a7e816e1e03d8267f93e6bc40",ui_pvp_serie_de_promocao:"/_blob/6bf87d7ce773d20b60183c161089c168",ui_pvp_ranking_por_personagem:"/_blob/481c3ca3bbb7f5dcadcd8bdfaace8bc9",ui_pvp_inatividade:"/_blob/081887fc1038152b79f55cbf0fe102e7",ui_pvp_conquistas:"/_blob/93183f995ca4a0dc8aedb28f0b6fc02f",ui_pvp_missoes_semanais:"/_blob/f7d60b732e764fc518f5f560d0bc13eb",ui_pvp_recompensa_de_temporada:"/_blob/c374f30bdd3aee57f90a990085772212"});
 const PVIC={torre:"ui_pve_torre",sobre:"ui_pve_sobrevivencia",boss:"ui_pve_boss_rush",mut:"ui_pve_mutadores",dia:"ui_pve_desafio_do_dia",sorteio:"ui_pve_sorteio_total",espelho:"ui_pve_espelho",pers:"ui_pve_desafios_por_personagem"};
 const pvTopo=m=>mk("div","dsfpopi",pvIc(PVIC[m]||"ui_pve_desafios","dsfpopim"));
 const PVMOD={imu:["st_IMUN",()=>"Imune a debuffs"],br:["ui_bar",v=>"Começa com "+v+" de BARREIRA"],rd:["ui_arm",v=>"+"+v+"% de REDUÇÃO DE DANO"],ki:["ui_ki",v=>"+"+v+" de Energia por turno"],cura:["ui_hpr",v=>"Recupera "+v+" de HP por turno"],hpm:["ui_hpm",v=>"+"+v+" de HP máximo"]};
@@ -16724,33 +16724,33 @@ const PVREG={meia_energia:"ui_ki",campo:"ui_tt_campo",um_anime:"ui_pers",sem_tan
 const PVMOT={time:"Monte o time com o líder e 3 personagens.",personagem:"Esse personagem não está disponível.",repetido:"O mesmo personagem não pode entrar duas vezes.",lider:"O líder não pode ser um dos 3 personagens.",
  um_anime:"Pelo mutador da semana, os 4 do time têm de ser do mesmo anime.",sem_tanque:"Pelo mutador da semana, nenhum Tanque pode entrar.",em_andamento:"Já existe uma corrida em andamento.",
  sem_checkpoint:"Não há checkpoint para recomeçar.",checkpoint_usado:"O checkpoint já foi usado hoje.",sem_sorteio:"Sorteie os times primeiro.",limite:"Muitas lutas na última hora. Espere um pouco.",
- desligado:"Os Desafios estão desligados agora.",termos:"Aceite os Termos de Uso para jogar.",
- sem_corrida:"Não há corrida em andamento. Se a última luta ficou aberta, ela contou como derrota.",ja_rerolou:"Você já sorteou de novo uma vez.",fim:"Esta corrida já terminou."};
+ desligado:"O Modo PvE está desligado agora.",termos:"Aceite os Termos de Uso para jogar.",
+ sem_corrida:"Não há corrida em andamento. Se a última luta ficou aberta, ela contou como derrota.",ja_rerolou:"Você já sorteou de novo uma vez.",fim:"Esta corrida já terminou.",melhoria:"Escolha a primeira melhoria antes do primeiro chefe."};
 const pvIc=(k,cls)=>IMG[k]?"<img class='"+(cls||"dsfic")+"' src='"+IMG[k]+"' alt=''>":"";
 const pvFace=(k,cls)=>k&&k!=="none"&&C[k]?"<img class='dsff"+(cls?" "+cls:"")+"' src='"+IMG[k+"_f"]+"' alt='"+escH(shn(k))+"' title='"+escH(C[k].n)+"'>":"<span class='dsff dsff0"+(cls?" "+cls:"")+"' title='Sem líder'></span>";
 const pvCampo=k=>{const f=FDS.find(x=>x.k===k);return f?f.n:"Sem campo"};
 function pvTime(t,hp){t=t||[];const L=t[0];let h="<div class='dsftm'><span class='dsfld' title='Líder'>"+pvFace(L,"dsffl")+"<small>Líder</small></span>";
  t.slice(1).forEach(k=>{const v=hp&&hp[k]!=null?"<i class='dsfhp'>"+fnum(hp[k])+" HP</i>":"";h+="<span class='dsfat'>"+pvFace(k)+v+"</span>"});return h+"</div>"}
-const PVUP={fol:["ui_hpr","Fôlego extra","Cura agora +20% do HP máximo e soma +20% nas próximas curas entre fases."],
- hpm:["ui_hpm","Corpo resistente","+10 de HP máximo (e de HP) para o time."],
- reg:["ui_hpr","Cura contínua","O time recupera 4 de HP no começo de cada turno seu."],
- soc:["ui_hpr","Socorro","O aliado com menos HP recupera 10 no começo de cada turno seu."],
- sf:["ui_pers","Segundo fôlego","Um aliado caído volta agora, com 30% do HP."],
- aba:["ui_dmg","Abate revigorante","Ao derrotar um inimigo, o time recupera 10 de HP."],
- esc:["ui_bar","Escudo inicial","Começa cada luta com 20 de BARREIRA."],
- brt:["ui_bar","Barreira contínua","+5 de BARREIRA no começo de cada turno seu (dura 1 turno)."],
- cou:["ui_arm","Couraça","Começa cada luta com 10 de ARMADURA por 3 turnos."],
- pel:["ui_arm","Pele dura","+10% de REDUÇÃO DE DANO."],
- imu:["st_IMUN","Proteção inicial","O time começa cada luta com IMUNIDADE por 1 turno."],
- for:["ui_dmg","Força","+10% de dano (máximo +30%)."],
- crr:["ui_dmg","Carrasco","+10 de dano em inimigos com 30 de HP ou menos."],
- pri:["ui_dmg","Primeiro golpe","+25% de dano no seu 1º turno de cada luta."],
- gol:["st_EXP","Golpe certeiro","Os inimigos começam cada luta com EXPOSIÇÃO por 1 turno."],
- eng:["ui_ki","Energia guardada","+1 de Energia no começo de cada luta."],
- ess:["ui_zk","Essência guardada","+1 de Essência no começo de cada luta."],
- ini:["ui_coroa","Iniciativa","Seu time começa a próxima luta."],
- cfr:["ui_hpm","Chefe enfraquecido","O time do chefe tem 15 de HP máximo a menos."],
- qr:["ui_coroa","Quebra-regra","O próximo chefe luta sem o modificador dele."]};
+const PVUP={fol:["ui_hpr","Fôlego extra","Cura agora 50% do HP máximo e soma +25% nas próximas curas entre fases."],
+ hpm:["ui_hpm","Corpo resistente","+40 de HP máximo (e de HP) para o time."],
+ reg:["ui_hpr","Cura contínua","O time recupera 10 de HP no começo de cada turno seu."],
+ soc:["ui_hpr","Socorro","O aliado com menos HP recupera 30 no começo de cada turno seu."],
+ sf:["ui_pers","Segundo fôlego","Um aliado caído volta agora, com 75% do HP."],
+ aba:["ui_dmg","Abate revigorante","Ao derrotar um inimigo, o time recupera 30 de HP."],
+ esc:["ui_bar","Escudo inicial","Começa cada luta com 50 de BARREIRA."],
+ brt:["ui_bar","Barreira contínua","+15 de BARREIRA no começo de cada turno seu (dura 1 turno)."],
+ cou:["ui_arm","Couraça","Começa cada luta com 20 de ARMADURA por 4 turnos."],
+ pel:["ui_arm","Pele dura","+20% de REDUÇÃO DE DANO."],
+ imu:["st_IMUN","Proteção inicial","O time começa cada luta com IMUNIDADE por 2 turnos."],
+ for:["ui_dmg","Força","+25% de dano (máximo +75%)."],
+ crr:["ui_dmg","Carrasco","+25 de dano em inimigos com 40 de HP ou menos."],
+ pri:["ui_dmg","Primeiro golpe","+50% de dano no seu 1º turno de cada luta."],
+ gol:["st_EXP","Golpe certeiro","Os inimigos começam cada luta com EXPOSIÇÃO por 2 turnos."],
+ eng:["ui_ki","Energia guardada","+2 de Energia no começo de cada luta."],
+ ess:["ui_zk","Essência guardada","+2 de Essência no começo de cada luta."],
+ ini:["ui_coroa","Iniciativa","Seu time começa todas as próximas lutas."],
+ cfr:["ui_hpm","Chefe enfraquecido","O time do chefe tem 40 de HP máximo a menos."],
+ qr:["ui_coroa","Quebra-regra","Os próximos chefes lutam sem o modificador deles."]};
 const PVBM={fur:["ui_dmg","Fúria","+20% de dano"],cou:["ui_arm","Couraça","20% de REDUÇÃO DE DANO"],esc:["ui_bar","Escudo","começa com 40 de BARREIRA"],
  reg:["ui_hpr","Regeneração","recupera 10 de HP no começo de cada turno dele"],arm:["ui_arm","Armadura","15 de ARMADURA a luta inteira"],
  pre:["ui_dmg","Precisão","25% de chance de CRÍTICO"],vam:["ui_hpr","Vampiro","recupera 30% do dano que causa"],ira:["ui_dmg","Ira","com menos de metade do HP, +30% de dano"]};
@@ -16770,16 +16770,16 @@ function pveChips(s){const P=G.pve;if(!P)return "";let t="";
  if(s===1){const md=pvModsTxt(P);if(md.length)t="<span class='pvchip' data-pv='1'>"+pvIc(md[0][0],"pvchi")+"<b>"+escH(md.length>1?md.length+" modificadores":(P.mut&&PVREG[P.mut]?(P.mnome||"Mutador"):md[0][1]))+"</b></span>"}
  else{const ks=Object.keys(P.up||{}).filter(k=>PVUP[k]&&P.up[k]>0);if(ks.length)t="<span class='pvchip pvchu' data-pv='0'>"+pvIc("ui_pve_boss_rush","pvchi")+"<b>"+ks.length+" melhoria"+(ks.length>1?"s":"")+"</b></span>"}
  return t?"<span class='pvchips'>"+t+"</span>":""}
-function pveChipTip(s){const P=G.pve;if(!P)return null;const sub=P.modo==="boss"?"Chefe "+P.rodada+" de 5":P.modo==="torre"?"Andar "+P.rodada+" de 15":"Desafios";
+function pveChipTip(s){const P=G.pve;if(!P)return null;const sub=P.modo==="boss"?"Chefe "+P.rodada+" de 5":P.modo==="torre"?"Andar "+P.rodada+" de 15":"Modo PvE";
  if(s===1){const md=pvModsTxt(P);return md.length?"<b>Modificador</b><small>"+escH(sub)+"</small><p>"+md.map(x=>escH(x[1])).join("<br>")+"</p>":null}
  const ks=Object.keys(P.up||{}).filter(k=>PVUP[k]&&P.up[k]>0);return ks.length?"<b>Melhorias</b><small>Valem até o fim da corrida</small><p>"+ks.map(k=>"<b>"+escH(PVUP[k][1])+(P.up[k]>1?" ×"+P.up[k]:"")+"</b>: "+escH(PVUP[k][2])).join("<br>")+"</p>":null}
 /* Boss rush: escolher 1 melhoria entre 3, com 1 sorteio novo por fase. done() segue para a próxima luta */
 function pvEscolheUp(D,done){const old=document.getElementById("surc");if(old)old.remove();
  const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfup");let of=D.of,up=D.up||{},ocup=0;
  const pinta=()=>{b.innerHTML="";b.append(pvTopo("boss"),mk("div","cqbadge","Boss rush"),mk("div","surt","Escolha uma melhoria"),
-   mk("p","surp","Chefe "+of.n+" de 5 vencido. A melhoria vale até o fim da corrida."));
+   mk("p","surp",(of.n?"Chefe "+of.n+" de 5 vencido. ":"Antes do primeiro chefe. ")+"A melhoria vale até o fim da corrida."));
   const g=mk("div","dsfupg");(of.ops||[]).forEach(k=>{const d=PVUP[k];if(!d)return;const n=+up[k]||0;
-   const e=mk("button","dsfupc",pvIc(d[0],"dsfupi")+"<b>"+escH(d[1])+"</b><span>"+escH(d[2])+"</span>"+(n?"<small>Você já tem "+n+"×</small>":"")+"<em>"+((PVUPMAX[k]||1)>1?"acumula":k==="sf"||k==="ini"||k==="qr"?"uso único":"")+"</em>");
+   const e=mk("button","dsfupc",pvIc(d[0],"dsfupi")+"<b>"+escH(d[1])+"</b><span>"+escH(d[2])+"</span>"+(n?"<small>Você já tem "+n+"×</small>":"")+"<em>"+((PVUPMAX[k]||1)>1?"acumula":k==="sf"?"uso único":"")+"</em>");
    e.disabled=!!ocup;e.onclick=()=>escolhe(k);g.append(e)});b.append(g);
   const bt=mk("div","qobt"),rr=mk("button","",of.rr?"Já sorteou nesta fase":"Sortear de novo (1×)"),dp=mk("button","","Escolher depois");
   rr.disabled=!!of.rr||!!ocup;rr.onclick=sorteia;dp.onclick=()=>{ov.remove();try{if(G.scr==="pve")showDesafios("boss")}catch(e){}};bt.append(rr,dp);b.append(bt)};
@@ -16811,12 +16811,12 @@ async function pvRpc(f,a){try{return await O.db.rpc(f,a||{})}catch(e){return{ok:
 function showDesafios(m){m=m||PVE.modo;if(!PVN[m]){MSUB="dsf";MSEL=0;showMenu();return}PVE.modo=m;G.scr="pve";MSUB=null;
  const w=pgShell(PVN[m],"msn dsfn"),bd=mk("div","msbd mxms dsfbd");
  {const bg=mk("div","ivbg");bg.style.backgroundImage="url('"+IMG.ui_ivbg+"')";const sky=w.querySelector(".mmsky");w.insertBefore(bg,sky?sky.nextSibling:w.firstChild)}
- {const bk=w.querySelector(".pgbk");if(bk){bk.textContent="◀ Desafios";bk.onclick=()=>{MSUB="dsf";MSEL=Math.max(0,PVMS.indexOf(m));showMenu()}}}
+ {const bk=w.querySelector(".pgbk");if(bk){bk.textContent="◀ Modo PvE";bk.onclick=()=>{MSUB="dsf";MSEL=Math.max(0,PVMS.indexOf(m));showMenu()}}}
  w.append(bd);zHud();const corpo=mk("div","mscorpo dsfcorpo");bd.append(corpo);
  const pinta=()=>{corpo.innerHTML="";
-  if(!pvOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>Os Desafios, os recordes e as recompensas ficam guardados no servidor, na sua conta.</p>"));return}
+  if(!pvOn()){corpo.append(mk("div","mxmsvz","<b>Entre com a sua conta</b><p>No Modo PvE, os recordes e as recompensas ficam guardados no servidor, na sua conta.</p>"));return}
   const H=PVE.hub;
-  if(!H){corpo.append(mk("div","mxmsvz",PVE.erro==="desligado"?"<b>Os Desafios estão desligados agora</b>":PVE.erro?"<b>Desafios indisponíveis agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
+  if(!H){corpo.append(mk("div","mxmsvz",PVE.erro==="desligado"?"<b>O Modo PvE está desligado agora</b>":PVE.erro?"<b>Modo PvE indisponível agora</b><p>Confira a conexão e abra de novo.</p>":"<b>Carregando…</b>"));return}
   corpo.append(pvCartao(m,H,pinta))};
  pinta();if(pvOn())(async()=>{try{await pvReenvia()}catch(e){}await pvHubLer();if(corpo.isConnected)pinta()})()}
 function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut"?H.mut.campo:m==="dia"?H.dia.campo:PVCAMPO[m];
@@ -16860,8 +16860,8 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
  if(H.ranking!==false&&PVRKD[m])jogar("Ranking",()=>pvRank(m));
  const X=H.xp||{};
  c.innerHTML="<div class='dsfban'><div class='dsfbg' style=\"background-image:url('"+(IMG["fd_"+cp]||"")+"')\"></div>"+pvIc(ic,"dsfbi")
-  +"<div class='dsfbx'><small>Desafios</small><b>"+PVN[m]+"</b><p class='dsfd'>"+PVD[m]+"</p>"
-  +"<div class='mxmsct'><span>EXP dos Desafios hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div></div>"
+  +"<div class='dsfbx'><small>Modo PvE</small><b>"+PVN[m]+"</b><p class='dsfd'>"+PVD[m]+"</p>"
+  +"<div class='mxmsct'><span>EXP do Modo PvE hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div></div>"
   +"<div class='dsfsecs'><div class='dsfsec'><h3>Seus pontos</h3><p class='dsfrec'>"+rec+"</p>"+(info?"<div class='dsfagora'>"+info+"</div>":"")+"</div>"
   +"<div class='dsfsec'><h3>Como funciona</h3><ul class='dsfcf'>"+(PVC[m]||[]).map(x=>"<li>"+escH(x)+"</li>").join("")+"</ul>"
   +"<h3>Recompensas</h3><p class='dsfpr'>"+pr+"<br>Maestria em toda luta: "+PVMX.vit+" na vitória, "+PVMX.der+" na derrota, +"+PVMX.mvp+" para o MVP e +"+PVMX.svp+" para o SVP"+(PVRKD[m]?"<br>Ranking dos 100 primeiros que completaram: a posição não muda as recompensas":"")+"</p></div></div>";
@@ -16887,13 +16887,13 @@ function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="sur
  go.onclick=()=>{if(T.some(x=>!x))return;try{localStorage.setItem("za_pve_time",JSON.stringify(T))}catch(e){}ov.remove();ok(T.slice())};f.onclick=()=>ov.remove();
  bt.append(go,f);b.append(sl,gr,bt);ov.append(b);document.body.append(ov);pinta()}
 
-async function pvLuta(m,args){if(!pvOn())return zToast("Entre com a sua conta para jogar os Desafios.");
+async function pvLuta(m,args){if(!pvOn())return zToast("Entre com a sua conta para jogar o Modo PvE.");
  if(PVE.ab)return;PVE.ab=1;
  try{  for(let i=0;i<40&&PVE.fim&&PVE.fim.st==="conf";i++)await new Promise(z=>setTimeout(z,500));
   if(PVE.fim&&PVE.fim.st==="conf")return zToast("Ainda conferindo a última luta. Tente de novo em instantes.");
   await pvReenvia();
   const r=await pvRpc("pve_inicia",{p_modo:m,p_args:args||{}});
-  if(!r||!r.ok){zToast(pvErro(r));if(r&&r.motivo==="sem_corrida"){PVE.hub=null;if(G.scr==="pve")showDesafios()}return}pvPre(r.luta,r)}
+  if(r&&!r.ok&&r.motivo==="melhoria"){setTimeout(()=>{try{pvBossSegue()}catch(e){}},0);return}if(!r||!r.ok){zToast(pvErro(r));if(r&&r.motivo==="sem_corrida"){PVE.hub=null;if(G.scr==="pve")showDesafios()}return}pvPre(r.luta,r)}
  finally{PVE.ab=0}}
 /* recorde da Torre: andar × 10000; quem zerou soma 9999 − turnos (o servidor grava assim) */
 function pvTorreRec(v){v=+v||0;if(v<10000)return{a:v,t:null};const a=Math.floor(v/10000);return{a,t:a>=15?9999-v%10000:null}}
@@ -16938,7 +16938,7 @@ const PVMX={vit:45,der:28,mvp:18,svp:13};/* só para os textos: quem decide é o
 function pvMxTxt(p){const g=p&&p.mxg;if(!g||typeof g!="object")return "";const L=Object.keys(g).filter(k=>C[k]&&g[k]>0);if(!L.length)return "";return L.map(k=>shn(k)+" +"+fnum(g[k])).join(", ")}
 function pvResumo(p,curto){const L=[];const x=p.xp||{};
  if(p.estado==="v")L.push("Vitória conferida.");else if(p.estado==="d")L.push("Derrota.");else if(p.estado==="e")L.push("Empate.");else if(p.estado==="abandono")L.push("A luta contou como derrota (saída no meio).");
- if(x.ganho>0)L.push("+"+fnum(x.ganho)+" de EXP"+(x.pedido>x.ganho?" (limite dos Desafios)":"")+".");else if(x.pedido>0)L.push("Limite de EXP dos Desafios alcançado.");
+ if(x.ganho>0)L.push("+"+fnum(x.ganho)+" de EXP"+(x.pedido>x.ganho?" (limite do Modo PvE)":"")+".");else if(x.pedido>0)L.push("Limite de EXP do Modo PvE alcançado.");
  if(pvMxTxt(p))L.push("Maestria: "+pvMxTxt(p)+".");
  if(p.recorde&&p.recorde.novo)L.push("Novo recorde!");
  if(p.corrida&&p.corrida.fim&&p.estado!=="v")L.push(p.corrida.modo==="torre"?"A subida acabou no andar "+(p.corrida.n+1)+".":"A corrida acabou.");
@@ -16946,12 +16946,12 @@ function pvResumo(p,curto){const L=[];const x=p.xp||{};
  return L.join(" ")}
 function pvResultado(p){if(!p||document.getElementById("surc"))return;const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfres");
  const t=p.estado==="v"?"Vitória":p.estado==="d"?"Derrota":p.estado==="e"?"Empate":p.estado==="abandono"?"Derrota":"Não valeu";
- b.append(pvTopo(p.modo),mk("div","cqbadge",PVN[p.modo]||"Desafios"),mk("div","surt",t+(p.modo==="torre"?" · andar "+p.rodada:p.modo==="sobre"?" · bot "+p.rodada:p.modo==="boss"?" · chefe "+p.rodada+" de 5":"")));
+ b.append(pvTopo(p.modo),mk("div","cqbadge",PVN[p.modo]||"Modo PvE"),mk("div","surt",t+(p.modo==="torre"?" · andar "+p.rodada:p.modo==="sobre"?" · bot "+p.rodada:p.modo==="boss"?" · chefe "+p.rodada+" de 5":"")));
  const li=[];const x=p.xp||{};
  if(p.estado==="invalida")li.push(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.");
- if(x.ganho>0)li.push("<b>+"+fnum(x.ganho)+" de EXP</b> de conta"+(x.pedido>x.ganho?" (o resto passou do limite dos Desafios)":""));else if(x.pedido>0)li.push("Limite de EXP dos Desafios alcançado: a luta valeu só para recorde e título.");
+ if(x.ganho>0)li.push("<b>+"+fnum(x.ganho)+" de EXP</b> de conta"+(x.pedido>x.ganho?" (o resto passou do limite do Modo PvE)":""));else if(x.pedido>0)li.push("Limite de EXP do Modo PvE alcançado: a luta valeu só para recorde e título.");
  if(pvMxTxt(p))li.push("<b>Maestria</b>: "+escH(pvMxTxt(p)));
- if(x.teto_dia)li.push("EXP dos Desafios hoje: "+fnum(x.hoje)+" / "+fnum(x.teto_dia)+" · semana: "+fnum(x.semana)+" / "+fnum(x.teto_semana));
+ if(x.teto_dia)li.push("EXP do Modo PvE hoje: "+fnum(x.hoje)+" / "+fnum(x.teto_dia)+" · semana: "+fnum(x.semana)+" / "+fnum(x.teto_semana));
  if(p.recorde){const v=p.recorde.valor,u=p.modo==="torre"&&!(p.corrida&&p.corrida.zerou)?["andar","andares"]:p.modo==="sobre"?["bot","bots"]:["turno","turnos"];li.push((p.recorde.novo?"<b>Novo recorde:</b> ":"Recorde: ")+fnum(v)+" "+u[v===1?0:1])}
  if(p.meta)li.push("Meta do dia ("+escH(p.meta.texto)+"): "+(p.meta.cumpriu?"<b>cumprida</b>":"não cumprida")+(p.premiada===false?" · tentativa sem recompensa":""));
  if(p.seq&&p.seq.novo)li.push("Sequência: <b>"+fnum(p.seq.n)+" dia"+(p.seq.n===1?"":"s")+"</b>"+(p.seq.folga?" (usou o dia de folga da semana)":""));
@@ -16976,7 +16976,7 @@ function pvRkBots(){try{const B=rkPopBase().L;return B.filter(x=>x.ent===0).sort
 function pvRkHora(at){try{const d=new Date(at),o={timeZone:"America/Sao_Paulo"};const dia=d.toLocaleDateString("pt-BR",o),hj=new Date().toLocaleDateString("pt-BR",o);
  const h=d.toLocaleTimeString("pt-BR",Object.assign({hour:"2-digit",minute:"2-digit"},o));return dia===hj?"hoje, "+h:dia.slice(0,5)+", "+h}catch(e){return ""}}
 async function pvRank(m){if(document.getElementById("surc"))return;const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfrk");
- const D=PVRKD[m]||["Quem completou",""];b.append(pvTopo(m==="pm"?"pers":m),mk("div","cqbadge","Ranking"),mk("div","surt",escH(m==="pm"?"Desafios por personagem":PVN[m]||"Desafios")));
+ const D=PVRKD[m]||["Quem completou",""];b.append(pvTopo(m==="pm"?"pers":m),mk("div","cqbadge","Ranking"),mk("div","surt",escH(m==="pm"?"Desafios por personagem":PVN[m]||"Modo PvE")));
  b.append(mk("p","surp",escH(D[0])+" "+escH(D[1])+", na ordem de chegada. Mostra os 100 primeiros."));
  const ol=mk("ol","cqhall dsfrkl");ol.append(mk("li","","<span>Carregando…</span>"));b.append(ol);
  b.append(mk("p","surp dsfaviso","A posição não muda nada: todo mundo que completa ganha as mesmas recompensas."));
@@ -17000,7 +17000,7 @@ function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySe
   const L=[];if(H.torre.rec){const r=pvTorreRec(H.torre.rec);L.push(["ui_pve_torre","Torre de Ânima",(r.t!=null?"Zerada em "+fnum(r.t)+" turnos":"Andar "+fnum(r.a))+" nesta temporada"])}if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
   if(H.boss.rec)L.push(["ui_pve_boss_rush","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["ui_pve_mutadores","Mutador da semana",fnum(H.mut.rec)+" turnos"]);
   if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_pve_desafio_do_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
-  if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes dos Desafios"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
+  if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes do Modo PvE"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
 
 const PVREGN={meia_energia:"Energia escassa",campo:"Campo fixo",um_anime:"Um anime só",sem_tanque:"Sem tanques",meio_hp:"Meia vida",recarga:"Recarga lenta",dano20:"Fúria"};
@@ -17140,7 +17140,7 @@ function pmPainel(){const t=mk("div","rktop pmpan");
   const ag=()=>{if(PM.em)return setTimeout(ag,300);if(PM.d){if(G.scr=="lb"&&LBM=="pm")showLobby()}else pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm")showLobby()})};ag();return t}
  if(Date.now()-PM.at>20000&&!PM.em)pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm"&&PM.at)showLobby()});
  const pc=D.total?Math.round(100*D.feitos/D.total):0;
- t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas dos Desafios, contra o bot no nível Extremo e no PvP.</p></div>"
+ t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas do Modo PvE, contra o bot no nível Extremo e no PvP.</p></div>"
   +"<div class='pmcont'><b>"+D.feitos+"/"+D.total+"</b><small>desafios</small></div>"));
  t.append(mk("div","pmbarra","<div class='cqbar'><i style='width:"+pc+"%'></i></div><span>Vira em <b class='pmfalta'>"+pmFalta(D)+"</b> (dia 1, 0h de Brasília)</span><span>Cada desafio: <b>+"+fnum(D.bonus)+"</b> de Maestria do personagem</span>"));
  if(D.aviso)t.append(mk("p","pmaviso","Faltam "+pmDias(D)+" para a virada. O progresso não passa para o mês seguinte."));
@@ -17158,7 +17158,7 @@ function pmPers(k){const D=PM.d;const p=D&&(D.pers||[]).find(x=>x.k===k);if(!p||
  const n=p.des.filter(d=>d.feito).length;
  b.append(pvTopo("pers"),mk("div","cqbadge","Destaque de "+escH(D.nome_mes)),mk("div","surt",escH(C[k]?C[k].n:p.nome||k)));
  b.append(mk("div","pmpgi",(IMG[k+"_s"]||IMG[k+"_f"]?"<img src='"+(IMG[k+"_s"]||IMG[k+"_f"])+"' alt=''>":"")+"<div><small>"+escH((p.papeis||[]).join(" / "))+"</small><b>"+n+" de 3 desafios</b>"
-  +"<p>Contam nas lutas dos Desafios, contra o bot no nível Extremo e no PvP, com "+escH(shn(k))+" no time.</p>"
+  +"<p>Contam nas lutas do Modo PvE, contra o bot no nível Extremo e no PvP, com "+escH(shn(k))+" no time.</p>"
   +"<p>Cada desafio concluído dá <b>+"+fnum(D.bonus)+"</b> de Maestria de "+escH(shn(k))+", uma vez neste mês.</p></div>"));
  b.append(mk("div","pmpgd",pmDesHTML(p,"pmdlg")));
  b.append(mk("p","surp","Os desafios valem até a virada do mês (faltam "+pmFalta(D)+"). Completar os "+D.total+" do mês libera o título e a moldura do mês."));
@@ -17354,7 +17354,7 @@ function t1ItensMo(tab){const L=[],e=t1Etapa(),R=T1.rk,ativa=R?R.ativa!==false:t
  if(e>=1)L.push({id:"tp_t1rk_"+e,n:"Temporada 1 · Ranqueada",ok:1,sub:"Etapa "+e+" de 7 · "+RKN[e-1]+(ativa?"":" · permanente"),cls:"t1it"});
  else L.push({id:"tp_t1rk_1",n:"Temporada 1 · Ranqueada",ok:0,cls:"t1it t1lk",
   req:!t1Pode()?"Entre com a sua conta para ver a sua etapa.":ativa?"Jogue a ranqueada na Temporada 1.":"A Temporada 1 acabou: esta "+q+" ficou com quem jogou a ranqueada nela."});
- L.push({hdr:"Temporada 1 · Desafios"});
+ L.push({hdr:"Temporada 1 · Modo PvE"});
  const S=T1.pv,ativ=S?S.ativa!==false:true;
  T1PV.forEach(([m,nome,arte,ic,txt])=>{const x=S&&(S.lista||[]).find(y=>y.modo===m)||{},id="pve:t1_"+m,tem=!!x.tem||cqTem(id),n=x.meta||T1META[m],v=Math.min(n,x.valor||0);
   L.push(tem?{id,n:nome,ok:1,cls:"t1it"}
@@ -17407,7 +17407,7 @@ async function t1RkConfere(f){if(!t1Pode()||t1Ocupado())return;const R=await t1R
  try{const x=await t1Rpc("t1rk_visto",{p_etapa:e});R.visto=(x&&x.visto)||e}catch(x){}}
 async function t1PvConfere(f){if(!t1Pode()||t1Ocupado())return;const S=await t1PvLer(!!f);if(!S||t1Ocupado())return;
  const x=(S.lista||[]).find(y=>y.tem&&y.visto===false&&!T1.av[y.id]);if(!x)return;T1.av[x.id]=1;const d=T1PV.find(y=>y[0]===x.modo);if(!d)return;
- t1Aviso(pvTopo(d[3]),"Temporada 1 · Desafios","Moldura e borda liberadas: "+d[1],x.id,
+ t1Aviso(pvTopo(d[3]),"Temporada 1 · Modo PvE","Moldura e borda liberadas: "+d[1],x.id,
   "<small>Como liberou</small><b>"+escH(d[4](x.meta||T1META[d[0]]))+"</b><p>A moldura (perfil) e a borda (em volta dos seus personagens antes da partida) ficam na sua conta para sempre.</p>",
   t1Bts(x.id,[0,0]),()=>setTimeout(()=>t1PvConfere(),400));
  try{await t1Rpc("pve_t1_visto",{p_item:x.id});x.visto=true}catch(e){}}
@@ -17429,7 +17429,7 @@ FEAT.unshift({k:"t1desafios",n:"Desafios",d:"03/12/2026",sb:"Novo modo PvE · Te
   [icHTML("ui_pvp_recompensa_de_temporada","tti",""),"<b>Skins ranqueadas da Temporada 1</b>: moldura de perfil e borda do personagem que acompanham o seu rank, do Aprendiz ao Monarca"],
   [icHTML("ui_pve_torre","tti",""),"<b>Moldura e borda de cada Desafio</b>, liberadas só durante a Temporada 1"]],
  ft:"A borda aparece em volta dos seus personagens na apresentação antes da partida. Para equipar: Perfil › Personalizar.",deco:t1BnDeco,
- vm:"Ir para os Desafios",ir:()=>{try{BQ=[];MSUB="dsf";MSEL=0;showMenu()}catch(e){}}});
+ vm:"Ir para o Modo PvE",ir:()=>{try{BQ=[];MSUB="dsf";MSEL=0;showMenu()}catch(e){}}});
 {const _bb=bnBuild;bnBuild=function(){const q=_bb();try{const f=FEAT.find(x=>x.k==="t1desafios");
   if(f&&!bnSeen("ft_"+f.k)){const i=q.findIndex(x=>x.ty=="news");q.splice(i<0?q.length:i,0,{ty:"ft",k:f.k,f})}}catch(e){}return q}}
 if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/2b5dfa8fdb76d8bd0279b66bf6eaa356";document.head.append(s)}catch(e){}
