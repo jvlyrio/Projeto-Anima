@@ -56,3 +56,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - Servidor (fora do GitHub; aplicado em produção com o OK do dono): pve.corrida.up/.of, pve.up_oferta, public.pve_melhoria (ver/sortear/escolher), luta_corrida manda par.up (Quebra-regra tira o modificador, Iniciativa põe cur=0, as duas saem depois), pve_resultado cura 50% (+20% por Fôlego extra) e sorteia a oferta.
 - `scripts/aplicar_bu.py` (depois do aplicar_tut.py): efeitos no motor (pveAplica, pveInicio, hit, redSrc, die), chips na luta (pveChips/pveChipTip), tela de escolha (pvEscolheUp), Continuar do hub (pvBossSegue), pré-luta e resultado.
 - Testes: `bu_motor_t.js` 17/17 efeitos; `bu_vis_t.js` telas no computador e no celular deitado. Ponta a ponta na réplica (Edge local refazendo a luta com par.up): 10/10. pve_motor 25/25, bya_t, tut_run ok.
+
+## v684: Torre de 15 andares e apresentação de chefe
+- `antes_torre15.html`: a v683. Pedido do dono: Torre com 15 andares; chefes no 5 (Médio, 3 personagens, +50 HP, 1 modificador cada), 10 (Difícil, 2, +100 HP, 2 cada) e 15 (Extremo, 1, +200 HP, imune a debuffs, 3); personagens e modificadores sorteados a cada subida; andares comuns Médio/Difícil/Extremo; títulos no 5/10/15, baú no 15; recorde = andar ou turnos para zerar; apresentação de chefe com PERIGO!!!! e BOSS BATTLE (Torre e Boss rush).
+- 8 modificadores (par.bm): Fúria +20% dano, Couraça 20% RD, Escudo 40 BARREIRA, Regeneração 10/turno, Armadura 15 a luta toda, Precisão 25% CRÍTICO, Vampiro 30% do dano, Ira +30% abaixo de metade.
+- `scripts/aplicar_torre.py` (depois do aplicar_bu.py). Servidor (fora do GitHub) pronto, esperando OK.
+- Testes: `t15_motor_t.js` 11/11, `t15_vis_t.js` (apresentação no computador e no celular deitado). Réplica: subida inteira de 15 andares; ponta a ponta com Edge local no chefe do andar 5 (2 sorteios, a Edge aceitou). pve_motor 25/25, bu_motor 17/17, bya ok.
