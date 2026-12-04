@@ -1,7 +1,7 @@
 """ETAPA 4 (celular). Uso: python3 a05_celular.py entrada saida
-1) Modo leve: deixa de ligar sozinho em todo celular (toque ou tela até 820 px). Liga sozinho só quando o aparelho
-   mostra que não aguenta: a medida de quadros na abertura (que já existia no pc) e uma segunda medida quando uma
-   Zona abre na partida. Quem escolheu na opção "Modo desempenho" manda (za_perf), como antes.
+1) Efeitos completos por padrão no celular e no pc (decisão do dono, 04/12): o modo leve não liga mais sozinho
+   (nem por ser celular, nem pela medida de quadros). Só o jogador liga, em Configurações > Imagem ou no painel do
+   botão Som, que também abre dentro da partida (Modo desempenho e Efeitos de Zona).
 2) Som e vídeo param quando o jogo vai para segundo plano e voltam quando ele volta.
 3) Toque: sem puxar para recarregar nem rolagem elástica da página, sem zoom de toque duplo (pinça continua),
    sem menu do sistema ao segurar imagem, sem seleção de texto ao segurar na partida; setas do menu com área
@@ -11,17 +11,16 @@ s=open(sys.argv[1],encoding='utf8').read()
 def troca(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:80]);s=s.replace(a,b)
-troca('window.LITE=!!(window.matchMedia&&(matchMedia("(pointer:coarse)").matches||matchMedia("(max-width:820px)").matches));',
-      '/* revisão 04/12: o modo leve não liga mais só por ser celular; liga se o aparelho medir lento (abaixo) */window.LITE=false;')
-# segunda medida: quando uma Zona abre em modo normal, sem escolha do jogador
-troca('function zfxAbre(k,i,sem){if(!zfxOk())return;',
-      '''/* medida de quadros com uma Zona aberta: aparelho que não aguenta passa para o modo leve sozinho
-   (só se o jogador nunca escolheu na opção "Modo desempenho") */
-function liteProva(){if(window.LITE||window.__lpz||document.hidden)return;let pf=null;try{pf=localStorage.getItem("za_perf")}catch(e){}if(pf!=null)return;window.__lpz=1;
- let n=0,lento=0;const t0=performance.now();let l=t0;const f=t=>{n++;if(t-l>50)lento++;l=t;if(document.hidden)return;if(t-t0<2500)requestAnimationFrame(f);else{const fps=n/((t-t0)/1000);
-  if(fps<35||lento>15){window.LITE=true;window.LITESLOW=1;document.body.classList.add("lite");try{localStorage.setItem("za_perf","1")}catch(e){}try{zfxSync()}catch(e){}}}};
- setTimeout(()=>requestAnimationFrame(f),900)}
-function zfxAbre(k,i,sem){if(!zfxOk())return;try{liteProva()}catch(e){}''')
+import re as _re
+_i=s.find('window.LITE=!!(window.matchMedia');_j=s.find('},1800);',_i)
+assert _i>0 and _j>_i and s.count('window.LITE=!!(window.matchMedia')==1
+s=s[:_i]+('/* decisão do dono (04/12): efeitos completos por padrão no celular e no pc. Só o jogador liga o modo leve,\n'
+ '   na opção "Modo desempenho" (Configurações > Imagem ou no botão Som, dentro ou fora da partida).\n'
+ '   A escolha fica em za_fx ("leve" ou "completo"); o za_perf antigo era gravado sozinho pela medida automática e não vale mais. */\n'
+ 'window.LITE=false;try{window.LITE=localStorage.getItem("za_fx")==="leve"}catch(e){}if(LITE&&document.body)document.body.classList.add("lite");\n'
+ '/* liga ou desliga o modo leve (opção do jogador) */\n'
+ 'function fxLeve(v){window.LITE=!!v;document.body.classList.toggle("lite",!!v);try{localStorage.setItem("za_fx",v?"leve":"completo")}catch(e){}\n'
+ ' document.querySelectorAll("input[data-pf]").forEach(x=>x.checked=!!v);try{zfxSync()}catch(e){}}')+s[_j+8:]
 # segundo plano + CSS de toque
 css='''<style id="revcel">/* revisão 04/12, celular */
 html,body{overscroll-behavior:none}
@@ -36,4 +35,15 @@ js='''<script>/* revisão 04/12: som e vídeo param em segundo plano e voltam ju
  if(typeof VOX!="undefined")VOX.forEach(function(a){if(!a.paused&&!a.ended)L.push(a)});L.forEach(function(a){try{a.pause()}catch(e){}})}
  else{var R=L;L=[];R.forEach(function(a){try{if(a.isConnected===false&&a.tagName=="VIDEO")return;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})}}catch(e){}})})();</script>'''
 troca('<body><script>/* imagem que não carregou','<body>'+css+js+'<script>/* imagem que não carregou')
+troca('pc.onchange=()=>{window.LITE=pc.checked;document.body.classList.toggle("lite",pc.checked);try{localStorage.setItem("za_perf",pc.checked?"1":"0")}catch(e){}document.querySelectorAll("input[data-pf]").forEach(x=>x.checked=pc.checked)};',
+      'pc.onchange=()=>fxLeve(pc.checked);')
+troca(''' sndRows(p);
+ {const m=mk("button","sndt sndmais","⚙ Mais configurações");''',''' sndRows(p);
+ /* efeitos: dá para tirar daqui também, no meio da partida */
+ p.append(mk("b","sndfx","Efeitos visuais"));
+ {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=!!window.LITE;c.dataset.pf=1;c.onchange=()=>fxLeve(c.checked);l.append(c,mk("span","","Modo desempenho (menos animações, mais FPS)"));p.append(l)}
+ {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=(()=>{try{return localStorage.getItem("za_zfx")!=="0"}catch(e){return true}})();c.dataset.zf=1;c.onchange=()=>zfxLiga(c.checked);l.append(c,mk("span","","Efeitos de Zona"));p.append(l)}
+ /* ao abrir o painel, as opções mostram o estado atual */
+ b.addEventListener("click",()=>{try{p.querySelector("input[data-pf]").checked=!!window.LITE;p.querySelector("input[data-zf]").checked=ZFXON}catch(e){}});
+ {const m=mk("button","sndt sndmais","⚙ Mais configurações");''')
 open(sys.argv[2],'w',encoding='utf8').write(s);print('ok')
