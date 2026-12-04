@@ -62,3 +62,8 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - 8 modificadores (par.bm): Fúria +20% dano, Couraça 20% RD, Escudo 40 BARREIRA, Regeneração 10/turno, Armadura 15 a luta toda, Precisão 25% CRÍTICO, Vampiro 30% do dano, Ira +30% abaixo de metade.
 - `scripts/aplicar_torre.py` (depois do aplicar_bu.py). Servidor (fora do GitHub) pronto, esperando OK.
 - Testes: `t15_motor_t.js` 11/11, `t15_vis_t.js` (apresentação no computador e no celular deitado). Réplica: subida inteira de 15 andares; ponta a ponta com Edge local no chefe do andar 5 (2 sorteios, a Edge aceitou). pve_motor 25/25, bu_motor 17/17, bya ok.
+
+## v685: rankings dos Desafios
+- `antes_rankings.html`: a v684. Pedido do dono: ranking dos 100 primeiros que completaram em todos os Desafios; uns 15 bots completando ao longo do dia; todo mundo que completa ganha as recompensas, em qualquer posição. Decisões: diários (meta do dia, Sorteio, Espelho), semanal (Mutador), temporada (Torre zerada, Boss rush zerado, Sobrevivência 25 bots), mensal (Desafios por personagem completos); bots = 15 mais fortes da população da ranqueada; Mestre do Mutador para todo mundo que vence.
+- `scripts/aplicar_rank.py` (depois do aplicar_torre.py): pvRank (tela), pvRkBots (nomes), botão Ranking nos 7 Desafios e no painel do mês, textos do Mutador sem posição por turnos, "Como funciona" da Torre (15 andares) e do Boss rush (cura e melhorias, que tinham ficado de fora da v683).
+- Servidor (fora do GitHub) pronto, esperando OK. Testes: réplica (rk_test.py), tela (`rk_ui_t.js`), ponta a ponta local 5/5; pve_motor 25/25, bu 17/17, t15 11/11, bya ok.

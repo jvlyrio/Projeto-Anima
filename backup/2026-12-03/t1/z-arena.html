@@ -5497,6 +5497,8 @@ body.ph .t1bnc.c0,body.ph .t1bnc.c2{top:10%}body.ph .t1bnc.c1{top:4%}
 .dsfupc small{font:700 11px/1 system-ui;color:#1f5d3a}
 .dsfupc em{min-height:10px;font:700 10px/1 system-ui;text-transform:uppercase;letter-spacing:.06em;opacity:.7;font-style:normal}
 .dsfupi{width:36px;height:36px;object-fit:contain}
+.dsfrkl{max-height:min(52vh,460px);overflow:auto;margin:10px 16px 0}
+.pmrkbt{display:flex;justify-content:flex-end;margin-top:10px}
 .dsflis{list-style:none;margin:10px 16px 0;padding:0;display:grid;gap:6px;text-align:left}
 .dsflis li{padding:7px 10px;background:#ffffff66;border-radius:8px;font:500 13.5px/1.4 system-ui}
 .dsfslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 14px 0}
@@ -8040,7 +8042,7 @@ const CQTIT={"cq:primeiro_sangue":"Primeiro Sangue","cq:colecionador":"Coleciona
 const PVTIT={"pve:torre10":["Alpinista de Ânima","Torre de Ânima: vencer o andar 5"],"pve:torre25":["Desbravador da Torre","Torre de Ânima: vencer o andar 10"],
  "pve:torre50":["Senhor da Torre","Torre de Ânima: vencer o andar 15"],"pve:sobre10":["Resistente","Sobrevivência: 10 bots"],"pve:sobre25":["Inquebrável","Sobrevivência: 25 bots"],
  "pve:sobre50":["Sobrevivente Lendário","Sobrevivência: 50 bots"],"pve:boss":["Caçador de Chefes","Boss rush: vencer os 5 chefes"],
- "pve:mut1":["Mestre do Mutador","1º lugar no Mutador da semana (vale durante a semana seguinte)"],
+ "pve:mut1":["Mestre do Mutador","Vencer um Mutador da semana"],
  "pve:dia7":["Disciplinado","Desafio do dia: 7 dias seguidos"],"pve:dia30":["Incansável","Desafio do dia: 30 dias seguidos"]};
 const CQTITREQ={"cq:aniquilador":"Conquista Eliminação Tripla (nível 1)","cq:lenda":"Conquista Lenda"};
 const CQUNIN={db:"Dragon Ball",nar:"Naruto",sao:"Sword Art Online",sl:"Solo Leveling",aot:"Attack on Titan",drs:"Dr. Slump"};
@@ -15940,14 +15942,16 @@ const PVS={torre:"Suba os 15 andares sem recuperar o time. Chefes no 5, no 10 e 
  espelho:"O bot joga com o seu time e o seu líder."};
 const PVC={
  torre:["Monte o time uma vez: líder e 3 personagens. Ele vale até o fim da subida.","HP, Energia e Essência passam de um andar para o outro; quem cai fica fora.",
-  "Andares 1 a 10 no nível Médio, 11 a 25 no Difícil, 26 em diante no Extremo.","A cada 10 andares, um chefe fixo com modificador.",
-  "A cada 5 andares, um checkpoint: se o time cair, dá para recomeçar dele com o time recuperado, uma vez por dia.","O recorde é o andar mais alto da temporada."],
+  "São 15 andares: 1 a 4 no nível Médio, 6 a 9 no Difícil, 11 a 14 no Extremo.",
+  "Chefes no andar 5 (3 personagens, +50 de HP, 1 modificador cada), no 10 (2 personagens, +100 de HP, 2 modificadores cada) e no 15 (1 personagem, +200 de HP, imune a debuffs, 3 modificadores). Os chefes mudam a cada subida.",
+  "Checkpoint no andar 5 e no 10: se o time cair, dá para recomeçar dele com o time recuperado, uma vez por dia.","O recorde é o andar mais alto da temporada; quem zera fica com o menor número de turnos."],
  sobre:["Fila sem fim de bots com o mesmo time, sem recuperar entre as lutas.","Bots 1 a 3 no Médio, 4 a 7 no Difícil, 8 em diante no Extremo.",
   "A cada 5 bots vencidos, quem está de pé recupera 15% do HP máximo.","Do bot 11 em diante, o bot ganha REDUÇÃO DE DANO: +5% a cada 5 bots, até 30%.","O recorde é o número de bots vencidos."],
  boss:["Os 5 chefes em ordem: Guerreiros Z, Deuses do Universo, Vila da Folha, Tropa de Exploração e Convidados.","Cada chefe tem um modificador, mostrado antes da luta. Todos no Extremo.",
-  "Um time só, montado antes, sem recuperar entre as lutas.","O recorde é o menor total de turnos para vencer os 5."],
+  "Um time só, montado antes. Ao vencer um chefe, quem está de pé recupera 50% do HP máximo; quem caiu fica fora.",
+  "Depois de cada chefe vencido, escolha 1 melhoria entre 3 (dá para sortear de novo 1 vez). Ela vale até o fim da corrida.","O recorde é o menor total de turnos para vencer os 5."],
  mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O bot joga no Extremo.",
-  "Pode jogar quantas vezes quiser: vale o menor número de turnos seus para vencer.","Os 20 melhores da semana ficam no ranking."],
+  "Pode jogar quantas vezes quiser: o seu recorde é o menor número de turnos para vencer.","Quem vence ganha o título Mestre do Mutador e entra no ranking da semana, na ordem de chegada."],
  dia:["Um time seu e um time do bot, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O bot joga no Difícil.",
   "A primeira tentativa do dia vale EXP; as outras são só para jogar.","Vencer dias seguidos forma uma sequência, com bônus em 3, 7, 14 e 30 dias. Uma falta por semana não quebra a sequência."],
  sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O bot joga no Extremo. A primeira vitória do dia vale EXP."],
@@ -16077,12 +16081,11 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
   if(B.corrida){info+="<p class='dsfst'>Em andamento: <b>"+B.corrida.n+" de 5</b> · "+fnum(B.corrida.turnos)+" turnos</p>";jogar("Continuar",()=>pvBossSegue(),"lam-g");jogar("Desistir",()=>pvEncerra("boss",repinta))}
   else jogar("Começar",()=>pvEscolhe("boss",null,t=>pvLuta("boss",{time:t})),"lam-g");
   pr=fnum(pvVal("boss_luta"))+" de EXP por chefe e "+fnum(pvVal("boss_zerar"))+" ao zerar · título ao zerar"}
- else if(m==="mut"){const M=H.mut;rec=M.rec!=null?"Seu recorde da semana: <b>"+fnum(M.rec)+" turnos</b>"+(M.pos?" · "+M.pos+"º lugar":""):"Ainda sem vitória nesta semana";
+ else if(m==="mut"){const M=H.mut;rec=M.rec!=null?"Seu recorde da semana: <b>"+fnum(M.rec)+" turnos</b>":"Ainda sem vitória nesta semana";
   info="<div class='dsfreg'>"+pvIc(PVREG[M.regra]||"ui_coroa","dsfmi")+"<span><b>"+escH(M.nome)+"</b><br>"+escH(M.descr)+"</span></div>"
    +"<p class='dsfst'>"+(M.regra==="campo"?"Campo da semana: <b>"+escH(pvCampo(M.campo))+"</b>":"Campo sorteado a cada luta")+" · bot "+pvBlv(4)+"</p>"+pvTime(M.time_bot);
   jogar(M.ganhou?"Melhorar o recorde":"Jogar",()=>pvEscolhe("mut",M.regra,t=>pvLuta("mut",{time:t})),"lam-g");
-  if(H.ranking)jogar("Ranking da semana",pvRanking);
-  pr=(M.ganhou?"EXP da semana já recebida":fnum(pvVal("mut_vitoria"))+" de EXP na primeira vitória da semana")+(H.ranking?" · título para o 1º lugar da semana":"")}
+  pr=(M.ganhou?"EXP da semana já recebida":fnum(pvVal("mut_vitoria"))+" de EXP na primeira vitória da semana")+" · título Mestre do Mutador ao vencer"}
  else if(m==="dia"){const D=H.dia,sq=D.seq||{};rec="Sequência: <b>"+fnum(sq.n||0)+" dia"+((sq.n||0)===1?"":"s")+"</b>"+(sq.melhor?" · melhor "+fnum(sq.melhor):"")+(sq.folga?" · dia de folga disponível nesta semana":"");
   info="<p class='dsfst'>Meta: <b>"+escH((D.meta&&D.meta.texto)||"")+"</b></p><div class='dsfvs'>"+pvTime(D.time_jog)+"<i>VS</i>"+pvTime(D.time_bot)+"</div>"
    +"<p class='dsfst'>Campo: "+escH(pvCampo(D.campo))+" · bot "+pvBlv(3)+" · "+(D.tent?D.tent+" tentativa"+(D.tent>1?"s":"")+" hoje":"nenhuma tentativa hoje")+"</p>";
@@ -16095,13 +16098,14 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
   pr=fnum(pvVal("sorteio"))+" de EXP na primeira vitória do dia"}
  else if(m==="espelho"){const E=H.espelho;rec=E.premio?"Recompensa de hoje já recebida":"Recompensa de hoje disponível";
   jogar("Montar o time",()=>pvEscolhe("espelho",null,t=>pvLuta("espelho",{time:t})),"lam-g");pr=fnum(pvVal("espelho"))+" de EXP na primeira vitória do dia"}
+ if(H.ranking!==false&&PVRKD[m])jogar("Ranking",()=>pvRank(m));
  const X=H.xp||{};
  c.innerHTML="<div class='dsfban'><div class='dsfbg' style=\"background-image:url('"+(IMG["fd_"+cp]||"")+"')\"></div>"+pvIc(ic,"dsfbi")
   +"<div class='dsfbx'><small>Desafios</small><b>"+PVN[m]+"</b><p class='dsfd'>"+PVD[m]+"</p>"
   +"<div class='mxmsct'><span>EXP dos Desafios hoje <b>"+fnum(X.hoje||0)+" / "+fnum(X.teto_dia||0)+"</b></span><span>Semana <b>"+fnum(X.semana||0)+" / "+fnum(X.teto_semana||0)+"</b></span></div></div></div>"
   +"<div class='dsfsecs'><div class='dsfsec'><h3>Seus pontos</h3><p class='dsfrec'>"+rec+"</p>"+(info?"<div class='dsfagora'>"+info+"</div>":"")+"</div>"
   +"<div class='dsfsec'><h3>Como funciona</h3><ul class='dsfcf'>"+(PVC[m]||[]).map(x=>"<li>"+escH(x)+"</li>").join("")+"</ul>"
-  +"<h3>Recompensas</h3><p class='dsfpr'>"+pr+"<br>Maestria em toda luta: "+PVMX.vit+" na vitória, "+PVMX.der+" na derrota, +"+PVMX.mvp+" para o MVP e +"+PVMX.svp+" para o SVP</p></div></div>";
+  +"<h3>Recompensas</h3><p class='dsfpr'>"+pr+"<br>Maestria em toda luta: "+PVMX.vit+" na vitória, "+PVMX.der+" na derrota, +"+PVMX.mvp+" para o MVP e +"+PVMX.svp+" para o SVP"+(PVRKD[m]?"<br>Ranking dos 100 primeiros que completaram: a posição não muda as recompensas":"")+"</p></div></div>";
  const row=mk("div","dsfbt");bt.forEach(([t,f,cl])=>{const b=mk("button","lam "+cl,t);b.onclick=f;row.append(b)});c.querySelector(".dsfbx").append(row);return c}
 async function pvEncerra(m,repinta){if(!(await confirmaAdm(m==="torre"?"Encerrar a subida? O recorde fica, e o checkpoint pode ser usado uma vez por dia.":"Encerrar a corrida? O recorde fica.")))return;
  await pvRpc("pve_encerra",{p_modo:m});await pvHubLer();repinta()}
@@ -16204,6 +16208,26 @@ function pvResultado(p){if(!p||document.getElementById("surc"))return;const ov=d
  const eq=(p.itens||[]).find(i=>["ti","mo","ic","ba"].includes(i.tipo));if(eq){const e=mk("button","","Equipar");e.onclick=async()=>{await cqCosmLer();cqEquipa(eq)};bt.append(e)}
  const f=mk("button","","Fechar");f.onclick=()=>{ov.remove();const g=document.querySelector(".dsfcorpo");if(g)showDesafios();if(p.pm&&p.pm.completo)try{pmConfere(1)}catch(e){}};bt.append(f);b.append(bt);ov.append(b);document.body.append(ov)}
 
+const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem venceu 25 bots numa corrida","nesta temporada"],
+ boss:["Quem zerou os 5 chefes","nesta temporada"],mut:["Quem venceu o mutador","nesta semana"],dia:["Quem cumpriu a meta","hoje"],
+ sorteio:["Quem venceu no Sorteio total","hoje"],espelho:["Quem venceu no Espelho","hoje"],pm:["Quem completou todos os Desafios por personagem","neste mês"]};
+/* os 15 bots do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
+function pvRkBots(){try{const B=rkPopBase().L;return B.filter(x=>x.ent===0).sort((a,b)=>b.hab-a.hab||a.i-b.i).slice(0,15).map(x=>x.nome)}catch(e){return []}}
+function pvRkHora(at){try{const d=new Date(at),o={timeZone:"America/Sao_Paulo"};const dia=d.toLocaleDateString("pt-BR",o),hj=new Date().toLocaleDateString("pt-BR",o);
+ const h=d.toLocaleTimeString("pt-BR",Object.assign({hour:"2-digit",minute:"2-digit"},o));return dia===hj?"hoje, "+h:dia.slice(0,5)+", "+h}catch(e){return ""}}
+async function pvRank(m){if(document.getElementById("surc"))return;const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfrk");
+ const D=PVRKD[m]||["Quem completou",""];b.append(pvTopo(m==="pm"?"pers":m),mk("div","cqbadge","Ranking"),mk("div","surt",escH(m==="pm"?"Desafios por personagem":PVN[m]||"Desafios")));
+ b.append(mk("p","surp",escH(D[0])+" "+escH(D[1])+", na ordem de chegada. Mostra os 100 primeiros."));
+ const ol=mk("ol","cqhall dsfrkl");ol.append(mk("li","","<span>Carregando…</span>"));b.append(ol);
+ b.append(mk("p","surp dsfaviso","A posição não muda nada: todo mundo que completa ganha as mesmas recompensas."));
+ const bt=mk("div","qobt"),f=mk("button","","Fechar");f.onclick=()=>ov.remove();bt.append(f);b.append(bt);ov.append(b);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov);
+ const r=await pvRpc("pve_rank",{p_modo:m});ol.innerHTML="";
+ if(!r||!r.ok){ol.append(mk("li","","<span>Não deu para carregar agora. Tente de novo.</span>"));return}
+ if(r.off){ol.append(mk("li","","<span>O ranking público está desligado agora.</span>"));return}
+ const N=pvRkBots();(r.lista||[]).forEach(x=>{const nm=x.nick!=null?x.nick:(N[x.bot]||"Jogador");
+  ol.append(mk("li",x.eu?"eu":"","<b>"+x.pos+"º</b><span>"+escH(nm)+"</span><small>"+escH(pvRkHora(x.at))+"</small>"))});
+ if(!(r.lista||[]).length)ol.append(mk("li","","<span>Ninguém completou ainda. Pode ser você o primeiro.</span>"));
+ if(r.eu&&r.eu.pos>100)ol.append(mk("li","eu","<b>"+r.eu.pos+"º</b><span>Você</span><small>"+escH(pvRkHora(r.eu.at))+"</small>"))}
 async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox");
  b.append(pvTopo("mut"),mk("div","cqbadge","Ranking da semana"),mk("div","surt",escH((PVE.hub&&PVE.hub.mut&&PVE.hub.mut.nome)||"Mutador")));
  const ol=mk("ol","cqhall");if(r&&r.off)ol.append(mk("li","","<span>O ranking público está desligado: valem os recordes pessoais.</span>"));
@@ -16214,7 +16238,7 @@ async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});co
 function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySelector(".pfbot");if(!bt)return;
  const pinta=H=>{if(!H||!bt.isConnected)return;const o=bt.querySelector(".dsfpf");if(o)o.remove();
   const L=[];if(H.torre.rec){const r=pvTorreRec(H.torre.rec);L.push(["ui_pve_torre","Torre de Ânima",(r.t!=null?"Zerada em "+fnum(r.t)+" turnos":"Andar "+fnum(r.a))+" nesta temporada"])}if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
-  if(H.boss.rec)L.push(["ui_pve_boss_rush","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["ui_pve_mutadores","Mutador da semana",fnum(H.mut.rec)+" turnos"+(H.mut.pos?" · "+H.mut.pos+"º":"")]);
+  if(H.boss.rec)L.push(["ui_pve_boss_rush","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["ui_pve_mutadores","Mutador da semana",fnum(H.mut.rec)+" turnos"]);
   if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_pve_desafio_do_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
   if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes dos Desafios"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
@@ -16365,6 +16389,7 @@ function pmPainel(){const t=mk("div","rktop pmpan");
   const b=mk("button","pmpc"+(n===3?" ok":""),"<div class='pmpch'>"+(C[p.k]?"<img src='"+IMG[p.k+"_f"]+"' alt=''>":"")+"<span><b>"+escH(C[p.k]?C[p.k].n:p.nome||p.k)+"</b><small>"+n+" de 3 · "+escH((p.papeis||[]).join(" / "))+"</small></span></div>"+pmDesHTML(p));
   b.onclick=()=>pmPers(p.k);g.append(b)});
  rol.append(g);t.append(rol);
+ {const rb=mk("button","lam","Ranking do mês");rb.onclick=()=>pvRank("pm");const w=mk("div","pmrkbt");w.append(rb);t.append(w)}
  clearInterval(PM.tick);PM.tick=setInterval(()=>{const e=document.querySelector(".pmfalta");if(!e){clearInterval(PM.tick);return}e.textContent=pmFalta(D)},30000);
  return t}
 
