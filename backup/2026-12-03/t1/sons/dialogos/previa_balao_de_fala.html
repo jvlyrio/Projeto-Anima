@@ -1,0 +1,95 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia · Balão de fala</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d0b10;color:#e9e2d2;font:14px system-ui;overflow:hidden}
+/* ---------- cena de exemplo (não vai para o jogo) ---------- */
+#cena{position:absolute;inset:0 0 64px 0;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(14px,7vw,110px);
+ background:radial-gradient(120% 90% at 50% 40%,#2a2233 0%,#15111b 60%,#0b090e 100%)}
+.col{display:flex;flex-direction:column;gap:clamp(34px,9vh,70px)}
+.ret{width:clamp(64px,13vh,104px);aspect-ratio:1;border-radius:10px;border:2px solid #c9a74a;background:linear-gradient(160deg,#3b3346,#221c2b);position:relative;overflow:hidden;box-shadow:0 6px 18px #000a}
+.ret:before{content:"";position:absolute;left:50%;top:22%;width:36%;aspect-ratio:1;border-radius:50%;background:#5d5270;transform:translateX(-50%)}
+.ret:after{content:"";position:absolute;left:50%;top:60%;width:76%;height:60%;border-radius:50% 50% 0 0;background:#5d5270;transform:translateX(-50%)}
+.col.ini .ret{border-color:#b9475a}
+#bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#000c;padding:6px}
+#bar button{padding:9px 14px;background:#221c2b;color:#e8c860;border:1px solid #c9a74a;border-radius:6px;font:700 13px system-ui;cursor:pointer}
+
+/* ---------- BALÃO DE FALA (vai para o jogo) ---------- */
+#balCam{position:fixed;inset:0;pointer-events:none;z-index:60}
+.bal{position:absolute;max-width:min(47vw,250px);min-width:74px;padding:16px 30px 17px;color:#0b0b0b;text-align:center;
+ font:800 clamp(11px,1.9vh + .35vw,15px)/1.18 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+ transform-origin:var(--cx,50%) calc(100% + 14px);animation:balIn .2s cubic-bezier(.3,1.7,.5,1) both;filter:drop-shadow(0 3px 0 #0007)}
+.bal.baixo{transform-origin:var(--cx,50%) -14px}
+.bal.sai{animation:balOut .14s ease-in both}
+.bal svg{position:absolute;overflow:visible}
+.bal .bg{inset:0;width:100%;height:100%}
+.bal .bg path{fill:#fff;stroke:#0b0b0b;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.bal .rb{left:var(--cx,50%);bottom:-15px;width:22px;height:22px;margin-left:-11px}
+.bal.baixo .rb{bottom:auto;top:-15px;transform:scaleY(-1)}
+.bal .rb path{fill:#fff;stroke:#0b0b0b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.bal .ret{display:none}
+.bal .pt{position:absolute;inset:6% 9%;border-radius:50%;opacity:.16;pointer-events:none;
+ background:radial-gradient(circle,#000 34%,transparent 38%) 0 0/5px 5px;
+ -webkit-mask:linear-gradient(315deg,#000 0%,transparent 42%);mask:linear-gradient(315deg,#000 0%,transparent 42%)}
+.bal .tx{position:relative;display:block;overflow-wrap:break-word}
+.bal .tx i{font-style:normal;visibility:hidden}
+.bal .tx i.v{visibility:visible}
+/* grito: balão de pontas, letra maior e tremida */
+.bal.grito{padding:26px 36px 27px;font-size:clamp(13px,2.3vh + .4vw,18px);font-weight:900;font-style:italic;letter-spacing:0}
+.bal.grito .pt{display:none}
+.bal.grito .rb{bottom:-7px}.bal.grito.baixo .rb{top:-7px}
+.bal.grito.dig{animation:balIn .2s cubic-bezier(.3,1.7,.5,1) both,balTr .09s linear .2s infinite}
+/* sussurro: contorno tracejado, letra menor e cinza */
+.bal.sussurro{color:#3a3a3a;font-weight:700;font-size:clamp(10px,1.7vh + .3vw,13px);text-transform:none}
+.bal.sussurro .bg path{stroke-dasharray:6 5;stroke-width:2.5}
+.bal.sussurro .pt{display:none}
+@keyframes balIn{from{transform:scale(.25);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes balOut{to{transform:scale(.4);opacity:0}}
+@keyframes balTr{0%{translate:0 0}25%{translate:1px -1px}50%{translate:-1px 1px}75%{translate:1px 1px}100%{translate:0 0}}
+@media (prefers-reduced-motion:reduce){.bal,.bal.sai{animation:none}.bal.grito.dig{animation:none}}
+</style></head><body>
+<div id="cena">
+ <div class="col ali"><div class="ret" id="a1"></div><div class="ret" id="a2"></div><div class="ret" id="a3"></div></div>
+ <div class="col ini"><div class="ret" id="i1"></div><div class="ret" id="i2"></div><div class="ret" id="i3"></div></div>
+</div>
+<div id="bar"><button data-t="fala">Fala</button><button data-t="grito">Grito</button><button data-t="sussurro">Sussurro</button><button data-t="conv">Conversa</button></div>
+<div id="balCam"></div>
+<script>
+/* ===== BALÃO DE FALA =====
+   balaoFala(el, texto, {tipo:"fala"|"grito"|"sussurro", aoFim})
+   el = elemento do retrato de quem fala. Um balão por personagem; uma fala nova troca a anterior. */
+const BALF={fala:"M50,2 C79,0 98,21 98,50 C98,80 76,98 49,98 C21,99 2,78 2,50 C2,20 22,3 50,2Z",grito:(()=>{let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,p=[];
+ for(let k=0;k<22;k++){const a=k/22*Math.PI*2-Math.PI/2,R=k%2?37+r()*4:49+r()*5;p.push((50+Math.cos(a)*R).toFixed(1)+","+(50+Math.sin(a)*R).toFixed(1))}return "M"+p.join(" L")+"Z"})()};
+BALF.sussurro=BALF.fala;
+const BALVEL={fala:30,grito:17,sussurro:48};
+const balAtivos=new Map();
+function balFecha(el,agora){const b=balAtivos.get(el);if(!b)return;clearTimeout(b.t);balAtivos.delete(el);
+ if(agora){b.n.remove()}else{b.n.classList.add("sai");setTimeout(()=>b.n.remove(),160)}}
+function balaoFala(el,texto,o){o=o||{};const tipo=BALF[o.tipo]?o.tipo:"fala";if(!el||!texto)return;balFecha(el,true);
+ const cam=document.getElementById("balCam"),n=document.createElement("div");n.className="bal "+tipo+" dig";
+ n.innerHTML='<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+BALF[tipo]+'"/></svg><svg class="rb" viewBox="0 0 22 22"><path d="M3,0 Q9,10 5,20 Q15,13 19,0"/></svg><span class="pt"></span><span class="tx"></span>';
+ const tx=n.querySelector(".tx");
+ /* o texto inteiro já ocupa o lugar (invisível): o balão nasce no tamanho final e não pula enquanto digita */
+ texto.split(/(\s+)/).forEach(p=>{if(/^\s+$/.test(p)){tx.appendChild(document.createTextNode(" "));return}
+  const w=document.createElement("span");w.style.whiteSpace="nowrap";[...p].forEach(c=>{const i=document.createElement("i");i.textContent=c;w.appendChild(i)});tx.appendChild(w)});
+ cam.appendChild(n);
+ /* posição: em cima do rosto; se não couber, embaixo. Nunca sai da tela. */
+ const r=el.getBoundingClientRect(),W=n.offsetWidth,H=n.offsetHeight,vw=innerWidth,m=6,fx=r.left+r.width/2;
+ let x=Math.max(m,Math.min(vw-W-m,fx-W/2)),y=r.top-H-10+r.height*.12;
+ if(y<m){y=r.bottom+10-r.height*.12;n.classList.add("baixo")}
+ n.style.left=x+"px";n.style.top=y+"px";n.style.setProperty("--cx",Math.max(32,Math.min(68,(fx-x)/W*100))+"%");
+ const reg={n,t:0};balAtivos.set(el,reg);
+ const ls=[...tx.querySelectorAll("i")],fim=()=>{n.classList.remove("dig");reg.t=setTimeout(()=>{balFecha(el);o.aoFim&&o.aoFim()},1100+ls.length*42)};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||document.body.classList.contains("lite")){ls.forEach(i=>i.classList.add("v"));fim();return}
+ let k=0;(function passo(){if(balAtivos.get(el)!==reg)return;if(k>=ls.length){fim();return}
+  const c=ls[k].textContent;ls[k++].classList.add("v");
+  reg.t=setTimeout(passo,BALVEL[tipo]+(/[.!?…]/.test(c)?260:/[,;:]/.test(c)?140:0))})();
+}
+/* ---------- botões da prévia ---------- */
+const $=id=>document.getElementById(id);
+const demo={fala:()=>balaoFala($("a2"),"Você chegou tarde demais. A luta já foi decidida."),
+ grito:()=>balaoFala($("i1"),"Eu não vou perder aqui!!",{tipo:"grito"}),
+ sussurro:()=>balaoFala($("i3"),"...então era esse o plano.",{tipo:"sussurro"}),
+ conv:()=>balaoFala($("a1"),"Essa é toda a sua força?",{aoFim:()=>balaoFala($("i2"),"Ainda nem comecei!!",{tipo:"grito",aoFim:()=>balaoFala($("a3"),"Cuidado, ele está escondendo algo.",{tipo:"sussurro"})})})};
+document.querySelectorAll("#bar button").forEach(b=>b.onclick=()=>demo[b.dataset.t]());
+setTimeout(demo.conv,500);
+</script></body></html>

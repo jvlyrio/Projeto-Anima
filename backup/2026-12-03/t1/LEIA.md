@@ -78,3 +78,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - scripts/aplicar_kefla.py aplica sobre a v686: entrada (ZAV.kfps), Aura Incontrolável (ZAV.kfcampo, legenda "usa a habilidade de campo") e ultimate (ZAV.kfult). Só existem dublados: DUBSO faz tocarem também em japonês e, na Personalizada, o japonês da Kefla fica trancado.
 - videos/: os três mp4 (720×720, x264 veryfast CRF 23, áudio ~-11,5 LUFS), com o id do /_blob/ no nome. No site vão em media/<id>.mp4 na postagem.
 - Testes: testes/verificacao/kf_t.js (13 ok); rota2.js serve /_blob com Range (sem Range o Chromium de teste dava erro de decodificação no vídeo de campo pré-carregado; com Range, igual aos servidores reais, toca inteiro).
+
+## v688 (04/12/2026): balão de fala de mangá e diálogos da equipe 7
+- antes_balao.html = v687 (antes da mudança).
+- scripts/aplicar_balao.py aplica sobre a v687: CSS/JS do balão da prévia (sons/dialogos/previa_balao_de_fala.html) com prefixo fbal, retratos marcados com data-bu, FALINI/FALFAM/FALJA (diálogos editáveis), gancho depois da fala do Black (AU.start) e no showMenu.
+- sons/dialogos/<id>.webm: as 8 falas (opus mono 96k, ~-20 LUFS como as falas do Black), com o id do /_blob/ no nome. 1=2a13b328 2=7e1b8a79 3=30c715de 4=7bb6d2e9 5=196c1142 6=bed51f77 7=01b253fa 8=6c2b1362. No site: media/<id>.webm.
+- Testes: testes/verificacao/bal_dlg_t.js, bal_ui_t.js, bal_cel_t.js (precisam do srv.py servindo o jogo em http://127.0.0.1:8790 com _blob/), motor_carga.js (carrega o motor como a Edge).
