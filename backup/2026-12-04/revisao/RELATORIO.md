@@ -85,7 +85,7 @@ Por categoria, no repositório: código do index 2,58 → 1,74 MB; imagens 36,3 
 Reencode com perda: nenhum aplicado.
 
 ## f) Celular e desempenho
-- Tamanhos testados: 360×640, 390×844, 412×915, 844×390, 915×412, 768×1024, 1024×768 e 320×568, com partida e as duas Zonas abertas, girando a tela no meio da partida. Nenhuma camada de efeito cobre botões; as Zonas continuam depois de girar; a página não rola para o lado; sem erro no console.
+- Tamanhos testados com partida e as duas Zonas abertas, girando a tela no meio da partida: 360×640, 390×844, 412×915, 844×390, 915×412, 768×1024 e 1024×768. Em 320×568: as telas do menu (o topo agora começa em 12 px, antes em −11 px). Nenhuma camada de efeito cobre botões; as Zonas continuam depois de girar; a página não rola para o lado; sem erro no console.
 - Toque: só as setas do menu e os botões do item 5 dos pendentes ficam abaixo de 44 px.
 - Quadros por segundo com as duas Zonas e o Erga-se, navegador sem placa de vídeo (pior caso): antes: modo normal 8 a 21 fps, modo leve 56 a 60 fps; depois: modo normal 9 a 28 fps, modo leve 43 a 61 fps (a renderização não mudou; a variação é da medida). Celular com placa de vídeo deve ficar bem acima; não deu para medir aparelho real daqui.
 - Memória: 5 a 6,6 MB de heap, sem crescer depois de partidas.
