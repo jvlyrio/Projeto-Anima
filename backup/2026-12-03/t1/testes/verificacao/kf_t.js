@@ -39,6 +39,6 @@ const ok=(n,c,i)=>console.log((c?"OK    ":"FALHOU")+" "+n+(i!=null?"  -> "+i:"")
  ok("Mikasa continua igual (japonês x dublado)",r.mik);
  ok("Kefla conta como tendo dublagem brasileira",r.temBr&&r.lista&&r.lista.br&&r.lista.so,JSON.stringify(r.lista));
  ok("Personalizada: brasileira marcada, japonês trancado",r.pcUI&&/^br:on/.test(r.pcUI[0])&&/^ja:tranc:Ainda sem dublagem japonesa/.test(r.pcUI[1]),JSON.stringify(r.pcUI));
- ok("só a Kefla aparece como só dublado",JSON.stringify(r.outrosUI)==='["kf"]',JSON.stringify(r.outrosUI));
+ ok("só aparecem como só dublado os personagens que só têm vídeo dublado (Kefla e Goku Instinto)",JSON.stringify(r.outrosUI.slice().sort())==='["gi","kf"]',JSON.stringify(r.outrosUI));
  ok("os três arquivos abrem",r.dur.entrada>25&&r.dur.campo>23&&r.dur.ult>9,JSON.stringify(r.dur));
  ok("sem erro no console",!er.length,JSON.stringify(er));await b.close()})();

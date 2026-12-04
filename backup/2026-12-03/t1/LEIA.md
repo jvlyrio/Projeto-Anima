@@ -84,3 +84,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - scripts/aplicar_balao.py aplica sobre a v687: CSS/JS do balão da prévia (sons/dialogos/previa_balao_de_fala.html) com prefixo fbal, retratos marcados com data-bu, FALINI/FALFAM/FALJA (diálogos editáveis), gancho depois da fala do Black (AU.start) e no showMenu.
 - sons/dialogos/<id>.webm: as 8 falas (opus mono 96k, ~-20 LUFS como as falas do Black), com o id do /_blob/ no nome. 1=2a13b328 2=7e1b8a79 3=30c715de 4=7bb6d2e9 5=196c1142 6=bed51f77 7=01b253fa 8=6c2b1362. No site: media/<id>.webm.
 - Testes: testes/verificacao/bal_dlg_t.js, bal_ui_t.js, bal_cel_t.js (precisam do srv.py servindo o jogo em http://127.0.0.1:8790 com _blob/), motor_carga.js (carrega o motor como a Edge).
+
+## v689 (04/12/2026): zona em hexágono, ícones novos de zona e ult dublada do Goku Instinto Superior
+- antes_zona_hex.html = v688 (antes da mudança).
+- scripts/aplicar_zona.py aplica sobre a v688: IMG.gi_3 e IMG.kf_3 trocados (icones_zona/*.webp, 72x72, hexágono com contorno e fundo transparente, feitos das artes enviadas); CSS que deixa as habilidades de zona em hexágono na barra da batalha (antes triângulo, pentágono a partir de 900 px); ZAV.giult (videos/goku_instinto_ult_dublada_<id>.mp4, 720x720 60 fps, ~-11 LUFS) na ULTV, DUBBR e DUBSO.
+- O dono mandou o mesmo arquivo duas vezes (ult); o vídeo da zona do Goku Instinto ainda não veio.
+- Testes: testes/verificacao/zona_t.js, zona_vis.js; kf_t.js atualizado (gi também é só dublado).
