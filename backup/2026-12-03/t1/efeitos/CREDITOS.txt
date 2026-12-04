@@ -1,0 +1,15 @@
+Efeitos: KanaWorks SAKUGA VFX
+https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx
+Licença: KanaWorks_AI VFX Asset License 1.0 (ver LICENSE.md no repositório)
+Crédito obrigatório, em lugar visível no jogo:
+VFX: KanaWorks_AI (@KanaWorks_AI)
+
+Arquivos (recoloridos e reduzidos a 50% a partir dos originais). Todos a 30 fps.
+chave no jogo        arquivo                  original            grade  quadros  loop  célula    ponto de apoio
+zfx_raio_vermelho    zfx_raio_vermelho.webp   thunder_strike_01   8x7    56       não   112x200   0.5 / 0.917
+zfx_aura_vermelha    zfx_aura_vermelha.webp   thunder_aura_01     8x5    40       sim   112x200   0.5 / 0.935
+zfx_aura_prata       zfx_aura_prata.webp      light_aura_01       8x5    40       sim   112x200   0.5 / 0.9375
+zfx_corte_prata      zfx_corte_prata.webp     wind_slash_01       8x8    64       não   128x128   0.5 / 0.5
+zfx_barreira         zfx_barreira.webp        light_shield_01     8x5    40       sim   128x128   0.5 / 0.5
+zfx_portal_sombra    zfx_portal_sombra.webp   dark_impact_03      8x8    64       sim   128x128   0.5 / 0.5
+zfx_aura_sombra      zfx_aura_sombra.webp     dark_aura_01        8x5    40       sim   112x200   0.5 / 0.935

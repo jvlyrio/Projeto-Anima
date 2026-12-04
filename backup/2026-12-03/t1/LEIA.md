@@ -90,3 +90,9 @@ O SQL (Conquistas e Desafios) e a Edge Function não ficam no GitHub.
 - scripts/aplicar_zona.py aplica sobre a v688: IMG.gi_3 e IMG.kf_3 trocados (icones_zona/*.webp, 72x72, hexágono com contorno e fundo transparente, feitos das artes enviadas); CSS que deixa as habilidades de zona em hexágono na barra da batalha (antes triângulo, pentágono a partir de 900 px); ZAV.giult (videos/goku_instinto_ult_dublada_<id>.mp4, 720x720 60 fps, ~-11 LUFS) na ULTV, DUBBR e DUBSO.
 - O dono mandou o mesmo arquivo duas vezes (ult); o vídeo da zona do Goku Instinto ainda não veio.
 - Testes: testes/verificacao/zona_t.js, zona_vis.js; kf_t.js atualizado (gi também é só dublado).
+
+## v690 (04/12/2026): efeitos de retorno visual da batalha (PARTE A do comando de efeitos)
+- antes_efeitos_a.html = v689 (antes da mudança).
+- scripts/aplicar_rvx.py aplica sobre a v689. Prefixo rvx. efeitos/: as 7 sprite sheets (ids do /_blob/ no LEIA de baixo), CREDITOS.txt, as 3 prévias e o texto do comando (PARTE B, item 14 e PARTE C ainda não feitos).
+- Sprites /_blob/: zfx_barreira f4b8fc17dfa189f0aa192705391e4fa6, zfx_raio_vermelho 094c8ee89838a196ee1cc7cdd158b2ed, zfx_aura_vermelha fc11c5327cd70c2b2d2988cdef41f7f1, zfx_aura_prata 9fa0d5964181fbf30ad46718a0c88ef8, zfx_corte_prata 4c8d9da64d9c86208e525b7213d212a6, zfx_portal_sombra 21936885a04fcd2bd94879fe84903937, zfx_aura_sombra 996d4e4b924d42ccc13a39587fab105c. No site: media/<id>.webp.
+- Testes: rvx_t.js (28 efeitos x 6 lugares x 3 telas = 504 casos), rvx_int_t.js (turnos reais, purificar 1/3/6, fila, redesenho, invisível, online, sair, leve, crédito), rvx_perf_t.js (CPU 6x), rvx_film.js (quadros). Precisam do srv.py em 127.0.0.1:8790.

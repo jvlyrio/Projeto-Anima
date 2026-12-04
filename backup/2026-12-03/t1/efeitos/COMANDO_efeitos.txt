@@ -1,0 +1,174 @@
+COMANDO: Efeitos visuais da batalha (retorno visual + habilidades de Zona)
+
+Faça backup antes. Não publique nada no site, entregue para eu testar. É só visual: não altere nenhuma regra, número ou texto. Não entra no Patch de Balanceamento.
+Faça em duas etapas, nesta ordem, e me entregue cada uma para testar: PARTE A (retorno visual) e depois PARTE B (Zonas).
+
+1) ARQUIVOS (anima_efeitos_visuais.zip)
+- previa_efeitos_de_batalha.html: o trecho marcado "EFEITOS DE RETORNO VISUAL (vai para o jogo)", no CSS e no JavaScript, é o que entra.
+- previa_zonas_com_efeitos.html: o trecho marcado "ZONA (vai para o jogo)", no CSS e no JavaScript, é o que entra.
+- Nas duas prévias, a cena de exemplo (fundo, bonecos, barras, contadores, painel e botões) não entra.
+- 5 sprite sheets em webp. Cadastre junto das outras imagens do jogo, com as chaves zfx_raio_vermelho, zfx_aura_vermelha, zfx_aura_prata, zfx_corte_prata e zfx_barreira. O CREDITOS.txt traz grade, quadros, fps e ponto de apoio de cada uma. Nas prévias elas estão embutidas em base64, e no jogo o código deve apontar para as imagens cadastradas.
+- Crédito obrigatório pela licença dos efeitos: acrescente na tela de direitos autorais, em texto visível, "VFX: KanaWorks_AI (@KanaWorks_AI)", com o endereço https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx
+- Ícones: na prévia de batalha estão embutidos no objeto ICO. No jogo, use os oficiais que já existem (IMG["st_"+chave]) e, para efeitos sem ícone próprio, o ícone da habilidade que o jogo já mostra na fileira de efeitos. Nunca emojis.
+- Números e rótulos seguem o estilo do número de dano atual (.dpop). Mantenha o número de dano, o de cura e os sons que já existem, e acrescente a eles a reação do retrato.
+
+2) UM SISTEMA SÓ
+- As duas prévias foram feitas separadas e repetem nomes: anel, classe, .anel, .spr, .ghx, .pt, FPS. Antes de colar, dê um prefixo próprio a tudo e confira se nenhum nome já existe no jogo.
+- Um único tocador de sprite sheet para as 5 imagens (o sprite() e o tique() da prévia das Zonas), usado também pela bolha de BARREIRA.
+- Uma única camada de efeitos por cima da batalha, usada pelas duas partes.
+- Os efeitos de Zona reaproveitam os da PARTE A em vez de ter versão própria:
+  a) no início do turno com a Aura Incontrolável, a quebra de ARMADURA e de BARREIRA é a mesma da PARTE A, mais o raio em cada personagem;
+  b) a ESQUIVA da Zona é a mesma da PARTE A, mais o corte prateado;
+  c) o +20 de DANO em prata aparece ao lado do número de dano normal.
+
+PARTE A: RETORNO VISUAL
+
+3) COMO LIGAR
+- Hoje o jogo junta dano e cura numa fila (G.fx) e mostra em fxShow(). Use a mesma fila para os eventos novos, registrados no ponto em que cada coisa acontece:
+  a) buff ganho e debuff recebido, com a chave do efeito;
+  b) debuff barrado por IMUNIDADE e buff barrado por ANTI-BUFF ou pela Marca do Jiton;
+  c) debuff devolvido para quem aplicou (use o efeito de "roubado", do alvo para a origem);
+  d) efeito removido pelo inimigo, roubado, purificado ou expirado, cada um com seu motivo;
+  e) cura, e cura barrada por BLOQUEIO DE CURA;
+  f) dano contínuo no início do turno (SANGRAMENTO, DILACERAÇÃO, Final Nova e parecidos), com a chave;
+  g) ARMADURA e BARREIRA ganhas, quebradas ou removidas, e dano totalmente absorvido por uma delas;
+  h) ESQUIVA usada, REFLEXO devolvendo dano, IMORTALIDADE segurando o HP;
+  i) Energia e Essência ganhas, perdidas ou roubadas;
+  j) derrotado e reviveu.
+- Nada é registrado durante simulação do bot nem em prévia de jogada.
+- Em partida contra jogador, os dois lados veem os mesmos efeitos. Se a fila não viaja com o estado, envie os eventos junto ou derive-os comparando o estado antes e depois, mas o motivo de cada remoção (removido, roubado, purificado, expirado) precisa chegar certo.
+- Personagem escondido pela névoa ou com efeito invisível para o inimigo não mostra para o inimigo nada que revele o efeito.
+
+4) ONDE DESENHAR
+- Na camada de efeitos, posicionada pelo retângulo do retrato, das barras e da fileira de efeitos. Ela não pode ser apagada quando a tela da batalha é redesenhada no meio da animação.
+- O ícone que desce para a fileira termina no lugar em que o ícone real aparece. Se a fileira ainda não foi redesenhada, termina na ponta dela.
+- Rótulo que não couber acima do retrato aparece dentro dele.
+
+5) FILA E RITMO
+- Vários eventos no mesmo personagem saem em fila, com 250 ms entre eles, na ordem em que aconteceram. Mais de 4 na fila do mesmo personagem: os de buff e debuff ganhos viram só o pulso do ícone na fileira.
+- Eventos em personagens diferentes tocam ao mesmo tempo.
+- Nada atrasa o turno nem bloqueia o jogador.
+- "Expirou" é sempre o efeito discreto, mesmo com vários ao mesmo tempo.
+- ARMADURA que não pode ser removida não mostra efeito de quebra.
+- Personagem derrotado no meio de uma fila: os efeitos pendentes dele são descartados.
+
+PARTE B: HABILIDADES DE ZONA
+
+6) CAMADAS DA ZONA
+- A Zona tem uma camada atrás dos retratos e uma na frente deles, as duas por cima do campo de batalha, que continua visível por baixo. A camada de efeitos fica na frente das duas.
+
+7) AURA INCONTROLÁVEL (tempestade vermelha)
+- Ao usar a habilidade: zonaAbre("kf", retrato do dono). O campo é tomado em círculo a partir do dono, com clarão, anel, tremida curta e um raio em cima do dono.
+- Enquanto ativa: céu escuro em vermelho, raios caindo em pontos aleatórios do campo (atrás dos retratos), faíscas subindo e a aura vermelha atrás do retrato do dono.
+- No início de cada turno, no momento em que a regra remove ARMADURA e BARREIRA: cai um raio em cada personagem e as barras quebram, só em quem tinha ARMADURA ou BARREIRA e é afetado pela regra.
+- Quando a Zona acaba (dono derrotado): zonaFecha("kf"). O campo volta em círculo para o dono.
+
+8) A VERDADEIRA LUTA COMEÇA AGORA (calma prateada)
+- Ao usar: zonaAbre("gi", retrato do dono). Mesma abertura em círculo, em branco.
+- Enquanto ativa: campo quase sem cor, em prata, com luzes subindo devagar. O dono tem a aura prateada atrás do retrato, o time dele fica com borda prateada, e os aliados com a ESQUIVA da Zona ficam com rastro prateado. Se o aliado perder a ESQUIVA da Zona, o rastro some.
+- Aliado evitando um golpe pela ESQUIVA: a esquiva da PARTE A com o corte prateado passando por ele.
+- Golpe inimigo em 2 ou mais personagens: o +20 em prata ao lado do dano normal em cada alvo.
+- Quando a Zona acaba: zonaFecha("gi").
+
+9) AS DUAS ZONAS AO MESMO TEMPO
+- O campo se divide na diagonal, com a linha de choque no meio. A calma prateada fica na metade do time do dono dela, e a Aura Incontrolável fica com a outra metade, mesmo que as duas sejam do mesmo time.
+- Quando uma acaba, a outra volta a ocupar o campo todo.
+- As regras das duas continuam valendo para todos os personagens, como hoje. A divisão é só visual.
+
+10) ESTADO DA ZONA
+- O visual segue o estado da partida que já controla cada Zona. Zona ativa: visual ligado. Zona encerrada por qualquer motivo: visual desligado.
+- Ao entrar numa partida com a Zona já ativa (recarregar, reconectar, voltar da aba): a Zona aparece direto, sem a animação de abertura (zonaAbre com semAnim).
+- Desfazer o uso da habilidade no mesmo turno tira a Zona na hora, sem a animação de derrota.
+- Se a tela mudar de tamanho ou girar, a Zona se refaz no tamanho novo, sem repetir a abertura.
+
+VALE PARA AS DUAS PARTES
+
+11) REGRAS GERAIS
+- Tudo fica abaixo de janelas, menus, dicas de habilidade, balões de fala, aviso de chefe e telas de vitória e derrota. Nenhuma camada bloqueia cliques.
+- Em partida contra jogador, os dois lados veem a mesma coisa, no mesmo momento. As simulações do bot não disparam nenhum efeito.
+- Ao sair da partida, todas as camadas, sprites e temporizadores são removidos (inclusive o intervalo dos raios soltos).
+- Vale em todos os modos de jogo que têm partida: contra jogador, ranqueada, treino, draft e todos os modos PvE.
+
+12) MODO LEVE E DESEMPENHO
+- No modo leve (body.lite) e com redução de movimento:
+  a) retorno visual sem partículas, faixas de luz, anéis e tremida de tela. Ficam o movimento curto do ícone, os números, os rótulos e as barras. A bolha de BARREIRA vira um quadro só;
+  b) Zonas com as regras "modo leve" da prévia: sem partículas, sem nuvens, sem backdrop-filter, sem raios soltos, auras paradas num quadro só, abertura e fim por esmaecimento. Os raios aparecem só na ativação e no início do turno.
+- Use só opacity e transform nas animações. Onde a prévia usa filter (o piscar das barras), troque por opacidade se pesar.
+- Com a aba em segundo plano, nenhum sprite novo é criado.
+- Meça em celular fraco com uma Zona ativa e um turno cheio de eventos. Se cair, reduza primeiro a frequência dos raios soltos e o número de partículas, e me avise.
+
+13) TESTES (conta de teste, desfaça os dados depois)
+PARTE A
+- Cada um dos 24 efeitos da prévia acontecendo numa partida real, nos 6 lugares, no computador e no celular em pé e deitado.
+- Um turno com muitos eventos no mesmo personagem: a fila respeita a ordem e não trava.
+- Purificar com 1, 3 e 6 debuffs. Remover e roubar buff. IMUNIDADE e ANTI-BUFF barrando.
+- Redesenho da tela durante uma animação: o efeito termina no lugar certo.
+- Efeito invisível para o inimigo continua invisível.
+PARTE B
+- Cada Zona sozinha, com o dono em cada um dos 3 lugares e dos dois lados: a abertura parte do retrato certo e a aura fica no dono.
+- Início de turno com a Aura ativa: raios e quebra das barras no momento em que os valores zeram.
+- ESQUIVA e golpe em área com a outra Zona ativa, com o corte virado para o lado certo.
+- As duas ativas, em times opostos e no mesmo time. Uma acaba e a outra volta ao campo todo.
+- Dono derrotado, desfazer o uso, recarregar a página com Zona ativa, girar o celular e redimensionar a janela.
+- Cada um dos 6 campos de batalha por baixo da Zona, e com o líder que anula o efeito de campo.
+AS DUAS
+- Partida contra jogador: os dois veem a mesma coisa.
+- Modo leve e redução de movimento.
+- Menu, dica de habilidade e balão de fala aparecem por cima de tudo.
+- O crédito aparece na tela de direitos autorais.
+- Sem erro no console. Informe o aumento de tamanho do arquivo do jogo.
+
+Em cada etapa, entregue o arquivo, a lista de alterações, a lista de pontos do código onde cada evento foi ligado e o resultado dos testes.
+
+14) OPÇÃO "EFEITOS DE ZONA" (acréscimo à PARTE B)
+- Acrescente nas opções do jogo, junto das outras opções visuais, a chave "Efeitos de Zona", ligada por padrão. Texto de apoio: "Mostra a mudança do campo quando uma habilidade de Zona está ativa."
+- Desligada, nenhuma camada de Zona aparece: sem céu vermelho, campo prateado, raios soltos, faíscas, luzes, auras do dono, borda e rastro prateados, divisão na diagonal, linha de choque, clarão, anel e tremida de ativação.
+- Desligada, o jogador ainda precisa saber que a Zona existe. Continuam valendo:
+  a) o indicador da Zona que o jogo já mostra hoje (ícone e descrição do efeito);
+  b) os efeitos da PARTE A ligados à Zona: a quebra de ARMADURA e BARREIRA no início do turno, a ESQUIVA e o número de dano com o +20. Só saem os extras de Zona, que são o raio em cada personagem e o corte prateado.
+- A opção vale só para a tela de quem mudou. Não altera nada para o outro jogador nem para a partida.
+- Guarde a escolha no mesmo lugar das outras opções do jogador, para continuar valendo ao recarregar e ao trocar de aparelho, se as outras opções já fazem isso.
+- Mudar a opção no meio de uma partida vale na hora: desligar tira as camadas sem animação, e ligar mostra a Zona ativa direto, sem a animação de abertura.
+- Com a opção desligada, as imagens de Zona não precisam ser carregadas na partida.
+- É separada do modo leve: o modo leve continua simplificando os efeitos, e esta opção remove os de Zona por completo. Com as duas ativas, vale a remoção.
+- A opção aparece em todos os modos de jogo.
+
+TESTES DO ITEM 14 (conta de teste, desfaça os dados depois)
+- Desligar antes da partida: usar cada Zona não muda o campo, e o indicador da Zona aparece normal.
+- Desligar e ligar com uma Zona ativa, e com as duas ativas.
+- Com a opção desligada: quebra de ARMADURA e BARREIRA, ESQUIVA e +20 continuam aparecendo.
+- Partida contra jogador com um lado ligado e o outro desligado: cada um vê conforme a própria opção.
+- Recarregar a página: a escolha continua guardada.
+- Sem erro no console com a opção nos dois estados.
+
+15) "ERGA-SE": EFEITO DA PASSIVA MONARCA DAS SOMBRAS (PARTE C, depois das Zonas)
+- No zip: previa_erga_se.html. O trecho marcado "ERGA-SE (vai para o jogo)", no CSS e no JavaScript, é o que entra. A cena de exemplo não entra.
+- Duas imagens novas, com as chaves zfx_portal_sombra e zfx_aura_sombra (dados no CREDITOS.txt). Use o mesmo tocador de sprite sheet das outras partes.
+- Quando toca: no momento em que um inimigo derrotado se levanta como SOMBRA, o mesmo momento em que hoje toca o som "Erga-se!" (sbSom). O efeito começa junto com o som. Se a passiva não disparar (em recarga, já há sombra em campo, a sombra de uma sombra), não toca nada.
+- Sequência, 2,3 s no total, como em ergaSe(monarca, derrotado, aoChegar):
+  a) a cena escurece, o retrato de quem tem a passiva acende em roxo e o balão de fala mostra "ERGA-SE.";
+  b) o portal abre no chão, embaixo do retrato do inimigo derrotado;
+  c) a sombra sobe pelo portal, com a aura escura e fumaça;
+  d) a sombra voa em arco até o retrato de quem tem a passiva, e o portal fecha;
+  e) anel roxo na chegada, e só então a aba da sombra aparece no cartão.
+- A sombra que sobe é a imagem do rosto do personagem derrotado (a mesma do retrato dele), escurecida e azulada pelo filtro da prévia. Não use imagem nova.
+- Balão: se o sistema de balões de fala já estiver no jogo, use ele com o texto "Erga-se." no tipo fala. Se não estiver, use o balão curto da prévia. Com a dublagem em japonês, o balão continua em português.
+- O efeito não bloqueia cliques nem atrasa o turno. A sombra já pode ser usada pelas regras de hoje. Só a aba espera a chegada para aparecer.
+- Se a partida acabar ou a tela mudar durante o efeito, ele é cancelado e limpo, e a aba aparece direto.
+- Ao recarregar ou reconectar com uma sombra já em campo, o efeito não toca de novo.
+- Em partida contra jogador, os dois lados veem o efeito, do retrato do derrotado até o retrato de quem tem a passiva, nos lados certos.
+- Fica abaixo de janelas, menus, dicas, aviso de chefe e telas de vitória e derrota, e por cima das camadas de Zona.
+- Modo leve (body.lite) e redução de movimento: sem escurecer a cena, sem portal, aura e fumaça. A sombra aparece no derrotado e desliza até o Monarca em 0,7 s, com o balão.
+- A opção "Efeitos de Zona" não desliga este efeito.
+- Vale em todos os modos de jogo que têm partida.
+
+TESTES DO ITEM 15 (conta de teste, desfaça os dados depois)
+- Derrotar cada um dos 3 inimigos com o Monarca em cada um dos 3 lugares, no computador e no celular em pé e deitado: o portal abre embaixo do derrotado certo e a sombra chega no Monarca.
+- Monarca no meu time e no time inimigo.
+- O efeito começa junto com o som "Erga-se!". Se a fala for mais longa ou mais curta que 2,3 s, me avise a duração para eu ajustar os tempos.
+- Passiva em recarga e sombra já em campo: nenhum efeito.
+- Inimigo derrotado pelo último golpe da partida: sem efeito por cima da tela de vitória.
+- Recarregar a página com sombra em campo: o efeito não repete.
+- Com uma Zona ativa: o efeito aparece por cima dela.
+- Modo leve e redução de movimento.
+- Sem erro no console. Informe o aumento de tamanho do arquivo do jogo.
