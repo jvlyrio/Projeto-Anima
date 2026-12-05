@@ -16976,7 +16976,9 @@ const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem v
  boss:["Quem zerou os 5 chefes","nesta temporada"],mut:["Quem venceu o mutador","nesta semana"],dia:["Quem cumpriu a meta","hoje"],
  sorteio:["Quem venceu no Sorteio total","hoje"],espelho:["Quem venceu no Espelho","hoje"],pm:["Quem completou todos os Desafios por personagem","neste mês"]};
 /* os 15 bots do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
-function pvRkBots(){try{const B=rkPopBase().L;return B.filter(x=>x.ent===0).sort((a,b)=>b.hab-a.hab||a.i-b.i).slice(0,15).map(x=>x.nome)}catch(e){return []}}
+function pvRkBots(){try{const B=rkPopBase().L,o=(a,b)=>b.hab-a.hab||a.i-b.i;
+ /* os 15 primeiros sao os de sempre; os bots dos outros dias vem do resto da populacao, na mesma ordem */
+ return B.filter(x=>x.ent===0).sort(o).concat(B.filter(x=>x.ent!==0).sort(o)).map(x=>x.nome)}catch(e){return []}}
 function pvRkHora(at){try{const d=new Date(at),o={timeZone:"America/Sao_Paulo"};const dia=d.toLocaleDateString("pt-BR",o),hj=new Date().toLocaleDateString("pt-BR",o);
  const h=d.toLocaleTimeString("pt-BR",Object.assign({hour:"2-digit",minute:"2-digit"},o));return dia===hj?"hoje, "+h:dia.slice(0,5)+", "+h}catch(e){return ""}}
 async function pvRank(m){if(document.getElementById("surc"))return;const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfrk");
@@ -16988,7 +16990,7 @@ async function pvRank(m){if(document.getElementById("surc"))return;const ov=docu
  const r=await pvRpc("pve_rank",{p_modo:m});ol.innerHTML="";
  if(!r||!r.ok){ol.append(mk("li","","<span>Não deu para carregar agora. Tente de novo.</span>"));return}
  if(r.off){ol.append(mk("li","","<span>O ranking público está desligado agora.</span>"));return}
- const N=pvRkBots();(r.lista||[]).forEach(x=>{const nm=x.nick!=null?x.nick:(N[x.bot]||"Jogador");
+ const N=pvRkBots();(r.lista||[]).forEach(x=>{const nm=x.nick!=null?x.nick:((N.length?N[x.bot%N.length]:"")||"Jogador");
   ol.append(mk("li",x.eu?"eu":"","<b>"+x.pos+"º</b><span>"+escH(nm)+"</span><small>"+escH(pvRkHora(x.at))+"</small>"))});
  if(!(r.lista||[]).length)ol.append(mk("li","","<span>Ninguém completou ainda. Pode ser você o primeiro.</span>"));
  if(r.eu&&r.eu.pos>100)ol.append(mk("li","eu","<b>"+r.eu.pos+"º</b><span>Você</span><small>"+escH(pvRkHora(r.eu.at))+"</small>"))}
