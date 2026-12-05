@@ -12058,7 +12058,7 @@ function bnShow(b){const ids=b.ty=="pt"?["pt_"+b.p.t]:b.ty=="nw"?["nw_"+b.k]:b.t
  else if(b.ty=="co"){const Q=b.c,art=mk("div","bnart");art.style.backgroundImage='url("'+IMG[Q.im]+'")';art.append(mk("div","bntag co","Collab"));
    const inf=mk("div","bninf");inf.append(mk("h3","",Q.h3||"Collab anunciada!"),mk("div","conm",Q.n),mk("p","sntx",Q.tx),mk("small","bnsl","Chegando ao Projeto Ânima"),(()=>{const ch=mk("div","coch",Q.ch.map(n=>{const r=coRel(n);const z=r?null:coTz(n);
    return "<span"+(r?" class='rel' data-k='"+r+"'":z?" class='tz' data-tz='"+z.k+"'":"")+((r||z)?" role='button' tabindex='0'":"")+"><b>"+n+"</b><i>"+(r?"Já disponível ▸":z?"Em breve ▸":"Em breve")+"</i></span>"}).join(""));/* quem ja saiu abre o banner de lancamento dele */ch.querySelectorAll("span[data-k],span[data-tz]").forEach(sp=>{const ir=()=>{ov.remove();document.removeEventListener("keydown",esc,true);
-    if(sp.dataset.tz){const t=TEASE.find(x=>x.k==sp.dataset.tz);if(t)bnShow({ty:"sn",k:t.k,t});return}
+    if(sp.dataset.tz){const t=TEASE.find(x=>x.k==sp.dataset.tz);if(t)bnShow({ty:"sn",k:t.k,t,de:{ty:"co",k:Q.k,c:Q}});return}
     const k=sp.dataset.k,p=PATCH.find(x=>(x.nw||[]).includes(k));if(p)bnShow({ty:"nw",k,p});else{showChars();setTimeout(()=>card(k),60)}};sp.onclick=ir;sp.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();ir()}}});return ch})(),mk("p","snsb",Q.sb));bx.append(art,inf)}
  else if(b.ty=="sn"){const T=b.t,art=mk("div","bnart");
   art.style.backgroundImage='url("'+IMG[T.im]+'")';/* sempre a arte limpa: o título vem do próprio banner */
@@ -12095,7 +12095,7 @@ function bnShow(b){const ids=b.ty=="pt"?["pt_"+b.p.t]:b.ty=="nw"?["nw_"+b.k]:b.t
    sec.append(gr,dtp);if(P.sy&&P.sy.length)sec.append(mk("div","bnsys","<b>⚙️ Sistema</b><ul>"+P.sy.map(x=>"<li>"+skIcons(x)+"</li>").join("")+"</ul>"));top.append(sec)});bx.append(top)}
  const ft=mk("div","bnft"),vm=mk("button","bnvm",b.ty=="pt"?"Ver patch completo":b.ty=="ft"?(b.f&&b.f.vm||"Ver no Patch"):"Ver mais"),fc=mk("button","bnfc","Fechar");
  vm.onclick=()=>{close();if(b.ty=="nw")chPop(b.k,()=>setTimeout(bnNext,250));else if(b.ty=="ft"&&b.f&&typeof b.f.ir=="function")b.f.ir();else{MSUB=null;showPatch()}};fc.onclick=()=>{close();setTimeout(bnNext,250)};
- ft.append(cb,mk("span","bnsp"),fc);if(b.ty!="sn"&&b.ty!="co")ft.append(vm);bx.append(ft);document.body.append(ov);document.addEventListener("keydown",esc,true);(b.ty=="sn"||b.ty=="co"?fc:vm).focus()}
+ ft.append(cb,mk("span","bnsp"));if(b.de){const vb=mk("button","bnfc bnvolta","Voltar");vb.type="button";vb.onclick=()=>{ov.remove();document.removeEventListener("keydown",esc,true);bnShow(b.de)};ft.append(vb)}ft.append(fc);if(b.ty!="sn"&&b.ty!="co")ft.append(vm);bx.append(ft);document.body.append(ov);document.addEventListener("keydown",esc,true);(b.ty=="sn"||b.ty=="co"?fc:vm).focus()}
 /* ===== Notícias (estilo painel de notícias de jogo de celular) ===== */
 const NWT=[["pers","Novos personagens e Em breve"],["bal","Balanceamentos"],["ev","Eventos"]];
 /* SYOFF=1 tira a secao "Sistemas" das notas do patch. Desde 22/11 ela nao vai
@@ -16375,6 +16375,9 @@ function sairPop(){
  try{history.pushState({za:1},"",location.href)}catch(e){}
  /* se havia uma caixa aberta, o Voltar serve para fechar ela */
  if(document.getElementById("atzov"))return;
+ /* banner aberto: o Voltar volta para o banner especial (se veio dele) ou fecha como o Fechar; depois, as Notícias */
+ if(!SAIRQ){const bn=document.getElementById("bnr");if(bn){const b=bn.querySelector(".bnvolta")||[...bn.querySelectorAll("button")].find(x=>x.textContent.trim()==="Fechar");if(b)b.click();else bn.remove();return}
+  const nw=document.getElementById("nws");if(nw){const b=nw.querySelector(".nwcl");if(b)b.click();else nw.remove();return}}
  const o=document.getElementById("surc");
  if(o&&!SAIRQ){o.remove();return}
  askSaida()}
