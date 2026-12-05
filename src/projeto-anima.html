@@ -7975,7 +7975,7 @@ function eInfo(u){let o=document.getElementById("einfo");if(o&&o.dataset.i==G.u.
  it(IMG[u.c+"_p"],"Passiva",ch.ps.n,()=>pTip(ch.ps.n,ch.ps.t,"Passiva"));
  ch.sk.forEach((k,i)=>{if(k.fm!=null&&k.fm!==u.fm)return;it(IMG[u.c+"_"+i],k.n,k.ho?(k.hc?"−"+k.hc+" HP":"Sem custo"):k.zk?k.zk+" Essência":k.kz||k.vz?"Essência variável":(k.ki||0)+" Energia",()=>sTip(k,u,1))});
  o.append(row,det,mk("p","eino","Toque numa habilidade para ler o que ela faz. Recargas e uso das habilidades do inimigo ficam ocultos."));document.body.append(o)}
-function winAnn(){if(G.win==null||G.sim||G.scr!="p"){return}const key=(G.gid||"")+":"+G.u.length+":"+G.t+":"+G.win;if(G._wan===key)return;G._wan=key;try{rtTira()}catch(e){}capReward();try{cmFim()}catch(e){}try{rkFimPartida()}catch(e){}try{ctFim()}catch(e){}const v=fogView(),me=G.online?(G.me>=0?G.me:null):G.bot?0:null;
+function winAnn(){if(G.win==null||G.sim||G.scr!="p"){return}const key=(G.gid||"")+":"+G.u.length+":"+G.t+":"+G.win;if(G._wan===key)return;G._wan=key;try{rtTira()}catch(e){}capReward();try{cmFim()}catch(e){}try{rkFimPartida()}catch(e){}try{if(!G.pve)ctFim();else prgFimPartida(0)}catch(e){}const v=fogView(),me=G.online?(G.me>=0?G.me:null):G.bot?0:null;
  if(empate())PANN.win=["Empate!","Ninguém conseguiu tirar vida do outro: os times terminaram com a mesma vida.","pw"];else if(me==null)PANN.win=[pn(G.win)+" Venceu!","Fim da batalha.","pw"];else if(G.win===me)PANN.win=["Você Venceu!","Parabéns, a vitória é sua!","pwin"];else PANN.win=["Você Perdeu!","Não foi dessa vez. Tente de novo!","plose"];
  G._rem={tm:JSON.parse(JSON.stringify(G.tm||[])),fd:G.cf,ann:G.ann,mode:G.mode};G._endAt=Date.now()+5000;
  /* banner de eliminacao da ultima derrota toca antes da vitoria/derrota */
@@ -16921,9 +16921,11 @@ function pvComeca(L){PVE.fim=null;G.pve=JSON.parse(JSON.stringify(L));G._pveNovo
 
 function pvFila(){try{const a=JSON.parse(localStorage.getItem("za_pveq")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function pvFilaGrava(a){try{localStorage.setItem("za_pveq",JSON.stringify(a.slice(-8)))}catch(e){}}
-function pveFimLuta(id){PVE.fim={id,st:"conf",r:null};pvFilaGrava(pvFila().filter(x=>x!==id).concat([id]));
+function pveFimLuta(id){PVE.fim={id,st:"conf",r:null};const xp0=ctLer().xp;pvFilaGrava(pvFila().filter(x=>x!==id).concat([id]));
  (async()=>{let r=null;for(let i=0;i<4&&!r;i++){try{r=await recConfere(id)}catch(e){r=null;await new Promise(z=>setTimeout(z,2500*(i+1)))}}
-  try{if(r&&r.pve&&r.pve.prog)prgAplica(r.pve.prog)}catch(e){}if(PVE.fim&&PVE.fim.id===id){PVE.fim.r=r;PVE.fim.st=r?"ok":"erro"}if(r)pvFilaGrava(pvFila().filter(x=>x!==id));PVE.hub=null;
+  try{if(r&&r.pve&&r.pve.prog){prgAplica(r.pve.prog);
+   /* a barra da tela de fim mostra a EXP que o servidor deu nesta luta */
+   const x1=ctLer().xp;if(G.pve&&G._prk===id&&x1>xp0){const a=ctProg(xp0),b=ctProg(x1);G._ctr={antes:a,depois:b,ganho:x1-xp0,desb:ctDesbEntre(a.n,b.n)};G._ctAnim=0}}}catch(e){}if(PVE.fim&&PVE.fim.id===id){PVE.fim.r=r;PVE.fim.st=r?"ok":"erro"}if(r)pvFilaGrava(pvFila().filter(x=>x!==id));PVE.hub=null;
   try{if(G.scr==="p"&&G.win!=null)endScreen();
       else if(G.scr==="pve"&&PVE.fim&&PVE.fim.id===id&&!PVE.fim.visto&&r&&r.pve){PVE.fim.visto=1;showDesafios();setTimeout(()=>pvResultado(r.pve),250)}}catch(e){}})()}
 async function pvReenvia(){if(PVE.env)return;PVE.env=1;
