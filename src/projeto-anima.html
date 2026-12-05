@@ -16786,7 +16786,7 @@ const PVE={hub:null,fim:null,em:0,erro:""};
 const pvOn=()=>cqOn()||!!PVE.dm;
 const PVN={torre:"Torre de Ânima",sobre:"Sobrevivência",boss:"Boss rush",mut:"Mutador da semana",dia:"Desafio do dia",sorteio:"Sorteio total",espelho:"Modo Espelho"};
 const PVD={
- torre:"15 andares seguidos contra times de bots. O HP, a Energia e a Essência não voltam entre os andares, e quem cai fica fora até o fim da subida. Chefes nos andares 5, 10 e 15, com HP extra e modificadores em cada personagem; checkpoint no 5 e no 10.",
+ torre:"15 andares seguidos contra times de bots. Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba. Chefes nos andares 5, 10 e 15, com HP extra e modificadores em cada personagem; checkpoint no 5 e no 10.",
  sobre:"Fila sem fim de bots, cada um mais difícil que o anterior, sempre com o mesmo time. A cada 5 bots vencidos, os personagens de pé recuperam 15% do HP máximo.",
  boss:"Os 5 times especiais em sequência, sem pausa, cada um com o seu modificador. Um time só, montado antes, e o HP não volta entre as lutas.",
  mut:"Uma regra nova toda segunda-feira (Brasília), igual para todos, contra o bot no nível Extremo. Vale o menor número de turnos seus para vencer.",
@@ -16794,12 +16794,12 @@ const PVD={
  sorteio:"Os dois times são sorteados na hora e você joga contra o bot no nível Extremo. Dá para sortear de novo uma vez antes de aceitar.",
  espelho:"O bot joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo."};
 const PVMS=["torre","sobre","boss","mut","dia","sorteio","espelho"];
-const PVS={torre:"Suba os 15 andares sem recuperar o time. Chefes no 5, no 10 e no 15.",sobre:"Quantos bots seguidos o seu time aguenta?",
+const PVS={torre:"Suba os 15 andares; cada andar é uma luta nova. Chefes no 5, no 10 e no 15.",sobre:"Quantos bots seguidos o seu time aguenta?",
  boss:"Os 5 chefes em sequência, cada um com o seu modificador.",mut:"Uma regra nova toda segunda-feira, igual para todos, com ranking.",
  dia:"Os mesmos times para todos, uma meta por dia e sequência de dias.",sorteio:"Os dois times sorteados na hora, contra o bot no Extremo.",
  espelho:"O bot joga com o seu time e o seu líder."};
 const PVC={
- torre:["Monte o time uma vez: líder e 3 personagens. Ele vale até o fim da subida.","HP, Energia e Essência passam de um andar para o outro; quem cai fica fora.",
+ torre:["Monte o time uma vez: líder e 3 personagens. Ele vale até o fim da subida.","Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba.",
   "São 15 andares: 1 a 4 no nível Médio, 6 a 9 no Difícil, 11 a 14 no Extremo.",
   "Chefes no andar 5 (3 personagens, +50 de HP, 1 modificador cada), no 10 (2 personagens, +100 de HP, 2 modificadores cada) e no 15 (1 personagem, +200 de HP, imune a debuffs, 3 modificadores). Os chefes mudam a cada subida.",
   "Checkpoint no andar 5 e no 10: se o time cair, dá para recomeçar dele com o time recuperado, uma vez por dia.","O recorde é o andar mais alto da temporada; quem zera fica com o menor número de turnos."],
