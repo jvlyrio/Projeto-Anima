@@ -16151,7 +16151,7 @@ function txNomeOp(){try{
 const txDraft=()=>{try{return !G.online&&G.scr=="d"&&typeof D!="undefined"&&D&&!D.on&&!!D.ph}catch(e){return false}};
 function txViva(){try{return txDraft()||(!G.online&&G.scr=="p"&&G.u&&G.u.length>0)}catch(e){return 0}}
 /* abre com qualquer amigo na lista: quem entra no meio da partida tambem consegue assistir */
-function txDeveLigar(){try{return !!(txViva()&&G.win==null&&O.db&&O.pid&&((FR.list&&FR.list.length)||frAmigoOn()))}catch(e){return 0}}
+function txDeveLigar(){try{return !!(txViva()&&(txDraft()||G.win==null)&&O.db&&O.pid&&((FR.list&&FR.list.length)||frAmigoOn()))}catch(e){return 0}}
 /* o que vai para a sala: o draft no mesmo formato do draft online, ou o estado da batalha */
 const TXDR=["ph","fd","fv","pre","pl","dup","ex","bans","picks","lead","lban","fb","nl","seq","si","bf","nb","av","noLead","ann","act"];
 function txCarga(){
@@ -16161,7 +16161,7 @@ function txCarga(){
    _t:Math.max(0,+D.t||0)}}
  return {ph:"battle",st:ser(),gid:G.gid||"",dr:""}}
 const txChave=c=>JSON.stringify(Object.assign({},c,{_t:0}));
-async function txAbre(){if(TX.code||TX.criando)return;TX.criando=1;
+async function txAbre(){if(TX.code||TX.criando&&Date.now()-(TX.criT||0)<15000)return;TX.criando=1;TX.criT=Date.now();const tok=TX.tok=(TX.tok||0)+1;
  try{let code,ok=0;
   for(let i=0;i<5&&!ok;i++){code=newCode();const sn=await O.db.doc("rooms/"+code).get();ok=!sn.exists}
   if(ok){const op="tx"+Math.random().toString(36).slice(2,10),cg=txCarga(),st=cg.st;
@@ -16171,9 +16171,11 @@ async function txAbre(){if(TX.code||TX.criando)return;TX.criando=1;
     ru:JSON.stringify({m:"p"}),lr0:false,lr1:false,cp0:"",cp1:"",cd:0,t0:"",t1:"",r0:false,r1:false,
     fd:G.cf||"r",ph:cg.ph,st:st,dr:cg.dr,did:cg.did||"",rd0:false,rd1:false,b0:"",b1:"",
     dseq:1,dms:(cg._t||0)*1000,seq:1,gid:cg.gid,at:Date.now()});
+   /* uma tentativa mais nova ja assumiu: esta sala sobra e sai */
+   if(tok!==TX.tok||TX.code){try{await O.db.doc("rooms/"+code).delete()}catch(e){}return}
    TX.code=code;TX.seq=1;TX.env=txChave(cg);TX.fim=0;try{frPres()}catch(e){}}
  }catch(e){}
- TX.criando=0}
+ if(tok===TX.tok)TX.criando=0}
 async function txManda(){if(!TX.code||TX.mand)return;let cg;try{cg=txCarga()}catch(e){return}
  const ch=txChave(cg);if(ch===TX.env)return;TX.mand=1;const n=TX.seq+1;
  const up={ph:cg.ph,st:cg.st,dr:cg.dr,gid:cg.gid,seq:n,dseq:n,at:Date.now()};
@@ -16184,11 +16186,11 @@ async function txApaga(){const c=TX.code;if(!c)return;TX.code="";TX.env="";TX.se
  try{frPres()}catch(e){}
  try{await O.db.doc("rooms/"+c).delete()}catch(e){try{await O.db.doc("rooms/"+c).update({ph:"lobby",st:"",at:Date.now()})}catch(e2){}}}
 function txTick(){if(!O.db||!O.pid)return;
- if(txDeveLigar()){if(!TX.code)txAbre();else txManda();return}
+ if(txDeveLigar()){if(TX.fim){clearTimeout(TX.fimT);TX.fim=0}if(!TX.code)txAbre();else txManda();return}
  if(!TX.code)return;
  /* acabou: manda o resultado e deixa a sala viva por mais um pouco, para quem
     estava assistindo ver o fim */
- if(txViva()&&G.win!=null){txManda();if(!TX.fim){TX.fim=1;setTimeout(()=>{try{txApaga()}catch(e){}},25000)}return}
+ if(!txDraft()&&txViva()&&G.win!=null){txManda();if(!TX.fim){TX.fim=1;clearTimeout(TX.fimT);TX.fimT=setTimeout(()=>{try{if(TX.fim)txApaga()}catch(e){}},25000)}return}
  txApaga()}
 
 /* ===== Batalha limpa =====
@@ -17671,7 +17673,8 @@ const frCod=()=>{let s="";for(let i=0;i<5;i++)s+=FRCH[Math.floor(Math.random()*F
 const frNorm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^ANIMA/,"");
 const frNick=()=>{try{return ls("za_nick")||"Jogador"}catch(e){return "Jogador"}};
 /* o estado que os outros veem */
-const frEstado=()=>{try{if(G.scr=="p"||G.scr=="d")return "play"}catch(e){}return "on"};
+const frEstado=()=>{try{if(G.scr=="p"||G.scr=="d"){/* partida acabada e sem sala transmitindo: o jogador esta livre */
+ if(G.scr=="p"&&G.win!=null&&!frSala())return "on";return "play"}}catch(e){}return "on"};
 /* a sala que o amigo pode assistir: so em partida online de verdade, e nunca a de quem ja esta assistindo */
 const frSala=()=>{try{
  /* partida local transmitindo: o codigo e o da sala de leitura */
@@ -17705,7 +17708,8 @@ async function frInit(){if(FR.pronto||FR.lendo)return;FR.lendo=1;
 /* ---- presenca: escreve a minha, le a dos amigos ---- */
 async function frPres(){const db=frDb();if(!db||!FR.pid)return;
  try{await db.doc("pres/"+FR.pid).set({n:frNick(),s:frEstado(),at:Date.now(),sl:frSala(),pf:pfMini()})}catch(e){}}
-async function frLePres(){const db=frDb();if(!db||!FR.list.length)return;
+async function frLePres(){if(FR.lp)return;FR.lp=1;try{await frLePres0()}finally{FR.lp=0;FR.leuT=Date.now()}}
+async function frLePres0(){const db=frDb();if(!db||!FR.list.length)return;
  const ks=FR.list.map(x=>x.id).slice(0,60);
  await Promise.all(ks.map(async k=>{try{const sn=await db.doc("pres/"+k).get();
   if(sn&&sn.exists)FR.pres[k]=sn.data()}catch(e){}}));
@@ -17779,11 +17783,20 @@ async function frAssiste(pid,code,nome,btn){const lab=btn?btn.textContent:"";
  try{
   if(typeof oInit=="function"&&O.st!="ready"){oInit();await frEspera(()=>O.st=="ready",6000)}
   if(O.st!="ready"){FR.erro="O online n\u00e3o respondeu.";frRender();return fim("Erro")}
-  FRW={id:pid,n:nome||"seu amigo",sl:code,t:Date.now()};
+  /* a presenca na lista pode ter ate 20 s: le a de agora e confere se a sala ainda existe */
+  const nm=nome||"seu amigo";
+  try{const db=frDb(),sn=await db.doc("pres/"+pid).get(),q=sn&&sn.exists?sn.data():null;
+   if(q){FR.pres[pid]=q;code=(q.s=="play"&&q.sl&&Date.now()-(q.at||0)<FRGAP)?q.sl:""}
+   if(code){const r=await db.doc("rooms/"+code).get(),d=r&&r.exists?r.data():null;if(!d||d.tx&&d.ph=="lobby")code=""}}catch(e){}
+  if(!code){frRender();zToast("A partida de "+nm+" acabou ou ainda est\u00e1 come\u00e7ando. Tente de novo em alguns segundos.");return fim()}
+  FRW={id:pid,n:nm,sl:code,t:Date.now()};
   try{O.seat=null;ss("za_seat_"+code,"")}catch(e){}
   if(typeof showOnline=="function")showOnline();
   if(typeof oJoin=="function")await oJoin(code);
   try{O.seat=null}catch(e){}
+  /* nao entrou (a sala sumiu no caminho): volta ao menu em vez de ficar parado na tela do online */
+  if(O.code!==code){const er=O.err;frParaDeAssistir();try{oLeave()}catch(e){}try{showMenu()}catch(e){}
+   zToast(er&&/n\u00e3o existe|n\u00e3o encontrada/.test(er)?"A partida de "+nm+" acabou.":(er||"N\u00e3o deu para entrar na partida de "+nm+"."));return fim("Erro")}
   frFaixa();fim("Assistindo");
  }catch(e){frParaDeAssistir();fim("Erro")}}
 /* faixa no alto, para o espectador saber de quem sao as jogadas que ele ve */
@@ -18031,7 +18044,7 @@ function frLista(ls){if(!ls)return;ls.innerHTML="";
   if(livre){const cv=mk("button","ofrcv","Convidar");cv.title="Criar uma sala e chamar";
    cv.onclick=()=>frConvida(x.id,cv);g.append(cv)}
   /* em partida e com sala aberta: da para acompanhar de fora */
-  else if(ligado&&p.s=="play"&&p.sl&&p.sl!==(FRW&&FRW.sl)){const as=mk("button","ofrcv as","Assistir");
+  else if(ligado&&p.s=="play"&&p.sl&&!(frAssistindo()&&O.code===p.sl)){const as=mk("button","ofrcv as","Assistir");
    as.title="Acompanhar a partida de "+nome(x)+" ao vivo";
    as.onclick=()=>frAssiste(x.id,p.sl,nome(x),as);g.append(as)}
   /* em partida e a transmissao ainda nao subiu (o draft, os primeiros segundos):
@@ -18118,7 +18131,9 @@ function frDmPinta(b){const l=b.querySelector(".ofrdml");if(!l)return;
  FRDM.msgs.forEach(m=>l.append(mk("div","ofrdmm"+(m.de===FR.pid?" meu":""),"<span>"+escH(m.t||"")+"</span>")));
  if(perto)l.scrollTop=l.scrollHeight}
 
-function frSync(){if(!FR.pronto){frInit();return}frRender();try{frFaixa()}catch(e){}}
+function frSync(){if(!FR.pronto){frInit();return}
+ if(!FR.min&&FR.list.length&&Date.now()-(FR.leuT||0)>8000)frLePres().catch(()=>{});
+ frRender();try{frFaixa()}catch(e){}}
 /* ===== A roda do mouse vale na tela inteira =====
    Varias telas tem a lista rolando dentro de uma caixa (a galeria de Personagens,
    por exemplo). Com o ponteiro fora dessa caixa - nos filtros, no cabecalho, na
