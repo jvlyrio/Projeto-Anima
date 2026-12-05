@@ -1,93 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-/* ============ CERIMÔNIA DE PRÊMIO (resultado do Modo PvE e moldura/borda da Temporada 1) ============
-   Fica acima da batalha (650) e abaixo só da barra de reconexão (720) e do aviso de atualização. */
-#surc.cer,body:has(#g2v) #surc.cer{position:fixed;inset:0;z-index:700;padding:0;place-items:normal;--ac:#ff86b4;--bd:#5a2c45;overflow:hidden;display:flex;flex-direction:column;align-items:center;
- background:radial-gradient(90% 70% at 50% 42%,color-mix(in srgb,var(--ac) 26%,#1a1018) 0%,#150d16 55%,#07050a 100%);color:#fff;text-align:center;user-select:none}
-body:has(#surc.cer) #ztoast{z-index:710}
-.cRaios{position:absolute;left:50%;top:44%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;pointer-events:none;opacity:.0;transition:opacity .6s;
- background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ac) 55%,#fff) 0 5deg,transparent 5deg 15deg);
- -webkit-mask:radial-gradient(closest-side,#000 0,#0008 22%,transparent 62%);mask:radial-gradient(closest-side,#000 0,#0008 22%,transparent 62%);animation:cGira 50s linear infinite}
-.cer.cLuz .cRaios{opacity:.2}
-@keyframes cGira{to{transform:rotate(360deg)}}
-.cPular{position:absolute;right:12px;top:10px;z-index:5;padding:6px 14px;background:#0008;color:#fff;border:1px solid #fff6;border-radius:99px;font:700 12px system-ui;cursor:pointer}
-.cTopo{position:relative;margin-top:clamp(10px,4vh,34px);padding:0 14px;transition:opacity .3s,transform .3s}
-.cMi{width:clamp(54px,9vh,84px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 14px #000a)}
-.cBadge{display:inline-block;margin-top:8px;padding:5px 14px;font:900 italic 12px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#231016;background:var(--ac);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.cTit{margin:8px 0 0;font:900 italic clamp(30px,6.4vw + 1vh,74px)/.95 system-ui;text-transform:uppercase;letter-spacing:-.01em;
- background:linear-gradient(#fff 20%,#ffe9a8 55%,#e8a94a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a0f1c) drop-shadow(0 10px 22px #000a)}
-.cSelos{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.cSelos span{padding:6px 13px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff3a;font:800 clamp(11px,1.6vh + .3vw,14px) system-ui;letter-spacing:.03em}
-.cSelos span.cNovo{background:#ffd481;border-color:#ffd481;color:#231016}
-.cPalco{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;transition:opacity .3s}
-.cDica{position:absolute;left:0;right:0;bottom:clamp(8px,2.4vh,24px);font:800 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#ffe9a8;opacity:0;transition:opacity .3s;animation:cPisca 1.1s ease-in-out infinite}
-@keyframes cPisca{50%{transform:scale(1.06)}}
-.cer.cPremios .cSelos{display:none}.cer.cPremios .cTit{font-size:clamp(19px,3vw + .8vh,38px)}.cer.cPremios .cMi{width:clamp(36px,6vh,52px)}
-.cTit,.cMi{transition:font-size .35s,width .35s}
-.cFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cFx>*{position:absolute}
-.cConf{width:9px;height:14px;border-radius:2px}.cConf.cEs{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:16px;height:16px;border-radius:0}
-.cAnel{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:4px solid #ffe9a8;box-shadow:0 0 30px 6px var(--ac)}
-/* visual de cada tipo de prêmio (caixa base 160 x 190, escalada por --s) */
-.pz{width:calc(160px*var(--s,1));height:calc(190px*var(--s,1));position:relative;flex:none}
-.pz>div{position:absolute;left:50%;top:50%;width:160px;height:190px;margin:-95px 0 0 -80px;transform:scale(var(--s,1));display:flex;align-items:center;justify-content:center}
-.pMo{position:relative;width:118px;height:118px}.pMo .pfav{width:118px}
-.pBo{position:relative;width:104px}.pBo .t1vw{width:100%}.pBo .t1vw:not(.t1com) .vim{border-radius:6px;overflow:hidden}.pBo .t1vw:not(.t1com) .vim img{width:100%;display:block}
-.pIc{width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #ffe9a8,0 0 0 8px #2a0f1c;background:#140b18}.pIc img{width:100%;height:100%;display:block;object-fit:contain}
-.pBa .cqpv{width:88px;height:130px}
-.pTi{padding:16px 10px;min-width:156px;font:700 italic 21px/1.15 Georgia,serif;color:#3a2412;background:linear-gradient(#f6ecd8,#e2cfa9);border:3px solid #7a5a2a;border-radius:8px;box-shadow:0 0 0 4px #2a0f1c}
-/* painel final, no estilo das janelas do jogo (tom médio) */
-.cRes{--pb:#d3c5b2;--pc:#f1e8db;--pt:#6a2500;position:absolute;left:50%;top:50%;width:min(94vw,760px);max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;transform:translate(-50%,-50%);background:var(--pb);border:3px solid #331e24;border-radius:14px;box-shadow:0 24px 70px #000d;color:#231016;padding:0 0 16px;text-align:center;user-select:text}
-.cRes .cab{background:linear-gradient(color-mix(in srgb,var(--ac) 46%,var(--pb)),var(--pb));padding:14px 14px 4px}
-.cRes .cab img{width:62px;display:block;margin:0 auto 4px}
-.cRes .cab .cqbadge{margin-top:4px}
-.cFeitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 14px 0}
-.cFeitos div{background:var(--pc);border:2px solid #331e2438;border-radius:10px;padding:8px 6px}
-.cFeitos b{display:block;font:900 italic 26px/1 system-ui;color:var(--pt)}.cFeitos span{display:block;font:700 11.5px system-ui;margin-top:3px}
-.cFeitos em{display:inline-block;margin-top:4px;font:900 italic 10px system-ui;letter-spacing:.06em;text-transform:uppercase;background:#ffd481;border-radius:99px;padding:2px 8px}
-.cBarras{margin:10px 14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
-.cBarras div{background:var(--pc);border-radius:10px;padding:7px 10px;font:600 12px system-ui}
-.cBarras u{display:block;height:8px;border-radius:5px;background:#331e2426;margin-top:5px;overflow:hidden;text-decoration:none}
-.cBarras u i{display:block;height:100%;width:0;background:var(--pt);border-radius:5px;transition:width 1s cubic-bezier(.2,.7,.3,1)}
-@media(max-width:420px){.cBarras{grid-template-columns:1fr}}
-.cTime{margin:4px 14px 0;background:var(--pc);border:2px solid #331e2438;border-radius:10px;overflow:auto;text-align:left}
-.cTime table{border-collapse:collapse;width:100%;font:600 12.5px system-ui;white-space:nowrap}
-.cTime th{font:900 italic 10.5px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--pt);padding:6px 7px 4px;text-align:right;border-bottom:2px solid #331e2426}
-.cTime td{padding:5px 7px;text-align:right;border-bottom:1px solid #331e241a;font-variant-numeric:tabular-nums}
-.cTime tr:last-child td{border-bottom:0}
-.cTime td:first-child,.cTime th:first-child{position:sticky;left:0;background:var(--pc);text-align:left;z-index:1}
-.cTime td:last-child,.cTime th:last-child{position:sticky;right:0;background:color-mix(in srgb,var(--pc) 80%,var(--pt));font-weight:900;color:var(--pt);font-size:14px}
-.cTime .cQuem{display:flex;align-items:center;gap:7px}.cTime .cQuem>i{position:relative;width:30px;height:30px;border-radius:7px;overflow:hidden;flex:none;border:2px solid #331e24;background:#140b18}
-.cTime .cQuem>i img{width:100%;height:100%;object-fit:cover;display:block}
-.cTime .cQuem b{display:block;font-weight:800;line-height:1.15}.cTime .cQuem small{display:block;font:700 10.5px system-ui;color:var(--pt)}
-.cTime .cQuem em{font:900 italic 9px system-ui;letter-spacing:.05em;text-transform:uppercase;background:#ffd481;color:#231016;border-radius:99px;padding:1px 6px;margin-left:5px;vertical-align:1px}
-.cTime td.cMx{font-weight:900;color:var(--pt)}.cTime td.cZ{color:#331e2466}
-.cTime tr.cSoma td,.cTime tr.cSoma td:first-child{font-weight:900;border-top:2px solid #331e2440;background:color-mix(in srgb,var(--pc) 86%,var(--pt))}
-.cTime table.cMuitas{font-size:11.5px}.cTime table.cMuitas td,.cTime table.cMuitas th{padding:5px 4px}
-@media(max-width:560px){.cTime table{font-size:11.5px}.cTime td,.cTime th{padding:5px 5px}.cTime .cQuem>i{width:26px;height:26px}.cTime .cQuem>span{white-space:normal;max-width:92px}.cTime .cQuem em{display:table;margin:2px 0 0}}
-.cRes h4{margin:14px 0 6px;font:900 italic 13px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--pt)}
-.cPrem{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 12px}
-.cPrem>div{width:150px;background:var(--pc);border:2px solid #331e2445;border-radius:12px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center}
-.cPrem small{font:900 italic 10.5px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--pt);margin-top:2px}
-.cPrem b{font:800 13.5px/1.15 system-ui;margin:2px 0 7px;min-height:31px;display:flex;align-items:center}
-.cPrem button{font:900 13px system-ui;letter-spacing:.06em;text-transform:uppercase;background:#e9c1c9;color:#231016;border:3px solid #231016;border-radius:4px;box-shadow:3px 3px 0 #231016;cursor:pointer;padding:6px 12px}
-.cPrem button.cOk{background:#bfe3c4;cursor:default}
-.cNota{margin:10px 16px 0;font:500 12.5px/1.4 system-ui;color:#3d2a2f}.cNota+.cNota{margin-top:4px}
-.cRes .qobt{flex-wrap:wrap;gap:10px 16px;padding:0 12px}
-/* ---- fileira de prêmios ---- */
-.cFila{position:absolute;inset:0;display:flex;align-items:center;align-content:center;justify-content:center;gap:clamp(4px,2vw,28px);flex-wrap:wrap;padding:0 8px 34px}
-.cFila>hr{flex-basis:100%;height:0;margin:0;border:0}
-.cFi{display:flex;flex-direction:column;align-items:center;opacity:0;position:relative}
-.cFi small{font:900 italic 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-top:4px}
-.cFi b{font:900 italic clamp(12px,1.5vh + .5vw,17px)/1.1 system-ui;text-transform:uppercase;text-shadow:0 2px 0 #2a0f1c,0 6px 14px #000;max-width:100%;overflow-wrap:break-word;hyphens:auto;min-height:2.2em}
-@media(max-height:460px){.cFila{padding-bottom:26px;row-gap:6px}.cFi b{font-size:12px;min-height:0}.cFi small{font-size:10px;margin-top:2px}}
-/* cartas viradas */
-.cCarta{perspective:900px}.cCarta .cVira{position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform:rotateY(180deg)}
-.cCarta.cOk .cVira{transform:rotateY(0)}
-.cCarta .cFr,.cCarta .cCo{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;border:3px solid var(--ac)}
-.cCarta .cFr{display:flex;flex-direction:column;align-items:center;padding:6px 3px 8px;height:100%;background:linear-gradient(#2a1826ee,#150d16ee);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent)}
-.cCarta .cCo{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--bd) 0 10px,color-mix(in srgb,var(--bd) 70%,#000) 10px 20px);box-shadow:0 8px 20px #000a}
-.cCarta .cCo img{width:52%;filter:drop-shadow(0 3px 6px #000a)}
-
-</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projeto Ânima · Etapa 1</title><style>
@@ -7282,6 +7193,98 @@ body.php .pf .pfgr{--gi:54px}
 #ctxov .ctxno{background:#5a4560!important;color:#fff!important;border:2px solid #e6e2de66!important}#ctxov .ctxok{background:#b8323f!important;color:#fff!important;border:2px solid #5a0f17!important}#ctxov .ctxok:disabled{opacity:.45;cursor:not-allowed}
 
 
+
+/* ============ CERIMÔNIA DE PRÊMIO (resultado do Modo PvE e moldura/borda da Temporada 1) ============
+   Fica acima da batalha (650) e abaixo só da barra de reconexão (720) e do aviso de atualização. */
+#surc.cer,body:has(#g2v) #surc.cer{position:fixed;inset:0;z-index:700;padding:0;place-items:normal;--ac:#ff86b4;--bd:#5a2c45;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+ background:radial-gradient(90% 70% at 50% 42%,color-mix(in srgb,var(--ac) 26%,#1a1018) 0%,#150d16 55%,#07050a 100%);color:#fff;text-align:center;user-select:none}
+body:has(#surc.cer) #ztoast{z-index:710}
+.cRaios{position:absolute;left:50%;top:44%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;pointer-events:none;opacity:.0;transition:opacity .6s;
+ background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ac) 55%,#fff) 0 5deg,transparent 5deg 15deg);
+ -webkit-mask:radial-gradient(closest-side,#000 0,#0008 22%,transparent 62%);mask:radial-gradient(closest-side,#000 0,#0008 22%,transparent 62%);animation:cGira 50s linear infinite}
+.cer.cLuz .cRaios{opacity:.2}
+@keyframes cGira{to{transform:rotate(360deg)}}
+.cPular{position:absolute;right:12px;top:10px;z-index:5;padding:6px 14px;background:#0008;color:#fff;border:1px solid #fff6;border-radius:99px;font:700 12px system-ui;cursor:pointer}
+.cTopo{position:relative;margin-top:clamp(10px,4vh,34px);padding:0 14px;transition:opacity .3s,transform .3s}
+.cMi{width:clamp(54px,9vh,84px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 14px #000a)}
+.cBadge{display:inline-block;margin-top:8px;padding:5px 14px;font:900 italic 12px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#231016;background:var(--ac);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.cTit{margin:8px 0 0;font:900 italic clamp(30px,6.4vw + 1vh,74px)/.95 system-ui;text-transform:uppercase;letter-spacing:-.01em;
+ background:linear-gradient(#fff 20%,#ffe9a8 55%,#e8a94a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a0f1c) drop-shadow(0 10px 22px #000a)}
+.cSelos{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cSelos span{padding:6px 13px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff3a;font:800 clamp(11px,1.6vh + .3vw,14px) system-ui;letter-spacing:.03em}
+.cSelos span.cNovo{background:#ffd481;border-color:#ffd481;color:#231016}
+.cPalco{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;transition:opacity .3s}
+.cDica{position:absolute;left:0;right:0;bottom:clamp(8px,2.4vh,24px);font:800 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#ffe9a8;opacity:0;transition:opacity .3s;animation:cPisca 1.1s ease-in-out infinite}
+@keyframes cPisca{50%{transform:scale(1.06)}}
+.cer.cPremios .cSelos{display:none}.cer.cPremios .cTit{font-size:clamp(19px,3vw + .8vh,38px)}.cer.cPremios .cMi{width:clamp(36px,6vh,52px)}
+.cTit,.cMi{transition:font-size .35s,width .35s}
+.cFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cFx>*{position:absolute}
+.cConf{width:9px;height:14px;border-radius:2px}.cConf.cEs{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:16px;height:16px;border-radius:0}
+.cAnel{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:4px solid #ffe9a8;box-shadow:0 0 30px 6px var(--ac)}
+/* visual de cada tipo de prêmio (caixa base 160 x 190, escalada por --s) */
+.pz{width:calc(160px*var(--s,1));height:calc(190px*var(--s,1));position:relative;flex:none}
+.pz>div{position:absolute;left:50%;top:50%;width:160px;height:190px;margin:-95px 0 0 -80px;transform:scale(var(--s,1));display:flex;align-items:center;justify-content:center}
+.pMo{position:relative;width:118px;height:118px}.pMo .pfav{width:118px}
+.pBo{position:relative;width:104px}.pBo .t1vw{width:100%}.pBo .t1vw:not(.t1com) .vim{border-radius:6px;overflow:hidden}.pBo .t1vw:not(.t1com) .vim img{width:100%;display:block}
+.pIc{width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #ffe9a8,0 0 0 8px #2a0f1c;background:#140b18}.pIc img{width:100%;height:100%;display:block;object-fit:contain}
+.pBa .cqpv{width:88px;height:130px}
+.pTi{padding:16px 10px;min-width:156px;font:700 italic 21px/1.15 Georgia,serif;color:#3a2412;background:linear-gradient(#f6ecd8,#e2cfa9);border:3px solid #7a5a2a;border-radius:8px;box-shadow:0 0 0 4px #2a0f1c}
+/* painel final, no estilo das janelas do jogo (tom médio) */
+.cRes{--pb:#d3c5b2;--pc:#f1e8db;--pt:#6a2500;position:absolute;left:50%;top:50%;width:min(94vw,760px);max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;transform:translate(-50%,-50%);background:var(--pb);border:3px solid #331e24;border-radius:14px;box-shadow:0 24px 70px #000d;color:#231016;padding:0 0 16px;text-align:center;user-select:text}
+.cRes .cab{background:linear-gradient(color-mix(in srgb,var(--ac) 46%,var(--pb)),var(--pb));padding:14px 14px 4px}
+.cRes .cab img{width:62px;display:block;margin:0 auto 4px}
+.cRes .cab .cqbadge{margin-top:4px}
+.cFeitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 14px 0}
+.cFeitos div{background:var(--pc);border:2px solid #331e2438;border-radius:10px;padding:8px 6px}
+.cFeitos b{display:block;font:900 italic 26px/1 system-ui;color:var(--pt)}.cFeitos span{display:block;font:700 11.5px system-ui;margin-top:3px}
+.cFeitos em{display:inline-block;margin-top:4px;font:900 italic 10px system-ui;letter-spacing:.06em;text-transform:uppercase;background:#ffd481;border-radius:99px;padding:2px 8px}
+.cBarras{margin:10px 14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.cBarras div{background:var(--pc);border-radius:10px;padding:7px 10px;font:600 12px system-ui}
+.cBarras u{display:block;height:8px;border-radius:5px;background:#331e2426;margin-top:5px;overflow:hidden;text-decoration:none}
+.cBarras u i{display:block;height:100%;width:0;background:var(--pt);border-radius:5px;transition:width 1s cubic-bezier(.2,.7,.3,1)}
+@media(max-width:420px){.cBarras{grid-template-columns:1fr}}
+.cTime{margin:4px 14px 0;background:var(--pc);border:2px solid #331e2438;border-radius:10px;overflow:auto;text-align:left}
+.cTime table{border-collapse:collapse;width:100%;font:600 12.5px system-ui;white-space:nowrap}
+.cTime th{font:900 italic 10.5px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--pt);padding:6px 7px 4px;text-align:right;border-bottom:2px solid #331e2426}
+.cTime td{padding:5px 7px;text-align:right;border-bottom:1px solid #331e241a;font-variant-numeric:tabular-nums}
+.cTime tr:last-child td{border-bottom:0}
+.cTime td:first-child,.cTime th:first-child{position:sticky;left:0;background:var(--pc);text-align:left;z-index:1}
+.cTime td:last-child,.cTime th:last-child{position:sticky;right:0;background:color-mix(in srgb,var(--pc) 80%,var(--pt));font-weight:900;color:var(--pt);font-size:14px}
+.cTime .cQuem{display:flex;align-items:center;gap:7px}.cTime .cQuem>i{position:relative;width:30px;height:30px;border-radius:7px;overflow:hidden;flex:none;border:2px solid #331e24;background:#140b18}
+.cTime .cQuem>i img{width:100%;height:100%;object-fit:cover;display:block}
+.cTime .cQuem b{display:block;font-weight:800;line-height:1.15}.cTime .cQuem small{display:block;font:700 10.5px system-ui;color:var(--pt)}
+.cTime .cQuem em{font:900 italic 9px system-ui;letter-spacing:.05em;text-transform:uppercase;background:#ffd481;color:#231016;border-radius:99px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.cTime td.cMx{font-weight:900;color:var(--pt)}.cTime td.cZ{color:#331e2466}
+.cTime tr.cSoma td,.cTime tr.cSoma td:first-child{font-weight:900;border-top:2px solid #331e2440;background:color-mix(in srgb,var(--pc) 86%,var(--pt))}
+.cTime table.cMuitas{font-size:11.5px}.cTime table.cMuitas td,.cTime table.cMuitas th{padding:5px 4px}
+@media(max-width:560px){.cTime table{font-size:11.5px}.cTime td,.cTime th{padding:5px 5px}.cTime .cQuem>i{width:26px;height:26px}.cTime .cQuem>span{white-space:normal;max-width:92px}.cTime .cQuem em{display:table;margin:2px 0 0}}
+.cRes h4{margin:14px 0 6px;font:900 italic 13px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--pt)}
+.cPrem{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 12px}
+.cPrem>div{width:150px;background:var(--pc);border:2px solid #331e2445;border-radius:12px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center}
+.cPrem small{font:900 italic 10.5px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--pt);margin-top:2px}
+.cPrem b{font:800 13.5px/1.15 system-ui;margin:2px 0 7px;min-height:31px;display:flex;align-items:center}
+.cPrem button{font:900 13px system-ui;letter-spacing:.06em;text-transform:uppercase;background:#e9c1c9;color:#231016;border:3px solid #231016;border-radius:4px;box-shadow:3px 3px 0 #231016;cursor:pointer;padding:6px 12px}
+.cPrem button.cOk{background:#bfe3c4;cursor:default}
+.cNota{margin:10px 16px 0;font:500 12.5px/1.4 system-ui;color:#3d2a2f}.cNota+.cNota{margin-top:4px}
+.cRes .qobt{flex-wrap:wrap;gap:10px 16px;padding:0 12px}
+/* ---- fileira de prêmios ---- */
+.cFila{position:absolute;inset:0;display:flex;align-items:center;align-content:center;justify-content:center;gap:clamp(4px,2vw,28px);flex-wrap:wrap;padding:0 8px 34px}
+.cFila>hr{flex-basis:100%;height:0;margin:0;border:0}
+.cFi{display:flex;flex-direction:column;align-items:center;opacity:0;position:relative}
+.cFi small{font:900 italic 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-top:4px}
+.cFi b{font:900 italic clamp(12px,1.5vh + .5vw,17px)/1.1 system-ui;text-transform:uppercase;text-shadow:0 2px 0 #2a0f1c,0 6px 14px #000;max-width:100%;overflow-wrap:break-word;hyphens:auto;min-height:2.2em}
+@media(max-height:460px){.cFila{padding-bottom:26px;row-gap:6px}.cFi b{font-size:12px;min-height:0}.cFi small{font-size:10px;margin-top:2px}}
+/* cartas viradas */
+.cCarta{perspective:900px}.cCarta .cVira{position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform:rotateY(180deg)}
+.cCarta.cOk .cVira{transform:rotateY(0)}
+.cCarta .cFr,.cCarta .cCo{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;border:3px solid var(--ac)}
+.cCarta .cFr{display:flex;flex-direction:column;align-items:center;padding:6px 3px 8px;height:100%;background:linear-gradient(#2a1826ee,#150d16ee);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 60%,transparent)}
+.cCarta .cCo{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--bd) 0 10px,color-mix(in srgb,var(--bd) 70%,#000) 10px 20px);box-shadow:0 8px 20px #000a}
+.cCarta .cCo img{width:52%;filter:drop-shadow(0 3px 6px #000a)}
+
+
+/* fim da partida no celular: Estatísticas na linha de baixo, inteira (o texto não sai do botão) */
+@media(max-width:560px){.endbt .endb.stb{flex-basis:100%}}
 </style>
 </head><body><style id="revcel">/* revisão 04/12, celular */
 html,body{overscroll-behavior:none}
@@ -11901,7 +11904,8 @@ const coTz=n=>{const lp=x=>String(x||"").replace(/\s*\([^)]*\)\s*$/,"").trim().t
  return TEASE.find(t=>{const b=lp(t.n);return a==b||a.startsWith(b+" ")||b.startsWith(a+" ")})||null};
 /* O Boruto saiu em 21/11 e por isso deixou o TEASE: quem ja esta jogavel nao
    pode continuar anunciado como "em breve". */
-const TEASE=[];let BQ=null;
+IMG.tz_annie="/_blob/d81370d66119ffbb8cb900de7bdc3f88";
+const TEASE=[{k:"annie",n:"Annie Leonhart",co:"Ânima × Attack on Titan",d:"05/12/2026",im:"tz_annie",bny:"30%",tx:"A Titã Fêmea está a caminho do Projeto Ânima e chega para reforçar a collab com Attack on Titan.",sb:"Líder, passiva e habilidades serão revelados em breve."}];let BQ=null;
 function bnSeen(id){try{const v=localStorage.getItem("za_bn2_"+id);if(!v)return false;if(v==="1"){localStorage.setItem("za_bn2_"+id,String(Date.now()));return true}return Date.now()-Number(v)<24*3600*1000}catch(e){return false}}
 function bnHide(id){try{localStorage.setItem("za_bn2_"+id,String(Date.now()))}catch(e){}}
 const unlSeen=k=>{try{return localStorage.getItem("za_unl2_"+k)==="1"}catch(e){return true}};/* já viu a revelação com cadeado */
@@ -12098,7 +12102,7 @@ const SYOFF=1;
 const syOf=p=>SYOFF?[]:((p&&p.sy)||[]);
 const nwD=s=>{const m=/(\d+)\/(\d+)\/(\d+)/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0};
 function nwItems(){const L={pers:[],bal:[],ev:[]};
- TEASE.forEach(t=>L.pers.push({ty:"sn",k:t.k,t,id:"sn_"+t.k,d:t.d||PATCH[0].d,tag:"Em breve",tc:"sn",h:"Em breve: "+t.n+(t.co?" · "+t.co:""),img:IMG[t.imc||t.im],baked:!!t.imc,sub:t.tx}));
+ TEASE.forEach(t=>L.pers.push({ty:"sn",k:t.k,t,id:"sn_"+t.k,d:t.d||PATCH[0].d,tag:"Em breve",tc:"sn",h:"Em breve: "+t.n+(t.co?" · "+t.co:""),img:IMG[t.imc||t.im],bny:t.bny,baked:!!t.imc,sub:t.tx}));
  PATCH.forEach(p=>(p.nw||[]).forEach(k=>{if(C[k])L.pers.push({ty:"nw",k,p,id:"nw_"+k,d:p.d,tag:"Novo personagem",tc:"nw",h:shn(k)+" chegou ao Projeto Ânima!",img:IMG[k+"_h"]||IMG[k+"_s"]||IMG[k+"_f"],bny:BNY[k],sub:clsFmt(C[k].cl)+" · "+p.t})}));
  PATCH.forEach((p,pi)=>{const E=p.ch.filter((x,i,a)=>C[x[0]]&&a.findIndex(y=>y[0]===x[0])===i);if(!E.length&&!syOf(p).length)return;
   L.bal.push({ty:"bal",ps:[p],id:"bal_"+p.t,d:p.d,tag:"Balanceamento",tc:"bal",h:p.t+(E.length?" · "+E.length+" "+(E.length>1?"personagens":"personagem"):" · Sistema"),faces:E.map(x=>x[0]),pt:p.t,last:pi==0,sub:E.length?E.slice(0,4).map(x=>shn(x[0])).join(", ")+(E.length>4?" e mais "+(E.length-4):""):"Mudanças nas regras do jogo"})});
@@ -14953,9 +14957,9 @@ function mxRetroShow(dps){
 let MXGID="";
 function mxDaPartida(gid){try{if(!gid)return[];const M=mxLer();
  return (M.h||[]).filter(x=>x.gid===gid)}catch(e){return[]}}
-function mxGanhoShow(gid){
+function mxGanhoShow(gid,lista){
  if(G.sim)return null;
- const L=mxDaPartida(gid);if(!L.length)return null;
+ const L=Array.isArray(lista)?lista:mxDaPartida(gid);if(!L.length)return null;
  const velho=document.getElementById("mxgn");if(velho)velho.remove();
  clearInterval(MXGT);
  const ov=mk("div","");ov.id="mxgn";
@@ -17022,8 +17026,9 @@ function pveFimLuta(id){try{pvDmFecha(id)}catch(e){}PVE.fim={id,st:"conf",r:null
  (async()=>{let r=null;for(let i=0;i<4&&!r;i++){try{r=await recConfere(id)}catch(e){r=null;await new Promise(z=>setTimeout(z,2500*(i+1)))}}
   try{if(r&&r.pve&&r.pve.prog){prgAplica(r.pve.prog);
    /* a barra da tela de fim mostra a EXP que o servidor deu nesta luta */
+   if(G.pve&&G._prk===id)try{PVE.mxFim=pvMxLista(r.pve)}catch(e){}
    const x1=ctLer().xp;if(G.pve&&G._prk===id&&x1>xp0){const a=ctProg(xp0),b=ctProg(x1);G._ctr={antes:a,depois:b,ganho:x1-xp0,desb:ctDesbEntre(a.n,b.n)};G._ctAnim=0}}}catch(e){}if(PVE.fim&&PVE.fim.id===id){PVE.fim.r=r;PVE.fim.st=r?"ok":"erro"}if(r)pvFilaGrava(pvFila().filter(x=>x!==id));PVE.hub=null;
-  try{if(G.scr==="p"&&G.win!=null)endScreen();
+  try{if(G.scr==="p"&&G.win!=null){endScreen();const M=PVE.mxFim;PVE.mxFim=null;if(M&&M.L.length)setTimeout(()=>{try{if(G.scr==="p"&&G.win!=null&&!document.getElementById("mxgn")){MXSUB=M.sub.length?M.sub:null;mxGanhoShow(null,M.L)}}catch(e){}},450)}
       else if(G.scr==="pve"&&PVE.fim&&PVE.fim.id===id&&!PVE.fim.visto&&r&&r.pve){PVE.fim.visto=1;showDesafios();setTimeout(()=>pvResultado(r.pve),250)}}catch(e){}})()}
 async function pvReenvia(){if(PVE.env)return;PVE.env=1;
  try{for(const id of pvFila()){if(PVE.fim&&PVE.fim.id===id&&PVE.fim.st==="conf")continue;
@@ -17036,11 +17041,18 @@ function pveFimTxt(){const F=PVE.fim;if(!F)return "";if(F.st==="conf")return "Co
 function pveBotoesFim(){return[["Continuar",pveDepois,"go"]]}
 function pveDepois(){const F=PVE.fim;endClose();showDesafios();if(F&&F.r&&F.r.pve&&!F.visto){F.visto=1;setTimeout(()=>pvResultado(F.r.pve),250)}}
 const PVMX={vit:45,der:28,mvp:18,svp:13};/* só para os textos: quem decide é o servidor */
+/* Maestria da luta do Modo PvE no formato do quadro da ranqueada (mxGanhoShow): os pontos vêm do servidor (p.mxg);
+   depois do prgAplica o local já tem os pontos novos (ou, sem o modo estrito, soma aqui só para mostrar) */
+function pvMxLista(p){const g=p&&p.mxg,L=[],sub=[];if(!g||typeof g!="object")return{L,sub};const base=p.estado==="v"?PVMX.vit:PVMX.der;
+ Object.keys(g).forEach(k=>{const t=Math.floor(+g[k]||0);if(!C[k]||t<=0)return;const r=mxDe(k),dn=mxDestNv(r),dep=PRG.estrito?r.pt:r.pt+t,ant=Math.max(0,dep-t),na=mxNivel(ant,dn),nd=mxNivel(dep,dn);
+  L.push({k,total:t,bon:Math.max(0,t-base),ptAnt:ant,ptDep:dep,nvAnt:na,nvDep:nd});
+  if(nd>na)sub.push({k,de:na,para:nd});else if(ant<MXAC[MXMAX-1]&&dep>=MXAC[MXMAX-1]&&nd<MXMAX)sub.push({k,missao:1})});
+ return{L,sub}}
 function pvMxTxt(p){const g=p&&p.mxg;if(!g||typeof g!="object")return "";const L=Object.keys(g).filter(k=>C[k]&&g[k]>0);if(!L.length)return "";return L.map(k=>shn(k)+" +"+fnum(g[k])).join(", ")}
 function pvResumo(p,curto){const L=[];const x=p.xp||{};
  if(p.estado==="v")L.push("Vitória conferida.");else if(p.estado==="d")L.push("Derrota.");else if(p.estado==="e")L.push("Empate.");else if(p.estado==="abandono")L.push("A luta contou como derrota (saída no meio).");
  if(x.ganho>0)L.push("+"+fnum(x.ganho)+" de EXP"+(x.pedido>x.ganho?" (limite do Modo PvE)":"")+".");else if(x.pedido>0)L.push("Limite de EXP do Modo PvE alcançado.");
- if(pvMxTxt(p))L.push("Maestria: "+pvMxTxt(p)+".");
+ 
  if(p.recorde&&p.recorde.novo)L.push("Novo recorde!");
  if(p.corrida&&p.corrida.fim&&p.estado!=="v")L.push(p.corrida.modo==="torre"?"A subida acabou no andar "+(p.corrida.n+1)+".":"A corrida acabou.");
  if(p.corrida&&p.corrida.zerou)L.push(p.corrida.modo==="torre"?"Torre de Ânima zerada!":"Boss rush zerado!");
