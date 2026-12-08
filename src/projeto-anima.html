@@ -11427,7 +11427,8 @@ function ctAge(i,al){const p=ctP(i);if(!p)return;ctPre();const L=rvxLeve(),eu=al
 /* 4. PASSOU UM TURNO: os fios dão um puxão e o contador diminui */
 function ctTique(i,n){rvxPulsa(rvxIcone(i,"CTRL"),1.7);bmbCls(i,"ctTiq",440);const w=rvxRet(i),f=w&&w.querySelector(".ctF");if(f&&!rvxLeve())try{f.animate([{filter:"brightness(1)"},{filter:"brightness(2.2)"},{filter:"brightness(1)"}],{duration:420})}catch(e){}}
 /* 5 e 6. ACABOU (a mão solta e vai embora) ou FOI TIRADO ANTES (um corte prateado arrebenta os fios) */
-function ctFim(i,pur){const p=ctP(i);ctTira(i);if(!p)return;const L=rvxLeve(),g=ctGeo(p);
+/* a60: nome próprio; "ctFim" já é a função da conta no fim da partida */
+function ctlFim(i,pur){const p=ctP(i);ctTira(i);if(!p)return;const L=rvxLeve(),g=ctGeo(p);
  const m=pur?null:ctMaoNo(g);if(m)rvxAn(m,[{opacity:0,transform:"none"},{opacity:1,transform:"none",offset:.25},{opacity:1,transform:"translateY(-3px)",offset:.5},{opacity:0,transform:"translateY("+-p.w*.7+"px) scale(.9)"}],{duration:L?350:700,easing:"ease-in"});
  /* cada fio parte no meio: a ponta de cima sobe com a mão, a de baixo cai */
  [0,1].forEach(k=>{const mx=(g.mx[k]+g.ax[k])/2,my=(g.by+g.ay)/2,d=k?1:-1,c=ctLinha(g.mx[k],g.by-2,mx,my),b=ctLinha(g.ax[k],g.ay,mx,my);
@@ -11466,7 +11467,7 @@ function zkCuraNegada(i){zkPulso();zkIcone(i);rvxPop(i,"CURA BLOQUEADA","rt ruim
 function zkSemRevive(i){if(!zfxOk()||!ZFX.at.zk)return;const p=zfxPr(i);zkPulso();rvxTinge(i,"#b3161a",550,.7);rvxPop(i,"NÃO PODE REVIVER","rt ruim",-.22);
  if(p&&!rvxLeve())for(let k=0;k<14&&rvxSobra();k++){const s=rvxR(5,11),e=rvxPart("zkPuf","left:"+(p.cx+rvxR(-.45,.45)*p.w)+"px;top:"+(p.cy+rvxR(-.4,.45)*p.w)+"px;width:"+s+"px;height:"+s+"px");
   rvxAn(e,[{transform:"translate(0,0) scale(.6)",opacity:1},{transform:"translate("+rvxR(-18,18)+"px,"+(-p.w*rvxR(.8,1.6))+"px) scale(1.2)",opacity:0}],{duration:rvxR(900,1600)})}}
-Object.assign(RVXF,{ctAp:e=>ctAplica(e.i,e.n||1),ctTiq:e=>ctTique(e.i,e.n),ctFim:e=>ctFim(e.i,!!e.pur),ctAge:e=>ctAge(e.i,e.alv||[]),
+Object.assign(RVXF,{ctAp:e=>ctAplica(e.i,e.n||1),ctTiq:e=>ctTique(e.i,e.n),ctFim:e=>ctlFim(e.i,!!e.pur),ctAge:e=>ctAge(e.i,e.alv||[]),
  derrota:(f=>e=>{ctTira(e.i);f(e);if(e.zk)zkSemRevive(e.i)})(RVXF.derrota),
  curaBloq:(f=>e=>{if(e.zk&&zfxOk()&&ZFX.at.zk)zkCuraNegada(e.i);else f(e)})(RVXF.curaBloq)});
 
