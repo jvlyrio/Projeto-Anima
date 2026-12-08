@@ -8067,7 +8067,7 @@ function endTurn(){if(G.scr!="p"||G.win!=null||RFZ)return;const s=G.cur;const hp
   log("Limite de "+TLIM+" turnos: decidido pela vida restante ("+a+" x "+b+")");
   G.q=[];G.sel=null;render();return}
  G.cur=1-s;G.q=[];G.sel=null;G.kkc={};rvxPasso({k:"inicio"});begin();rvxPasso(null);if(!G.sim&&!RVXREM&&RVXQ.length)setTimeout(()=>{try{rvxTocar()}catch(e){}},0)}
-function newGame(){pannOff();G.veh=[];G.vcv=[];G.vch=[];try{bnNova()}catch(e){}/* a Energia extra do lider Levi vale so para a partida em que foi ganha */G.lvki=[0,0];G.zeZ=null;G.zkLT=["",""];G.ctlU=null;G._ctk=null;G._ctr=null;G._ctAnim=0;G._wan=null;G._prk=null;G._prf=0;G._prkG=null;setTimeout(()=>{try{prgComeca()}catch(e){}},0);G.dsnap=G.dsnapN||null;G.dsnapN=null;G.tutp=G._tutn?1:0;G._tutn=0;const T=G.tm;try{lbSalvaTime()}catch(e){}try{if(!G.sim)voxPre(T)}catch(e){}try{VPS.forEach(([c,v])=>{if(T&&T.some(t=>t.slice(1).includes(c)))vPre(v)});ULTV.forEach(V=>{if(T&&T.some(t=>t.slice(1).includes(V.c)))vPre(V.src)})}catch(e){}RFZ=0;G.g2m=0;G.g2v=0;G.g2seen={};G.erSeen={};SBV=[0,0];Object.assign(G,{rs:0,t:0,ki:[0,0],zk:[0,0],zg:[0,0],tc:[0,0],sbcd:[0,0],q:[],sel:null,u:[],rep:[],log:[],win:null,bp:0,sim:0,nul:[],ar:0,dd:0,su:null,kz:0,zs:[0,0],zd:[0,0],dr:[0,0],lead:G.ann?["none","none"]:[T[0][0],T[1][0]],ldisp:[T[0][0],T[1][0]],scr:"p",cf:G.fd=="x"?"x":G.fd&&G.fd!="r"?G.fd:FDS[Math.floor(Math.random()*FDS.length)].k});
+function newGame(){pannOff();G.veh=[];G.vcv=[];G.vch=[];G.vah=[];try{bnNova()}catch(e){}/* a Energia extra do lider Levi vale so para a partida em que foi ganha */G.lvki=[0,0];G.zeZ=null;G.zkLT=["",""];G.ctlU=null;G._ctk=null;G._ctr=null;G._ctAnim=0;G._wan=null;G._prk=null;G._prf=0;G._prkG=null;setTimeout(()=>{try{prgComeca()}catch(e){}},0);G.dsnap=G.dsnapN||null;G.dsnapN=null;G.tutp=G._tutn?1:0;G._tutn=0;const T=G.tm;try{lbSalvaTime()}catch(e){}try{if(!G.sim)voxPre(T)}catch(e){}try{VPS.forEach(([c,v])=>{if(T&&T.some(t=>t.slice(1).includes(c)))vPre(v)});ULTV.forEach(V=>{if(T&&T.some(t=>t.slice(1).includes(V.c)))vPre(V.src)})}catch(e){}RFZ=0;G.g2m=0;G.g2v=0;G.g2seen={};G.erSeen={};SBV=[0,0];Object.assign(G,{rs:0,t:0,ki:[0,0],zk:[0,0],zg:[0,0],tc:[0,0],sbcd:[0,0],q:[],sel:null,u:[],rep:[],log:[],win:null,bp:0,sim:0,nul:[],ar:0,dd:0,su:null,kz:0,zs:[0,0],zd:[0,0],dr:[0,0],lead:G.ann?["none","none"]:[T[0][0],T[1][0]],ldisp:[T[0][0],T[1][0]],scr:"p",cf:G.fd=="x"?"x":G.fd&&G.fd!="r"?G.fd:FDS[Math.floor(Math.random()*FDS.length)].k});
  T.forEach((t,s)=>t.slice(1).forEach(c=>G.u.push({s,c,hp:100,mx:100,ar:0,br:0,st:[],cd:C[c].sk.map(()=>0),bn:0,rec:0,alive:true,im:0,rv:0,dbl:0,rvt:0,nx:0,fm:0,gk:0,gz:0,ept:0,al:{hp:100,mx:100}})));
  /* G.ann diz que os dois times tiraram o mesmo lider e as habilidades de lider
     se anulam. Nao tem nada a ver com eco: a flag estava desligando a build
@@ -8931,6 +8931,7 @@ const DUBBR={
  /* Eren — virando titã */ "/_blob/3ca723c085bb26880a4123109c4f1788":"/_blob/c6acd388677213a18d702c1f04fdcd9c",
  /* Eren — volta à forma humana: sem dublagem, o mesmo video serve para as duas linguas */
  "/_blob/4169bd75dc3dc942a6958bab8a866b4f":"/_blob/4169bd75dc3dc942a6958bab8a866b4f",
+ /* Zeke — introdução, Zona e ultimate */ "/_blob/24f33039a22975d16ecf3811f4846086":"/_blob/77342ec72dad17208f7bbf67fb7aa4e2","/_blob/20de2d57dd591823c56d0cfecfa3fc73":"/_blob/1f46a09888e70596a8240c434efcda0e","/_blob/fcd37377ca5c66ce6e6d792272502d01":"/_blob/442db20e21058759bdaff22942c2ce90",
  /* Armin — ultimate */ "/_blob/d4c75eb998abf83a2381a90df40637e3":"/_blob/93ccc9ca717f5ddfb842c5af3a3f9d31",
  /* Hange — introdução e ultimate */ "/_blob/47f06177915b010fbf6cd588a5412305":"/_blob/3f486a5b4b911b6c03897c72a07ab457","/_blob/6080bf1107d531f344e049f780bb0427":"/_blob/f014f47e70989e62cfe484a2570ee462",
  /* Mikasa — introdução */ "/_blob/38aa715eca088c56c6a6fd9aea53b9bd":"/_blob/923483b4cbf8443386888091b2e73526",
@@ -8984,7 +8985,7 @@ function dubPick(){const box=mk("div","dbwrap"),w=mk("div","subpk dbpk");
   b.type="button";b.dataset.v=v;b.onclick=e=>{e.preventDefault();dubSet(v)};w.append(b)});
  box.append(w,dubCustom());
  return box}
-const ZAV={arminult:"/_blob/d4c75eb998abf83a2381a90df40637e3",hangeps:"/_blob/47f06177915b010fbf6cd588a5412305",hangeult:"/_blob/6080bf1107d531f344e049f780bb0427",giult:"/_blob/6f929c275b8d874f8b566471b4b46830",kfps:"/_blob/412f921cd29d09bbfdd9c65501a283dd",kfcampo:"/_blob/58c837609d950a6c2ec9bbd4e75a2704",kfult:"/_blob/dae9862fe28619fb3c684afe935b2a52",mikps:"/_blob/38aa715eca088c56c6a6fd9aea53b9bd",mikult:"/_blob/15f70f3950eaeff74aa5754e331069ac",erult:"/_blob/1a931dc5147d99d7443ef347dd37ccb1",erups:"/_blob/3ca723c085bb26880a4123109c4f1788",ervolta:"/_blob/4169bd75dc3dc942a6958bab8a866b4f",jwps:"/_blob/d7685d6ec4b325eaf961e28e3d5c9526",jwult:"/_blob/5b625ad6db133912e7f7645dfa5cbdc3",tuv:"/_blob/372bf85252c50ce970c3e8de12df6465",lvps:"/_blob/0a8b604f3a519b9d1456ed94c059629c",lvult:"/_blob/aa421bebf3d9d2b796dd57911c0f0189",boups:"/_blob/c42252a88032db386274a308f92a7f16",boult:"/_blob/f4c62a6494314d76ef24bd9f88891b85",ps:"/_blob/5c883791508c3d9442b032be1d96d709",ult:"/_blob/d1202f407a9b2843cd1dd1c110662671",beast:"/_blob/34a3f36af5c7e77db47c6049e282a904",bult:"/_blob/533eb248272cf7e749aa192bd865c478",mvps:"/_blob/9d0b535d0713e1a16ef1e68d26f1668a",mvult:"/_blob/af0246c64979c43a16501a4e9bfb474f",gdps:"/_blob/e5702d769d4f7fb89fdd5ec549c72794",mgps:"/_blob/0d3d80ffa4c75411675152fdcab9b3c1",mgult:"/_blob/88e0980ef176f18cdfae3d412745871c",trps:"/_blob/a291e6474de812aaca3fec2dd2c147d8",trult:"/_blob/ed49863e9b78965b0b57010dce0b540f",sasult:"/_blob/b1fd44c0be98b0ff74772b6807e6aba6",narult:"/_blob/21c3dcbb90be95fd4a3a9a524ced5a32",clps:"/_blob/7f4ffad3a8ebd907b5ae3f8ad9cc0340",clult:"/_blob/11010bc51df86e44e227b28231f46055",gbkps:"/_blob/fa567be3a2c372c007cdc28642678e74",gbkult:"/_blob/63d993c04a5a3b4c2dfd527684ec78b0",gdult:"/_blob/8cda131e26807eeeaf9d43a7b1933f8e",kirult:"/_blob/30da2f55e9ecfe8c229a468b6d6f1267",sakult:"/_blob/b0b5095fabcc17f3492f32e7aea9d5a1",tuult:"/_blob/b31dcb764eca81a4876e61714057ad57",blackult:"/_blob/6cea91f6a2fd54d56165b58f1a51c062"};const VPRE={};
+const ZAV={zekeps:"/_blob/24f33039a22975d16ecf3811f4846086",zekezona:"/_blob/20de2d57dd591823c56d0cfecfa3fc73",zekeult:"/_blob/fcd37377ca5c66ce6e6d792272502d01",arminult:"/_blob/d4c75eb998abf83a2381a90df40637e3",hangeps:"/_blob/47f06177915b010fbf6cd588a5412305",hangeult:"/_blob/6080bf1107d531f344e049f780bb0427",giult:"/_blob/6f929c275b8d874f8b566471b4b46830",kfps:"/_blob/412f921cd29d09bbfdd9c65501a283dd",kfcampo:"/_blob/58c837609d950a6c2ec9bbd4e75a2704",kfult:"/_blob/dae9862fe28619fb3c684afe935b2a52",mikps:"/_blob/38aa715eca088c56c6a6fd9aea53b9bd",mikult:"/_blob/15f70f3950eaeff74aa5754e331069ac",erult:"/_blob/1a931dc5147d99d7443ef347dd37ccb1",erups:"/_blob/3ca723c085bb26880a4123109c4f1788",ervolta:"/_blob/4169bd75dc3dc942a6958bab8a866b4f",jwps:"/_blob/d7685d6ec4b325eaf961e28e3d5c9526",jwult:"/_blob/5b625ad6db133912e7f7645dfa5cbdc3",tuv:"/_blob/372bf85252c50ce970c3e8de12df6465",lvps:"/_blob/0a8b604f3a519b9d1456ed94c059629c",lvult:"/_blob/aa421bebf3d9d2b796dd57911c0f0189",boups:"/_blob/c42252a88032db386274a308f92a7f16",boult:"/_blob/f4c62a6494314d76ef24bd9f88891b85",ps:"/_blob/5c883791508c3d9442b032be1d96d709",ult:"/_blob/d1202f407a9b2843cd1dd1c110662671",beast:"/_blob/34a3f36af5c7e77db47c6049e282a904",bult:"/_blob/533eb248272cf7e749aa192bd865c478",mvps:"/_blob/9d0b535d0713e1a16ef1e68d26f1668a",mvult:"/_blob/af0246c64979c43a16501a4e9bfb474f",gdps:"/_blob/e5702d769d4f7fb89fdd5ec549c72794",mgps:"/_blob/0d3d80ffa4c75411675152fdcab9b3c1",mgult:"/_blob/88e0980ef176f18cdfae3d412745871c",trps:"/_blob/a291e6474de812aaca3fec2dd2c147d8",trult:"/_blob/ed49863e9b78965b0b57010dce0b540f",sasult:"/_blob/b1fd44c0be98b0ff74772b6807e6aba6",narult:"/_blob/21c3dcbb90be95fd4a3a9a524ced5a32",clps:"/_blob/7f4ffad3a8ebd907b5ae3f8ad9cc0340",clult:"/_blob/11010bc51df86e44e227b28231f46055",gbkps:"/_blob/fa567be3a2c372c007cdc28642678e74",gbkult:"/_blob/63d993c04a5a3b4c2dfd527684ec78b0",gdult:"/_blob/8cda131e26807eeeaf9d43a7b1933f8e",kirult:"/_blob/30da2f55e9ecfe8c229a468b6d6f1267",sakult:"/_blob/b0b5095fabcc17f3492f32e7aea9d5a1",tuult:"/_blob/b31dcb764eca81a4876e61714057ad57",blackult:"/_blob/6cea91f6a2fd54d56165b58f1a51c062"};const VPRE={};
 /* Pre-carga dos videos em FILA, um de cada vez. Antes todos os videos da partida
    (aberturas e ultimates dos 6 personagens) baixavam juntos, disputando a
    conexao com as falas do narrador e com o video que estava tocando: no
@@ -9016,9 +9017,9 @@ function vidPlay(src,capHtml,cb){const done0=()=>{if(cb)try{cb()}catch(e){}};if(
  sk.onclick=()=>{G.vskd=1;fin()};v.onended=fin;v.onerror=fin;let started=0;v.onplaying=()=>{started=1;vspdApply(v);vdayMark(src)};setTimeout(()=>{if(!done&&!started&&v.currentTime==0)fin()},5000);setTimeout(fin,30000);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}
 var RFZ=0;/* desenho da batalha congelado enquanto toca o vídeo de uma ultimate (Zamasu, Gohan Beast): dano, barras, números e log só aparecem quando o vídeo termina */
 function zaCheck(){if(G.sim||G.scr!="p")return;ULTV.forEach(V=>{if(G.u.some(u=>u.c==V.c))vPre(V.src)})}
-/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"}];
+/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
 /* videos de entrada e de passiva de cada personagem (as ultimates ficam no ULTV) */
-const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["tu",ZAV.tuv],["eren",ZAV.erups],["eren",ZAV.ervolta],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps]];
+const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["tu",ZAV.tuv],["eren",ZAV.erups],["eren",ZAV.ervolta],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps]];
 /* Hange: com um Levi vivo no time dela, o diálogo vem antes do vídeo da ultimate e o adeus dele 2 s depois do vídeo.
    A Hange que usou a ultimate fica marcada em u.hgUlt (ela já está derrotada quando o vídeo toca). */
 const HGDLG=["/_blob/ac29e614387e1ecad365fdf040c3b098","/_blob/52eef5016f336263103ca51bd25810bd","/_blob/54311642d7ef9790f5c0b7d01a9f5e05"],HGADEUS="/_blob/8f72ed25779a891719697c7f0cf99820";
@@ -9696,6 +9697,7 @@ AU.g2="data:audio/mpeg;base64,SUQzBAAAAAAAX1RYWFgAAAAyAAADZmlzaC5hdWRpbyB0YXNrAG
  mik:"/_blob/ddd8187326ab16a0a180c10f4f3863e8",
  hange:"/_blob/41f2ef149ec3c2314f05478e237f08bc",
  armin:"/_blob/3c239ddc6b1d5be3fd6dbc5c6b15a66a",
+ zeke:"/_blob/d253169c1f8f743a04f067b810b575cc",
  cd10:"/_blob/2b3d495a1a79f020f39f6d7aeb311f4b",
  ergase:"/_blob/2eca02ad9a0805f0eb83012d35eec86f",
  achou:"/_blob/9d3da880faeb5b0b73317c361c1f59cd"});
@@ -10359,7 +10361,7 @@ function balaoFala(alvo,texto,o){o=o||{};if(alvo==null||!texto)return null;
      tipo "grito" = balão de pontas. noTimeDe + opcional = só toca se esse personagem estiver no time de outro.
    A ordem da lista é a prioridade: o primeiro que se encaixar toca, e só um diálogo por partida.
    FALFAM reconhece o personagem pelo nome, então versões novas (ex.: "Naruto com Kurama") entram sozinhas. */
-const FALFAM={naruto:/\bNaruto\b/i,sasuke:/\bSasuke\b/i,sakura:/\bSakura\b/i,eren:/\bEren\b/i,hange:/\bHange\b/i,mikasa:/\bMikasa\b/i,levi:/\bLevi\b/i};
+const FALFAM={naruto:/\bNaruto\b/i,sasuke:/\bSasuke\b/i,sakura:/\bSakura\b/i,eren:/\bEren\b/i,hange:/\bHange\b/i,mikasa:/\bMikasa\b/i,levi:/\bLevi\b/i,zeke:/\bZeke\b/i,armin:/\bArmin\b/i};
 const FALINI=[
  {id:"equipe7_completa",grupo:"equipe7",juntos:["sakura","sasuke","naruto"],falas:[
   {quem:"sakura",audio:"/_blob/01b253fa412c08532ca6868f11e1bfa7",partes:[
@@ -10388,7 +10390,30 @@ const FALINI=[
  {id:"levi_contra_eren",par:1,contra:[["levi"],["eren"]],falas:[
   {quem:"levi",audio:"/_blob/93d2cde6702fe808ab1e33c9465bae8f",partes:[{em:0,ate:1.76,texto:"E eu tava meio nostálgico, Eren."},{em:3.06,ate:5.4,texto:"Sempre dá vontade de chutar essa sua cara de bunda."}]}]},
  {id:"levi_time_aot",comp:1,juntos:["levi"],timeObra:"aot",falas:[
-  {quem:"levi",audio:"/_blob/0d2be4b4bad8cba81d53de5ce786671a",partes:[{em:0,ate:2.84,texto:"Sejam bem-vindos à ilha dos demônios, seus putos."},{em:3.12,ate:4.1,texto:"Vocês vão adorar."}]}]}];
+  {quem:"levi",audio:"/_blob/0d2be4b4bad8cba81d53de5ce786671a",partes:[{em:0,ate:2.84,texto:"Sejam bem-vindos à ilha dos demônios, seus putos."},{em:3.12,ate:4.1,texto:"Vocês vão adorar."}]}]},
+ {id:"zeke_e_eren",par:1,juntos:["zeke","eren"],falas:[
+  {quem:"zeke",audio:"/_blob/49a8780e7f230b8b6427641740c8f8f5",partes:[{em:0,ate:3.33,texto:"Parabéns por ter aguentado aqui sozinho, Eren."},{em:5,ate:7.2,texto:"Agora deixe o resto com o seu irmãozão."}]},
+  {quem:"eren",audio:"/_blob/d0f12f49bc4b7d5ad9d8fcdf867e44db",texto:"Tudo bem, irmão?"},
+  {quem:"zeke",audio:"/_blob/dd2ba7f3a542c9006bf84a9b4a251b61",partes:[{em:0,ate:0.3,texto:"Eren."},{em:1.87,ate:3.76,texto:"Vamos salvar o mundo todo."}]}]},
+ {id:"hange_e_zeke",par:1,juntos:["hange","zeke"],falas:[
+  {quem:"hange",audio:"/_blob/2283cd1c96adeb1706dc7d13b1945aaf",partes:[{em:0,ate:3.45,texto:"Então, as coisas saíram conforme estava planejado?"},{em:4.04,ate:5.05,texto:"Zeke Yeager?"}]},
+  {quem:"zeke",audio:"/_blob/470bf317f3066fb6cc9f7e328108d836",partes:[{em:0,ate:2.16,texto:"Bom, a maior parte saiu, sim."},{em:2.94,ate:4.89,texto:"Tirando alguns erros de cálculo."}]}]},
+ {id:"hange_zeke_pergunta",par:1,juntos:["hange","zeke"],depois:"hange_e_zeke",falas:[
+  {quem:"hange",audio:"/_blob/eaf5e2ad117ce9837c544af24e747454",texto:"E essas crianças aí?"},
+  {quem:"zeke",audio:"/_blob/ed4a437a8a93d7371e80e171e57859ca",texto:"Erros de cálculo."}]},
+ {id:"levi_e_zeke",par:1,juntos:["levi","zeke"],depois:"hange_zeke_pergunta",falas:[
+  {quem:"levi",audio:"/_blob/49d493e3f2f6d55a112f13219f511c18",partes:[{em:0,ate:3.36,texto:"Mas até que você se saiu muito bem improvisando."},{em:4.03,ate:6,texto:"Não é, macaquinho?"}]},
+  {quem:"zeke",audio:"/_blob/5f5fc4467eeec88b9f1ad909d60d2f87",partes:[{em:0,ate:2.08,texto:"Não me olhe desse jeito, Levi."},{em:2.87,ate:5.23,texto:"O que você vai fazer se eu acabar mijando de medo?"}]}]},
+ {id:"eren_contra_armin",par:1,contra:[["eren"],["armin"]],falas:[
+  {quem:"eren",audio:"/_blob/a42b318696a5f3813b6d22a58b38b3a3",texto:"Escuta, Armin."},
+  {quem:"eren",audio:"/_blob/c025fcb0857038709a274f635c58ace2",partes:[{em:0,ate:1.9,texto:"Desde criança, a gente nunca brigou"},{em:2.02,ate:3.49,texto:"uma vezinha sequer, né?"}]}]},
+ {id:"eren_contra_armin_2",par:1,contra:[["eren"],["armin"]],depois:"eren_contra_armin",falas:[
+  {quem:"eren",audio:"/_blob/86826b1aa9ec4f1084df8bcddff4db95",texto:"Será que você sabe por quê?"},
+  {quem:"eren",audio:"/_blob/992cbe3c671341fbc77cecabee583c3b",partes:[{em:0,ate:1.62,texto:"É que uma luta entre nós"},{em:1.79,ate:4.27,texto:"nem poderia ser chamada de luta!"}]}]},
+ {id:"levi_contra_zeke",par:1,contra:[["levi"],["zeke"]],falas:[
+  {quem:"levi",audio:"/_blob/1c1ed02e043a9217a2fbb5423525b1a9",texto:"Tá desesperado, peludo?"},
+  {quem:"zeke",audio:"/_blob/5844e3b152b737a2401f24d5ab9eceef",partes:[{em:0,ate:2.52,texto:"O quê? Como assim?"},{em:2.78,ate:4.61,texto:"Caralho! Você de novo!"}]},
+  {quem:"levi",audio:"/_blob/eec56dd151c56e012b515e46972e4011",texto:"Você não faz ideia de quantos companheiros eu já tive que matar!"}]}];
 /* versão japonesa das vozes, quando existir: FALJA["/_blob/dublado"]="/_blob/japones" (como o DUBBR dos vídeos).
    Enquanto não existir, toca o dublado também com a dublagem japonesa escolhida. */
 const FALJA={};
@@ -10426,8 +10451,11 @@ function convLista(){if(!G.tm||!G.u||!G.u.length)return[];const ach=[],gr=new Se
    const L=[];for(const F of D.falas){let p=pap[F.quem];
     if(F.noTimeDe){const ref=pap[F.noTimeDe];const i=ref?falAcha(ref.s,F.quem,usa):-1;p=i>=0?{s:ref.s,i}:null;if(p)usa.add(p.i)}
     if(!p){if(F.opcional)continue;ok=false;break}L.push(Object.assign({u:p.i},F))}
-   if(ok){const ab=G.u[L[0].u];ach.push({id:D.id,par:D.par?2:(D.comp?1:0),falas:L,abre:L[0].u,slot:G.u.filter(x=>x.s===ab.s).indexOf(ab),lado:ab.s,ord});gr.add(g);break}}});
- return ach.sort((a,b)=>(b.par-a.par)||(a.slot-b.slot)||(a.lado-b.lado)||(a.ord-b.ord))}
+   if(ok){const ab=G.u[L[0].u];ach.push({id:D.id,par:D.par?2:(D.comp?1:0),falas:L,abre:L[0].u,slot:G.u.filter(x=>x.s===ab.s).indexOf(ab),lado:ab.s,ord,depois:D.depois});gr.add(g);break}}});
+ const R=ach.sort((a,b)=>(b.par-a.par)||(a.slot-b.slot)||(a.lado-b.lado)||(a.ord-b.ord));
+ /* a52: "depois" põe a conversa logo atrás da que ela nomeia (Hange com o Zeke antes do Levi com o Zeke) */
+ ach.filter(x=>x.depois).forEach(x=>{if(!R.some(y=>y.id===x.depois))return;R.splice(R.indexOf(x),1);R.splice(R.findIndex(y=>y.id===x.depois)+1,0,x)});
+ return R}
 function falSrc(src,c){try{let l=dubGet();if(l==="pc")l=dubCGet()[c]==="ja"?"ja":"br";return l==="ja"&&FALJA[src]?FALJA[src]:src}catch(e){return src}}
 function falVisto(k,marca){try{const m=JSON.parse(localStorage.getItem("za_falini")||"{}")||{};if(!marca)return !!m[k];m[k]=Date.now();
  const ks=Object.keys(m).sort((a,b)=>m[b]-m[a]).slice(0,40),n={};ks.forEach(x=>n[x]=m[x]);localStorage.setItem("za_falini",JSON.stringify(n))}catch(e){return false}}
@@ -11139,6 +11167,42 @@ function vozPreAot(){try{const L=convLista();L.forEach(c=>c.falas.forEach(F=>vbu
  [0,1].forEach(s=>{const tm=(G.tm&&G.tm[s]||[]).slice(1);if(!tm.some(c=>falFam(c,"eren")))return;
   if(tm.every(c=>obraDe(c)==="aot")||tm.some(c=>falFam(c,"mikasa")))[5,6,7,8,9].forEach(n=>vbuf(VZAOT[n].audio).catch(()=>{}))})}catch(e){}}
 
+/* ===== a54: Armin e Eren no mesmo time — quando o time deles derruba o primeiro inimigo (pedido de 08/12 06h07) =====
+   Textos transcritos do áudio, a revisar pelo dono. */
+const VZAR={
+ 5:{quem:"a",audio:"/_blob/19d0f5dba7b8403cd24983d3bac91a96",texto:"Acha que ela vai te esquecer e viver feliz com outra pessoa depois de tudo isso?"},
+ 6:{quem:"e",audio:"/_blob/60b147e8c16e9180474c12bfa2e88d3c",texto:"Eu não sei."},
+ 7:{quem:"a",audio:"/_blob/22ef5df06c711d3fb3f093337ac5d734",partes:[{em:0,ate:1.58,texto:"Que tipo de resposta é essa?"},{em:1.6,ate:4.67,texto:"A Mikasa viveu a vida inteira dela pensando só em você!"},
+  {em:4.7,ate:8.67,texto:"Vai ser melhor mesmo se ela conseguir te esquecer de uma vez por todas!"}]},
+ 8:{quem:"e",audio:"/_blob/498614d7149f48b1c4f0a13760c95617",partes:[{em:0,ate:1.39,tipo:"grito",texto:"Eu não quero isso!"},{em:1.58,ate:3.48,tipo:"grito",texto:"Eu não quero que ela consiga outra pessoa!"},
+  {em:3.5,ate:5.65,tipo:"grito",texto:"Eu quero que ela pense em mim pro resto da vida!"}]},
+ 9:{quem:"a",audio:"/_blob/9d96d04f0b88f35834d128e30088d3a7",partes:[{em:0,ate:0.54,texto:"Sério?"},{em:0.78,ate:4.38,texto:"Eu nunca achei que você falaria uma coisa brega dessas."}]}};
+/* motor: a primeira derrota no time adversário de cada time é olhada uma vez só.
+   G.vah: {s: time do Armin e do Eren, t: turno, a: Armin, e: Eren, ok: disparou, r: 7, 8 e 9 (0 espera, -1 descartadas)} */
+function vozAbate(u){if(G.sim||!u||u.sb||!G.u)return;const s=1-u.s;G.vah=G.vah||[];if(G.vah.some(x=>x.s===s))return;
+ const ix=x=>G.u.indexOf(x),act=G.u.filter(x=>x.s===s&&!x.sb),A=act.find(x=>x.alive&&vozFam(x,"armin")),E=act.find(x=>x.alive&&vozFam(x,"eren"));
+ const rec={s,t:G.t,a:A?ix(A):-1,e:E?ix(E):-1,ok:A&&E?1:0,r:0};G.vah.push(rec);
+ if(rec.ok){vozChave();VZ.pend.set("a5:"+s,Date.now());rvxEv(rec.a,"voz",{f:"a5",s})}}
+{const _dieAr=die;die=function(u){const vivo=!!(u&&u.alive);const r=_dieAr.apply(this,arguments);if(vivo&&u&&!u.alive&&!G.sim)try{vozAbate(u)}catch(e){}return r}}
+function vozArTurno(t){if(G.sim)return;(G.vah||[]).forEach(r=>{if(!r.ok||r.r!==0||t<=r.t)return;
+ const a=G.u[r.a],e=G.u[r.e];if(!a||!e||!a.alive||!e.alive||a.sb||e.sb){r.r=-1;return}rvxEv(r.a,"voz",{f:"a7",s:r.s,tu:t})})}
+const vozRecAr=s=>(G.vah||[]).find(x=>x.s===s&&x.ok)||null;
+/* turno em que a 6 terminou neste aparelho (-1: descartada) */
+function vozT6(s,v){try{const m=JSON.parse(localStorage.getItem("za_vozeh")||"{}")||{},k=vozChave(),f="ta6:"+s;if(v===undefined)return m[k]&&m[k][f]!=null?m[k][f]:null;
+ (m[k]=m[k]||{})[f]=v;localStorage.setItem("za_vozeh",JSON.stringify(m))}catch(e){return null}}
+function vozItemAr(f,s){const r=vozRecAr(s);if(!r)return null;const ns=f==="a5"?[5,6]:[7,8,9];
+ return{id:f+":"+s,conv:0,cadeia:1,falas:ns.map(n=>{const d=VZAR[n];return{fk:"a"+n+":"+s,u:d.quem=="a"?r.a:r.e,par:[r.a,r.e],audio:d.audio,partes:d.partes||[{em:0,texto:d.texto}]}})}}
+function vozArEvento(e){const s=e.s;if(e.f==="a5"){const it=vozItemAr("a5",s);if(it)vozPoe(it);return}
+ if(e.f==="a7"){const r=vozRecAr(s);if(!r||r.r!==0)return;const t6=vozT6(s);if(t6==null||t6<0||(e.tu||0)<=t6)return;
+  if(VZ.cur&&VZ.cur.it.id==="a5:"+s)return;const it=vozItemAr("a7",s);if(it)vozPoe(it)}}
+{const _ev=vozAotEvento;vozAotEvento=function(e){if(/^a\d/.test(e.f)){vozChave();return vozArEvento(e)}return _ev.apply(this,arguments)}}
+{const _ac=vozAcabou;vozAcabou=function(F,desc){const m=F&&F.fk&&/^a6:(\d)$/.exec(F.fk);if(m)vozT6(+m[1],desc?-1:G.t);return _ac.apply(this,arguments)}}
+{const _tu=vozAotTurno;vozAotTurno=function(t){_tu.apply(this,arguments);try{vozArTurno(t)}catch(e){}}}
+{const _sy=vozAotSync;vozAotSync=function(L){_sy.apply(this,arguments);(G.vah||[]).forEach(r=>{if(!r.ok)return;const a=vozItemAr("a5",r.s);if(a&&a.falas.some(F=>!vozTocou(F.fk)))L.push(a);
+ if(r.r===0){const t6=vozT6(r.s);if(t6!=null&&t6>=0&&G.t>t6){const b=vozItemAr("a7",r.s);if(b&&b.falas.some(F=>!vozTocou(F.fk)))L.push(b)}}})}}
+{const _pr=vozPreAot;vozPreAot=function(){_pr.apply(this,arguments);try{[0,1].forEach(s=>{const tm=(G.tm&&G.tm[s]||[]).slice(1);
+ if(tm.some(c=>falFam(c,"armin"))&&tm.some(c=>falFam(c,"eren")))[5,6,7,8,9].forEach(n=>vbuf(VZAR[n].audio).catch(()=>{}))})}catch(e){}}}
+
 
 /* ===== a34: prioridade de áudio num lugar só (pedido do dono, 06/12 02h42) =====
    Fontes de som e categoria:
@@ -11518,7 +11582,7 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
   else if(!rkEmJogo()&&!G.pve){const bb=botBox();bb.classList.add("opt");bar.append(bb)}}
  {const tb=mk("button","tgl",BCOL?"▾ Mais opções":"▴ Menos opções");tb.setAttribute("aria-expanded",String(!BCOL));tb.onclick=()=>{BCOL=!BCOL;try{localStorage.setItem("za_bcol",BCOL?"1":"0")}catch(e){}render()};bar.append(tb);bar.classList.toggle("col",BCOL)}
  hovRe();resTrack();fxShow();try{rvxTocar()}catch(e){}try{bmbSync()}catch(e){}try{ctSync()}catch(e){}try{vozSync()}catch(e){}try{zfxSync()}catch(e){}try{if(ERG.esc.size||ERG.n.length){if(ergVale())ergMarca();else ergLimpa()}}catch(e){}g2Check();rvCheck();erCheck();zaCheck();coach();try{bnCheck()}catch(e){}winAnn();if(G.win!=null&&G._endAt&&Date.now()>=G._endAt)endScreen();if(G.annB&&!G.sim){G.annB=0;const _meu=(typeof G.me=="number"&&G.me>=0)?G.me:0,_dele=c=>G.u.some(u=>u.c==c&&u.s==_meu)?0:1,
-  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
+  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
 const DRV={cl:7,gbk:7,gi:9,gd:8,a17:8,gu:8,ab:8,black:7,beast:7,tr:7,kf:7,za:7,gg:7,mg:7,ar:6,rd:6,tu:6,mv:6},
 LRV={cl:5,gbk:6,beast:8,gi:8,a17:8,gd:7,gg:7,mg:7,tu:7,gu:6,mv:6,rd:6,kf:6,za:6,ar:6,tr:5,black:3,ab:3};
 const CLS=["Blaster","Lutador","Suporte","Assassino","Carregador","Debuffer","Tanque"],cls=k=>C[k].cl.split("/").map(x=>x.trim());
@@ -17252,7 +17316,7 @@ const OCH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const ls=(k,v)=>{const M=window.LSMEM||(window.LSMEM={});if(v===undefined){try{const r=localStorage.getItem(k);if(r!=null)return r}catch(e){}return (k in M)?M[k]:null}if(v===null){delete M[k];try{localStorage.removeItem(k)}catch(e){}return}M[k]=String(v);try{localStorage.setItem(k,String(v))}catch(e){window.LSBAD=1}};
 const ss=(k,v)=>{const M=window.SSMEM||(window.SSMEM={});if(v===undefined){try{const r=sessionStorage.getItem(k);if(r!=null)return r}catch(e){}return (k in M)?M[k]:null}M[k]=String(v);try{sessionStorage.setItem(k,String(v))}catch(e){window.LSBAD=1}};
 let RIM=null;const rimg=()=>RIM||(RIM=new Map(Object.entries(IMG).map(([k,v])=>[v,k])));
-function ser(){return JSON.stringify({gid:G.gid,rs:G.rs||0,kzu:(G.kzu==null?null:G.kzu),zeZ:G.zeZ||null,zkLT:(G.zkLT||["",""]).slice(),zdu:(G.zdu==null?null:G.zdu),t:G.t,cur:G.cur,afk:G.afk||[0,0],sbcd:G.sbcd||[0,0],lvki:(G.lvki||[0,0]).slice(),cpsv:(G.cpsv||[0,0]).slice(),tDano:(G.tDano==null?null:G.tDano),porTempo:G.porTempo?1:0,ki:G.ki,zk:G.zk,zg:G.zg,tc:G.tc,lead:G.lead,ldisp:G.ldisp,cf:G.cf,win:G.win,ann:G.ann||0,kz:G.kz,zs:G.zs,zd:G.zd,dr:G.dr,sth:G.sth||[],lk:G.lk||null,veh:G.veh||[],vcv:G.vcv||[],vch:G.vch||[],
+function ser(){return JSON.stringify({gid:G.gid,rs:G.rs||0,kzu:(G.kzu==null?null:G.kzu),zeZ:G.zeZ||null,zkLT:(G.zkLT||["",""]).slice(),zdu:(G.zdu==null?null:G.zdu),t:G.t,cur:G.cur,afk:G.afk||[0,0],sbcd:G.sbcd||[0,0],lvki:(G.lvki||[0,0]).slice(),cpsv:(G.cpsv||[0,0]).slice(),tDano:(G.tDano==null?null:G.tDano),porTempo:G.porTempo?1:0,ki:G.ki,zk:G.zk,zg:G.zg,tc:G.tc,lead:G.lead,ldisp:G.ldisp,cf:G.cf,win:G.win,ann:G.ann||0,kz:G.kz,zs:G.zs,zd:G.zd,dr:G.dr,sth:G.sth||[],lk:G.lk||null,veh:G.veh||[],vcv:G.vcv||[],vch:G.vch||[],vah:G.vah||[],
  log:G.log.slice(0,400).map(l=>({m:l.m,t:l.t,hv:l.hv,ic:l.ic?rimg().get(l.ic)||null:null})),
  u:G.u.map(x=>({...x,st:x.st.map(y=>({...y,v:y.v&&typeof y.v=="object"?{__u:G.u.indexOf(y.v)}:y.v}))})),
  rep:G.rep.map(r=>({...r,u:G.u.indexOf(r.u),t:G.u.indexOf(r.t)}))})}
@@ -17260,7 +17324,7 @@ function des(S){const d=JSON.parse(S);if(G.gid!==d.gid||!G.u||G.u.length!==d.u.l
  d.u.forEach((x,i)=>{const u=G.u[i];Object.keys(u).forEach(k=>delete u[k]);Object.assign(u,x);u.al={...x.al};u.cd=x.cd.slice();u.st=x.st.map(y=>({...y}))});
  G.u.forEach(u=>u.st.forEach(y=>{if(y.v&&typeof y.v=="object"&&y.v.__u!=null)y.v=G.u[y.v.__u]}));
  G.rep=d.rep.map(r=>({...r,u:G.u[r.u],t:G.u[r.t]}));
- ["gid","t","cur","ki","zk","zg","tc","lead","ldisp","cf","win","ann","kz","zs","zd","dr","sth","lk"].forEach(k=>G[k]=d[k]);G.veh=Array.isArray(d.veh)?d.veh.map(x=>x.slice()):[];G.vcv=Array.isArray(d.vcv)?d.vcv.map(x=>x.slice()):[];G.vch=Array.isArray(d.vch)?d.vch.map(x=>Object.assign({},x)):[];
+ ["gid","t","cur","ki","zk","zg","tc","lead","ldisp","cf","win","ann","kz","zs","zd","dr","sth","lk"].forEach(k=>G[k]=d[k]);G.veh=Array.isArray(d.veh)?d.veh.map(x=>x.slice()):[];G.vcv=Array.isArray(d.vcv)?d.vcv.map(x=>x.slice()):[];G.vch=Array.isArray(d.vch)?d.vch.map(x=>Object.assign({},x)):[];G.vah=Array.isArray(d.vah)?d.vah.map(x=>Object.assign({},x)):[];
  G.afk=Array.isArray(d.afk)?d.afk.slice():[0,0];G.rs=+d.rs||0;
  /* Energia extra do lider Levi e o Eco que salva uma vez por partida: os dois lados precisam saber */
  G.lvki=Array.isArray(d.lvki)?d.lvki.slice():[0,0];G.cpsv=Array.isArray(d.cpsv)?d.cpsv.slice():[0,0];
