@@ -160,23 +160,44 @@
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("za_") === 0 && !SKIP[k] && k.indexOf("za_auth") !== 0) o[k] = localStorage.getItem(k) } } catch (e) {}
     return o;
   }
-  var lastPush = "", pushing = false;
+  /* perfil equipado (za_perfil: ícone, título, moldura, bandeira, fundo, borda): igual em todos os aparelhos da conta.
+     Cada escolha leva a hora (at); vale a mais nova. Perfil antigo sem hora perde para o da nuvem. */
+  function pfAt(v) { try { var o = JSON.parse(v || "null"); return o && +o.at || 0 } catch (e) { return 0 } }
+  function perfilJunta(rv) {
+    if (typeof rv !== "string" || !rv) return;
+    var lv = lsg("za_perfil"); if (lv === rv) return;
+    var ra = pfAt(rv), la = pfAt(lv);
+    if (!lv || ra > la || (!la && !ra)) { lss("za_perfil", rv); try { if (window.pfAtualiza) window.pfAtualiza() } catch (e) {} }
+  }
+  async function perfilPuxa() {
+    if (!USER || !convPode()) return;
+    try { var r = await sb.from("profiles").select("pf:data->>za_perfil").eq("uid", USER.id).maybeSingle(); if (r && !r.error && r.data) perfilJunta(r.data.pf) } catch (e) {}
+  }
+  var lastPush = "", pushing = false, pushDeNovo = false;
   async function pushProfile(force) {
-    if (!USER || pushing || !convPode()) return;
+    if (!USER || !convPode()) return;
+    if (pushing) { pushDeNovo = true; return }
     var d = snapshotLocal(), s = JSON.stringify(d);
     if (!force && s === lastPush) return;
     if (s.length > 280000) return;
     pushing = true;
-    try { var r = await sb.from("profiles").upsert({ uid: USER.id, nick: lsg("za_nick"), data: d, updated_at: new Date().toISOString() }); if (!r.error) lastPush = s } catch (e) {}
+    try {
+      /* antes de enviar, fica com o perfil mais novo (outro aparelho pode ter trocado a moldura) */
+      await perfilPuxa(); d = snapshotLocal(); s = JSON.stringify(d);
+      var r = await sb.from("profiles").upsert({ uid: USER.id, nick: lsg("za_nick"), data: d, updated_at: new Date().toISOString() }); if (!r.error) lastPush = s
+    } catch (e) {}
     pushing = false;
+    if (pushDeNovo) { pushDeNovo = false; pushProfile(false) }
   }
+  window.zsbSalva = function () { pushProfile(false) };
   setInterval(function () { pushProfile(false) }, 15000);
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushProfile(false) });
+  setInterval(function () { if (document.visibilityState === "visible") perfilPuxa() }, 60000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushProfile(false); else perfilPuxa() });
   async function onUserChanged() {
     accRender();
     if (!USER) return;
     if (!(await convConfere())) return;
-    if (lsg("za_sync_uid") === USER.id) return;
+    if (lsg("za_sync_uid") === USER.id) { perfilPuxa(); return }
     // primeira vez desta conta neste aparelho: puxa o progresso salvo (se houver)
     try {
       var r = await sb.from("profiles").select("data,nick").eq("uid", USER.id).maybeSingle();

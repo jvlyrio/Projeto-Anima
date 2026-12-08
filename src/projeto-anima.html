@@ -8267,8 +8267,12 @@ function pfVal(p){p=Object.assign({},PFDEF,p||{});
  if(p.ba&&!PFTEMA[p.ba])p.ba="";
  if(p.ba&&!kitTem(p.ba))p.ba="";if(p.mo&&!kitTem(p.mo))p.mo="pad";if(p.fu&&!kitTem(kitDe(p.fu)))p.fu="";
  return p}
-function pfGrava(p){p=pfVal(p);ls("za_perfil",JSON.stringify({ic:p.ic,ti:p.ti,mo:p.mo,fu:p.fu,ba:p.ba,bo:p.bo||""}));
- try{if(typeof pfPublica=="function")pfPublica()}catch(e){}}
+/* at = hora da escolha: entre aparelhos da mesma conta vale a mais nova (src/zsb.js). auto: ajuste do jogo, mantém a hora */
+function pfGrava(p,auto){p=pfVal(p);const at=auto?(+pfLer().at||0):Date.now();ls("za_perfil",JSON.stringify({ic:p.ic,ti:p.ti,mo:p.mo,fu:p.fu,ba:p.ba,bo:p.bo||"",at}));  try{if(typeof pfPublica=="function")pfPublica()}catch(e){}
+ if(!auto)try{if(window.zsbSalva)window.zsbSalva()}catch(e){}}
+/* chegou um perfil mais novo de outro aparelho: publica e redesenha o menu ou o perfil (sem atrapalhar janela aberta ou edição) */
+window.pfAtualiza=function(){try{if(typeof pfPublica=="function")pfPublica()}catch(e){}
+ try{if(document.querySelector(".mmopt,#surc,#nkm"))return;if(G.scr=="pf"&&!PFED)showPerfil();else if(G.scr=="m")showMenu()}catch(e){}};
 const pfTitTxt=ti=>{if(!ti)return"";if(cqEhItem(ti))return cqTitTxt(ti);const [k,n]=String(ti).split(":");return C[k]?mxTitulo(k,+n):""};
 const pfIcSrc=ic=>cqEhItem(ic)?cqIcSrc(ic):(ic&&IMG[ic+"_f"]?IMG[ic+"_f"]:IMG.ui_marca);
 /* moldura da maestria de um personagem: a mesma escada das molduras gerais */
@@ -18744,7 +18748,7 @@ async function t1PvLer(f,de){if(!t1Pode()||T1.emPv)return T1.pv;if(!f&&T1.pv&&Da
  try{const r=await t1Rpc("pve_t1");if(r&&Array.isArray(r.lista)){T1.pv=r;T1.atPv=Date.now()}}catch(e){if(pmFaltaErro(e)){T1.off=1;falta=1}}finally{T1.emPv=0}
  if(falta&&!de&&T1.demo)return t1PvLer(1,1);return T1.pv}
 function t1Sobe(){try{const e=t1Etapa(),p=pfLer();let m=0;if(!(e>=1)||T1.demo)return;
-  ["mo","bo"].forEach(k=>{if(t1EhRk(p[k])&&t1Rk(p[k])!==e){p[k]="tp_t1rk_"+e;m=1}});if(m)pfGrava(p)}catch(e){}}
+  ["mo","bo"].forEach(k=>{if(t1EhRk(p[k])&&t1Rk(p[k])!==e){p[k]="tp_t1rk_"+e;m=1}});if(m)pfGrava(p,1)}catch(e){}}
 
 {const _n=cqNome;cqNome=function(id){const r=t1Rk(id);if(r)return "Temporada 1 · Ranqueada ("+RKN[r-1]+")";const p=t1Pv(id);if(p)return "Temporada 1 · "+p[1];return _n(id)}}
 
@@ -18754,11 +18758,11 @@ function t1Valido(id,nada){if(t1EhRk(id)){const e=t1Etapa();return e==null?(t1Rk
   if(t1EhMo(mo))r.mo=t1Valido(mo,"pad");
   r.bo=t1EhMo(bo)?t1Valido(bo,""):"";return r}}
 {const _l=pfLer;pfLer=function(){const p=_l.apply(this,arguments);if(T1.demo)p.bo=T1.demoBo||"";return p}}
-{const _g=pfGrava;pfGrava=function(p){if(T1.demo&&p){const a=pfLer().mo,nb=t1EhMo(p.bo)?p.bo:"";
+{const _g=pfGrava;pfGrava=function(p,auto){if(T1.demo&&p){const a=pfLer().mo,nb=t1EhMo(p.bo)?p.bo:"";
   if(nb!==(T1.demoBo||"")){T1.demoBo=nb;if(nb)try{zToast("Demonstração: a borda vale só neste aparelho.")}catch(e){}}
   if(t1EhMo(p.mo)){try{zToast("Demonstração: a moldura da Temporada 1 não é salva na conta.")}catch(e){}p=Object.assign({},p,{mo:t1EhMo(a)?"pad":a})}
   p=Object.assign({},p,{bo:""})}
- return _g(p)}}
+ return _g(p,auto)}}
 function t1BoMeu(){try{if(T1.demo)return t1EhMo(T1.demoBo)?t1Valido(T1.demoBo,""):"";return pfVal(pfLer()).bo||""}catch(e){return ""}}
 {const _m=pfMini;pfMini=function(){const r=_m.apply(this,arguments);r.mo=t1Pub(r.mo);r.bo=T1.demo?"":t1Pub(t1BoMeu());return r}}
 {const _pp=pfPacote;pfPacote=function(){const r=_pp.apply(this,arguments);r.mo=t1Pub(r.mo);r.bo=T1.demo?"":t1Pub(t1BoMeu());return r}}
