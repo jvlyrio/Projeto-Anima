@@ -8959,7 +8959,7 @@ FLAG.pc="<svg viewBox='0 0 30 21' aria-hidden='true'><rect width='30' height='21
 const dubNm=k=>((C[k]&&C[k].n)||k).replace(/\s*\([^)]*\)\s*$/,"");
 /* personagens com video: quem ainda nao tem nenhum video dublado fica so com o japones */
 function dubLista(){const m={};VPS.concat(ULTV.map(V=>[V.c,V.src]),[["g2",SUBV.pt]]).forEach(([c,v])=>{if(v)(m[c]=m[c]||[]).push(v)});
- return ROS.filter(k=>C[k]&&m[k]).map(k=>({k,br:m[k].some(v=>DUBBR[v]&&(DUBBR[v]!==v||DUBSO.has(v))),so:m[k].every(v=>DUBSO.has(v))})).sort((a,b)=>(b.br-a.br)||dubNm(a.k).localeCompare(dubNm(b.k)))}
+ return ROS.filter(k=>C[k]).map(k=>({k,br:(m[k]||[]).some(v=>DUBBR[v]&&(DUBBR[v]!==v||DUBSO.has(v))),so:!!m[k]&&m[k].every(v=>DUBSO.has(v))})).sort((a,b)=>(b.br-a.br)||dubNm(a.k).localeCompare(dubNm(b.k)))}
 function dubCustom(){const w=mk("div","dbcus");w.hidden=dubGet()!=="pc";
  w.append(mk("p","dbcn","Marque a dublagem de cada personagem. Quem ainda não tem dublagem brasileira toca em japonês com legenda."));
  const L=dubLista(),C0=dubCGet();
@@ -9113,7 +9113,7 @@ function temaAplica(t){const a=document.getElementById("a2v"),c=document.getElem
  /* o vvcss (tela deitada no celular) e montado uma vez e guardado: tem de ser
     refeito depois de trocar de visual, senao fica com a paleta do outro */
  try{if(typeof VVCSS!="undefined"&&VVCSS){const vv=(typeof VV!="undefined")&&VV;
-  if(vv&&typeof VVOFF!="undefined"&&VVOFF){VVOFF.forEach(x=>x.media="");VV=0}
+  if(vv&&typeof VVOFF!="undefined"&&VVOFF){VVOFF.forEach(x=>{x.media=x.dataset.vvm!=null?x.dataset.vvm:"";delete x.dataset.vvm});if(c)c.media=(t==="leg"?"all":"not all");VV=0}
   VVCSS.remove();VVCSS=null;
   if(vv&&typeof vvApply=="function")setTimeout(vvApply,0)}}catch(e){}
  if(document.body)document.body.classList.toggle("legado",t==="leg");
@@ -10194,7 +10194,7 @@ function sndUI(){if(document.getElementById("sndb"))return;const b=mk("button","
  {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=!!window.LITE;c.dataset.pf=1;c.onchange=()=>fxLeve(c.checked);l.append(c,mk("span","","Modo desempenho (menos animações, mais FPS)"));p.append(l)}
  {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=(()=>{try{return localStorage.getItem("za_zfx")!=="0"}catch(e){return true}})();c.dataset.zf=1;c.onchange=()=>zfxLiga(c.checked);l.append(c,mk("span","","Efeitos de Zona"));p.append(l)}
  /* ao abrir o painel, as opções mostram o estado atual */
- b.addEventListener("click",()=>{try{p.querySelector("input[data-pf]").checked=!!window.LITE;p.querySelector("input[data-zf]").checked=ZFXON}catch(e){}});
+ b.addEventListener("click",()=>{try{p.querySelector("input[data-pf]").checked=!!window.LITE;p.querySelector("input[data-zf]").checked=ZFXON}catch(e){}try{const o=p.querySelector(".dbcus");if(o)o.replaceWith(dubCustom())}catch(e){}});
  {const m=mk("button","sndt sndmais","⚙ Mais configurações");m.type="button";
   m.onclick=e=>{e.stopPropagation();p.hidden=true;b.setAttribute("aria-expanded","false");mmOpts()};
   p.append(m)}
@@ -12758,8 +12758,8 @@ function vvApply(){if(!ISPH||!document.body)return;{const land=isLand();if(docum
      if(mt==="notall")return}catch(e){}
     let rs;try{rs=sh.cssRules}catch(e){return}if(!rs)return;[...rs].forEach(r=>{css+=r.type===4?"@media "+ev(r.conditionText||r.media.mediaText)+"{"+[...r.cssRules].map(x=>x.cssText).join("")+"}":r.cssText})});
    VVCSS=document.createElement("style");VVCSS.id="vvcss";VVCSS.textContent=css}
-  VVOFF=[...document.querySelectorAll("style")].filter(s=>s!==VVCSS);VVOFF.forEach(s=>s.media="not all");document.head.append(VVCSS);VVCSS.media="all";VV=1}
- else if(!land&&VV){VVOFF.forEach(s=>s.media="");if(VVCSS)VVCSS.media="not all";VV=0}
+  VVOFF=[...document.querySelectorAll("style")].filter(s=>s!==VVCSS);VVOFF.forEach(s=>{s.dataset.vvm=s.media||"";s.media="not all"});document.head.append(VVCSS);VVCSS.media="all";VV=1}
+ else if(!land&&VV){VVOFF.forEach(s=>{s.media=s.dataset.vvm!=null?s.dataset.vvm:"";delete s.dataset.vvm});if(VVCSS)VVCSS.media="not all";VV=0}
  try{render()}catch(e){}return}const land=innerWidth>innerHeight;const want=land&&innerWidth<1000;if(want===!!VV){if(VV)document.documentElement.style.zoom=String(innerWidth/1100);return}
  if(want){const W=1100,H=Math.round(innerHeight*1100/innerWidth);if(!VVCSS){let css="";const ev=(t)=>{t=t.replace(/\(\s*(min|max)-width\s*:\s*(\d+)px\s*\)/g,(a,mm,n)=>mm=="min"?(W>=+n?"(min-width:0px)":"(max-width:0px)"):(W<=+n?"(min-width:0px)":"(max-width:0px)")).replace(/\(\s*(min|max)-height\s*:\s*(\d+)px\s*\)/g,(a,mm,n)=>mm=="min"?(H>=+n?"(min-width:0px)":"(max-width:0px)"):(H<=+n?"(min-width:0px)":"(max-width:0px)"));return t};
    [...document.styleSheets].forEach(sh=>{
@@ -12770,8 +12770,8 @@ function vvApply(){if(!ISPH||!document.body)return;{const land=isLand();if(docum
      if(mt==="notall")return}catch(e){}
     let rs;try{rs=sh.cssRules}catch(e){return}if(!rs)return;[...rs].forEach(r=>{css+=r.type===4?"@media "+ev(r.conditionText||r.media.mediaText)+"{"+[...r.cssRules].map(x=>x.cssText).join("")+"}":r.cssText})});
    VVCSS=document.createElement("style");VVCSS.id="vvcss";VVCSS.textContent=css+"html.vv body{min-height:"+H+"px}"}
-  VVOFF=[...document.querySelectorAll("style")].filter(s=>s!==VVCSS);VVOFF.forEach(s=>s.media="not all");document.head.append(VVCSS);VVCSS.media="all";document.documentElement.classList.add("vv");document.documentElement.style.zoom=String(innerWidth/1100);VV=1}
- else{VVOFF.forEach(s=>s.media="");if(VVCSS)VVCSS.media="not all";document.documentElement.classList.remove("vv");document.documentElement.style.zoom="";VV=0}
+  VVOFF=[...document.querySelectorAll("style")].filter(s=>s!==VVCSS);VVOFF.forEach(s=>{s.dataset.vvm=s.media||"";s.media="not all"});document.head.append(VVCSS);VVCSS.media="all";document.documentElement.classList.add("vv");document.documentElement.style.zoom=String(innerWidth/1100);VV=1}
+ else{VVOFF.forEach(s=>{s.media=s.dataset.vvm!=null?s.dataset.vvm:"";delete s.dataset.vvm});if(VVCSS)VVCSS.media="not all";document.documentElement.classList.remove("vv");document.documentElement.style.zoom="";VV=0}
  try{render()}catch(e){}}
 function rotAsk(){if(!ISPH||innerWidth>innerHeight||document.getElementById("rotm"))return;try{if(sessionStorage.getItem("za_rot")=="1")return}catch(e){}
  const ov=mk("div","");ov.id="rotm";ov.innerHTML="<div class='rotbx'><div class='rotph'>📱</div><h2>Vire o celular</h2><p>O Projeto Ânima fica bem melhor deitado: a batalha inteira cabe na tela, com ícones maiores para tocar.</p></div>";
@@ -18202,7 +18202,7 @@ function pvResumo(p,curto){const L=[];const x=p.xp||{};
    cerimônia abrir (o servidor dá), então fechar, recarregar ou pular não perde nada.
    A raiz usa o id "surc", o mesmo das outras janelas: assim as outras esperam o Fechar. */
 const CERTIPO={ti:"Título",ic:"Ícone",ba:"Bandeira",mo:"Moldura",bo:"Borda"},CERORD=["ti","ic","ba","mo","bo"];
-const CERSOM={vira:"achou"};/* som de cada momento da cerimônia: troque aqui */
+const CERSOM={vira:"bn3"};/* som de cada momento da cerimônia: troque aqui */
 /* cor de cada modo e de cada etapa da ranqueada, tirada do ícone: [destaque, fundo do verso das cartas] */
 const CERCOR={torre:["#a9b8ff","#3b4470"],sobre:["#ff8e86","#5c2b2b"],boss:["#ff86b4","#5a2c45"],mut:["#9be88a","#2f5230"],dia:["#ffd481","#5c4520"],
  sorteio:["#86dbfe","#27506a"],espelho:["#7fe3ee","#235a62"],pers:["#78deb9","#245243"]};
