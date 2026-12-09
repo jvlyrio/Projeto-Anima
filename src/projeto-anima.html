@@ -3859,6 +3859,9 @@ body.ph #dr .mm2 .mmit::after,body.php #dr .mm2 .mmit::after{right:14%;width:26%
 body.ph #dr .mm2 .mmit,body.ph #dr .mm2 .mmlist.many .mmit{--h:clamp(17px,5vh,32px);
  padding-left:calc(var(--ic) + var(--h)*.5)}
 body.ph #dr .mm2 .mmit.on,body.ph #dr .mm2 .mmlist.many .mmit.on{--h:clamp(20px,5.9vh,38px)}
+/* a55: o espaço entre itens também encolhe; se ainda não couber, o título fica visível e a coluna rola */
+body.ph #dr .mm2 .mmlist{--h:clamp(17px,5vh,32px)}
+body.ph #dr .mm2:not(.pg) .mml{justify-content:center;justify-content:safe center;overflow-y:auto;overflow-x:hidden}
 body.ph #dr .mm2 .mmit b{font-size:clamp(13px,3.6vh,21px)!important}
 body.ph #dr .mm2 .mmit.on b{font-size:clamp(15px,4.3vh,25px)!important}
 body.ph #dr .mm2 .mmhd{margin-bottom:4px;padding:5px 34px 5px 10px;min-width:min(86%,520px)}
@@ -7360,6 +7363,16 @@ body:has(#surc.cer) #ztoast{z-index:710}
 
 /* fim da partida no celular: Estatísticas na linha de baixo, inteira (o texto não sai do botão) */
 @media(max-width:560px){.endbt .endb.stb{flex-basis:100%}}
+/* a61 (08/12): área de toque e letra mínima */
+body.ph.bt #bar button.endt,body.php.bt #bar button.endt,body.ph.bt #bar button.tgl,body.php.bt #bar button.tgl{min-height:36px!important}
+body.hudmin #hudtg::before{content:"";position:absolute;left:0;top:-6px;bottom:-6px;width:44px}
+#dr .pf .pfbt,#b .row>.hd .bsrt{position:relative}
+#dr .pf .pfbt::after,#b .row>.hd .bsrt::after{content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%);border-radius:inherit}
+#dr .cfc .mxnum small{font-size:10px}
+body.ph #dr .cfc .mxnum small{font-size:9px}
+.pf .pfban .pfbc .pfxp{font-size:max(10px,3.5cqw)}
+/* celular em pé estreito (320 px): a alça do HUD cobria o começo do contador de Energia; fica mais fina, com a mesma área de toque */
+@media (max-width:340px){body.php.bt #hudtg{width:12px}}
 </style>
 </head><body><style id="revcel">/* revisão 04/12, celular */
 html,body{overscroll-behavior:none}
@@ -7885,7 +7898,7 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;
  /* Karma Desperto: o dano que vem de um inimigo PROVOCADO volta como cura */
  if(d>0&&sr.s!=tg.s&&has(tg,"KDESP")&&has(sr,"PROV")){const gk=heal(tg,(tg.km||0)>=3?d:Math.floor(d/2));if(gk&&!G.sim){pst(tg,"kdesp",gk);log("Karma Desperto: "+C[tg.c].n+" recuperou "+gk+" de HP")}}if(tg.hp>0&&tg.hp<50&&!tg.lu1d&&cpn(tg,"lu1")){tg.lu1d=1;const g1=heal(tg,35);if(g1)log(C[tg.c].n+" recuperou "+g1+" de HP (Eco: Segundo Fôlego)")}if(!G.sim){if(sr.s!=tg.s){sx(sr,"dmg",d);sx(sr,"blk",sxa)}sx(tg,"tk",d,null);sx(tg,"abs",sxa,null)}if(d>0&&sr.s!=tg.s&&sr===G.su)G.ldd=1;let k=0;if(d>0&&G.lead[tg.s]=="gu")tg.ar+=5;
  if(sr.c=="gd"&&!np(sr)&&d>0&&sr.s!=tg.s){const hv=Math.floor(d/2);if(hv>0){pst(sr,"cs",heal(sr,hv));const l=low(sr);if(l)pst(sr,"ca",heal(l,hv))}}
- if(tg.c=="ab"&&!np(tg)&&tg.fm==0&&tg.cd[2]>0&&d>0&&sr.s!=tg.s)pst(tg,"esf",heal(tg,Math.floor(d/2)));if(sr.c=="kf"&&!np(sr)&&sr.s!=tg.s&&!nb){add(tg,"BCURA",1);if(has(tg,"BCURA"))pst(sr,"bc")}if(sr.c=="rd"&&!np(sr)&&d>0&&sr.s!=tg.s&&!nb){add(tg,"CAOS",1);if(has(tg,"CAOS"))pst(sr,"mk")}if(has(sr,"CAOS")&&d>0&&sr.s!=tg.s&&!nb){const cp=G.cp||(G.cp=[]);if(!cp.includes(sr)){cp.push(sr);PVDMQ=G.u.find(x=>x.c=="rd"&&x.s!=sr.s&&!x.sb)||null;const r=hit(sr,sr,10,"n",1);why(sr,"Caos Brilhante (Raditz)",IMG.rd_p,-r.d);const R=G.u.find(x=>x.c=="rd"&&x.s!=sr.s);if(R){pst(R,"pun");pst(R,"pund",r.d)}}}
+ if(tg.c=="ab"&&!np(tg)&&tg.fm==0&&tg.cd[2]>0&&d>0&&sr.s!=tg.s)pst(tg,"esf",heal(tg,Math.floor(d/2)));if(sr.c=="kf"&&!np(sr)&&sr.s!=tg.s&&!nb){add(tg,"BCURA",1);if(has(tg,"BCURA"))pst(sr,"bc")}if(sr.c=="rd"&&!np(sr)&&d>0&&sr.s!=tg.s&&!nb){add(tg,"CAOS",1);if(has(tg,"CAOS"))pst(sr,"mk")}if(has(sr,"CAOS")&&d>0&&sr.s!=tg.s&&!nb){const cp=G.cp||(G.cp=[]);if(!cp.includes(sr)){cp.push(sr);PVDMQ=G.u.find(x=>x.c=="rd"&&x.s!=sr.s&&!x.sb)||null;const r=hit(sr,sr,10,"n",1);why(sr,"Caos Brilhante (Raditz)",IMG.rd_p,-r.d);const R=G.u.find(x=>x.c=="rd"&&x.s!=sr.s);if(R){pst(R,"pun");pst(R,"pund",r.d);sx(R,"dmg",r.d,-1);sx(R,"blk",r.a,-1)}}}
  if(has(tg,"REFL")&&d>0&&sr!==tg&&!G.rfl&&!G.nan&&!((sr.c=="tu"||sr.c=="g2")&&sr.rv&&sr.rvt===G.t)){const rv=Math.floor(d/2),cl0=G.cl;G.rfl=1;G.cl="";let rr={d:0};try{if(rv>0&&sr.alive)rr=hit(tg,sr,rv,"d",1)}finally{G.rfl=0;G.cl=cl0}why(sr,"Reflexo de "+shn(tg.c)+" (DANO DIRETO)",IMG.st_REFL,-rr.d);rvxEv(tg,"refl",{f:G.u.indexOf(sr),n:rr.d})}
  if(d>0&&!nb&&sr.s!=tg.s&&sr.alive&&cpn(sr,"bl2")&&sr.bl2t!==G.t){sr.bl2t=G.t;foes(sr).filter(x=>x!==tg&&x.alive).forEach(x=>{try{hit(sr,x,5,"d",1)}catch(e){}})}
  if(!nb&&G.su===sr&&sr!==tg&&tg.alive&&tg.hp>0&&(d+sxa)>0&&sr.st.some(y=>y.k=="ZKMAS"))zkMas(sr,tg);
@@ -7893,7 +7906,7 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;
  if(exd)G.dst=1;/* DESTRUIÇÃO é efeito do golpe que mata, não fica marcada no alvo */
  if(tg.hp<=0){if(tg.c=="black"&&!np(tg)&&!tg.im){tg.im=1;tg.hp=1;add(tg,"IMORT",1);rvxEv(tg,"imort");log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(tg,"IMORT")?" e imortal":""))}else if(has(tg,"IMORT")&&sr.c!="tr"){tg.hp=1;rvxEv(tg,"imort")}else if(sakLd(tg)){}else if(capSave(tg))tg.hp=1;else{if(EVS.on&&!G.sim)EVS.fx=(fx||!G.su)?1:0;k=die(tg,sr);EVS.fx=0;if(k)capKill(sr,tg);if(k&&!G.sim&&sr.s!=tg.s){sx(sr,"kill",1);G.lk=[G.u.indexOf(sr),G.su===sr&&G.ski!=null?G.ski:-1]}}}
  if(exd)G.dst=0;
- log(C[sr.c].n+" → "+C[tg.c].n+": "+d+" de dano"+(cr?" (crítico)":"")+(k?" (derrotado)":""));if(!G.sim)(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(tg),d,cr,m:/Corpo/.test(G.cl||""),n0:RVXN+1},rvxMarca()));rvxDano(tg,d,cr,sxa,br0-tg.br,!nb&&!fx&&G.ar&&G.zd&&G.zd[1-sr.s]&&sr.s!=tg.s);return{d,k}}
+ log(C[sr.c].n+" → "+C[tg.c].n+": "+d+" de dano"+(cr?" (crítico)":"")+(k?" (derrotado)":""));if(!G.sim)(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(tg),d,cr,m:/Corpo/.test(G.cl||""),n0:RVXN+1},rvxMarca()));rvxDano(tg,d,cr,sxa,br0-tg.br,!nb&&!fx&&G.ar&&G.zd&&G.zd[1-sr.s]&&sr.s!=tg.s);return{d,k,a:sxa}}
 const C={}/* os 22 personagens sao definidos logo abaixo em C.<chave>={...} */;
 const GLA={ATORDOADO:"ATORDOAMENTO",ATORDOADA:"ATORDOAMENTO",ATORDOADOS:"ATORDOAMENTO",ATORDOADAS:"ATORDOAMENTO",ATORDOA:"ATORDOAMENTO",PROVOCADO:"PROVOCAÇÃO",PROVOCADA:"PROVOCAÇÃO",PROVOCADOS:"PROVOCAÇÃO",PROVOCADAS:"PROVOCAÇÃO",PARALISADO:"PARALISIA",PARALISADOS:"PARALISIA",EXPOSTO:"EXPOSIÇÃO",EXPOSTOS:"EXPOSIÇÃO",IMUNE:"IMUNIDADE",IMUNES:"IMUNIDADE","INVULNERÁVEL":"INALVEJÁVEL","INVULNERÁVEIS":"INALVEJÁVEL","INALVEJAVEL":"INALVEJÁVEL","INALVEJÁVEIS":"INALVEJÁVEL","INALVEJAVEIS":"INALVEJÁVEL",IMORTAL:"IMORTALIDADE",ESQUIVAR:"ESQUIVA",ESQUIVOU:"ESQUIVA",ACELERADO:"ACELERAÇÃO","FRÁGIL":"FRAGILIDADE",SANGRANDO:"SANGRAMENTO",SANGRAMENTOS:"SANGRAMENTO",ANULADO:"ANULADOR",REVIVE:"REVIVER",REVIVEM:"REVIVER",REVIVEU:"REVIVER",REVIVIDO:"REVIVER"};
 GL._RB="Tira buffs do alvo: só 1 ou todos, como diz o texto. Barreira e armadura não são buffs e não saem.";GL._QB="Zera a barreira ou a armadura do alvo.";GL._CS="Tira os debuffs do alvo e usa cada um para aumentar o dano.";
@@ -8094,7 +8107,7 @@ function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)))
   if(x.hp<=30)w-=(30-x.hp)*.4;
   if(x.mx<100)w-=(100-x.mx)*.3;/* HP maximo perdido deixa o personagem mais fragil: o bot valoriza devolver */
   if(x.crc)w+=Math.min(100,x.crc)*.25;/* chance de CRITICO acumulada vale como poder de dano */
-  if(x.bn)w+=Math.min(40,x.bn)*2.5;/* dano extra permanente tambem e poder guardado: sem isto o bot
+  if(x.bn||x.jwB)w+=Math.min(40,(x.bn||0)+(x.jwB||0))*2.5;/* dano extra permanente tambem e poder guardado: sem isto o bot
     nao via valor nenhum em acumular (Gohan Beast, Goku Instinto) nem em invocar o Igris */
   x.st.forEach(y=>{/* DILACERAÇÃO: vale o dano dos próximos tiques (acúmulos × dano por acúmulo, com a passiva da Mikasa) */if(y.k=="CARGA"){w-=1.2*HGDANO*Math.max(1,y.v||1)+8;return}if(y.k=="DILAC"){w-=1.5*Math.max(1,Math.min(DILMAX,y.v||1))*(DILDANO+dilBon(x,y));return}const b=SV[y.k];if(!b)return;w+=EVK.s*b*(y.t>=2&&y.t<99?1.25:1)});
   G.rep.forEach(r=>{if(r.t===x&&r.u.alive)w-=(r.v||15)*(r.fx?2:Math.min(r.n,2))*.8});
@@ -8673,7 +8686,13 @@ function cqAdmPainel(d){const box=mk("div","cqadm");d.append(box);
   const res=mk("div","cqares");box.append(res);
   bb.onclick=async()=>{res.innerHTML="";try{const L=await O.db.rpc("adm_conta_busca",{p_txt:bs.querySelector("input").value.trim()});
     if(!L||!L.length){res.append(mk("p","cfgnote","Nenhuma conta."));return}
-    L.forEach(x=>{const b=mk("button","cqaconta",escH(x.nick||"Jogador"));b.onclick=()=>cqAdmConta(x.uid,res);res.append(b)})}catch(e){msg("Erro: "+erro(e))}}};
+    L.forEach(x=>{const b=mk("button","cqaconta",escH(x.nick||"Jogador"));b.onclick=()=>cqAdmConta(x.uid,res);res.append(b)})}catch(e){msg("Erro: "+erro(e))}};
+   /* a64: Ranqueada PvP sem árbitro; quem passa do limite de conflitos perde a palavra (servidor, rk_resultado) */
+   box.append(mk("div","cfgsub","Ranqueada: conflitos de resultado (30 dias)"));
+   box.append(mk("p","cfgnote","Partidas em que os dois lados disseram que venceram. Com 3 ou mais, a palavra da conta deixa de valer contra quem tem menos."));
+   const rb=mk("button","lam","Ver lista"),rc=mk("div","cqares");box.append(rb,rc);
+   rb.onclick=async()=>{rc.innerHTML="";try{const L=await O.db.rpc("adm_rk_conflitos",{});if(!L||!L.length){rc.append(mk("p","cfgnote","Nenhum conflito."));return}
+    L.forEach(x=>rc.append(mk("p","cfgnote","<b>"+escH(x.nick||"Jogador")+"</b> · "+(+x.conflitos||0)+" conflito"+(x.conflitos>1?"s":"")+" · último em "+escH(new Date(x.ultimo).toLocaleDateString("pt-BR")))))}catch(e){msg("Erro: "+erro(e))}}};
  carrega()}
 async function cqAdmPrevia(sea,depois){let p=null;try{p=await O.db.rpc("adm_tp_previa",{p_sea:sea})}catch(e){return zToast("Erro na prévia.")}
  const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov";const b=mk("div","surbox nim cqbox");
@@ -9661,6 +9680,8 @@ function skOrdAsk(){if(document.getElementById("skordm"))return;
   lista.append(b)});
  const fe=mk("button","qcn","Fechar");fe.onclick=()=>ov.remove();
  bx.append(lista,fe);ov.append(bx);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov);try{fe.focus({preventScroll:true})}catch(e){fe.focus()}bx.scrollTop=0}
+/* a59: um ouvinte de resize só, para o botão que está na tela */
+let SKORDP=null,SKORDL=0;
 function skOrdBtn(){const b=mk("button","skordb",icHTML("ui_ord","","")+"Habilidades");b.title="Personalizar a ordem da barra de habilidades";b.onclick=skOrdAsk;
  /* fica a direita de quem ja ocupa o canto (Render-se, Som), sem sobrepor */
  const pos=()=>{if(!b.isConnected)return;if(getComputedStyle(b).position!="fixed")return;
@@ -9669,7 +9690,7 @@ function skOrdBtn(){const b=mk("button","skordb",icHTML("ui_ord","","")+"Habilid
    if(!q.width||getComputedStyle(e).position!="fixed")return;if(Math.abs((q.top+q.height/2)-cy)>24)return;x=Math.max(x,q.right+8)});
   b.style.left=Math.round(x)+"px"};
  [40,260,800,1600].forEach(t=>setTimeout(pos,t));
- try{addEventListener("resize",pos)}catch(e){}
+ SKORDP=pos;if(!SKORDL){SKORDL=1;try{addEventListener("resize",()=>{try{SKORDP&&SKORDP()}catch(e){}})}catch(e){}}
  try{const mo=new MutationObserver(()=>pos());mo.observe(document.body,{childList:true});setTimeout(()=>mo.disconnect(),4000)}catch(e){}
  return b}
 function surBtn(yes,msg){const b=mk("button","surfix",icHTML("ui_sur","","")+"Render-se");b.onclick=()=>askSur(yes,msg);if(!yes&&G.online&&G.me<0)b.style.display="none";setTimeout(()=>{if(b.isConnected&&b.offsetWidth)document.body.style.setProperty("--sfw",(14+b.offsetWidth+8)+"px")},30);return b}
@@ -9952,13 +9973,13 @@ function ctaRows(p){
    if(nickRuim(n)){er.textContent="Esse nick n\u00e3o \u00e9 permitido. Escolha outro.";return}
    if(n===atual){er.textContent="Esse j\u00e1 \u00e9 o seu nick.";return}
    er.textContent="";
-   if(!confirm("Trocar o seu nick de \""+(atual||"sem nick")+"\" para \""+n+"\"?\n\nA troca vale uma vez s\u00f3: depois disso n\u00e3o d\u00e1 para mudar de novo.")) return;
+   askConf("Trocar nick?","De <b>"+escH(atual||"sem nick")+"</b> para <b>"+escH(n)+"</b>. A troca vale uma vez s\u00f3: depois disso n\u00e3o d\u00e1 para mudar de novo.","Trocar",()=>{
    try{ls("za_nick",n)}catch(x){}
    try{ls("za_nick_tr",new Date().toISOString())}catch(x){}
    try{oSetNick(n)}catch(x){}
    try{if(typeof frPres=="function")frPres()}catch(x){}
    try{sfx("ok")}catch(x){}
-   mmOpts("cta")};
+   mmOpts("cta")})};
  }
  if(ZCONTA){p.append(mk("div","cfgsub","Login"));
   try{p.append(ZCONTA())}catch(e){}}
@@ -11504,7 +11525,7 @@ function bossSom(){try{if(vol("e")<=0)return null;const c=acx();if(!c||c.state!=
 function bossPre(){try{if(!acx())return;const b=SBUF.bossalerta;if(b&&b!==0)return;SBUF.bossalerta=1;
  decAud(AU.bossalerta).then(x=>{SBUF.bossalerta=x},()=>{SBUF.bossalerta=0})}catch(e){}}
 function lgFill(){const el=$("#lg");if(!el)return;const sig=G.log.length+"|"+fogView()+"|"+G.log.map(l=>(l.t||0)+l.m).join("¦");if(el._sg===sig)return;const h0=el.scrollHeight,st=el.scrollTop;let pt=null,h="";G.log.forEach(l=>{if(l.hv!=null&&fogHid(l.hv))return;if(l.t&&l.t!==pt){pt=l.t;h+="<div class='lgt'>Turno "+l.t+"</div>"}h+="<div>"+(l.ic?"<img src='"+l.ic+"' alt=''>":"")+"<span>"+l.m+"</span></div>"});el.innerHTML=h+"<div>Dica: "+(HOVPC?"passe o mouse":"segure o clique")+" em um ícone para ver o que ele faz. Clique de novo numa habilidade da fila para cancelá-la.</div>";el._sg=sig;if(st>0)el.scrollTop=st+(el.scrollHeight-h0)}
-function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m","inv"].includes(G.scr)}if(G.scr!="p")pannOff();if(RFZ){if(G.scr=="p")return;RFZ=0}if(G.scr=="p"&&zaPre())return;if(G.scr=="pt")return;if(G.scr=="o")return oRender();if(G.scr=="m")return showMenu();if(G.scr=="d")return dRender();document.body.classList.remove("dm");if(G.scr!="p"||G.win!=null||(G.bot&&G.cur==1))closeOrder();if(G.scr!="p"||G.win!=null)closeSur();if(G.scr!="p")return G.scr=="b"?build():undefined;/* so o montador de times se redesenha aqui; inventario, tutorial e companhia nao */document.body.classList.add("bt");{const ff=FDS.find(x=>x.k==G.cf);document.body.style.setProperty("--fbg",ff?'url("'+IMG["fd_"+ff.k]+'")':"none")}const b=$("#b");b.innerHTML="";{const f=FDS.find(x=>x.k==G.cf);if(f){const fb=mk("div","fdb","<span><small class='fdlb'>Campo</small><b>"+f.n+"</b>"+"<em class='fdd'>"+f.d+"</em></span>");fb.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';b.append(fb)}if(0)b.append(mk("div","fdb","<b>Campo: "+f.n+"</b> · "+f.d))}
+function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m","inv"].includes(G.scr)}if(G.scr!="p")pannOff();if(RFZ){if(G.scr=="p")return;RFZ=0}if(G.scr=="p"&&zaPre())return;if(G.scr=="pt")return;if(G.scr=="o")return oRender();if(G.scr=="m")return showMenu();if(G.scr=="d")return dRender();if(G.scr=="p"||G.scr=="b")document.body.classList.remove("dm");/* a57: as páginas precisam do "dm"; tirar aqui deixava a tela em branco ao girar o celular */if(G.scr!="p"||G.win!=null||(G.bot&&G.cur==1))closeOrder();if(G.scr!="p"||G.win!=null)closeSur();if(G.scr!="p")return G.scr=="b"?build():undefined;/* so o montador de times se redesenha aqui; inventario, tutorial e companhia nao */document.body.classList.add("bt");{const ff=FDS.find(x=>x.k==G.cf);document.body.style.setProperty("--fbg",ff?'url("'+IMG["fd_"+ff.k]+'")':"none")}const b=$("#b");b.innerHTML="";{const f=FDS.find(x=>x.k==G.cf);if(f){const fb=mk("div","fdb","<span><small class='fdlb'>Campo</small><b>"+f.n+"</b>"+"<em class='fdd'>"+f.d+"</em></span>");fb.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';b.append(fb)}if(0)b.append(mk("div","fdb","<b>Campo: "+f.n+"</b> · "+f.d))}
  /* ===== Voce sempre joga do lado esquerdo =====
     A classe t0/t1 diz o LADO na tela, nao o numero do time: quem esta no
     assento 1 via o proprio time a direita e reclamava. Agora o time de quem
@@ -13498,6 +13519,8 @@ if(!window._zhudObs){window._zhudObs=1;try{const ob=new MutationObserver(()=>{if
  const go=()=>{const r=document.getElementById("dr");if(r)ob.observe(r,{childList:true});else setTimeout(go,300)};go();
  /* telas que nao trocam o #dr (montar times) */
  setInterval(()=>{const e=document.getElementById("zhud");if(e&&!e.hidden&&!["m","inv"].includes(G.scr))e.hidden=true},400)}catch(x){}}
+/* a58: girar o celular ou mudar a janela muda o lugar do Som e do Aa: o espaço do Missões é medido de novo */
+try{addEventListener("resize",()=>{try{const e=document.getElementById("zhud");if(!e||!e._fixa||e.hidden)return;clearTimeout(e._rz);e._rz=setTimeout(()=>{if(e._fixa){e.style.marginRight="";e._fixa()}},350)}catch(x){}})}catch(e){}
 function zHud(){
  let e=document.getElementById("zhud");
  if(!e){e=mk("div","");e.id="zhud";document.body.appendChild(e);
@@ -16389,7 +16412,7 @@ function rkFimLocal(m,win,st,ficha,fc,tarde){
 }
 
 const RKMOT={curta:"A partida acabou rápido demais e não valeu pontos na ranqueada.",nivel:"A Fila Ranqueada libera no Nível "+CTCFG.rank+": a partida não valeu pontos.",
- conflito:"Os dois lados informaram vitória: a partida não valeu pontos para ninguém.",sem_inicio:"A partida não foi registrada no servidor e não valeu pontos.",
+ conflito:"Os dois lados informaram vitória: a partida não valeu pontos para ninguém.",conflito_perde:"Os dois lados informaram vitória e a sua conta já tem vários resultados assim: a partida contou como derrota.",sem_inicio:"A partida não foi registrada no servidor e não valeu pontos.",
  alheia:"Essa partida não é sua: não valeu pontos.",
  abandono:"Você saiu no meio dessa partida e ela já tinha contado como derrota.",empate:"Empate: a partida não valeu pontos.",
  sem_conferencia:"Não deu para conferir a partida no servidor: ela não valeu pontos.",conferencia:"A partida não passou na conferência do servidor e não valeu pontos."};
@@ -16495,16 +16518,16 @@ const LBIT=[
 /* a coluna de modos se acomoda acima do chat, sem brigar por espaço */
 function lbPos(){const R=document.querySelector(".lbR"),W=document.querySelector(".lbw"),L=document.querySelector(".lbL");
  if(!R||!W||!L)return;
- R.style.alignSelf="";R.style.marginTop="";R.style.marginBottom="";R.classList.remove("compacto");
+ R.style.alignSelf="";R.style.marginTop="";R.style.marginBottom="";R.style.maxHeight="";R.classList.remove("compacto");
  L.style.alignSelf="";L.style.marginTop="";
  if(getComputedStyle(R).flexDirection!=="column")return;      /* celular em pé: vira faixa */
  const w=W.getBoundingClientRect();
  /* até onde a coluna da direita pode descer sem entrar no chat */
- const limite=()=>{const ch=document.getElementById("och");
-  if(!ch||ch.offsetHeight<40)return w.height;
-  const c=ch.getBoundingClientRect(),r=R.getBoundingClientRect();
-  if(c.right<r.left+8||c.left>r.right-8)return w.height;
-  return Math.max(0,c.top-w.top-10)};
+ const limite=()=>{let m=w.height;const r=R.getBoundingClientRect();
+  /* chat e lista de amigos, abertos ou minimizados (abas de 32px), cobrem a coluna */
+  [["och",10],["ofr",0]].forEach(([id,folga])=>{const ch=document.getElementById(id);if(!ch||!ch.offsetHeight)return;
+   const c=ch.getBoundingClientRect();if(c.right<r.left+8||c.left>r.right-8)return;m=Math.min(m,Math.max(0,c.top-w.top-folga))});
+  return m};
  const topoNatural=L.getBoundingClientRect().top-w.top;   /* onde o cartão de rank já estava */
  const poe=()=>{
   const aR=R.getBoundingClientRect().height,aL=L.getBoundingClientRect().height;
@@ -16515,7 +16538,9 @@ function lbPos(){const R=document.querySelector(".lbR"),W=document.querySelector
  let t=poe();
  /* se precisou subir muito, encolhe os itens e tenta de novo mais perto do lugar certo */
  if(topoNatural-t>8){R.classList.add("compacto");t=poe();
-  if(topoNatural-t>8&&!(limite()<w.height))R.classList.remove("compacto")}}
+  if(topoNatural-t>8&&!(limite()<w.height))R.classList.remove("compacto")}
+ /* ainda não coube acima das abas: a coluna rola no espaço que sobra */
+ {const lim=limite(),aR=R.getBoundingClientRect().height;if(t+aR>lim+1)R.style.maxHeight=Math.max(120,Math.round(lim-t))+"px"}}
 function showLobby(__mxArgs){
  return showLobby0.apply(this,arguments)}
 function showLobby0(){
@@ -16538,7 +16563,7 @@ function showLobby0(){
  const pct=st.n?Math.round(st.w/st.n*1000)/10:0;
  L.innerHTML=rkMedalha(st,1)+
   "<p class='lbmod'>"+(LBM=="sala"?"Sala particular":LBM=="casual"?"Fila Casual":"Fila Ranqueada")+"</p>"+
-  "<h2 class='lbnome'>"+(LBM=="sala"||LBM=="casual"?(ls("za_nick")||"Você"):rkNome(st))+"</h2>"+
+  "<h2 class='lbnome'>"+(LBM=="sala"||LBM=="casual"?escH(ls("za_nick")||"Você"):rkNome(st))+"</h2>"+
   /* na sala o titulo ja e o nick; na fila o titulo e o rank, entao o nick vem logo abaixo */
   (LBM=="sala"||LBM=="casual"?"":"<p class='lbnick'>"+escH(oNick())+"</p>")+
   (LBM=="sala"||LBM=="casual"?"":rkBarra(st))+
@@ -17635,7 +17660,7 @@ function oApply(){const d=O.d;if(!d)return;if(O.eaSeen===undefined)O.eaSeen=d.ea
    if(why)return oDrInvalido(d,why)}
   G.online=1;G.bot=0;const skip=oDview(d);O.R=D;
   if(!skip){G.scr="d";dRender()}
-  const R=JSON.parse(d.dr);if(O.seat===0&&BLIND.includes(R.ph)&&oNeed(R).every(t=>d["b"+t])){const ds=d.dseq;setTimeout(()=>{if(O.d&&O.d.dseq===ds&&!O.busy){const R2=JSON.parse(O.d.dr);const ms=oResolve(R2,[O.d.b0,O.d.b1]);oWriteR(R2,ms)}},600)}
+  const R=JSON.parse(d.dr);if(O.seat===0&&BLIND.includes(R.ph)&&oNeed(R).every(t=>d["b"+t])){const ds=d.dseq;setTimeout(()=>{if(O.d&&O.d.dseq===ds&&!O.busy){const R2=JSON.parse(O.d.dr);if(R2.cg)return oCegaBusca(R2);const ms=oResolve(R2,[O.d.b0,O.d.b1]);oWriteR(R2,ms)}},600)}
   return}
  if((G.scr=="p"||G.scr=="d")&&G.online){G.online=0;G.scr="o";if(D&&D.on)D=null}
  if(G.scr=="o")oRender()}
@@ -17643,7 +17668,18 @@ function newCode(){let c="";for(let i=0;i<5;i++)c+=OCH[Math.floor(Math.random()*
 async function oCreate(){O.err="";O.msg="Criando sala…";oRender();try{let code,ok=0;for(let i=0;i<5&&!ok;i++){code=newCode();const s=await O.db.doc("rooms/"+code).get();ok=!s.exists}
   await O.db.doc("rooms/"+code).set({v:2,host:O.pid,p0:O.pid,p1:null,s0:null,s1:null,s2:null,s3:null,s4:null,s5:null,mem:{[okey(O.pid)]:oMeMem()},ru:JSON.stringify({m:"p"}),lr0:false,lr1:false,cp0:"",cp1:"",cd:0,t0:"",t1:"",r0:false,r1:false,fd:"r",ph:"lobby",st:"",seq:0,gid:"",at:Date.now()});
   ls("za_room",code);O.seat=0;ss("za_seat_"+code,"0");O.msg="";O.team=[null,null,null,null];oSub(code)}catch(e){O.msg="";if(termosErro(e)){O.err="Aceite os Termos de Uso para jogar online.";oRender();termosRecusa();return}O.err=e&&e.code=="invalid_argument"?"Você não tem permissão para criar salas nesta página. O dono precisa te convidar como Editor.":"Não foi possível criar a sala ("+(e&&e.code||"erro")+").";oRender()}}
-async function oJoin(code){code=(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length<4){O.err="Digite o código da sala.";return oRender()}
+async function oJoin(code){code=(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ /* a65 (P7): a sala só é legível por quem está nela; quem entra pelo código pede a vaga ao servidor */
+ if(code.length>=4&&O.db&&typeof O.db.rpc=="function"){O.err="";O.msg="Procurando a sala…";oRender();let r=null;
+  try{r=await O.db.rpc("sala_entrar",{p_cod:code,p_mem:oMeMem()})}
+  catch(e){const m=String((e&&((e.code||"")+" "+(e.message||"")))||e);
+   if(!/PGRST202|42883|schema cache|Could not find the function/i.test(m)){O.msg="";
+    if(termosErro(e)){O.err="Aceite os Termos de Uso para jogar online.";oRender();termosRecusa();return}
+    O.err="Não foi possível entrar ("+(e&&e.code||"erro")+").";return oRender()}r=null}
+  if(r){O.msg="";if(!r.ok){O.err=r.motivo=="cheia"?"A sala "+code+" está cheia (2 jogadores e 6 espectadores).":"Sala "+code+" não encontrada. Confira o código.";return oRender()}
+   O.seat=null;O.ask=null;O.left=0;ls("za_room",code);O.team=[null,null,null,null];oSub(code);return}}
+ return oJoinVelho(code)}
+async function oJoinVelho(code){code=(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length<4){O.err="Digite o código da sala.";return oRender()}
  O.err="";O.msg="Procurando a sala…";oRender();try{const ref=O.db.doc("rooms/"+code),s=await ref.get();O.msg="";
   if(!s.exists){O.err="Sala "+code+" não encontrada. Confira o código.";return oRender()}
   const d=s.data();O.seat=null;O.ask=null;O.left=0;
@@ -19030,7 +19066,7 @@ function oInvalida(d,why){try{des(O.bst);G.seq=Math.max(G.seq||0,d.seq||0);G.q=[
 /* ===== Bot na sala online (controlado pelo líder da sala) ===== */
 const OBOT="BOT";
 function oBotSeat(d){d=d||O.d;return!d?-1:d.p0===OBOT?0:d.p1===OBOT?1:-1}
-async function oAddBot(){const d=O.d;if(!d||!oIsHost()||O.busy)return;const me=O.pid;let k=!d.p1?"p1":!d.p0?"p0":d.p1!==me?"p1":"p0";const up={};if(d[k]){const f=["s0","s1","s2","s3","s4","s5"].find(x=>!d[x]);if(!f){O.err="A sala está cheia: libere um lugar de espectador para o jogador que vai sair da vaga.";return oRender()}up[f]=d[k]}const lv=blvGet();O.busy=1;try{await O.ref.update({...up,["lr0"]:false,["lr1"]:false,[k]:OBOT,["lr"+k[1]]:true,cd:0,blv:lv,mem:oMemJunta(Object.assign({},d,up,{[k]:OBOT}),OBOT,{n:"Bot 🤖 ("+BLVN[lv]+")"})});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível adicionar o bot.";oRender()}}
+async function oAddBot(){const d=O.d;if(!d||!oIsHost()||O.busy)return;const me=O.pid;let k=!d.p1?"p1":!d.p0?"p0":d.p1!==me?"p1":"p0";const up={};if(d[k]){const f=["s0","s1","s2","s3","s4","s5"].find(x=>!d[x]);if(!f){O.err="A sala está cheia: libere um lugar de espectador para o jogador que vai sair da vaga.";return oRender()}up[f]=d[k]}const lv=blvGet();O.busy=1;try{await O.ref.update({...up,["lr0"]:false,["lr1"]:false,[k]:OBOT,["lr"+k[1]]:true,["cg"+k[1]]:1,cd:0,blv:lv,mem:oMemJunta(Object.assign({},d,up,{[k]:OBOT}),OBOT,{n:"Bot 🤖 ("+BLVN[lv]+")"})});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível adicionar o bot.";oRender()}}
 async function oRemoveBot(){const d=O.d,s=oBotSeat(d);if(!d||!oIsHost()||O.busy||s<0)return;O.busy=1;try{await O.ref.update({["p"+s]:null,["lr"+s]:false,cd:0});oAfterWrite()}catch(e){O.busy=0;oRender()}}
 function oBotChoice(R,s){const op=oOpts(R,s);if(!op.length)return null;if(blv()>=3){const c=bChoose(R,s,op,blv());if(c!=null&&(!Array.isArray(c)||c.length))return c}const by=(m,a)=>a.slice().sort((x,y)=>nz(m,y)-nz(m,x));
  switch(R.ph){case"fvote":return op.sort(()=>Math.random()-.5).slice(0,2);
@@ -19539,7 +19575,7 @@ function frLista(ls){if(!ls)return;ls.innerHTML="";
    livre?icHTML("ui_chat","","Mensagem")+"":"Mensagem");
   ms.title="Conversar";ms.onclick=()=>frDmAbre(x.id,nome(x));g.append(ms);
   const rm=mk("button","ofrx","✕");rm.title="Remover amigo";
-  rm.onclick=()=>{if(confirm("Remover "+nome(x)+" da sua lista?"))frRemove(x.id)};
+  rm.onclick=()=>askConf("Remover amigo?","Remover <b>"+escH(nome(x))+"</b> da sua lista?","Remover",()=>frRemove(x.id));
   g.append(rm);it.append(g);return it};
  if(on.length){ls.append(mk("small","ofrsec on","Online"));on.forEach(x=>ls.append(linha(x,1)))}
  if(off.length){ls.append(mk("small","ofrsec","Offline"));off.forEach(x=>ls.append(linha(x,0)))}
@@ -19797,7 +19833,18 @@ function oResolve(R,b){const v=b.map(x=>x?JSON.parse(x):null);
  if(R.ph=="newlead"){R.nl.forEach(t=>{R.lead[t]=v[t]});R.nl=[];oFinal(R);return TT(R)}}
 function oDL(d){const k=(d.did||"")+":"+(d.dseq||0);if(O.dlk!==k){O.dlk=k;O.dlv=Date.now()+(d.dms!=null?d.dms:Math.max(0,Math.min(60000,(d.dl||0)-Date.now())))}return O.dlv}
 async function oWriteR(R,ms,extra){const d=O.d;O.busy=1;O.drMine=JSON.stringify(R);try{await O.ref.update(Object.assign({dr:O.drMine,b0:"",b1:"",rd0:false,rd1:false,dl:Date.now()+ms,dms:ms,dseq:(d.dseq||0)+1},extra||{}));oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível salvar a escolha ("+(e&&e.code||"erro")+").";dRender()}}
-async function oSubmit(s,val){const d=O.d;if(!d||O.busy)return;const R=JSON.parse(d.dr),b=[d.b0||"",d.b1||""];b[s]=JSON.stringify(val);if(s===O.seat)O.myB={did:d.did,ph:R.ph,dseq:d.dseq||0,v:b[s]};
+/* a66 (P4): escolha cega no servidor; a sala só guarda "#" até os dois escolherem */
+function oCego(d){return !!(d&&d.cg0&&d.cg1&&O.db&&typeof O.db.rpc=="function")}
+async function oSubmitCego(R,d,s,v){O.busy=1;
+ try{const r=await O.db.rpc("sala_cega",{p_cod:O.code,p_did:d.did||"",p_dseq:d.dseq||0,p_seat:s,p_v:v,p_need:oNeed(R)});
+  if(r&&r.b){const ms=oResolve(R,[r.b[0]||"",r.b[1]||""]);O.busy=0;return oWriteR(R,ms)}
+  if(!r||r.ok===false){O.busy=0;return}
+  if(!O.d||O.d["b"+s]!=="#")await O.ref.update({["b"+s]:"#"});oAfterWrite()}
+ catch(e){O.busy=0;if(s!==O.seat)return;O.err="Não foi possível enviar ("+(e&&e.code||"erro")+").";dRender()}}
+async function oCegaBusca(R){const d=O.d;if(!d||O.busy)return;O.busy=1;
+ try{const r=await O.db.rpc("sala_cega",{p_cod:O.code,p_did:d.did||"",p_dseq:d.dseq||0,p_seat:O.seat||0,p_v:null,p_need:oNeed(R)});
+  if(r&&r.b){const ms=oResolve(R,[r.b[0]||"",r.b[1]||""]);O.busy=0;return oWriteR(R,ms)}}catch(e){}O.busy=0}
+async function oSubmit(s,val){const d=O.d;if(!d||O.busy)return;const R=JSON.parse(d.dr),b=[d.b0||"",d.b1||""];b[s]=JSON.stringify(val);if(s===O.seat)O.myB={did:d.did,ph:R.ph,dseq:d.dseq||0,v:b[s]};if(R.cg)return oSubmitCego(R,d,s,b[s]);
  if(oNeed(R).every(t=>b[t])){const ms=oResolve(R,b);return oWriteR(R,ms)}
  O.busy=1;try{await O.ref.update({["b"+s]:b[s]});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível enviar ("+(e&&e.code||"erro")+").";dRender()}}
 function oAdvance(R){if(R.ph=="banrev"){R.ph="seq";R.si++;oSkip(R)}else if(R.ph=="fbanrev"){if(R.nl.length)R.ph="newlead";else oFinal(R)}else if(R.ph=="field"){if(R.cfg&&!R.cfg.ld)oNoLead(R);else R.ph="pre"}else if(R.ph=="prerev"){if(R.noLead)oToSeq(R);else R.ph="lead"}return TT(R)}
@@ -19808,10 +19855,10 @@ async function oSeqPick(k){const d=O.d;if(!d||O.busy)return;const R=JSON.parse(d
  (st.t=="ban"?R.bans:R.picks)[st.s].push(k);R.si++;oSkip(R);return oWriteR(R,R.ph=="banrev"?10000:TT(R))}
 function oConfirm(){if(!D||!D.on||D.spec||O.busy||O.seat==null)return;const me=O.seat,ph=D.ph;if(ph=="pre"||ph=="fvote"){if(D.sel.length==need())oSubmit(me,D.sel.slice())}
  else if(ph=="seq"){if(D.who===me&&D.sel[0])oSeqPick(D.sel[0])}else if(BLIND.includes(ph)&&D.sel[0])oSubmit(me,D.sel[0])}
-async function oLobbyReady(v){if(!O.ref||O.seat==null||O.busy)return;O.busy=1;oRender();try{await O.ref.update(v?{["lr"+O.seat]:true,["cp"+O.seat]:capSend()}:{["lr"+O.seat]:false,cd:0});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível confirmar ("+(e&&e.code||"erro")+").";oRender()}}
+async function oLobbyReady(v){if(!O.ref||O.seat==null||O.busy)return;O.busy=1;oRender();try{await O.ref.update(v?{["lr"+O.seat]:true,["cp"+O.seat]:capSend(),...(O.db&&typeof O.db.rpc=="function"?{["cg"+O.seat]:1}:{})}:{["lr"+O.seat]:false,cd:0});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível confirmar ("+(e&&e.code||"erro")+").";oRender()}}
 function oDrInicio(d){const cfg=oCfg(d),fdk=cfg.fd;const R={cfg,ph:cfg.fd=="r"?"fvote":"field",fd:cfg.fd=="r"?null:fdk,fv:[[],[]],pre:[[],[]],pl:[],dup:[],ex:[],bans:[[],[]],picks:[[],[]],lead:[null,null],lban:[null,null],fb:[null,null],nl:[],seq:[],si:0,bf:svOk(d)?svBf(d):(Math.random()<.5?0:1),nb:0,av:0,noLead:0,ann:0,act:[[],[]]};
  let ms=cfg.fd=="r"?TT(R):26000;if(cfg.fd!="r"&&fdk=="x"){if(!cfg.ld)oNoLead(R);else R.ph="pre";ms=TT(R)}return{R,ms}}
-async function oStartDraft(force){const d=O.d;if(!d||O.busy||!d.p0||!d.p1||!oIsHost()||(!force&&(!d.lr0||!d.lr1)))return;const {R,ms}=oDrInicio(d);
+async function oStartDraft(force){const d=O.d;if(!d||O.busy||!d.p0||!d.p1||!oIsHost()||(!force&&(!d.lr0||!d.lr1)))return;const {R,ms}=oDrInicio(d);if(oCego(d))R.cg=1;
  await oWriteR(R,ms,{ph:"draft",did:Date.now().toString(36),lr0:false,lr1:false,cd:0,rm0:false,rm1:false,rc:0,note:""})}
 async function oSurrenderDraft(){const d=O.d;if(!d||O.seat==null)return;O.cdl=0;const L=O.seat;O.busy=1;try{await O.ref.update({ph:"lobby",lr0:false,lr1:false,rd0:false,rd1:false,b0:"",b1:"",note:pn(L)+" se rendeu no draft. Vitória de "+pn(1-L)+"."});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível se render ("+(e&&e.code||"erro")+").";dRender()}}
 /* ===== Conferencia do draft online =====
@@ -19855,7 +19902,7 @@ function oDrEstrutura(V,N){try{const J=x=>JSON.stringify(x),A=x=>Array.isArray(x
   return ""}catch(e){return ""}}
 /* versao do draft em que eu fiz a minha escolha cega: a anterior a que esta sendo conferida */
 function V0dseq(d){return O.drV&&O.drV.did===d.did?O.drV.dseq:-1}
-function oDrInicioValida(d,N){try{const R=oDrInicio(d).R;/* sem sorteio do servidor, quem bane primeiro foi sorteado no outro aparelho */if(!svOk(d)&&(N.bf===0||N.bf===1))R.bf=N.bf;return JSON.stringify(R)===JSON.stringify(N)?"":"draft:inicio"}catch(e){return""}}
+function oDrInicioValida(d,N){try{const R=oDrInicio(d).R;if(N&&N.cg===1&&oCego(d))R.cg=1;/* sem sorteio do servidor, quem bane primeiro foi sorteado no outro aparelho */if(!svOk(d)&&(N.bf===0||N.bf===1))R.bf=N.bf;return JSON.stringify(R)===JSON.stringify(N)?"":"draft:inicio"}catch(e){return""}}
 /* quem mexeu no draft perde: o draft acaba e a vitoria vai para o outro */
 async function oDrInvalido(d,why){const me=O.seat;if(me==null||!O.ref)return;OVAL.log.push({t:-1,seq:d.dseq,why});try{console.warn("[anima] draft recusado: "+why)}catch(e){}
  O.drV=null;O.busy=1;try{await O.ref.update({ph:"lobby",lr0:false,lr1:false,rd0:false,rd1:false,b0:"",b1:"",note:"Draft inválido de "+oName(d,d["p"+(1-me)])+": a partida foi encerrada. Vitória de "+oName(d,d["p"+me])+"."});oAfterWrite()}catch(e){O.busy=0}}
@@ -19891,7 +19938,7 @@ function oDview(d){const R=JSON.parse(d.dr),spec=O.seat==null,me=spec?0:O.seat,k
   rolled:same?D.rolled:(R.ph=="field"&&Date.now()>oDL(d)-15500?1:0),pra:same?D.pra:(R.ph=="prerev"&&Date.now()>oDL(d)-17000?1:0),fa:same?D.fa:0,t:Math.max(0,Math.ceil((oDL(d)-Date.now())/1000))});
  N.spec=spec;N.who=R.ph=="seq"&&R.seq[R.si]?R.seq[R.si].s:me;
  const mb=spec?null:d["b"+me];N.wait=spec?BLIND.includes(R.ph):R.ph=="newlead"?(!R.nl.includes(me)||!!mb):BLIND.includes(R.ph)&&!!mb;
- if(R.ph=="lead"&&mb){N.lead=R.lead.slice();N.lead[me]=JSON.parse(mb)}
+ if(R.ph=="lead"&&mb){N.lead=R.lead.slice();const mv=mb=="#"?(O.myB&&O.myB.did===d.did&&O.myB.v):mb;if(mv)try{N.lead[me]=JSON.parse(mv)}catch(e){}}
  const skip=same&&G.scr=="d"&&((R.ph=="field"&&!D.rolled)||(R.ph=="prerev"&&!D.pra));D=N;return skip}
 function oTick(){oLobbyTick();oRemTick();if(G.scr!="d"||!D||!D.on||!O.d||O.d.ph!="draft")return;const d=O.d,now=Date.now(),DL=oDL(d);
  /* o relógio anda também para quem está assistindo */

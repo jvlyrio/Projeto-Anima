@@ -13,7 +13,7 @@ próprio arquivo e o site deixa de depender de um servidor de fora. Sem esse
 arquivo, cai no CDN e o build avisa. Para baixar:
     curl -o src/supabase.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js
 """
-import base64, hashlib, os, re, sys
+import base64, hashlib, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
@@ -223,16 +223,27 @@ def main(src):
     open(os.path.join(ROOT, "versao.json"), "w", encoding="utf-8").write(json.dumps({"v": versao}))
     # motor do jogo sem imagens, para a conferencia das partidas contra bot no servidor (funcao
     # conferir-partida): o servidor refaz a partida com o motor da mesma versao que o jogador jogou.
-    # Ficam as 6 ultimas versoes (quem ainda esta com a pagina antiga aberta continua sendo conferido).
+    # Ficam as 6 ultimas versoes e todas as das ultimas 2 semanas (quem ainda esta com a pagina antiga aberta
+    # continua sendo conferido). A idade vem do git (data do commit que trouxe o motor), nao da data do
+    # arquivo: numa copia nova do repositorio todos os arquivos tem a mesma data e a escolha virava sorteio.
     if "function srvConfere(" not in jogo:
         sys.exit("build: o motor nao tem srvConfere")
     mdir = os.path.join(ROOT, "motor")
     os.makedirs(mdir, exist_ok=True)
     open(os.path.join(mdir, versao + ".js"), "w", encoding="utf-8").write(jogo)
-    velhos = sorted((f for f in os.listdir(mdir) if f.endswith(".js")),
-                    key=lambda f: os.path.getmtime(os.path.join(mdir, f)))
+    def quando(f):
+        try:
+            t = subprocess.run(["git", "log", "-1", "--format=%ct", "--", "motor/" + f], cwd=ROOT,
+                               capture_output=True, text=True).stdout.strip()
+            if t:
+                return int(t)
+        except Exception:
+            pass
+        return int(os.path.getmtime(os.path.join(mdir, f)))  # motor novo, ainda fora do git
+    velhos = sorted((f for f in os.listdir(mdir) if f.endswith(".js")), key=quando)
     for f in velhos[:-6]:
-        os.remove(os.path.join(mdir, f))
+        if time.time() - quando(f) > 14 * 86400:
+            os.remove(os.path.join(mdir, f))
     print("motor:", versao + ".js", len(jogo), "bytes")
     sw = open(os.path.join(ROOT, "src", "sw.js"), encoding="utf-8").read()
     open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write(
