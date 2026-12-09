@@ -9044,15 +9044,24 @@ const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["m
 const HGDLG=["/_blob/ac29e614387e1ecad365fdf040c3b098","/_blob/52eef5016f336263103ca51bd25810bd","/_blob/54311642d7ef9790f5c0b7d01a9f5e05"],HGADEUS="/_blob/8f72ed25779a891719697c7f0cf99820";
 function hgLevi(){try{const H=G.u.filter(u=>u.c=="hange"&&!u.sb&&u.hgUlt).sort((a,b)=>b.hgUlt-a.hgUlt)[0];if(!H)return null;
  return G.u.find(u=>u.c=="lv"&&!u.sb&&u.s==H.s&&u.alive)||null}catch(e){return null}}
+/* a69: balões da cena da Hange com o Levi (textos transcritos do áudio, a revisar). n = 0..2 diálogo, 3 adeus */
+const HGTX=[["lv",[[0,"Ei, calma, Quatro-Olhos."]]],["hange",[[0,"Você me entende, né, Levi?"],[1.98,"Por favor, me deixa parecer o mais legal possível agora."]]],["lv",[[0,"Ofereça o seu coração."]]],["lv",[[0,"Até mais, Hange."]]]];
+function hgBal(n,src){try{const H=G.u.filter(u=>u.c=="hange"&&!u.sb&&u.hgUlt).sort((a,b)=>b.hgUlt-a.hgUlt)[0],u=HGTX[n][0]=="lv"?hgLevi():H;if(!u)return;
+ const k=G.u.indexOf(u),P=HGTX[n][1],gid=G.gid;
+ vbuf(src).then(bf=>{const d=(bf&&bf.duration||2)*1000,t0=performance.now();
+  P.forEach(([em,tx],j)=>{const ate=j+1<P.length?P[j+1][0]*1000:d;
+   const tenta=()=>{if(G.gid!==gid)return;const fal=ate-(performance.now()-t0);if(fal<400)return;let g=null;try{g=balaoFala(k,tx,{dur:Math.max(300,fal*.92),manual:true,derrota:u===H})}catch(e){}if(!g)setTimeout(tenta,250)};
+   setTimeout(tenta,em*1000)});
+  setTimeout(()=>{try{balFecha(k)}catch(e){}},d+120)},()=>{})}catch(e){}}
 function hgDialogo(L,fim){const gid=G.gid;let i=0;
  const prox=()=>{if(G.gid!==gid||G.scr!="p")return fim(1);if(i>=L.length)return fim(0);G.holdT=Math.max(G.holdT||0,Date.now()+9000);
-  let ok=0;const seg=()=>{if(ok)return;ok=1;setTimeout(prox,i>=L.length?0:FALGAP)};const h=vox(L[i++]);h.onended=seg;h.onerror=seg};prox()}
+  let ok=0;const seg=()=>{if(ok)return;ok=1;setTimeout(prox,i>=L.length?0:FALGAP)};hgBal(i,L[i]);const h=vox(L[i++]);h.onended=seg;h.onerror=seg};prox()}
 function hgUltVid(V,cap,gid){if(!hgLevi()){vidPlay(V.src,cap,()=>{RFZ=0;if(G.gid===gid&&G.scr=="p")render()});return}
  try{[HGADEUS].concat(HGDLG).forEach(a=>vbuf(a).catch(()=>{}))}catch(e){}
  hgDialogo(HGDLG,par=>{if(par){RFZ=0;return}G.holdT=Math.max(G.holdT||0,Date.now()+3000);
   setTimeout(()=>{if(G.gid!==gid||G.scr!="p"){RFZ=0;return}
    vidPlay(V.src,cap,()=>{RFZ=0;if(G.gid===gid&&G.scr=="p")render();
-    vozReserva(hgLevi()?4600:0);setTimeout(()=>{if(G.gid===gid&&G.scr=="p"&&hgLevi())vox(HGADEUS)},2000)})},1000)})}
+    vozReserva(hgLevi()?4600:0);setTimeout(()=>{if(G.gid===gid&&G.scr=="p"&&hgLevi()){hgBal(3,HGADEUS);vox(HGADEUS)}},2000)})},1000)})}
 function zaPre(){if(G.sim)return 0;const k=G.gid||"x";G.zaSeen=G.zaSeen||{};
  let V=null,best=-1;const L=G.log||[];for(const W of ULTV){const ix=[];L.forEach((l,j)=>{if(W.re.test(l.m||""))ix.push(j)});const n=ix.length,kk=k+":"+(W.id||W.c);if(G.zaSeen[kk]==null)G.zaSeen[kk]=G.t>1?n:0;if(n<G.zaSeen[kk])G.zaSeen[kk]=n;if(n>G.zaSeen[kk]){const pos=ix[n-1-G.zaSeen[kk]];/* registro é do mais novo para o mais antigo: toca primeiro a ultimate usada antes */if(pos>best){best=pos;V=W}}}
  if(V){const kk=k+":"+(V.id||V.c);G.zaSeen[kk]++;if(vidSkip(V.src))return zaPre();
