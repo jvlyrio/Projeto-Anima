@@ -10949,7 +10949,7 @@ Object.assign(IMG,{bomba:"/_blob/e8a26d1e731e6fcc0c4893ba9ea5f563",faisca:"/_blo
  fumaca:"/_blob/1eb93a4ec04b09e3b0faa3b1183a2f08",pancada:"/_blob/2cffc35ebeec6162a5eca40b2adfcfcf"});
 /* explosão (fire_impact_03): 40 quadros, grade 8x5; pancada (light_impact_03, recolorida): 24 quadros, grade 8x3, toca 17; 30 fps */
 Object.assign(RVXSP,{bmbExpl:{k:"explosao",c:8,r:5,n:40,w:112,h:112,px:.5,py:.5,loop:0},atdPanc:{k:"pancada",c:8,r:3,n:24,w:112,h:112,px:.5,py:.5,loop:0}});
-let BMBPRE=0;function bmbPre(){if(BMBPRE)return;BMBPRE=1;["bomba","faisca","explosao","fumaca","pancada"].forEach(k=>{try{const im=new Image();im.src=IMG[k]}catch(e){}})}
+let BMBPRE=0;function bmbPre(){if(BMBPRE)return;BMBPRE=1;["bomba","faisca","explosao","fumaca"].forEach(k=>{try{const im=new Image();im.src=IMG[k]}catch(e){}})}
 /* animação na fila (a24) segura o estado do personagem até ela tocar: "at" = estrelas, "bu" = alerta da bomba */
 const BMBP={at:new Map(),bu:new Map(),ct:new Map()};
 function bmbPend(e,d){if(!e||e.i==null)return;const K=[];if(e.t=="atord"||e.t=="atFim"||(e.t=="bExpl"&&e.at))K.push("at");if(e.t=="bApl"||e.t=="bTiq"||e.t=="bExpl"||e.t=="bDes")K.push("bu");if(e.t=="ctAp"||e.t=="ctFim")K.push("ct");
@@ -11023,7 +11023,7 @@ function bmbSync(){if(G.sim||G.scr!="p"||!document.body.classList.contains("bt")
   if(!BMBP.at.has(i)){if(u.st.some(y=>y.k=="ATORD"))atdLiga(i);else atdDesliga(i)}
   if(!BMBP.bu.has(i)){const y=u.st.filter(z=>z.k=="CARGA").reduce((m,z)=>!m||z.t<m.t?z:m,null),c=rvxCard(i);if(c){if(y&&y.t<=1)bmbMolde(rvxRet(i));c.classList.toggle("bUrg",!!(y&&y.t<=1))}}})}
 Object.assign(RVXF,{bApl:e=>bmbAplica(e.i,e.n||2),bTiq:e=>bmbTique(e.i,e.n),bExpl:e=>bmbExplode(e.i,e.dano||0,[],e.at||0),bDes:e=>bmbDesarma(e.i),
- atord:e=>atdAtordoa(e.i,e.n||1),atVez:e=>atdVez(e.i,e.n),atFim:e=>atdFim(e.i,!!e.pur),
+ atord:e=>atdAtordoa(e.i,e.n||1,{semPancada:1}),atVez:e=>atdVez(e.i,e.n),atFim:e=>atdFim(e.i,!!e.pur),
  derrota:(f=>e=>{bmbLimpaCard(e.i);f(e)})(RVXF.derrota)});
 
 
