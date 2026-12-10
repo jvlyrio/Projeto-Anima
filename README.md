@@ -11,7 +11,7 @@ Jogo de navegador por turnos de Dragon Ball, no estilo do Naruto Arena.
 - `src/zsb.js` e `src/zsb.css` — ligação com o Supabase: login (convidado, e-mail, Google, Discord), salas online, chat e progresso salvo.
 - `media/` — vídeos e imagens grandes.
 - `build.py` — gera o `index.html` a partir de `src/projeto-anima.html`.
-- `tests/` — testes automáticos (Playwright) usados antes de cada publicação.
+- Os testes automáticos (Playwright) ficam fora do site publicado, junto das cópias de trabalho.
 
 ## Atualizar o site
 

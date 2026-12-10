@@ -182,7 +182,14 @@ def main(src):
            "connect-src 'self' " + sb + " " + sb.replace("https://", "wss://") + "; "
            "object-src 'none'; base-uri 'none'; form-action 'self'")
 
+    # contra clickjacking: o Pages não manda cabeçalho e a meta CSP não aceita frame-ancestors.
+    # Dentro de um quadro de outro site a página fica escondida e tenta abrir em tela própria.
+    antiquadro = ('<style id="zaq">html{display:none!important}</style>'
+                  '<script>if(self===top){var z=document.getElementById("zaq");z.parentNode.removeChild(z)}'
+                  'else{try{top.location.replace(location.href)}catch(e){}}</script>')
+
     head = (
+        antiquadro +
         '<meta name="description" content="Projeto Ânima: jogo de estratégia por turnos no navegador.">'
         '<link rel="icon" href="favicon.ico" sizes="any">'
         '<link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png">'
