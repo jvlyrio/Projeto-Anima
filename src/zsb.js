@@ -7,9 +7,9 @@
   "use strict";
   var CFG = window.ZCFG || {};
   var URL_ = CFG.url, KEY = CFG.key;
-  var PROV = ["google"];
+  var PROV = ["google", "discord"];
   // entrar por e-mail depende do serviço de envio do Supabase, que é limitado:
-  // o login é só com Google: e-mail, Discord e convidado ficam de fora
+  // o login é com Google ou Discord: e-mail e convidado ficam de fora
   var EMAIL = false;
   var HOME = location.origin + location.pathname;
   if (!window.supabase || !URL_ || !KEY) { console.warn("[ZSB] Supabase indisponível; jogo segue offline."); return; }
@@ -35,7 +35,7 @@
   var USER = null, readyP = null;
   function curUser() { return USER }
   function isGuest(u) { u = u || USER; return !u || !!u.is_anonymous }
-  function semLogin() { var e = new Error("entre com o Google"); e.code = "login"; return e }
+  function semLogin() { var e = new Error("entre com Google ou Discord"); e.code = "login"; return e }
   function ensure() {
     if (USER && !USER.is_anonymous) return Promise.resolve(USER);
     if (!readyP) readyP = (async function () {
@@ -256,11 +256,14 @@
     var gw = el("div", "zlgw"); gw.hidden = true;
     var abreGoogle = function (comChave) {
       gw.innerHTML = ""; gw.hidden = false;
-      if (comChave) { f.hidden = true; gw.append(el("p", "zlst zlok", "✅ Chave aceita! Agora entre com a sua conta Google.")) }
-      var g = provBtn("google", comChave ? "Criar conta com Google" : "Entrar com Google");
-      g.onclick = function () { if (!comChave) chaveGuardada(null); sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HOME } }) };
-      gw.append(g);
-      if (!comChave) gw.append(el("p", "zlsm", "Conta Google nova precisa de chave de convite antes de jogar."));
+      if (comChave) { f.hidden = true; gw.append(el("p", "zlst zlok", "✅ Chave aceita! Agora entre com Google ou Discord.")) }
+      PROV.forEach(function (p) {
+        var nome = p === "google" ? "Google" : "Discord";
+        var g = provBtn(p, (comChave ? "Criar conta com " : "Entrar com ") + nome);
+        g.onclick = function () { if (!comChave) chaveGuardada(null); sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: HOME } }) };
+        gw.append(g);
+      });
+      if (!comChave) gw.append(el("p", "zlsm", "Conta nova precisa de chave de convite antes de jogar."));
     };
     col.append(nova, gw);
     /* quem já tem conta não precisa de chave */
@@ -300,7 +303,7 @@
     revogada: "Essa chave foi cancelada.",
     bloqueado: "Muitas tentativas erradas. Tente de novo em 24 horas.",
     bloqueada: "Esta conta foi bloqueada.",
-    sessao: "Entre com o Google de novo."
+    sessao: "Entre de novo com Google ou Discord."
   };
   function chMsg(r) {
     if (!r) return "Não foi possível conferir agora. Tente de novo em instantes.";
@@ -348,7 +351,7 @@
   function telaChave(erro) {
     var old = document.getElementById("nkm"); if (old) old.remove();
     var ov = el("div", ""); ov.id = "nkm"; ov.className = "zlpend"; var bx = el("div", "nkbox zlbox");
-    bx.innerHTML = "<div class='nkz'>Â</div><h2>Chave de convite</h2><p>Esta conta Google ainda não foi liberada. Digite a sua chave de convite para começar a jogar.</p>";
+    bx.innerHTML = "<div class='nkz'>Â</div><h2>Chave de convite</h2><p>Esta conta ainda não foi liberada. Digite a sua chave de convite para começar a jogar.</p>";
     var f = chaveForm("Liberar conta", async function (cod) {
       var r = await convUsar(cod);
       if (r && r.ok) { location.replace(HOME); return { ok: true } }
@@ -436,9 +439,10 @@
     var u = USER;
     if (!u) { ACC.append(el("p", "zlst", "Você ainda não entrou.")); var b0 = el("button", "nkok", "Entrar"); b0.onclick = function () { lss("za_login", null); var o = document.querySelector(".mmopt"); if (o) o.remove(); window.ZLOGIN(function () { if (window.nickAsk && localStorage.getItem("za_nick_ok") !== "1") window.nickAsk() }) }; ACC.append(b0); return }
     if (isGuest(u)) {
-      ACC.append(el("p", "zlst", "Entre com a sua conta Google para jogar."));
-      var gg = provBtn("google", "Entrar com Google"); gg.onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HOME } }) };
-      var c0 = el("div", "zlcol"); c0.append(gg); ACC.append(c0);
+      ACC.append(el("p", "zlst", "Entre com Google ou Discord para jogar."));
+      var c0 = el("div", "zlcol");
+      PROV.forEach(function (p) { var gg = provBtn(p, "Entrar com " + (p === "google" ? "Google" : "Discord")); gg.onclick = function () { sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: HOME } }) }; c0.append(gg) });
+      ACC.append(c0);
     } else {
       var ids = (u.identities || []).map(function (i) { return i.provider }).filter(function (p) { return p !== "anonymous" });
       var nm = { email: "E-mail", google: "Google", discord: "Discord" };
