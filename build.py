@@ -11,12 +11,12 @@ Uso: python3 build.py <caminho/do/z-arena.html>
 A biblioteca do Supabase: se existir src/supabase.min.js, ela vai embutida no
 próprio arquivo e o site deixa de depender de um servidor de fora. Sem esse
 arquivo, cai no CDN e o build avisa. Para baixar:
-    curl -o src/supabase.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js
+    curl -o src/supabase.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js
 """
 import base64, hashlib, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
 SUPABASE_LOCAL = os.path.join(ROOT, "src", "supabase.min.js")
 
 # Mídia embutida (data:...;base64,...) vira arquivo em media/b64/.
@@ -157,13 +157,17 @@ def main(src):
         destino = os.path.join(ROOT, "lib")
         os.makedirs(destino, exist_ok=True)
         dados = open(SUPABASE_LOCAL, "rb").read()
-        alvo = os.path.join(destino, "supabase.min.js")
+        # o nome leva o conteúdo: o service worker guarda lib/ para sempre pelo nome,
+        # então uma biblioteca nova com o nome antigo nunca chegaria em quem já jogou
+        LIBNOME = "supabase-" + hashlib.md5(dados).hexdigest()[:12] + ".min.js"
+        alvo = os.path.join(destino, LIBNOME)
         if not os.path.exists(alvo) or open(alvo, "rb").read() != dados:
             open(alvo, "wb").write(dados)
-        sblib = '<script src="lib/supabase.min.js"></script>'
+        sblib = '<script src="lib/' + LIBNOME + '"></script>'
         cdn = ""
         print("supabase-js: hospedado no proprio site (lib/supabase.min.js, %d bytes)" % len(dados))
     else:
+        LIBNOME = "supabase.min.js"
         sblib = '<script src="' + SUPABASE_JS + '"></script>'
         cdn = " https://cdn.jsdelivr.net"
         print("AVISO: src/supabase.min.js nao existe, usando o CDN.\n"
@@ -254,7 +258,7 @@ def main(src):
     print("motor:", versao + ".js", len(jogo), "bytes")
     sw = open(os.path.join(ROOT, "src", "sw.js"), encoding="utf-8").read()
     open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write(
-        sw.replace("__VERSAO__", versao))
+        sw.replace("__VERSAO__", versao).replace("./lib/supabase.min.js", "./lib/" + LIBNOME))
     print("sw.js: versao", versao)
     print("index.html:", len(s), "bytes")
 

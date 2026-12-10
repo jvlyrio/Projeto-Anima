@@ -5,7 +5,7 @@
    e por isso nunca fica desatualizada: se o desenho muda, o nome muda junto.
 
    Gerado pelo build.py — não editar o sw.js da raiz, editar este. */
-const VERSAO = "2914b629342f";
+const VERSAO = "30b4c6e43193";
 const CACHE = "anima-" + VERSAO;
 /* A mídia mora num cache que NÃO muda a cada publicação. Antes ela ficava no
    cache da versão, e toda publicação apagava tudo: os jogadores baixavam de
@@ -15,7 +15,7 @@ const CACHE = "anima-" + VERSAO;
 const MIDIA = "anima-midia";
 
 /* o esqueleto, baixado na instalação para a segunda visita abrir na hora */
-const ESQUELETO = ["./", "./lib/supabase.min.js", "./favicon.ico",
+const ESQUELETO = ["./", "./lib/supabase-cf704aeb7b43.min.js", "./favicon.ico",
                    "./icons/icone-192.png", "./icons/icone-512.png"];
 
 self.addEventListener("install", e => {
