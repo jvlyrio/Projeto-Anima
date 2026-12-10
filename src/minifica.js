@@ -10,7 +10,10 @@ const {minify}=req('terser'),csso=req('csso');
   mangle:{toplevel:false,keep_fnames:true,keep_classnames:true},format:{comments:false,inline_script:true}};
  const partes=[];let jsA=0,jsD=0,csA=0,csD=0;
  for(const m of s.matchAll(/<script>([\s\S]*?)<\/script>/g))partes.push({i:m.index,len:m[0].length,t:'js',c:m[1]});
- for(const m of s.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g))partes.push({i:m.index,len:m[0].length,t:'css',a:m[1],c:m[2]});
+ /* <style> só fora dos <script>: o jogo cita "<style id=...>" num comentário do JS, e a busca casava dali até o
+    </style> seguinte, engolindo blocos inteiros de CSS (ctzk, cdef, cdef2 sumiam do site) */
+ {const js=partes.slice(),re=/<style([^>]*)>([\s\S]*?)<\/style>/g;let m;
+  while((m=re.exec(s))){const J=js.find(p=>m.index>p.i&&m.index<p.i+p.len);if(J){re.lastIndex=J.i+J.len;continue}partes.push({i:m.index,len:m[0].length,t:'css',a:m[1],c:m[2]})}}
  partes.sort((a,b)=>b.i-a.i);/* do fim para o começo, para os índices não mudarem */
  for(const p of partes){let novo;
   if(p.t=='js'){if(p.c.length<200){continue}const r=await minify(p.c,OPC);novo='<script>'+r.code+'</script>';jsA+=p.c.length;jsD+=r.code.length}
