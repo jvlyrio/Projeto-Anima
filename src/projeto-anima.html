@@ -2819,7 +2819,7 @@ body.ph.bt>main,body.php.bt>main{padding-bottom:0}
 
 /* No celular o "X" de fechar das paginas dividia o canto de cima com o Som e o
    AA: deitado, o Som cobria quase todo o X. O X anda para o lado. */
-body.ph .stx,body.php .stx{margin-right:70px!important}
+
 /* no inventario deitado o Som encostava no botao de habilidades: sobe 10px */
 body.ph:has(.mm2.pg.inv) #sndb,body.ph:has(.mm2.pg.inv) #fsb{top:6px!important}
 
@@ -7377,6 +7377,9 @@ body.ph #dr .cfc .mxnum small{font-size:9px}
 body:has(#nkm) #sndb#sndb#sndb{display:inline-flex!important;position:fixed!important;left:auto!important;right:12px!important;top:12px!important;bottom:auto!important;z-index:130!important}
 body:has(#nkm) #sndp#sndp#sndp{left:auto!important;right:12px!important;top:60px!important;bottom:auto!important;transform:none!important;z-index:131!important}
 body:has(#nkm) #sndp .sndmais{display:none!important}
+/* a73: medalha de Maestria da apresentação com moldura: no canto da foto, dentro da moldura */
+.vcd .t1com>.mxsl{left:calc(13.2% - 10px);top:calc(16% + var(--mxsz) * -0.16)}
+@media (max-width:760px){.vcd .t1com>.mxsl{left:calc(13.2% - 7px)}}
 </style>
 </head><body><style id="revcel">/* revisão 04/12, celular */
 html,body{overscroll-behavior:none}
@@ -10309,7 +10312,7 @@ function playIntro(cb){const old=document.getElementById("vsi");if(old)old.remov
     adversario vem da sala (cada um publica a sua) ou, contra a populacao da
     ranqueada, das partidas que aquela conta ja jogou */
  const seloDe=(s,k)=>{const v=mxDoLado(s,k);return v?mxSeloV(v[0],v[1],v[2]):""};
- const half=s=>{const w=mk("div","vhalf t"+s),hd=mk("div","vhd",nm(s)),row=mk("div","vrow");w.append(hd,row);T(s).forEach(u=>{const mv=mxDoLado(s,u.c),c=mk("div","vcd"+(mv&&mxNivel(mv[0],mv[1])>=9?" mxent":""));c.innerHTML=(typeof t1BoVim=="function"?t1BoVim(s,u.c):"<div class='vim'><img src='"+(IMG[u.c+"_s"]||IMG[u.c+"_f"])+"' alt=''></div>")+seloDe(s,u.c)+"<b>"+C[u.c].n+"</b>";row.append(c)});return w};
+ const half=s=>{const w=mk("div","vhalf t"+s),hd=mk("div","vhd",nm(s)),row=mk("div","vrow");w.append(hd,row);T(s).forEach(u=>{const mv=mxDoLado(s,u.c),c=mk("div","vcd"+(mv&&mxNivel(mv[0],mv[1])>=9?" mxent":""));c.innerHTML=(typeof t1BoVim=="function"?t1BoVim(s,u.c):"<div class='vim'><img src='"+(IMG[u.c+"_s"]||IMG[u.c+"_f"])+"' alt=''></div>")+seloDe(s,u.c)+"<b>"+C[u.c].n+"</b>";{const tw=c.querySelector(".t1com"),sl=c.querySelector(".mxsl");if(tw&&sl)tw.append(sl)}row.append(c)});return w};
  const H=[half(0),null,half(1)],V=mk("div","vsb","<img src='"+IMG.ui_vs+"' alt='VS'>");H[1]=V;st.append(H[0],V,H[2]);
  const side=(s,k)=>{if(!IN)return;const w=H[s?2:0],L=T(s),row=w.querySelector(".vrow");w.classList.add("on");
   const step=i=>{if(!IN)return;[...st.querySelectorAll(".vcd")].forEach(x=>x.classList.remove("cur"));if(i>=L.length)return k();const c=row.children[i];/* a apresentacao de uma partida anterior que ficou no ar (outra partida ja comecou): para quieta */if(!c||!row.isConnected)return;c.classList.add("in","cur");inSay(AUK[L[i].c]||[L[i].c],()=>step(i+1))};step(0)};
