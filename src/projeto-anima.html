@@ -7373,6 +7373,10 @@ body.ph #dr .cfc .mxnum small{font-size:9px}
 .pf .pfban .pfbc .pfxp{font-size:max(10px,3.5cqw)}
 /* celular em pé estreito (320 px): a alça do HUD cobria o começo do contador de Energia; fica mais fina, com a mesma área de toque */
 @media (max-width:340px){body.php.bt #hudtg{width:12px}}
+/* a70 (09/12): o Som aparece por cima da tela da chave e do nick (id repetido: vence a regra que esconde o Som no Menu Principal) */
+body:has(#nkm) #sndb#sndb#sndb{display:inline-flex!important;position:fixed!important;left:auto!important;right:12px!important;top:12px!important;bottom:auto!important;z-index:130!important}
+body:has(#nkm) #sndp#sndp#sndp{left:auto!important;right:12px!important;top:60px!important;bottom:auto!important;transform:none!important;z-index:131!important}
+body:has(#nkm) #sndp .sndmais{display:none!important}
 </style>
 </head><body><style id="revcel">/* revisão 04/12, celular */
 html,body{overscroll-behavior:none}
@@ -9793,7 +9797,7 @@ function vox(src){const c=acx();if(!c)return voxEl(src);if(!VG){VG=c.createGain(
  const H={paused:false,ended:false,onended:null,onerror:null,src:null,pause(){if(H.ended)return;H.ended=H.paused=true;VOX.delete(H);try{H.src&&H.src.stop()}catch(e){}}};VOX.add(H);
  const fail=()=>{if(H.ended)return;H.ended=true;VOX.delete(H);H.onerror&&H.onerror()};
  vbuf(src).then(bf=>{if(H.ended)return;const s=c.createBufferSource(),gs=c.createGain();s.buffer=bf;s.connect(gs);gs.connect(VG);H.src=s;H.g=gs;let fired=0;const end=()=>{if(fired)return;fired=1;if(H.paused)return;H.ended=true;VOX.delete(H);H.onended&&H.onended()};s.onended=end;setTimeout(end,bf.duration*1000+1500);s.start()},fail);return H}
-function sndSave(){try{localStorage.setItem("za_vol",JSON.stringify(VOL))}catch(e){}if(window.MUS)MUS.volume=vol("m");if(ACX&&BUS)BUS.gain.setTargetAtTime(typeof busAlvo=="function"?busAlvo():vol("e"),ACX.currentTime,.05);if(ACX&&VG)VG.gain.setTargetAtTime(vol("v"),ACX.currentTime,.03);document.querySelectorAll("#g2v video").forEach(v=>{v.volume=vol("v")});VOX.forEach(a=>{if(a instanceof HTMLMediaElement)a.volume=vol("v")});const b=document.getElementById("sndb");if(b){b.innerHTML=icHTML("ui_snd","","",VOL.g==0?"\ud83d\udd07":"\ud83d\udd0a")+" <span class='sndbt'>Som</span>";b.classList.toggle("mudo",VOL.g==0)}}
+function sndSave(){try{localStorage.setItem("za_vol",JSON.stringify(VOL))}catch(e){}if(window.MUS)musV(MUS,vol("m"));if(ACX&&BUS)BUS.gain.setTargetAtTime(typeof busAlvo=="function"?busAlvo():vol("e"),ACX.currentTime,.05);if(ACX&&VG)VG.gain.setTargetAtTime(vol("v"),ACX.currentTime,.03);document.querySelectorAll("#g2v video").forEach(v=>{v.volume=vol("v")});VOX.forEach(a=>{if(a instanceof HTMLMediaElement)a.volume=vol("v")});const b=document.getElementById("sndb");if(b){b.innerHTML=icHTML("ui_snd","","",VOL.g==0?"\ud83d\udd07":"\ud83d\udd0a")+" <span class='sndbt'>Som</span>";b.classList.toggle("mudo",VOL.g==0)}}
 function volRow(k,n){const r=mk("label","sndr"),t=mk("span","",n),s=mk("input"),o=mk("em","",VOL[k]+"%");s.type="range";s.min=0;s.max=100;s.step=1;s.value=VOL[k];s.setAttribute("aria-label","Volume "+n);
   s.oninput=()=>{VOL[k]=+s.value;o.textContent=VOL[k]+"%";s.style.setProperty("--p",s.value+"%");sndSave();document.querySelectorAll(".sndr input[data-k='"+k+"']").forEach(x=>{if(x!==s){x.value=s.value;const e=x.closest(".sndr").querySelector("em");if(e)e.textContent=VOL[k]+"%"}})};s.dataset.k=k;s.style.setProperty("--p",s.value+"%");const sb=(d,lab)=>{const x=mk("button","sndpm",lab);x.type="button";x.setAttribute("aria-label",(d<0?"Diminuir ":"Aumentar ")+n);x.onclick=ev=>{ev.preventDefault();ev.stopPropagation();s.value=Math.max(0,Math.min(100,(+s.value)+d));s.oninput()};return x};r.append(t,sb(-1,"−"),s,sb(1,"+"),o);return r}
 function sndRows(p,quais){(quais||[["g","Geral"],["v","Voz"],["m","Música"],["e","Efeitos"]]).forEach(([k,n])=>p.append(volRow(k,n)));
@@ -10252,14 +10256,18 @@ let MDK=1;function thmSync(){const on=G.scr=="b"||G.scr=="o";document.body.class
   if(sp.textContent!==w)sp.textContent=w;
   if(G.scr!="b"){const bt=t.querySelector(".bhmenu");if(bt)bt.remove();document.body.classList.remove("trb")}}}if(on&&!document.getElementById("pgbg")&&typeof mmScene=="function"){const b=document.createElement("div");b.id="pgbg";b.setAttribute("aria-hidden","true");b.innerHTML="<div class='mm2 bgx'><div class='mmsky'><i class='mmsun'></i><i class='cl c1'></i><i class='cl c2'></i><i class='cl c3'></i></div><div class='mmcam'>"+mmScene()+"</div><div class='pgdim'></div></div>";document.body.prepend(b)}
  if(on){const bx=document.querySelector("#pgbg .mm2");try{telaBg(bx,G.scr)}catch(e){}}}
-function musSync(){try{thmSync();if(document.getElementById("endov")&&(G.scr!="p"||G.win==null))endClose();const w=vol("m")>0?musWant():null;if(w&&!MUSA[w]){MUSA[w]=new Audio(MUSD[w]);MUSA[w].loop=true;MUSA[w].volume=0;/* Call of Silence: o arquivo termina com 22 s de silêncio; volta ao começo em 177 s */if(w=="equip")MUSA[w].addEventListener("timeupdate",function(){if(this.currentTime>=177)this.currentTime=0})}
+/* a70: volume da música por um ganho do Web Audio quando ele está liberado (o iOS ignora audio.volume) */
+function musV(a,v){if(v===undefined)return a._v==null?a.volume:a._v;a._v=v;
+ if(!a._g&&!a._gx&&ACX&&ACX.state!="closed")try{const sr=ACX.createMediaElementSource(a);a._g=ACX.createGain();sr.connect(a._g);a._g.connect(ACX.destination);a.volume=1}catch(e){a._gx=1}
+ if(a._g)a._g.gain.value=v;else a.volume=v}
+function musSync(){try{thmSync();if(document.getElementById("endov")&&(G.scr!="p"||G.win==null))endClose();const w=vol("m")>0?musWant():null;if(w&&!MUSA[w]){MUSA[w]=new Audio(MUSD[w]);MUSA[w].loop=true;musV(MUSA[w],0);/* Call of Silence: o arquivo termina com 22 s de silêncio; volta ao começo em 177 s */if(w=="equip")MUSA[w].addEventListener("timeupdate",function(){if(this.currentTime>=177)this.currentTime=0})}
  const talk=[...VOX].some(a=>!a.paused&&!a.ended)||G.inOn;MDK+=((talk?.25:1)-MDK)*(talk?.35:.08);
  /* a30: com diálogo de personagem tocando, a música fica ambiente (DK) */
  const dkv=typeof dkPasso=="function"?dkPasso():1,dka=dkv<1;if(dka)MDK=Math.max(MDK,dkv);const base=vol("m")*(dka?dkv:MDK);
- Object.keys(MUSA).forEach(k=>{const a=MUSA[k],tg=k===w?base:0;let v=(dka&&k===w)?tg:a.volume+(tg-a.volume)*(k===w?.12:.22);if(Math.abs(tg-v)<.004)v=tg;a.volume=Math.max(0,Math.min(1,v));
-  if(k===w){if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}else if(!a.paused&&a.volume<=.01)a.pause()});window.MUS=w?MUSA[w]:null}catch(e){}}
+ Object.keys(MUSA).forEach(k=>{const a=MUSA[k],tg=k===w?base:0;let v=(dka&&k===w)?tg:musV(a)+(tg-musV(a))*(k===w?.12:.22);if(Math.abs(tg-v)<.004)v=tg;musV(a,Math.max(0,Math.min(1,v)));
+  if(k===w){if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}else if(!a.paused&&musV(a)<=.01)a.pause()});window.MUS=w?MUSA[w]:null}catch(e){}}
 let BANC=-1;function banSfx(){if(!D){BANC=-1;return}const c=D.bans[0].filter(Boolean).length+D.bans[1].filter(Boolean).length+(["fban"].includes(D.ph)?0:(D.fb||[]).filter(Boolean).length);if(BANC>=0&&c>BANC){sfx("ban")}BANC=c}
-if(typeof setInterval=="function"&&typeof Audio!="undefined"){setInterval(musSync,window.LITE?160:70);["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{musSync();acx()},{passive:true}))}
+if(typeof setInterval=="function"&&typeof Audio!="undefined"){setInterval(musSync,window.LITE?160:70);["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{acx();musSync()},{passive:true}))}
 function inSay(keys,cb){keys=keys.filter(k=>AU[k]);let i=0,done=0;const fin=()=>{if(!done){done=1;cb()}};
  const nx=()=>{if(!IN)return;if(i>=keys.length)return setTimeout(fin,350);const a=vox(AU[keys[i++]]);if(!a){setTimeout(nx,900);return}IN.au=a;let ok=0;a.onended=()=>{ok=1;nx()};a.onerror=()=>{if(!ok){ok=1;setTimeout(nx,900)}};if(!VOX.has(a)&&!ok&&!a.onended){ok=1;setTimeout(nx,1200)}};
  if(!keys.length)return setTimeout(fin,1300);nx();setTimeout(fin,7000)}
@@ -11040,7 +11048,7 @@ var DKMUS=.12,DK={on:0,ate:0,v:1,t:0};
 function dkLiga(){if(DLGON)DK.on=1}
 function dkSolta(){if(DK.on){DK.on=0;DK.ate=Date.now()+500}}
 function dkCorta(){const era=DK.v<1||DK.on;DK.on=0;DK.ate=0;DK.v=1;DK.t=Date.now();try{if(ACX&&BUS){const g=BUS.gain,t=ACX.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(vol("e"),t)}}catch(e){}
- if(era)try{MDK=1;if(window.MUS)MUS.volume=vol("m")}catch(e){}}
+ if(era)try{MDK=1;if(window.MUS)musV(MUS,vol("m"))}catch(e){}}
 const dkSfx=()=>Math.max(0,Math.min(1,(DK.v-DKMUS)/(1-DKMUS)));
 function busAlvo(){return vol("e")*(DK?dkSfx():1)}
 /* chamado pelo musSync (a cada 70 ms): desce em 300 ms, sobe em 600 ms; os efeitos acompanham a música */
