@@ -8824,6 +8824,8 @@ function mxPainelRank(){const t=mk("div","rktop mxrk");
    jogava a ranqueada fica no minimo no nivel 10 e quem ja tinha Ecos, no 5. */
 let CTRETP=0;
 function ctRetro(){try{const c=ctLer();if(c.ret)return c.retro||null;
+ /* a71: no site o servidor manda na EXP; um bônus só local sumiria na primeira leitura dele */
+ if(window.ZCFG){c.ret=1;ctGrava(c);return null}
  const J=k=>{try{return JSON.parse(ls(k)||"null")}catch(e){return null}};
  let mv=0,md=0;const M=J("za_mx");if(M&&M.p)Object.keys(M.p).forEach(k=>{const r=M.p[k]||{};mv+=Math.max(0,+r.v||0);md+=Math.max(0,+r.d||0)});
  const Wm=Math.round(mv/4),Lm=Math.round(md/4);
