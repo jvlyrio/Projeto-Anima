@@ -234,7 +234,7 @@ def main(src):
     open(os.path.join(ROOT, "versao.json"), "w", encoding="utf-8").write(json.dumps({"v": versao}))
     # motor do jogo sem imagens, para a conferencia das partidas contra bot no servidor (funcao
     # conferir-partida): o servidor refaz a partida com o motor da mesma versao que o jogador jogou.
-    # Ficam as 6 ultimas versoes e todas as das ultimas 2 semanas (quem ainda esta com a pagina antiga aberta
+    # Ficam as 3 ultimas versoes e as das ultimas 2 horas (quem ainda esta com a pagina antiga aberta
     # continua sendo conferido). A idade vem do git (data do commit que trouxe o motor), nao da data do
     # arquivo: numa copia nova do repositorio todos os arquivos tem a mesma data e a escolha virava sorteio.
     if "function srvConfere(" not in jogo:
@@ -252,8 +252,8 @@ def main(src):
             pass
         return int(os.path.getmtime(os.path.join(mdir, f)))  # motor novo, ainda fora do git
     velhos = sorted((f for f in os.listdir(mdir) if f.endswith(".js")), key=quando)
-    for f in velhos[:-6]:
-        if time.time() - quando(f) > 14 * 86400:
+    for f in velhos[:-3]:
+        if time.time() - quando(f) > 2 * 3600:
             os.remove(os.path.join(mdir, f))
     print("motor:", versao + ".js", len(jogo), "bytes")
     sw = open(os.path.join(ROOT, "src", "sw.js"), encoding="utf-8").read()
