@@ -5497,6 +5497,41 @@ body.ph .fw .dpMini,body.php .fw .dpMini{border-width:1.5px;left:-3px;bottom:-3p
 #rvxCam .dpTg{border-radius:10px;background:#fff}
 .fw.dpEntra{animation:dpEntra .42s ease-out}@keyframes dpEntra{0%{transform:scale(.86)}45%{transform:scale(1.08)}100%{transform:none}}
 body.lite .fw.dpEntra{animation:none}
+/* ===== a80: telas antes da partida (prévias do dono, 11/12) ===== */
+@property --rpq{syntax:"<percentage>";inherits:true;initial-value:-15%}
+#ppfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:19}#ppfx>*{position:absolute}
+/* A: queima dos pré-líderes repetidos */
+.pcard.rpq{-webkit-mask-image:linear-gradient(to top,#0000 var(--rpq),#000 calc(var(--rpq) + 14%));mask-image:linear-gradient(to top,#0000 var(--rpq),#000 calc(var(--rpq) + 14%))}
+.rpBr{height:6px;border-radius:3px;background:#ffd24a;box-shadow:0 0 14px 5px #ff6a1a}
+.rpFg{width:5px;height:5px;border-radius:50%;background:#ffb04a;box-shadow:0 0 6px #ff6a1a}
+/* B: sorteio do campo em cartas */
+.scS{position:relative;width:100%;height:clamp(200px,46vh,420px);pointer-events:none}
+body.ph #dr .dcen>.froll-w>.scS{flex:1 1 0;min-height:140px;height:auto}
+.sc3{position:absolute;inset:0;perspective:1100px}
+.scM{position:absolute;border-radius:12px;overflow:hidden;background:#131014 center/cover no-repeat;box-shadow:0 8px 20px #000a;display:flex;align-items:flex-end}
+.scM:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 55%)}
+.scM b{position:relative;padding:.5em .7em;font:800 clamp(10px,1.9vh,16px) system-ui;color:#fff;text-shadow:0 2px 6px #000}
+.scV{position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(45deg,#3a2a4a 0 10px,#2b1f38 10px 20px);border:3px solid #c9a74a;backface-visibility:hidden}
+.scM.scC{overflow:visible;transform-style:preserve-3d;background:none;box-shadow:none}.scM.scC:before{display:none}
+.scC .scF{position:absolute;inset:0;border-radius:12px;background:#131014 center/cover no-repeat;transform:rotateY(180deg);backface-visibility:hidden;display:flex;align-items:flex-end;overflow:hidden;box-shadow:0 8px 20px #000a}
+.scFx{position:absolute;left:0;right:0;bottom:4%;text-align:center;z-index:6;opacity:0}
+.scFx small{display:block;font:700 12px system-ui;letter-spacing:.25em;color:#ffe08a}
+.scFx b{display:inline-block;font:900 italic clamp(22px,6vh,54px) system-ui;color:#fff;-webkit-text-stroke:2px #2a0a1c;paint-order:stroke fill;text-shadow:0 4px 14px #000}
+.scFx.on{animation:scFx .5s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes scFx{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+.scCl{position:absolute;inset:-10%;background:#fff;opacity:0;z-index:7;border-radius:20px}
+/* C: banimentos revelados */
+.brh.brT{font:900 italic clamp(18px,2.6vw,30px) system-ui;letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(#ff8a6a,#e0406a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #4a0a1a) drop-shadow(0 0 14px #e0406a88);white-space:nowrap;position:relative;z-index:5;pointer-events:none}
+body.ph .brh.brT{font-size:16px}
+.brv.brx .bcards{perspective:900px}
+.brv.brx .bcard{opacity:0;animation:none}.brv.brx .bimg{animation:none;transition:filter .3s}
+.brv.brx .bcard.brOk{opacity:1}.brv.brx .bcard.brB .bimg{filter:grayscale(1) brightness(.45)}.brv.brx .bcard.brB{border-color:#a01830}
+.brFx{position:absolute;left:-12%;right:-12%;top:39%;height:22%;transform:rotate(-16deg);display:flex;align-items:center;justify-content:center;gap:.4em;background:linear-gradient(#a81c34,#6a0f20);border-block:2px solid #e0405a;font:900 italic clamp(10px,1.9vw,17px) system-ui;letter-spacing:.2em;color:#fff;text-transform:uppercase;z-index:2;box-shadow:0 4px 10px #0008}
+.brFx svg{width:1.6em;height:1.6em;flex:none;filter:drop-shadow(0 1px 2px #000)}
+.brv.brx .bcard:not(.brF) .brFx{visibility:hidden}
+.brVs{position:absolute;inset:0;z-index:4;background:repeating-linear-gradient(45deg,#3a1c2a 0 10px,#2b1420 10px 20px);backface-visibility:hidden}
+.brOn{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #ff6a84;box-shadow:0 0 14px 3px #e0405a}
+.brSub{min-height:18px;margin:0;font:700 14px system-ui;color:#fff;text-align:center;opacity:0;transition:opacity .4s}.brSub.on{opacity:1}
+body.ph .brSub{font-size:11.5px;min-height:0}
 /* ===== a79: RANQUE (prévia do dono, 11/12). Prefixo rke: ".rk" já é a página da ranqueada ===== */
 .rke{position:relative;display:block;width:var(--t,150px);aspect-ratio:1;--c:#cfd6e2;container-type:inline-size;isolation:isolate}
 .rke>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border:0!important;border-radius:0!important;z-index:1}
@@ -17485,20 +17520,17 @@ function fieldRoll(){const w=mk("div","froll-w"),f=fdDe(D.fd);
  if(D.rolled){const card=mk("div","fwin"+(D.fa?" na":""));D.fa=1;card.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';card.append(mk("div","fwin-t","<small>Campo sorteado</small><h2>"+f.n+"</h2><p>"+f.d+"</p>"));w.append(card);if(D.fv&&(D.fv[0].length||D.fv[1].length)){const vt=[0,1].filter(s=>(D.fv[s]||[]).includes(f.k)).map(s=>dn(s));w.append(mk("p","fnote",(vt.length?"Escolhido por "+vt.join(" e "):"Nenhum jogador escolheu este campo")+" · chance que tinha: "+fvChance(D.fv,f.k)+"%"))}w.append(mk("p","fnote","O draft começa sozinho quando o tempo acabar."+(G.bot?"":" Para começar antes, os dois jogadores precisam confirmar.")));
   if(D.on){const me=O.seat,o=1-me;if(D.rd[me])w.append(mk("p","fnote",D.rd[o]?"Começando…":"Você confirmou. Aguardando o oponente…"));else{const b=mk("button","dgo","Confirmar");b.onclick=oReadyStep;w.append(b);if(D.rd[o])w.append(mk("p","fnote","O oponente já confirmou."))}}else if(G.bot){const b=mk("button","dgo","Confirmar");b.onclick=goPre;w.append(b)}else{const r=mk("div","frd");[0,1].forEach(s=>{const b=mk("button","dgo"+(D.rd[s]?" ok":"")+" t"+s,D.rd[s]?dn(s)+" ✓":"Confirmar · "+dn(s));b.onclick=()=>{D.rd[s]=1-D.rd[s];if(D.rd[0]&&D.rd[1])return goPre();dRender()};r.append(b)});w.append(r)}return w}
  w.append(mk("div","froll-h","Sorteando o campo de batalha…"));
- const vp=mk("div","froll"),st=mk("div","fstrip"),it=[];for(let r=0;r<5;r++)FDS.slice().sort(()=>Math.random()-.5).forEach(x=>it.push(x.k));
- const tg=18+it.slice(18,24).indexOf(D.fd);if(it[tg-1]==D.fd)it[tg-1]=FDS.find(x=>x.k!=D.fd).k;if(it[tg+1]==D.fd)it[tg+1]=FDS.find(x=>x.k!=D.fd).k;
- it.forEach((k,i)=>{const e=mk("div","fitem"+(i==tg?" tg":""));e.style.backgroundImage='url("'+IMG["fd_"+k]+'")';e.append(mk("b","",FDS.find(x=>x.k==k).n));st.append(e)});
- vp.append(st,mk("div","fmark"));w.append(vp);const sk=mk("button","dlink","Pular animação");w.append(sk);
- const done=()=>{if(!D||D.rolled||D.ph!="field")return;D.rolled=1;if(!D.on)D.rd=[0,0];dTimer(15);dRender()};sk.onclick=done;
- const red=typeof matchMedia=="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- setTimeout(()=>{if(red)return done();const a=st.children[0],b=st.children[1];if(!a||!b)return done();const step=b.offsetLeft-a.offsetLeft,iw=a.offsetWidth,jit=(Math.random()-.5)*iw*.5,x=tg*step-(vp.clientWidth/2-iw/2)+jit;
-  st.style.transition="transform 10s cubic-bezier(.4,.05,.2,1)";st.style.transform="translateX("+(-x)+"px)";
-  st.addEventListener("transitionend",()=>{st.children[tg].classList.add("on");setTimeout(done,900)},{once:true})},60);
+ /* a80: cartas de costas no lugar da roleta; o campo já está sorteado em D.fd e a animação só mostra */
+ const vp=mk("div","scS");w.append(vp);const sk=mk("button","dlink","Pular animação");w.append(sk);
+ const done=()=>{if(!D||D.rolled||D.ph!="field")return;SCV++;D.rolled=1;if(!D.on)D.rd=[0,0];dTimer(15);dRender()};sk.onclick=done;
+ /* as cartas começam quando o aviso grande da fase ("Sorteio do Campo") sai da frente */
+ const tk=++SCV,vai=n=>{if(tk!==SCV)return;if(rvxLeve())return done();const pa=document.getElementById("pann");if(pa&&pa.dataset.k=="field"&&/show|out/.test(pa.className)&&n<40)return setTimeout(()=>vai(n+1),100);
+  if(rvxLeve()||!FDS.some(x=>x.k==D.fd))return done();sorteiaCampo(vp,D.fd,tk).then(()=>{if(scOk(tk,vp))done()}).catch(()=>done())};setTimeout(()=>vai(0),60);
  return w}
 
 function preReveal(){const w=mk("div","prv"),red=typeof matchMedia=="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(red)D.pra=1;const fin=!!D.pra;
  const rows=[0,1].map(s=>{const r=mk("div","prow t"+s+(fin?" on":""));r.append(mk("div","prl","Pré-líderes de "+dn(s)));const cs=mk("div","pcards");
-  D.pre[s].forEach(k=>{const du=D.dup.includes(k);if(fin&&du)return;const e=mk("div","pcard"+(fin?" in":"")+(du?" du":""));
+  D.pre[s].forEach(k=>{const du=D.dup.includes(k);if(fin&&du)return;const e=mk("div","pcard"+(fin?" in":"")+(du?" du":""));e.dataset.k=k;
    ["l","r"].forEach(x=>{const p=mk("div","ph "+x);p.style.backgroundImage='url("'+(IMG[k+"_s"]||IMG[k+"_f"])+'")';e.append(p)});
    e.append(mk("span","ptag","Escolhido pelos dois"),mk("b","",shn(k)));att(e,()=>ldTip(k));cs.append(e)});
   if(fin&&!cs.children.length)cs.append(mk("p","dnote","Nenhum pré-líder restou deste jogador."));r.append(cs);return r});
@@ -17507,8 +17539,10 @@ function preReveal(){const w=mk("div","prv"),red=typeof matchMedia=="function"&&
   const go=(ms,f)=>setTimeout(()=>{if(D&&D.ph=="prerev"&&!D.pra)f()},ms),end=()=>{if(!D||D.ph!="prerev"||D.pra)return;D.pra=1;dRender()};sk.onclick=end;
   let t=300;[0,1].forEach(s=>{go(t,()=>{rows[s].classList.add("on");msg.textContent="Pré-líderes de "+dn(s)});t+=400;rows[s].querySelectorAll(".pcard").forEach(e=>{go(t,()=>e.classList.add("in"));t+=550});t+=700});
   const dus=[...w.querySelectorAll(".pcard.du")];
-  if(dus.length){go(t,()=>{dus.forEach(e=>e.classList.add("gray"));msg.textContent=dus.length>2?"Pré-líderes repetidos: os dois escolheram os mesmos personagens!":"Pré-líder repetido: os dois escolheram o mesmo personagem!"});
-   go(t+1500,()=>dus.forEach(e=>e.classList.add("torn")));go(t+2600,()=>dus.forEach(e=>e.classList.add("gone")));t+=3300}
+  if(dus.length){const txt=dus.length>2?"Pré-líderes repetidos: os dois escolheram os mesmos personagens!":"Pré-líder repetido: os dois escolheram o mesmo personagem!";
+   /* a80: as repetidas queimam (em pares) e a mensagem entra quando a queima acaba */
+   go(t,()=>repetidosQueima(D.dup.flatMap(k=>dus.filter(e=>e.dataset.k==k)),()=>{if(D&&D.ph=="prerev"&&!D.pra)msg.textContent=txt}));
+   go(t+2600,()=>dus.forEach(e=>e.classList.add("gone")));t+=3300}
   go(t+400,end);return w}
  const tx=[];tx.push(D.noLead?"Os dois escolheram os mesmos 3 personagens: a partida será sem líderes.":"Só esses personagens podem ser líder, e qualquer jogador pode escolher qualquer um deles. Eles ficam fora do draft.");
  if(D.dup.length&&!D.noLead)tx.push("Repetido e banido da partida: "+D.dup.map(shn).join(", ")+".");
@@ -17527,13 +17561,73 @@ function dSurrender(){if(!D||D.spec)return;if(D.on)return oSurrenderDraft();if(r
 const LOCK="<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"#2a0a0e\" stroke=\"#f5c26b\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"23.5\" fill=\"none\" stroke=\"#f5c26b\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\" opacity=\".7\"/><path d=\"M23 30v-6a9 9 0 0 1 18 0v6\" fill=\"none\" stroke=\"#f5c26b\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"29\" width=\"28\" height=\"21\" rx=\"4\" fill=\"#f5c26b\"/><path d=\"M18 36h28\" stroke=\"#c9933a\" stroke-width=\"1.5\"/><circle cx=\"32\" cy=\"39\" r=\"3.4\" fill=\"#2a0a0e\"/><rect x=\"30.6\" y=\"40\" width=\"2.8\" height=\"7\" rx=\"1.2\" fill=\"#2a0a0e\"/></svg>";
 function dRevNext(){if(!D)return;if(D.on)return oReadyStep();if(D.ph=="banrev"){D.ph="seq";D.si++;dStep()}else if(D.ph=="fbanrev")nextNl()}
 function banReveal(){const fin=D.ph=="fbanrev",w=mk("div","brv"),items=fin?[0,1].map(s=>({k:D.fb[s],by:s})).filter(x=>x.k):[0,1].flatMap(s=>D.bans[s].map(k=>({k,by:s}))).filter(x=>x.k);
- w.append(mk("div","brh",fin?"Ban final":"Banimentos"));const row=mk("div","bcards");
+ if(!fin)w.classList.add("brx");w.append(fin?mk("div","brh","Ban final"):mk("div","brh brT",PANN.banrev[0]));const row=mk("div","bcards");
  const skp=[0,1].filter(s=>fin?!D.fb[s]:D.bans[s].length&&!D.bans[s].some(Boolean));
  items.forEach((it,i)=>{const e=mk("div","bcard t"+it.by),im=mk("div","bimg");e.style.setProperty("--d",(i*.3)+"s");im.style.backgroundImage='url("'+(IMG[it.k+"_s"]||IMG[it.k+"_f"])+'")';
-  e.append(im,mk("div","bseal",LOCK+"<span>Banido</span>"),mk("b","",shn(it.k)),mk("small","","Banido por "+dn(it.by)));att(e,()=>card(it.k));row.append(e)});
- w.append(row);const nt=skp.map(s=>dn(s)+" não baniu ninguém.");if(fin)[0,1].forEach(t=>{if(D.lban[t])nt.push(dn(t)+" teve o líder banido e vai escolher outro entre os seus picks.")});
+  e.append(im,mk("div",fin?"bseal":"brFx",LOCK+"<span>Banido</span>"),mk("b","",shn(it.k)),mk("small","","Banido por "+dn(it.by)));att(e,()=>card(it.k));row.append(e)});
+ w.append(row);if(!fin)w.append(mk("p","brSub",PANN.banrev[1]));const nt=skp.map(s=>dn(s)+" não baniu ninguém.");if(fin)[0,1].forEach(t=>{if(D.lban[t])nt.push(dn(t)+" teve o líder banido e vai escolher outro entre os seus picks.")});
  if(!fin)nt.push("Agora começam os picks: "+dn(D.seq[D.si+1]?D.seq[D.si+1].s:0)+" escolhe primeiro.");if(nt.length)w.append(mk("p","pinfo",nt.join(" ")));
- const b=mk("button","dgo","Continuar");b.onclick=dRevNext;if(D.on&&D.rd[O.seat]){b.disabled=true;b.textContent="Aguardando o oponente…"}w.append(b);return w}
+ const b=mk("button","dgo","Continuar");b.onclick=dRevNext;if(D.on&&D.rd[O.seat]){b.disabled=true;b.textContent="Aguardando o oponente…"}w.append(b);
+ /* a80: título que sobe, cartas reveladas uma a uma com a faixa; pular ou recarregar mostra o fim */
+ if(!fin){if(D.bra)brFim(w);else{const sk=mk("button","dlink brPula","Pular animação");sk.onclick=()=>{if(!D||D.bra)return;BRV++;D.bra=1;brFim(w);ppLimpa()};w.insertBefore(sk,b);
+  setTimeout(()=>{if(D&&D.ph=="banrev"&&!D.bra&&w.isConnected)banimentosRevela(w,()=>{if(D)D.bra=1;brFim(w)})},30)}}
+ return w}
+/* ===== a80: telas antes da partida (prévias do dono, 11/12): queima dos pré-líderes repetidos, sorteio do campo em
+   cartas e banimentos revelados com a faixa. Camada própria #ppfx (fixa, sem clique); a cada desenho do draft ela é limpa. */
+function ppCam(){let c=document.getElementById("ppfx");if(!c){c=document.createElement("div");c.id="ppfx";c.setAttribute("aria-hidden","true");document.body.append(c)}return c}
+function ppLimpa(){const c=document.getElementById("ppfx");if(c)c.innerHTML=""}
+function ppNo(cls,css,html){const e=document.createElement("div");e.className=cls;e.style.cssText=css||"";if(html)e.innerHTML=html;ppCam().append(e);return e}
+const ppR=(a,b)=>a+Math.random()*(b-a),ppSome=a=>{a.onfinish=()=>a.effect.target.remove();return a};
+/* @property (--rpq) e mask-image: sem eles a queima vira o apagar do modo leve */
+let RPOK=null;function rpOk(){if(RPOK==null)try{const t=document.createElement("i");document.body.append(t);const v=getComputedStyle(t).getPropertyValue("--rpq");t.remove();
+ RPOK=!!v.trim()&&(CSS.supports("mask-image","linear-gradient(#000,#000)")||CSS.supports("-webkit-mask-image","linear-gradient(#000,#000)"))}catch(e){RPOK=false}return RPOK}
+/* A. repetidosQueima(cartas, aoFim): queima de baixo para cima só as cartas repetidas (em pares), com a brasa subindo e fagulhas */
+function repetidosQueima(cartas,aoFim){const L=rvxLeve()||!rpOk();cartas.forEach((c,i)=>setTimeout(()=>{if(!c.isConnected)return;const r=c.getBoundingClientRect();
+   if(L){c.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"});return}
+   c.classList.add("rpq");c.animate([{"--rpq":"-15%"},{"--rpq":"100%"}],{duration:900,easing:"ease-in",fill:"forwards"});
+   ppSome(ppNo("rpBr","left:"+r.left+"px;width:"+r.width+"px;top:"+r.bottom+"px").animate([{transform:"translateY(0)",opacity:1},{transform:"translateY("+-r.height*.9+"px)",opacity:1,offset:.9},{transform:"translateY("+-r.height+"px)",opacity:0}],{duration:900,easing:"ease-in"}));
+   for(let k=0;k<12;k++)ppSome(ppNo("rpFg","left:"+(r.left+ppR(0,r.width))+"px;top:"+r.bottom+"px").animate([{transform:"translate(0,0)",opacity:0},{opacity:1,offset:.2},{transform:"translate("+ppR(-18,18)+"px,"+-ppR(.5,1.25)*r.height+"px)",opacity:0}],{duration:ppR(600,1000),delay:ppR(0,800)}))},L?0:(i>>1)*200));
+ setTimeout(()=>aoFim&&aoFim(),L?400:1000+(cartas.length>>1)*200)}
+/* B. sorteio do campo. vp = palco; g = campo que o jogo JÁ sorteou (D.fd); tk = rodada (pular ou redesenhar cancela) */
+let SCV=0;
+const scOk=(tk,vp)=>tk===SCV&&vp.isConnected&&D&&D.ph=="field"&&!D.rolled;
+const scEspera=(ms,tk,vp)=>new Promise(r=>setTimeout(()=>scOk(tk,vp)&&r(),ms));
+const scNome=k=>{const f=FDS.find(x=>x.k==k);return f?f.n:""};
+const scMapa=(k,css,cls)=>'<div class="scM '+(cls||"")+'" data-k="'+k+'" style="background-image:url(\''+(IMG["fd_"+k]||"")+'\');'+(css||"")+'"><b>'+scNome(k)+'</b></div>';
+/* o campo sorteado cresce até o centro, com clarão e o nome em letra grande */
+function vence(vp,e,k){const r=e.getBoundingClientRect(),c=vp.getBoundingClientRect(),W=c.width,H=c.height,tw=Math.min(W*.74,H*.62*16/9),th=tw*9/16,s=Math.min(tw/r.width,th/r.height);
+ e.style.zIndex=4;e.querySelector("b").style.opacity=0;e.animate([{transform:"none"},{transform:"translate("+(c.left+W/2-r.left-r.width/2)+"px,"+(c.top+H*.44-r.top-r.height/2)+"px) scale("+s+")"}],{duration:520,easing:"cubic-bezier(.3,1.3,.5,1)",fill:"forwards"});anuncia(vp,k,420)}
+function anuncia(vp,k,at){setTimeout(()=>{if(!vp.isConnected)return;const cl=vp.querySelector(".scCl"),fx=vp.querySelector(".scFx");if(cl)cl.animate([{opacity:.75},{opacity:0}],{duration:420});if(fx){fx.querySelector("b").textContent=scNome(k);fx.classList.add("on")}},at||0)}
+/* sorteiaCampo(vp, g, tk): uma carta de costas por campo; embaralham, abrem em fila, as erradas caem e a sorteada vira. Só mostra o resultado */
+async function sorteiaCampo(vp,g,tk){const c0=vp.getBoundingClientRect(),W=c0.width,H=c0.height,L=FDS.map(x=>x.k),N=L.length;if(!N||!W||!H)return;
+ const cw=Math.min(W*.92/(N+(N-1)*.12),H*.24*1.6,H/1.4*.62),ch=cw*1.4,gx=cw*.12,x0=(W-N*cw-(N-1)*gx)/2,y=H*.46-ch/2,ordem=L.slice().sort(()=>ppR(-1,1));
+ vp.innerHTML='<div class="sc3">'+ordem.map(k=>'<div class="scM scC" data-k="'+k+'" style="left:'+(W/2-cw/2)+'px;top:'+y+'px;width:'+cw+'px;height:'+ch+'px"><div class="scV"></div><div class="scF" style="background-image:url(\''+(IMG["fd_"+k]||"")+'\')"><b>'+scNome(k)+'</b></div></div>').join("")+'</div><div class="scFx"><small>CAMPO DE BATALHA</small><b></b></div><div class="scCl"></div>';
+ const es=[...vp.querySelectorAll(".scC")];
+ for(let k=0;k<3;k++){es.forEach((e,j)=>e.animate([{transform:"translateX(0)"},{transform:"translateX("+((j+k)%2?1:-1)*cw*.7+"px) rotate("+((j+k)%2?6:-6)+"deg)"},{transform:"translateX(0)"}],{duration:300,delay:j*18}));await scEspera(340,tk,vp)}
+ es.forEach((e,j)=>{e._x=x0+j*(cw+gx)-(W/2-cw/2);e.animate([{transform:"translateX(0)"},{transform:"translateX("+e._x+"px)"}],{duration:380,easing:"ease-out",fill:"forwards",delay:j*40})});await scEspera(800,tk,vp);
+ for(const e of es.filter(e=>e.dataset.k!=g).sort(()=>ppR(-1,1))){e.animate([{transform:"translateX("+e._x+"px)",opacity:1},{transform:"translate("+e._x+"px,"+ch*1.4+"px) rotate("+ppR(-25,25)+"deg)",opacity:0}],{duration:330,easing:"ease-in",fill:"forwards"});await scEspera(Math.min(230,2400/N),tk,vp)}
+ const w=es.find(e=>e.dataset.k==g);if(!w)return;await scEspera(200,tk,vp);w.animate([{transform:"translateX("+w._x+"px) rotateY(0)"},{transform:"translateX(0) scale(1.5) rotateY(180deg)"}],{duration:600,easing:"ease-in-out",fill:"forwards"});await scEspera(650,tk,vp);
+ const q=w.getBoundingClientRect(),c=vp.getBoundingClientRect();vp.insertAdjacentHTML("beforeend",scMapa(g,"left:"+(q.left-c.left)+"px;top:"+(q.top-c.top)+"px;width:"+q.width+"px;height:"+q.height+"px"));w.style.visibility="hidden";vence(vp,vp.lastChild,g);
+ await scEspera(1700,tk,vp)}
+/* C. banimentos revelados */
+let BRV=0;
+function brOnda(sl){const r=sl.getBoundingClientRect();ppSome(ppNo("brOn","left:"+(r.left+r.width/2)+"px;top:"+(r.top+r.height*.44)+"px").animate([{transform:"scale(.4)",opacity:1},{transform:"scale(5)",opacity:0}],{duration:450,easing:"ease-out"}))}
+function brTreme(sl){sl.animate([{transform:"translate(0,0)"},{transform:"translate(-5px,3px)"},{transform:"translate(5px,-3px)"},{transform:"translate(-3px,2px)"},{transform:"none"}],{duration:260})}
+const brBate=sl=>{sl.classList.add("brB");brTreme(sl);brOnda(sl)};
+/* banFaixa(carta): ela vira de costas para a frente e a faixa vermelha atravessa na diagonal */
+function banFaixa(sl){const v=document.createElement("div");v.className="brVs";sl.append(v);sl.classList.add("brOk");
+ sl.animate([{opacity:0,transform:"translateY(14px) rotateY(180deg)"},{opacity:1,transform:"none"}],{duration:420,easing:"ease-out"});v.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0,offset:.51},{opacity:0}],{duration:420,fill:"forwards"}).onfinish=()=>v.remove();
+ setTimeout(()=>{if(!sl.isConnected)return;sl.classList.add("brF");const f=sl.querySelector(".brFx");if(f)f.animate([{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],{duration:200,easing:"ease-out"});setTimeout(()=>{if(sl.isConnected)brBate(sl)},180)},430)}
+/* estado final: título no cabeçalho, todas as cartas com a faixa, sem cor, e a frase embaixo */
+function brFim(w){try{w.getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})}catch(e){}w.querySelectorAll(".bcard").forEach(sl=>sl.classList.add("brOk","brF","brB"));const s=w.querySelector(".brSub");if(s)s.classList.add("on");const p=w.querySelector(".brPula");if(p)p.remove()}
+/* banimentosRevela(w, aoFim): o título entra grande no meio da tela, sobe para o cabeçalho e as cartas são reveladas uma a uma */
+function banimentosRevela(w,aoFim){const g=w.querySelector(".brT"),sls=[...w.querySelectorAll(".bcard")],tk=++BRV,ok=()=>tk===BRV&&w.isConnected&&D&&D.ph=="banrev"&&!D.bra;
+ if(rvxLeve()||!g){brFim(w);aoFim&&aoFim();return}
+ const r=g.getBoundingClientRect(),S=Math.max(1,Math.min(2.6,innerWidth*.86/Math.max(1,r.width))),dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight*.45-(r.top+r.height/2),T=s=>"translate("+dx+"px,"+dy+"px) scale("+s+")";
+ g.animate([{transform:T(S*1.5),opacity:0},{transform:T(S),opacity:1,offset:.18},{transform:T(S),opacity:1,offset:.66},{transform:"none",opacity:1}],{duration:1500,easing:"ease-in-out",fill:"backwards"});
+ /* as cartas só começam quando o título já chegou ao cabeçalho (1,5 s): ele não passa por cima delas */
+ sls.forEach((sl,k)=>setTimeout(()=>{if(ok())banFaixa(sl)},1550+k*520));
+ setTimeout(()=>{if(ok())aoFim&&aoFim()},1550+sls.length*520+500)}
 const PANN={divrv:["Pedra Divina do Retorno da Alma!","A alma volta para a batalha · revive com o HP completo"],g2rv:["Gohan SSJ2 reviveu!","Eu prometi que salvaria a Terra! · HP completo e imune a debuffs"],turv:["Turles reviveu!","O fruto do poder garantirá minha vitória! · volta com o HP completo e o Fruto da Árvore do Poder em dobro"],fvote:["Escolha dos Campos","Escolha 2 campos. Eles terão mais chance de ser sorteados."],field:["Sorteio do Campo","O campo de batalha muda as regras da partida."],pre:["Escolha dos Pré-líderes","Escolha 3 personagens às cegas. Só eles poderão ser líderes."],
  prerev:["Revelação dos Pré-líderes","Personagens escolhidos pelos dois jogadores são banidos."],lead:["Escolha do Líder","Escolha seu líder em segredo entre os pré-líderes."],
  ban:["Fase de Banimentos","Um de cada vez, cada jogador bane um personagem do draft."],banrev:["Banimentos Revelados","Esses personagens estão fora da partida."],
@@ -17543,10 +17637,10 @@ const PANN={divrv:["Pedra Divina do Retorno da Alma!","A alma volta para a batal
 const pkey=()=>!D?null:D.ph=="seq"?(D.seq[D.si]&&D.seq[D.si].t):D.ph;
 let PLAST=null,PT=0;
 const PBT=["yt","win","battle","g2rv","turv"];function pannOff(all){if(all){const c=document.getElementById("coach");if(c)c.remove();const sp=document.getElementById("cspot");if(sp)sp.remove()}const o=document.getElementById("pann");if(o&&(all||PBT.includes(o.dataset.k))){clearTimeout(PT);o.className="";o.dataset.k=""}}
-function phaseAnn(k,force){if(!k||!PANN[k]||(k===PLAST&&!force))return;if(PBT.includes(k)&&G.scr!="p")return;PLAST=k;let o=document.getElementById("pann");if(!o){o=document.createElement("div");o.id="pann";document.body.append(o)}o.dataset.k=k;
+function phaseAnn(k,force){if(!k||!PANN[k]||(k===PLAST&&!force))return;if(k==="banrev"){PLAST=k;return}/* a80: o título entra na própria tela */if(PBT.includes(k)&&G.scr!="p")return;PLAST=k;let o=document.getElementById("pann");if(!o){o=document.createElement("div");o.id="pann";document.body.append(o)}o.dataset.k=k;
  o.innerHTML="";const t=PANN[k],box=mk("div","pbox"+(t[2]?" "+t[2]:""));box.append(mk("div","pk",icHTML("ui_marca","","Projeto Ânima","<span>PROJETO ÂNIMA</span>")),mk("div","pt",t[0]));if(t[1])box.append(mk("div","ps",t[1]));o.append(box);
  o.className="";void o.offsetWidth;o.className="show";if(k=="battle"&&typeof AU!="undefined"&&AU.start){const vh=vox(AU.start);G.holdT=Date.now()+7200;try{falIniDepois(vh)}catch(e){}}clearTimeout(PT);PT=setTimeout(()=>{o.className="out";PT=setTimeout(()=>{o.className=""},700)},k=="battle"?3000:k=="win"?4200:2300)}
-function dRender(){if(!D)return showMenu();pannOff();if(typeof banSfx=="function")banSfx();{const fk=pkey();if(D._fk!==fk){D._fk=fk;D.flt="all";D.q=""}}G.scr="d";document.body.classList.remove("bt");document.body.classList.add("dm");const r=$("#dr");r.innerHTML="";
+function dRender(){if(!D)return showMenu();pannOff();try{ppLimpa()}catch(e){}if(typeof banSfx=="function")banSfx();{const fk=pkey();if(D._fk!==fk){D._fk=fk;D.flt="all";D.q=""}}G.scr="d";document.body.classList.remove("bt");document.body.classList.add("dm");const r=$("#dr");r.innerHTML="";
  const ph=D.ph,cur=ph=="seq"?D.seq[D.si]:null,phk=ph=="seq"?cur.t:ph=="prerev"?"pre":ph=="newlead"||ph=="fbanrev"?"fban":ph=="banrev"?"ban":ph,still=(ph=="field"&&!D.rolled)||ph=="prerev"||ph=="done"||ph=="sur"||((ph=="banrev"||ph=="fbanrev")&&!D.on);
  const top=mk("div","dtop"),banRow=s=>{const e=mk("div","dbans "+(s?"r":"l"));const n=Math.max(D.nb,D.bans[s].length);for(let i=0;i<n;i++){const k=D.bans[s][i],sk=!k&&i<D.bans[s].length,b=mk("div","dban"+(k?" x":sk?" nb":cur&&cur.t=="ban"&&cur.s==s&&i==D.bans[s].length?" cur":""));if(k){const im=mk("img");im.src=dFace(k);im.alt="Banido: "+shn(k);b.append(im);att(b,()=>card(k))}else if(sk){b.title="Não baniu ninguém";b.append(mk("span","","—"))}e.append(b)}return e};
  const mid=mk("div","dmid");mid.append(mk("div","dtm"+(still?" off":""),"<span id='dtm'>"+Math.max(0,D.t)+"</span>"),mk("div","dst"+(still||ph=="field"?"":" t"+D.who),dStatus()));
@@ -20189,11 +20283,11 @@ async function oStartBattle(){const d=O.d;if(!d||O.busy||d.ph!="draft")return;co
  G.seq=(d.seq||0)+1;O.busy=1;try{await O.ref.update({ph:"battle",st:ser(),seq:G.seq,gid:G.gid})}catch(e){O.err="Não foi possível iniciar a batalha.";G.scr="o"}O.busy=0}
 function oDview(d){const R=JSON.parse(d.dr),spec=O.seat==null,me=spec?0:O.seat,k=(d.did||"")+":"+R.ph+":"+(d.dseq||0),same=D&&D.on&&D._d===(d.did||"")&&D.ph===R.ph,keepSel=D&&D.on&&D._k===k;
  const N=Object.assign({},R,{on:1,_d:d.did||"",_k:k,flt:D&&D.on?D.flt:"all",q:D&&D.on?D.q:"",_fk:D&&D.on?D._fk:null,hide:0,sel:keepSel?D.sel:[],rd:[!!d.rd0,!!d.rd1],
-  rolled:same?D.rolled:(R.ph=="field"&&Date.now()>oDL(d)-15500?1:0),pra:same?D.pra:(R.ph=="prerev"&&Date.now()>oDL(d)-17000?1:0),fa:same?D.fa:0,t:Math.max(0,Math.ceil((oDL(d)-Date.now())/1000))});
+  rolled:same?D.rolled:(R.ph=="field"&&Date.now()>oDL(d)-15500?1:0),pra:same?D.pra:(R.ph=="prerev"&&Date.now()>oDL(d)-17000?1:0),bra:same?D.bra:(R.ph=="banrev"&&Date.now()>oDL(d)-6000?1:0),fa:same?D.fa:0,t:Math.max(0,Math.ceil((oDL(d)-Date.now())/1000))});
  N.spec=spec;N.who=R.ph=="seq"&&R.seq[R.si]?R.seq[R.si].s:me;
  const mb=spec?null:d["b"+me];N.wait=spec?BLIND.includes(R.ph):R.ph=="newlead"?(!R.nl.includes(me)||!!mb):BLIND.includes(R.ph)&&!!mb;
  if(R.ph=="lead"&&mb){N.lead=R.lead.slice();const mv=mb=="#"?(O.myB&&O.myB.did===d.did&&O.myB.v):mb;if(mv)try{N.lead[me]=JSON.parse(mv)}catch(e){}}
- const skip=same&&G.scr=="d"&&((R.ph=="field"&&!D.rolled)||(R.ph=="prerev"&&!D.pra));D=N;return skip}
+ const skip=same&&G.scr=="d"&&((R.ph=="field"&&!D.rolled)||(R.ph=="prerev"&&!D.pra)||(R.ph=="banrev"&&!D.bra));D=N;return skip}
 function oTick(){oLobbyTick();oRemTick();if(G.scr!="d"||!D||!D.on||!O.d||O.d.ph!="draft")return;const d=O.d,now=Date.now(),DL=oDL(d);
  /* o relógio anda também para quem está assistindo */
  D.t=Math.max(0,Math.ceil((DL-now)/1000));const e=document.getElementById("dtm");if(e)e.textContent=D.t;
