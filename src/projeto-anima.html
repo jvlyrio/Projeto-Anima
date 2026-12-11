@@ -5485,6 +5485,91 @@ body.ph .t1bnc.c0,body.ph .t1bnc.c2{top:10%}body.ph .t1bnc.c1{top:4%}
    Uma camada só, fixa, fora do #b (o render refaz o #b inteiro). Acima dos retratos e dos efeitos de habilidade,
    abaixo dos balões de fala (14), botões, dicas, janelas e telas de fim. Não pega clique. */
 #rvxCam{position:fixed;inset:0;pointer-events:none;z-index:13;overflow:hidden}
+/* a77: troca de dupla. Miniatura do parceiro no canto de baixo à esquerda do retrato; sem clique */
+.fw b.dpMb{background:none!important;box-shadow:none!important;border:0!important;text-shadow:none;pointer-events:none;z-index:3;display:block;animation:none}
+.fw .dpMini{position:absolute;left:-4px;bottom:-4px;width:42%;min-width:16px;aspect-ratio:1;border-radius:50%;border:2px solid #e8c860;background:#221c2b;overflow:hidden;box-shadow:0 3px 8px #000a;pointer-events:none}
+.fw .dpMini img{display:block;width:100%;height:100%;object-fit:cover;border:0!important;box-shadow:none!important;border-radius:0!important;animation:none!important}
+.fw .dpMini.fora{filter:grayscale(1) brightness(.55)}
+body.ph .fw .dpMini,body.php .fw .dpMini{border-width:1.5px;left:-3px;bottom:-3px}
+#rvxCam .dpVoa{left:0;top:0;transform-origin:0 0;border-radius:12px;border:2px solid #fff;overflow:hidden;box-shadow:0 0 16px 3px #cfe8f5}
+#rvxCam .dpVoa img{display:block;width:100%;height:100%;object-fit:cover}
+#rvxCam .dpAnel{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #e8f6ff;box-shadow:0 0 14px 3px #9fd4ff}
+#rvxCam .dpTg{border-radius:10px;background:#fff}
+.fw.dpEntra{animation:dpEntra .42s ease-out}@keyframes dpEntra{0%{transform:scale(.86)}45%{transform:scale(1.08)}100%{transform:none}}
+body.lite .fw.dpEntra{animation:none}
+/* ===== a79: RANQUE (prévia do dono, 11/12). Prefixo rke: ".rk" já é a página da ranqueada ===== */
+.rke{position:relative;display:block;width:var(--t,150px);aspect-ratio:1;--c:#cfd6e2;container-type:inline-size;isolation:isolate}
+.rke>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border:0!important;border-radius:0!important;z-index:1}
+.rkeG{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,var(--c),#0000 72%);opacity:.22;animation:rkeG 3s ease-in-out infinite}@keyframes rkeG{50%{opacity:.42}}
+.rkeL{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.rkeL:before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;background:linear-gradient(90deg,#0000,#fff8 40%,#fff 50%,#fff8 60%,#0000);transform:translateX(-150%) skewX(-18deg);animation:rkeL 4.5s ease-in-out infinite}
+@keyframes rkeL{0%,64%{transform:translateX(-150%) skewX(-18deg)}100%{transform:translateX(480%) skewX(-18deg)}}
+.rke.rkeSub .rkeL{display:none}
+.rkeM{position:absolute;inset:0;z-index:5;pointer-events:none}
+.rkeQ{position:absolute;inset:0;background:center/100% 100% no-repeat;--e1:radial-gradient(ellipse var(--x1) var(--y1) at var(--cx) var(--cy),#000 99%,#0000 100%);--e2:radial-gradient(ellipse var(--x2) var(--y2) at var(--cx) var(--cy),#000 99%,#0000 100%);--o:radial-gradient(ellipse var(--x2) var(--y2) at var(--cx) var(--cy),#0000 99%,#000 100%)}
+.rkeQ.gema{-webkit-mask:var(--e1);mask:var(--e1)}
+.rkeQ.moldura{-webkit-mask:var(--e2),var(--e1);-webkit-mask-composite:xor;mask:var(--e2) exclude,var(--e1)}
+.rkeQ.topo,.rkeQ.asaD,.rkeQ.placa,.rkeQ.asaE{-webkit-mask:var(--o),conic-gradient(from var(--a) at var(--cx) var(--cy),#000 0 var(--s),#0000 0);-webkit-mask-composite:source-in;mask:var(--o) intersect,conic-gradient(from var(--a) at var(--cx) var(--cy),#000 0 var(--s),#0000 0)}
+.rkeQ.topo{--a:-40deg;--s:80deg}.rkeQ.asaD{--a:40deg;--s:85deg}.rkeQ.placa{--a:125deg;--s:110deg}.rkeQ.asaE{--a:235deg;--s:85deg}
+.rke.rkePop>img{animation:rkePop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes rkePop{from{transform:scale(1.25)}}
+.rkeA{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 14px 3px var(--c);z-index:4;pointer-events:none}
+.rkeF{position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(closest-side,#fff,#fff8 45%,#0000 72%);z-index:4;pointer-events:none}
+.rkeP{position:absolute;left:50%;top:50%;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--c);z-index:4;pointer-events:none}
+.rkeS{position:absolute;z-index:6;pointer-events:none;background-repeat:no-repeat}
+body.lite .rkeL:before,body.lite .rkeG{animation:none}
+@media(prefers-reduced-motion:reduce){.rkeL:before,.rkeG{animation:none!important}}
+/* no jogo: abaixo de 40 px só a imagem; fora da tela, sem efeito */
+@container (max-width:39.9px){.rkeG,.rkeL{display:none}}
+.rke.mzOff>z-fx{display:none}
+.rkmed.art>.rke{--t:100%}
+.rkprart>.rke{--t:100%;z-index:1}
+.rkprart>.rke>img{filter:drop-shadow(0 10px 26px rgba(0,0,0,.65))}
+.rkprn.rkprEsp,.rkprsub.rkprEsp{opacity:0!important;animation:none!important}
+.rkprn.rkprVem,.rkprsub.rkprVem{opacity:1;animation:rkprVem .5s cubic-bezier(.2,1.4,.4,1) both!important}@keyframes rkprVem{from{opacity:0;transform:scale(1.4)}to{opacity:1;transform:none}}
+body.lite .rkprn.rkprVem,body.lite .rkprsub.rkprVem{animation:none!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){.rkprn.rkprVem,.rkprsub.rkprVem{animation:none!important;opacity:1!important}}
+.rke.dsfpopim{--t:64px}
+.rke.cMi{height:auto}
+.rkbp>.rke{--t:clamp(36px,3.4vw,50px)}
+/* ===== a78: MAESTRIA (prévia do dono, 11/12) ===== */
+.mz{position:relative;display:block;width:var(--t,130px);aspect-ratio:1;--c:#e8a070;--d:6s;container-type:inline-size;isolation:isolate}
+.mz>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;z-index:1}
+.mz>img.mzS{display:none}
+.mzG{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,var(--c),#0000 72%);opacity:0}
+.mzR{position:absolute;inset:-20%;background:repeating-conic-gradient(var(--c) 0 5deg,#0000 5deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 35%,#0000 78%);mask:radial-gradient(closest-side,#000 35%,#0000 78%);opacity:.2;animation:mzR 26s linear infinite}
+@keyframes mzR{to{transform:rotate(360deg)}}
+.mzL{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.mzL:before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;background:linear-gradient(90deg,#0000,#fff8 40%,#fff 50%,#fff8 60%,#0000);transform:translateX(-150%) skewX(-18deg);animation:mzL var(--d) ease-in-out infinite}
+@keyframes mzL{0%,64%{transform:translateX(-150%) skewX(-18deg)}100%{transform:translateX(480%) skewX(-18deg)}}
+.mzT{position:absolute;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;z-index:3;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transform:scale(0);animation:mzT 2.6s ease-in-out infinite}
+@keyframes mzT{0%,55%,100%{transform:scale(0) rotate(0)}75%{transform:scale(1) rotate(45deg)}}
+.mz.n2{--d:5.5s}.mz.n3{--d:5s}
+.mz.n4,.mz.n5,.mz.n6{--c:#dfe6f2;--d:4.6s}.mz.n7,.mz.n8{--c:#ffd24a;--d:4.2s}.mz.n9{--c:#5fe0b0;--d:3.8s}.mz.n10{--c:#9fd4ff;--d:3s}
+.mz.n4 .mzG,.mz.n5 .mzG,.mz.n6 .mzG{animation:mzG1 3.4s ease-in-out infinite}@keyframes mzG1{0%,100%{opacity:.16}50%{opacity:.34}}
+.mz.n7 .mzG,.mz.n8 .mzG,.mz.n9 .mzG{animation:mzG2 3s ease-in-out infinite}@keyframes mzG2{0%,100%{opacity:.26}50%{opacity:.5}}
+.mz.n10 .mzG{animation:mzG3 2.4s ease-in-out infinite}@keyframes mzG3{0%,100%{opacity:.36}50%{opacity:.66}}
+.mz.mzSub .mzL,.mz.mzSub .mzT,.mz.mzSub .mzR{display:none}
+.mzM{position:absolute;inset:0;z-index:5;pointer-events:none}
+.mzQ{position:absolute;inset:0;background:center/100% 100% no-repeat;--o:radial-gradient(circle var(--r2) at var(--cx) var(--cy),#0000 99%,#000 100%)}
+.mzQ.simbolo{-webkit-mask:radial-gradient(circle var(--r1) at var(--cx) var(--cy),#000 99%,#0000 100%);mask:radial-gradient(circle var(--r1) at var(--cx) var(--cy),#000 99%,#0000 100%)}
+.mzQ.moldura{-webkit-mask:radial-gradient(circle var(--r2) at var(--cx) var(--cy),#000 99%,#0000 100%),radial-gradient(circle var(--r1) at var(--cx) var(--cy),#000 99%,#0000 100%);-webkit-mask-composite:xor;mask:radial-gradient(circle var(--r2) at var(--cx) var(--cy),#000 99%,#0000 100%) exclude,radial-gradient(circle var(--r1) at var(--cx) var(--cy),#000 99%,#0000 100%)}
+.mzQ.fita,.mzQ.asaD,.mzQ.base,.mzQ.asaE{-webkit-mask:var(--o),conic-gradient(from var(--a) at var(--cx) var(--cy),#000 0 var(--s),#0000 0);-webkit-mask-composite:source-in;mask:var(--o) intersect,conic-gradient(from var(--a) at var(--cx) var(--cy),#000 0 var(--s),#0000 0)}
+.mzQ.fita{--a:-38deg;--s:76deg}.mzQ.asaD{--a:38deg;--s:104deg}.mzQ.base{--a:142deg;--s:76deg}.mzQ.asaE{--a:218deg;--s:104deg}
+.mz.mzPop>img{animation:mzPop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes mzPop{from{transform:scale(1.22)}}
+.mzA{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 14px 3px var(--c);z-index:4;pointer-events:none}
+.mzF{position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(closest-side,#fff,#fff8 45%,#0000 72%);z-index:4;pointer-events:none}
+.mzP{position:absolute;left:50%;top:50%;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--c);z-index:4;pointer-events:none}
+body.lite .mzL:before,body.lite .mzT,body.lite .mzR,body.lite .mzG{animation:none}body.lite .mzG{opacity:.25}body.lite .mz.n1 .mzG,body.lite .mz.n2 .mzG,body.lite .mz.n3 .mzG{opacity:0}
+@media(prefers-reduced-motion:reduce){.mzL:before,.mzT,.mzR,.mzG{animation:none!important}.mzG{opacity:.25}.mz.n1 .mzG,.mz.n2 .mzG,.mz.n3 .mzG{opacity:0}}
+/* no jogo: pequena (abaixo de 40 px) só a imagem parada; fora da tela, sem efeito */
+@container (max-width:39.9px){.mzG,.mzR,.mzL,.mzT{display:none}.mz>img.mzS{display:block}.mz>img.mzB:not(:last-of-type){display:none}}
+.mz.mzOff>z-fx{display:none}
+.mxsli>.mz,.mxslg>.mz{--t:100%}
+.mz.mxfev{width:min(300px,62vw,46vh);max-width:none;max-height:none;height:auto}
+/* celular em pé: o brilho da medalha da primeira coluna passava da caixa que rola; folga à esquerda */
+body.php .chmain>.chgr{padding-left:16px}
+html body.php .msbd.mxms{padding-left:14px}
+
 #rvxCam>*{position:absolute}
 
 /* ===== a29: painel do turno no PC e no celular (pedido do dono, 05/12) ===== */
@@ -9412,7 +9497,7 @@ function g2gx(u,n){u.gx=(u.gx||0)+n;pst(u,"gx",n)}
 function mgE(u,a,fn){const q=G.rn?Math.max(0,(u.nx||0)-(fn?1:0)):(a?G.q.slice(0,G.q.indexOf(a)).filter(b=>b.u==u).length:G.q.filter(b=>b.u==u&&!((C[u.c].sk[b.i]||{}).zk)).length);return Math.max(q,u.mgl||0)}
 const kkDmg=k=>!!k&&!k.pv&&!k.sw&&/\d+ de DANO/.test(k.t),kkKey=(u,i)=>G.u.indexOf(u)+":"+i;
 function kkTog(u,i){const key=kkKey(u,i),on=!!(G.kkc&&G.kkc[key]),b=mk("button","kkt"+(on?" on":""),on?"Kaioken ✓":"Kaioken");b.title="Líder Goku Blue Kaioken: consumir 20 de HP para +20 de dano nesta habilidade";const stop=ev=>ev.stopPropagation();b.addEventListener("pointerdown",stop);b.onclick=ev=>{ev.stopPropagation();if(G.online&&G.me<0)return;G.kkc=on?{}:{[key]:1};render()};return b}
-function swap(u){const a=u.al;[u.hp,a.hp]=[a.hp,u.hp];[u.mx,a.mx]=[a.mx,u.mx];u.fm=1-u.fm;if(G.lead[u.s]=="ab")u.bn+=10}
+function swap(u){const a=u.al;[u.hp,a.hp]=[a.hp,u.hp];[u.mx,a.mx]=[a.mx,u.mx];u.fm=1-u.fm;if(G.lead[u.s]=="ab")u.bn+=10;try{rvxEv(u,"dpTr")}catch(e){}}
 C.a17={n:"Android 17 (S)",cl:"Suporte / Tanque",ld:"No início do turno recupera 15 de HP de todos os aliados.",ps:{n:"Barreira Regenerativa",t:"No início de cada turno aliado, os personagens aliados convertem um terço da BARREIRA que possuem em HP: a barreira usada nessa cura é consumida."},sk:[
 {n:"Grande Explosão",ki:0,cd:1,cl:"Corpo a Corpo",tg:"e",t:"Causa 20 de DANO em um inimigo. O dano dessa habilidade aumenta em +5 para cada 20 de BARREIRA que possuir.",dm:u=>u.br>=20?[{v:5*Math.floor(u.br/20),src:"Barreira atual ("+u.br+"): +5 a cada 20"}]:[],fn:(u,t)=>hit(u,t,20+5*Math.floor(u.br/20))},
 {n:"Barreira Impenetrável",ki:2,cd:5,cl:"Buff",tg:"S",t:"PURIFICA 2 debuffs de si mesmo e de todos os aliados antes de conceder 20 de BARREIRA e IMUNIDADE por 2 turnos.",fn:u=>{const it=uq(u,"uq_a17_1")?3:2;ally(u).forEach(a=>{pur(a,2);a.br+=20;add(a,"IMUN",it)})}},
@@ -10668,7 +10753,7 @@ function rvxBarPisca(i,b,cor){const e=rvxBar(i,b),r=rvxRc(e);if(!r)return;rvxAn(
 function rvxSpr(def,x,y,w,o){o=o||{};const src=IMG[def.k];if(!src||document.hidden)return null;const h=w*def.h/def.w,e=rvxNo("rvxSpr "+(o.cls||""),"left:"+(x-w*def.px)+"px;top:"+(y-h*def.py)+"px;width:"+w+"px;height:"+h+"px;background-image:url("+src+");background-size:"+def.c*100+"% "+def.r*100+"%",o.html);
  if(o.par)o.par.append(e);const N=rvxLeve()||o.um?1:(o.n||def.n),f0=o.f0||(N==1?Math.floor(def.n/2):0),t0=performance.now();
  const quadro=f=>{f=f%def.n;e.style.backgroundPosition=(f%def.c)/(def.c-1)*100+"% "+Math.floor(f/def.c)/(def.r-1)*100+"%"};quadro(f0);
- if(N>1)(function q(t){if(!e.isConnected)return;let f=Math.floor((t-t0)*RVXFPS/1000);if(!def.loop&&!o.loop&&f>=N){if(o.fim!==false)e.remove();return}if(!o.loop&&f>=N-1)f=N-1;quadro(f0+f);requestAnimationFrame(q)})(t0);
+ if(N>1)(function q(t){if(!e.isConnected)return;let f=Math.floor((t-t0)*(def.fps||RVXFPS)/1000);if(!def.loop&&!o.loop&&f>=N){if(o.fim!==false)e.remove();return}if(!o.loop&&f>=N-1)f=N-1;quadro(f0+f);requestAnimationFrame(q)})(t0);
  return e}
 
 /* ---------- os efeitos da prévia ---------- */
@@ -10751,7 +10836,7 @@ function rvxVe(e){try{if(e.i==null)return e.t=="recRouba"?!(rvxResEsc(e.s)&&rvxR
    No bloco: um personagem de cada vez, na ordem da tela; Zona no começo, Energia/Essência no fim. */
 const RVXTP={ev:250,pers:350,bloco:550,fim:350,teto:4000,atraso:1500,kmin:.3};
 let RVXTL=0,RVXIO=0;const RVXI=[],RVXFX=[];
-function rvxParaFila(){RVXI.length=0;try{BMBP.at.clear();BMBP.bu.clear();BMBP.ct.clear()}catch(e){}RVXT.forEach(clearTimeout);RVXT.length=0;RVXTL=0;
+function rvxParaFila(){RVXI.length=0;try{BMBP.at.clear();BMBP.bu.clear();BMBP.ct.clear();BMBP.dp.clear();DPA.clear()}catch(e){}RVXT.forEach(clearTimeout);RVXT.length=0;RVXTL=0;
  try{const n=Date.now();Object.keys(ZFX.pend).forEach(k=>{if(ZFX.pend[k]>n)ZFX.pend[k]=0})}catch(e){}}
 function rvxBomba(){RVXT.forEach(clearTimeout);RVXT.length=0;if(!RVXI.length)return;let m=Infinity;RVXI.forEach(x=>{if(x.at<m)m=x.at});
  RVXT.push(setTimeout(rvxRoda,Math.max(0,m-Date.now())))}
@@ -10961,11 +11046,11 @@ function ergDispara(){if(G.sim||G.scr!="p"||G.win!=null)return;let si=-1;G.u.for
 Object.assign(IMG,{bomba:"/_blob/e8a26d1e731e6fcc0c4893ba9ea5f563",faisca:"/_blob/cbf4f044a7ac976dd5a7b03e5da93bb8",explosao:"/_blob/7b4dafdaef4a4951feeb0c77ee4f3ec7",
  fumaca:"/_blob/1eb93a4ec04b09e3b0faa3b1183a2f08",pancada:"/_blob/2cffc35ebeec6162a5eca40b2adfcfcf"});
 /* explosão (fire_impact_03): 40 quadros, grade 8x5; pancada (light_impact_03, recolorida): 24 quadros, grade 8x3, toca 17; 30 fps */
-Object.assign(RVXSP,{bmbExpl:{k:"explosao",c:8,r:5,n:40,w:112,h:112,px:.5,py:.5,loop:0},atdPanc:{k:"pancada",c:8,r:3,n:24,w:112,h:112,px:.5,py:.5,loop:0}});
+Object.assign(RVXSP,{bmbExpl:{k:"explosao",c:8,r:5,n:40,w:112,h:112,px:.5,py:.5,loop:0,fps:48},atdPanc:{k:"pancada",c:8,r:3,n:24,w:112,h:112,px:.5,py:.5,loop:0}});
 let BMBPRE=0;function bmbPre(){if(BMBPRE)return;BMBPRE=1;["bomba","faisca","explosao","fumaca"].forEach(k=>{try{const im=new Image();im.src=IMG[k]}catch(e){}})}
 /* animação na fila (a24) segura o estado do personagem até ela tocar: "at" = estrelas, "bu" = alerta da bomba */
-const BMBP={at:new Map(),bu:new Map(),ct:new Map()};
-function bmbPend(e,d){if(!e||e.i==null)return;const K=[];if(e.t=="atord"||e.t=="atFim"||(e.t=="bExpl"&&e.at))K.push("at");if(e.t=="bApl"||e.t=="bTiq"||e.t=="bExpl"||e.t=="bDes")K.push("bu");if(e.t=="ctAp"||e.t=="ctFim")K.push("ct");
+const BMBP={at:new Map(),bu:new Map(),ct:new Map(),dp:new Map()};
+function bmbPend(e,d){if(!e||e.i==null)return;const K=[];if(e.t=="atord"||e.t=="atFim"||(e.t=="bExpl"&&e.at))K.push("at");if(e.t=="bApl"||e.t=="bTiq"||e.t=="bExpl"||e.t=="bDes")K.push("bu");if(e.t=="ctAp"||e.t=="ctFim")K.push("ct");if(e.t=="dpTr")K.push("dp");
  K.forEach(T=>{const M=BMBP[T],v=(M.get(e.i)||0)+d;if(v>0)M.set(e.i,v);else M.delete(e.i)})}
 const bmbT=(x,y,s,r)=>"translate("+x+"px,"+y+"px) scale("+s+")"+(r?" rotate("+r+"deg)":"");
 function bmbCls(i,c,ms){const e=rvxRet(i);if(!e)return;e.style.setProperty("--s",rvxLadoS(i));e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)}
@@ -10984,13 +11069,13 @@ function bmbAplica(i,turnos){const p=rvxPr(i);if(!p)return;const d=rvxLadoS(i),s
 function bmbTique(i,n){const p=rvxPr(i);if(!p)return;const s=p.w/100*.86,b=bmbNo(n),c=rvxCard(i);if(c){bmbMolde(rvxRet(i));c.classList.toggle("bUrg",n<=1)}rvxPulsa(rvxIcone(i,"CARGA"),1.7);
  rvxAn(b,[{transform:bmbT(p.cx,p.cy,s*.5),opacity:0},{transform:bmbT(p.cx,p.cy,s*1.15),opacity:1,offset:.15},{transform:bmbT(p.cx,p.cy,s),offset:.3},{transform:bmbT(p.cx,p.cy,s*1.15),offset:.5},{transform:bmbT(p.cx,p.cy,s),offset:.65},{transform:bmbT(p.cx,p.cy,s),opacity:1,offset:.85},{transform:bmbT(p.cx,p.cy,s*.8),opacity:0}],{duration:rvxLeve()?500:900});
  rvxTinge(i,"#ff2a1c",300,n<=1?.5:.3);setTimeout(()=>bmbAnel(p.cx,p.cy,2.4,380),130);setTimeout(()=>bmbAnel(p.cx,p.cy,2.8,380),440)}
-/* 3. EXPLODIU: incha e clareia, estoura, onda de choque, fumaça, o retrato vai para trás e fica chamuscado.
-   at: turnos de ATORDOAMENTO que a explosão aplicou (as estrelas saem da fumaça, sem a pancada) */
+/* 3. EXPLODIU: incha e clareia e estoura numa explosão pequena, do tamanho do retrato, com um anel curto. O retrato vai
+   para trás e fica chamuscado por um instante. A tela não pisca nem treme (a76).
+   at: turnos de ATORDOAMENTO que a explosão aplicou (as estrelas aparecem logo depois do estouro, sem a pancada) */
 function bmbExplode(i,dano,viz,at){const p=rvxPr(i);if(!p)return;const s=p.w/100*.9,c=rvxCard(i);if(c)c.classList.remove("bUrg");const b=bmbNo();
  rvxAn(b,[{transform:bmbT(p.cx,p.cy,s*.7),opacity:0,filter:"brightness(1)"},{transform:bmbT(p.cx,p.cy,s),opacity:1,offset:.2,filter:"brightness(1)"},{transform:bmbT(p.cx-3,p.cy,s*1.12),offset:.45},{transform:bmbT(p.cx+3,p.cy,s*1.24),offset:.7,filter:"brightness(1.6)"},{transform:bmbT(p.cx,p.cy,s*1.5),opacity:1,filter:"brightness(4)"}],{duration:rvxLeve()?200:420,easing:"ease-in"});
- setTimeout(()=>{bmbExplosao(p.cx,p.cy,p.w*3.1);bmbAnel(p.cx,p.cy,9,650);if(!rvxLeve()){rvxAn(rvxNo("","left:0;top:0;right:0;bottom:0;background:#fff3e6"),[{opacity:.7},{opacity:0}],{duration:380});rvxTreme()}
-  bmbCls(i,"bRec",520);rvxTinge(i,"#ffffff",200,.9);setTimeout(()=>rvxTinge(i,"#120606",1100,.7),160);bmbPop(i,"-"+dano);
-  setTimeout(()=>bmbFumaca(p.cx,p.cy,5,p.w/90),260);
+ setTimeout(()=>{bmbExplosao(p.cx,p.cy,p.w*1.6);bmbAnel(p.cx,p.cy,3,380);
+  bmbCls(i,"bRec",520);rvxTinge(i,"#ffffff",200,.9);setTimeout(()=>rvxTinge(i,"#120606",600,.45),160);bmbPop(i,"-"+dano);
   if(at)setTimeout(()=>atdAtordoa(i,at,{semPancada:1}),rvxLeve()?150:620);
   (viz||[]).forEach((v,k)=>setTimeout(()=>{bmbCls(v[0],"bRecP",360);rvxTinge(v[0],"#ff2a1c",320,.5);bmbPop(v[0],"-"+v[1]);const q=rvxPr(v[0]);if(q)bmbAnel(q.cx,q.cy,3,400)},150+k*90))},rvxLeve()?200:420)}
 /* 4. DESARMADA (saiu antes de explodir): a faísca apaga com um sopro de fumaça e a bomba cai cinza */
@@ -11038,6 +11123,43 @@ function bmbSync(){if(G.sim||G.scr!="p"||!document.body.classList.contains("bt")
 Object.assign(RVXF,{bApl:e=>bmbAplica(e.i,e.n||2),bTiq:e=>bmbTique(e.i,e.n),bExpl:e=>bmbExplode(e.i,e.dano||0,[],e.at||0),bDes:e=>bmbDesarma(e.i),
  atord:e=>atdAtordoa(e.i,e.n||1,{semPancada:1}),atVez:e=>atdVez(e.i,e.n),atFim:e=>atdFim(e.i,!!e.pur),
  derrota:(f=>e=>{bmbLimpaCard(e.i);f(e)})(RVXF.derrota)});
+/* ===== a77: troca de personagens em dupla (prévia do dono, 11/12) =====
+   Visual só. O motor troca na hora (swap); a tela segura a forma antiga enquanto o evento dpTr não toca:
+   dpPend conta os dpTr ainda na fila (RVXQ) e os já agendados (BMBP.dp). Número ímpar = mostrar a outra forma. */
+Object.assign(IMG,{zfx_giro_troca:"/_blob/4222f1ef496e707d9ae008087a8509a7"});
+Object.assign(RVXSP,{dpGiro:{k:"zfx_giro_troca",c:8,r:4,n:27,w:112,h:112,px:.5,py:.5,loop:0,fps:45}});
+const DPA=new Map();let DPPRE=0;
+function dpPend(i){let n=0;try{n=BMBP.dp.get(i)||0;for(const e of RVXQ)if(e.t=="dpTr"&&e.i===i)n++}catch(e){}return n}
+/* duplaMini(retrato, imagem do parceiro, fora): cria ou atualiza a miniatura. retrato = .fw ou o índice da unidade.
+   fora = o parceiro não pode entrar (fica apagada) */
+function duplaMini(w,src,fora){if(typeof w=="number")w=rvxRet(w);if(!w)return null;
+ if(!DPPRE){DPPRE=1;try{new Image().src=IMG.zfx_giro_troca}catch(e){}}
+ let b=w.querySelector("b.dpMb");if(!b){b=document.createElement("b");b.className="dpMb";b.setAttribute("aria-hidden","true");b.innerHTML='<i class="dpMini"><img alt=""></i>';w.append(b)}
+ const m=b.firstElementChild;if(src!=null)m.firstElementChild.src=src;m.classList.toggle("fora",!!fora);return m}
+/* cópia de um retrato que voa de um lugar para o outro, em arco */
+function dpVoa(src,de,para,lado){const s=para.w/de.w,e=rvxNo("dpVoa","width:"+de.w+"px;height:"+de.h+"px",'<img alt="" src="'+src+'">'),mx=(de.x+para.x)/2+lado*de.w*.1,my=(de.y+para.y)/2+lado*Math.max(de.w,para.w)*.42;
+ e.animate([{transform:"translate("+de.x+"px,"+de.y+"px) scale(1)"},{transform:"translate("+mx+"px,"+my+"px) scale("+(1+s)/2+") rotate("+lado*14+"deg)",offset:.5},{transform:"translate("+para.x+"px,"+para.y+"px) scale("+s+")"}],{duration:480,easing:"ease-in-out",fill:"forwards"});return e}
+/* duplaTroca(retrato, aoTrocar): o retrato e a miniatura trocam de lugar; aoTrocar roda quando a nova forma assume */
+function duplaTroca(i,aoTrocar){const w=rvxRet(i),A=w&&w.querySelector("img.f"),M=w&&w.querySelector(".dpMini"),B=M&&M.firstElementChild;
+ if(DPA.has(i))return;/* pedido repetido durante a animação não toca duas vezes (a fila espera: RVXF.dpTr) */
+ const vira=()=>{DPA.delete(i);try{aoTrocar&&aoTrocar()}catch(e){}};
+ if(!A||!B||!A.offsetWidth){vira();return}
+ DPA.set(i,Date.now()+(rvxLeve()?150:480));
+ if(rvxLeve()){A.animate([{opacity:1},{opacity:.15}],{duration:150,fill:"forwards"});
+  setTimeout(()=>{const ok=A.isConnected;vira();if(!ok)return;const n=rvxRet(i),f=n&&n.querySelector("img.f");if(f)f.animate([{opacity:.15},{opacity:1}],{duration:150})},150);return}
+ const a=rvxRc(A),b=rvxRc(M);if(!a||!b){DPA.delete(i);vira();return}
+ rvxSpr(RVXSP.dpGiro,a.cx,a.cy,a.w*2.7);
+ const v1=dpVoa(A.src,a,b,-1),v2=dpVoa(B.src,b,a,1);A.style.visibility=B.style.visibility="hidden";
+ let fim=0;const larga=()=>{if(fim)return;fim=1;v1.remove();v2.remove();A.style.visibility=B.style.visibility=""};
+ /* a tela foi redesenhada no meio: some com as cópias; o desenho novo já mostra o estado final */
+ (function olha(){if(fim)return;if(!A.isConnected){larga();DPA.delete(i);return}requestAnimationFrame(olha)})();
+ setTimeout(()=>{if(fim)return;larga();vira();const n=rvxRet(i);if(!n)return;const p=rvxPr(i)||a;
+  n.classList.remove("dpEntra");void n.offsetWidth;n.classList.add("dpEntra");setTimeout(()=>n.classList.remove("dpEntra"),440);
+  rvxAn(rvxNo("dpTg","left:"+p.x+"px;top:"+p.y+"px;width:"+p.w+"px;height:"+p.h+"px"),[{opacity:.85},{opacity:0}],{duration:320});
+  rvxAn(rvxNo("dpAnel","left:"+p.cx+"px;top:"+p.cy+"px"),[{transform:"scale(.4)",opacity:1},{transform:"scale(4)",opacity:0}],{duration:460})},480)}
+/* duas trocas da mesma dupla perto demais (fila acelerada): a segunda espera a primeira terminar, segurando a forma do meio */
+Object.assign(RVXF,{dpTr:function dpT(e){if(DPA.has(e.i)){bmbPend(e,1);const g=G.gid;setTimeout(()=>{bmbPend(e,-1);if(G.gid===g&&G.scr=="p")dpT(e)},Math.max(0,DPA.get(e.i)-Date.now())+60);return}
+ try{ANI.delete(e.i+":h")}catch(x){}duplaTroca(e.i,()=>{try{ANI.delete(e.i+":h")}catch(x){}render()})}});
 
 
 /* ===== a30: diálogos de voz numa fila só (pedido do dono, 06/12 00h05; base: a28 de 05/12) =====
@@ -11576,22 +11698,22 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
    const u=(sbU&&SBV[u0.s])?sbU:u0;
    const ch=C[u.c],can=G.sel&&(!ch2(G.sel).vz||G.sel.z)&&selT(G.sel.u,ch2(G.sel)).includes(u)&&!(G.sel.ts||[]).includes(u),k=mk("div","u"+(u.alive?"":" dead")+(can?" tg":"")),tc=()=>k.onclick&&k.onclick();
    if(can&&!(G.online&&G.me<0))k.onclick=()=>{const S=G.sel;if(ch2(S).tg=="S"||tgu(ch2(S),S.u)=="E"){qpush({u:S.u,i:S.i,z:S.z,o:S.o});G.sel=null;render();return}if(ch2(S).tg=="2"){S.ts=(S.ts||[]).concat(u);if(S.ts.length<2&&tgts(S.u,ch2(S)).length>S.ts.length){render();return}qpush({u:S.u,i:S.i,ts:S.ts,o:S.o})}else qpush({u:S.u,i:S.i,t:u,z:S.z,o:S.o});G.sel=null;render()};
-   const fw=mk("div","fw"),f=mk("img","f");f.src=IMG[u.c+(u.fm?"_f2":"_f")];fw.append(f);fw.dataset.bu=G.u.indexOf(u);fw.dataset.bu0=G.u.indexOf(u0);try{const sl=u.sb?"":mxSeloBat(u.s,u.c);if(sl)fw.insertAdjacentHTML("beforeend",sl)}catch(e){}if(can)fw.append(mk("b","tint "+(u.s==G.sel.u.s?"ta":"te")));if(!u.alive)fw.append(mk("b","xx","✖"));
+   const fw=mk("div","fw"),f=mk("img","f");const dpF=!!(ch.fms&&u.alive&&dpPend(G.u.indexOf(u))%2),fmV=dpF?1-u.fm:u.fm,hpV=dpF?u.al.hp:u.hp,mxV=dpF?u.al.mx:u.mx,hpP=dpF?u.hp:u.al.hp,mxP=dpF?u.mx:u.al.mx;f.src=IMG[u.c+(fmV?"_f2":"_f")];fw.append(f);if(ch.fms&&u.alive)duplaMini(fw,IMG[u.c+(fmV?"_f":"_f2")],hpP<=0);fw.dataset.bu=G.u.indexOf(u);fw.dataset.bu0=G.u.indexOf(u0);try{const sl=u.sb?"":mxSeloBat(u.s,u.c);if(sl)fw.insertAdjacentHTML("beforeend",sl)}catch(e){}if(can)fw.append(mk("b","tint "+(u.s==G.sel.u.s?"ta":"te")));if(!u.alive)fw.append(mk("b","xx","✖"));
    {const SI0=jwInv(u);if(SI0.length){const w=mk("div","jwsb");
     SI0.forEach(([i,n])=>{const im=mk("img","jwsbi");im.src=IMG["jw_"+i];im.alt=n;
      att(im,()=>jwInvTip(n));hovTip(im,()=>jwInvTip(n));
      ["pointerdown","pointerup","mousedown","click"].forEach(ev=>im.addEventListener(ev,e=>e.stopPropagation()));
      w.append(im)});
     fw.append(w)}}
-   const HID=fogHid(u.s);if(HID)fw.classList.add("fogf");att(fw,()=>HID?"<b>"+ch.n+"</b><small>"+clsFmt(ch.cl)+"</small><p>Toque para ver as habilidades deste inimigo.</p>":pTip(ch.ps.n,ch.ps.t+(jwInv(u).length?" Sombras invocadas: "+jwInv(u).map(x=>x[1]).join(", ")+".":""),ch.n+" · "+clsFmt(ch.cl)+(ch.fms?" · "+ch.fms[u.fm]+" em campo · "+ch.fms[1-u.fm]+": "+u.al.hp+"/"+u.al.mx+" HP":"")),()=>{if(k.onclick)k.onclick();else if(HID)eInfo(u)});
-   const ui=G.u.indexOf(u),br=(c,n,v,hp)=>{const key=ui+":"+c;let a=ANI.get(key);if(!a){a={cur:v};ANI.set(key,a)}a.to=v;a.mx=u.mx;a.n=n;a.hp=hp;const cv=a.cur;/* o rotulo vai sempre no HTML, dentro de <b class=brl>, e o CSS o esconde no
+   const HID=fogHid(u.s);if(HID)fw.classList.add("fogf");att(fw,()=>HID?"<b>"+ch.n+"</b><small>"+clsFmt(ch.cl)+"</small><p>Toque para ver as habilidades deste inimigo.</p>":pTip(ch.ps.n,ch.ps.t+(jwInv(u).length?" Sombras invocadas: "+jwInv(u).map(x=>x[1]).join(", ")+".":""),ch.n+" · "+clsFmt(ch.cl)+(ch.fms?" · "+ch.fms[fmV]+" em campo · "+ch.fms[1-fmV]+": "+hpP+"/"+mxP+" HP":"")),()=>{if(k.onclick)k.onclick();else if(HID)eInfo(u)});
+   const ui=G.u.indexOf(u),br=(c,n,v,hp,mx)=>{const M=mx||u.mx,key=ui+":"+c;let a=ANI.get(key);if(!a){a={cur:v};ANI.set(key,a)}a.to=v;a.mx=M;a.n=n;a.hp=hp;const cv=a.cur;/* o rotulo vai sempre no HTML, dentro de <b class=brl>, e o CSS o esconde no
    celular. Decidir isso aqui pela classe do body nao serve: a barra fica
    guardada no DOM, e unidades que nao mudaram manteriam o texto anterior. */
-   return"<div class='bar "+c+(cv>0?"":" z")+(hp&&cv<u.mx*.3?" lo":"")+"' data-k='"+key+"' title='"+n+"'><i style='width:"+Math.min(100,100*cv/u.mx)+"%'></i><span><b class='brl'>"+n+" </b>"+(hp?cv+"/"+u.mx:cv)+"</span></div>"};
-   k.append(fw,mk("div","nm",ch.fms?ch.fms[u.fm]+"<small style='display:block;color:var(--mu);font-size:11px'>"+ch.fms[1-u.fm]+": "+u.al.hp+"/"+u.al.mx+" HP</small>":ch.n),u.sb
+   return"<div class='bar "+c+(cv>0?"":" z")+(hp&&cv<M*.3?" lo":"")+"' data-k='"+key+"' title='"+n+"'><i style='width:"+Math.min(100,100*cv/M)+"%'></i><span><b class='brl'>"+n+" </b>"+(hp?cv+"/"+M:cv)+"</span></div>"};
+   k.append(fw,mk("div","nm",ch.fms?ch.fms[fmV]+"<small style='display:block;color:var(--mu);font-size:11px'>"+ch.fms[1-fmV]+": "+hpP+"/"+mxP+" HP</small>":ch.n),u.sb
     /* sombra nao tem corpo: no lugar das tres barras vai o prazo dela */
     ?mk("div","bars","<div class='bar sbv'><i style='width:100%'></i><span><b class='brl'>Sombra </b>"+Math.min(u.sbt,SBT)+(Math.min(u.sbt,SBT)>1?" turnos":" turno")+"</span></div>")
-    :mk("div","bars",br("h","HP",u.hp,1)/* a chave da barra nunca muda: "lo" vira classe, senao a animacao da cura reaproveita o cur antigo */+br("b","Barreira",u.br)+brDef(u,br)));
+    :mk("div","bars",br("h","HP",hpV,1,mxV)/* a chave da barra nunca muda: "lo" vira classe, senao a animacao da cura reaproveita o cur antigo */+br("b","Barreira",u.br)+brDef(u,br)));
    /* segurar o clique na barra de defesa mostra de onde vem cada lado, igual
       aos modificadores de dano */
    k.querySelectorAll(".bar.df,.bar.r").forEach(bd=>att(bd,()=>defTip(u),tc));
@@ -11604,8 +11726,8 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
    if(u.c=="nar"&&u.cln&&u.alive&&!fogHid(u.s)){const e=mk("div","si sk2","<img src='"+IMG.nar_0+"' alt=''><em>∞</em>");att(e,()=>"<b>Clones das Sombras</b><small>Buff · ligada até ser desligada</small><p>As habilidades de Naruto "+(uq(u,"uq_nar_1")?"passam a atingir <b>todos os inimigos</b>, sem perder DANO.":"causam −5 de DANO e passam a atingir <b>todos os inimigos</b>.")+" Pode ser desligada a qualquer momento.</p>",tc);cs.append(e)}
    if(u.c=="tu"&&u.alive&&(!u.rv||u.rvt===G.t)){const e=mk("div","si rv im","<img src='"+IMG.st_REVV+"' alt=''><em>∞</em>");att(e,()=>"<b>Reviver</b><small>"+(u.rv?"Ativo até o fim deste turno":"Buff · permanente")+"</small><p>"+(u.rv?"Já reviveu: ignora o dano e os debuffs restantes deste turno. ":"")+"Ao ser derrotado, volta limpo à batalha com metade do HP máximo (uma vez), sem sofrer dano nem debuffs pelo resto do mesmo turno. Os efeitos do Fruto da Árvore do Poder passam a valer o dobro.</p>",tc);cs.append(e)}if(u.c=="g2"&&u.alive&&(!u.rv||u.rvt===G.t)){const e=mk("div","si rv im","<img src='"+IMG.st_REVV+"' alt=''><em>∞</em>");att(e,()=>"<b>Reviver</b><small>"+(u.rv?"Ativo até o fim deste turno":"Buff · permanente · não pode ser removido")+"</small><p>"+(u.rv?"Já reviveu: ignora o dano restante deste turno. ":"")+"Ao ser derrotado, volta à batalha com o HP completo (uma vez) e fica imune a debuffs pelo resto da batalha.</p>",tc);cs.append(e)}{const n=cs.children.length;if(n>4)cs.classList.add(n>5?"lots":"many");const bz=k.querySelector(".bars");if(bz&&document.body.classList.contains("bt")&&innerWidth>=900&&!document.body.classList.contains("ph")&&!document.body.classList.contains("php"))bz.prepend(cs);else k.append(cs)}
    const sk=mk("div","sk"+(HID?" fog":"")),pwr=mk("div","w pv"),pw=mk("img","ic p"),pb=HID?null:pbadge(u);pw.src=IMG[u.c+(u.c=="eren"&&u.fm&&IMG.eren_p2?"_p2":"_p")];pwr.append(pw);if(pb)pwr.append(mk("span","pb "+pb.c,pb.t));att(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(!HID)hovTip(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(u.c=="bj"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null&&!falTrava()){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();bjPick(u)}}if(u.c=="sak"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null&&!falTrava()){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();if(!u.bya&&sakSt(u)<1){log("Sakura está sem acúmulos de Byakugou");render();return}u.bya=u.bya?0:1;render()}}sk.append(pwr);
-   if(HID&&fogRes(u.s)){sk.innerHTML="";const nb=ch.sk.filter(kk=>kk.fm==null||kk.fm===u.fm).length;sk.append(mk("div","w pv fogs"));for(let n=0;n<nb;n++)sk.append(mk("div","w fogs"));sk.onclick=()=>eInfo(u);sk.title="Ver habilidades";}
-   else skOrd(ch,u).forEach(i=>{const kk=ch.sk[i];const _wu=(typeof upSk=="function"&&upSk(u,i));const w=mk("div","w"+(_wu?" wup":"")+(kk.pv?" pv":"")+(kk.zn?" zn":"")+(G.rqf&&G.rqf.u===G.u.indexOf(u)&&G.rqf.i===i&&Date.now()-G.rqf.t<1500?" rqf":""));w.dataset.i=i;w.dataset.c=u.c,qd=G.q.some(a=>a.u==u&&a.i==i),im=mk("img","ic"+(qd?" q on":ok(u,i)&&!falTrava()?" on":" off"));im.src=IMG[u.c+"_"+i];w.append(im);if(kk.dv&&u.alive&&!fogHid(u.s)){const dvn=kk.dv(u);w.append(mk("span","skdv",dvn+" <small>dano</small>"));w.title=""}if(_wu)w.append(mk("span","wupm","<img src='"+(IMG.ui_eco||"")+"' alt='Eco Despertado'>"));if(qd)w.append(mk("span","qn",String(G.q.findIndex(a=>a.u==u&&a.i==i)+1)));if(u.cd[i]>0)w.append(mk("em","",u.cd[i]>=50?"✖":u.cd[i]));if(cfBloq(u,kk))w.append(mk("span","blqf","<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9.3' fill='#0007' stroke='#ff3b30' stroke-width='2.8'/><path d='M5.6 5.6l12.8 12.8' stroke='#ff3b30' stroke-width='2.8' stroke-linecap='round'/></svg>"));if(kk.vz){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.find(a=>a.u==u&&a.i==i);if(sl||qa)w.append(zStep(u,kk,sl?G.sel:qa,!!qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&G.bot&&u.s==1&&G.q.some(a=>a.u==u&&a.i==i&&a.kk))w.append(mk("span","kkt on","Kaioken ✓"));if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&!(G.bot&&u.s==1)&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(sl||qa)w.append(kkTog(u,i))}att(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""),()=>pick(u,i));hovTip(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""));sk.append(w)});
+   if(HID&&fogRes(u.s)){sk.innerHTML="";const nb=ch.sk.filter(kk=>kk.fm==null||kk.fm===fmV).length;sk.append(mk("div","w pv fogs"));for(let n=0;n<nb;n++)sk.append(mk("div","w fogs"));sk.onclick=()=>eInfo(u);sk.title="Ver habilidades";}
+   else skOrd(ch,dpF?Object.assign(Object.create(u),{fm:fmV}):u).forEach(i=>{const kk=ch.sk[i];const _wu=(typeof upSk=="function"&&upSk(u,i));const w=mk("div","w"+(_wu?" wup":"")+(kk.pv?" pv":"")+(kk.zn?" zn":"")+(G.rqf&&G.rqf.u===G.u.indexOf(u)&&G.rqf.i===i&&Date.now()-G.rqf.t<1500?" rqf":""));w.dataset.i=i;w.dataset.c=u.c,qd=G.q.some(a=>a.u==u&&a.i==i),im=mk("img","ic"+(qd?" q on":ok(u,i)&&!falTrava()?" on":" off"));im.src=IMG[u.c+"_"+i];w.append(im);if(kk.dv&&u.alive&&!fogHid(u.s)){const dvn=kk.dv(u);w.append(mk("span","skdv",dvn+" <small>dano</small>"));w.title=""}if(_wu)w.append(mk("span","wupm","<img src='"+(IMG.ui_eco||"")+"' alt='Eco Despertado'>"));if(qd)w.append(mk("span","qn",String(G.q.findIndex(a=>a.u==u&&a.i==i)+1)));if(u.cd[i]>0)w.append(mk("em","",u.cd[i]>=50?"✖":u.cd[i]));if(cfBloq(u,kk))w.append(mk("span","blqf","<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9.3' fill='#0007' stroke='#ff3b30' stroke-width='2.8'/><path d='M5.6 5.6l12.8 12.8' stroke='#ff3b30' stroke-width='2.8' stroke-linecap='round'/></svg>"));if(kk.vz){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.find(a=>a.u==u&&a.i==i);if(sl||qa)w.append(zStep(u,kk,sl?G.sel:qa,!!qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&G.bot&&u.s==1&&G.q.some(a=>a.u==u&&a.i==i&&a.kk))w.append(mk("span","kkt on","Kaioken ✓"));if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&!(G.bot&&u.s==1)&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(sl||qa)w.append(kkTog(u,i))}att(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""),()=>pick(u,i));hovTip(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""));sk.append(w)});
    if(sbU)k.append(sbTira(u0,sbU,u));
    k.append(sk);us.append(k)});row.append(us);b.append(row)});
  const bar=$("#bar");bar.innerHTML="";const p=spent();
@@ -13617,7 +13739,7 @@ function showMiss(){
   if(nv>=MXMAX)fim.push(k);else if(r.pt>=lim)and.push([k,Math.min(mxDestNv(r),g)])}catch(e){}});
  and.sort((a,b)=>b[1]-a[1]);
  const ar=k=>IMG[k+"_s"]||IMG[k+"_f"]||"";
- bd.append(mk("div","mxmshd","<img class='mxmsev' src='"+mxArte(MXMAX)+"' alt=''><div><small>Maestria</small><b>Missão final</b>"
+ bd.append(mk("div","mxmshd",""+mzHtml(MXMAX,"mxmsev")+"<div><small>Maestria</small><b>Missão final</b>"
   +"<p>Quando um personagem completa os pontos do nível 9 ("+fnum(lim)+"), começa a missão final: consiga <b>"+g+" MVPs/SVPs</b> com ele na ranqueada para chegar à <b>Maestria 10</b>.</p>"
   +"<div class='mxmsct'><span>Em andamento <b>"+and.length+"</b></span><span>Concluídas <b>"+fim.length+"</b></span></div></div>"));
  bd.append(mk("div","mxmsh","<span>Em andamento</span>"));
@@ -16030,7 +16152,7 @@ async function rkSincroniza(){if(!rkSrv())return null;
   if(G.scr=="lb")try{showLobby()}catch(e){}
   return rkLoad()}catch(e){return null}}
 
-Object.assign(IMG,{"mx_01":"/_blob/7c385a7fd1e3117d900d7eb6dfee4b4b","mx_02":"/_blob/8b28e0b46eeca62220a20f39e71bb753","mx_03":"/_blob/107c7028564b437da321396994167381","mx_04":"/_blob/0c38b22fdfcd23acd9911eaf312ff714","mx_05":"/_blob/8e2abc8e63e96b2fc3794e9b93a3bb4d","mx_06":"/_blob/a187e915a3ad17f4437d0c27996c1b16","mx_07":"/_blob/e278b10b039bfe74d54bf62998d3c3d4","mx_08":"/_blob/097eb32374ebf54f85f1c6eb8e07ec22","mx_09":"/_blob/1824fb4bd8e95351e31ff5f75cc8f5b4","mx_10":"/_blob/d05f8f8dad446a6df93671e0e81626a9","mxev_01":"/_blob/6984208d1c2829962fedab4042bfac2a","mxev_02":"/_blob/543b0f9a63b5d88b32d0b5052d63931e","mxev_03":"/_blob/40ad264d8c10f24f08eda025367a8512","mxev_04":"/_blob/7e35fd38cec6aaf2633a0d4fe034a3fd","mxev_05":"/_blob/ea02767d57491ef86a4b359349003358","mxev_06":"/_blob/fa79c9cef286afc9e1a7ed699795d9d9","mxev_07":"/_blob/16b2bf2f1f3264512749986bb6beaf54","mxev_08":"/_blob/04eabb40bb7671e68121ebcf7faa983f","mxev_09":"/_blob/6005a93bc81fc80b87a7900e8a924194"});
+Object.assign(IMG,{"mx_01":"/_blob/7c385a7fd1e3117d900d7eb6dfee4b4b","mx_02":"/_blob/8b28e0b46eeca62220a20f39e71bb753","mx_03":"/_blob/107c7028564b437da321396994167381","mx_04":"/_blob/0c38b22fdfcd23acd9911eaf312ff714","mx_05":"/_blob/8e2abc8e63e96b2fc3794e9b93a3bb4d","mx_06":"/_blob/a187e915a3ad17f4437d0c27996c1b16","mx_07":"/_blob/e278b10b039bfe74d54bf62998d3c3d4","mx_08":"/_blob/097eb32374ebf54f85f1c6eb8e07ec22","mx_09":"/_blob/1824fb4bd8e95351e31ff5f75cc8f5b4","mx_10":"/_blob/d05f8f8dad446a6df93671e0e81626a9"});
 /* ===== MAESTRIA DE PERSONAGENS =====
    Progresso permanente por personagem, separado da ranqueada. Dez niveis; o
    decimo exige pontos E destaques. Pontos nunca caem: derrota tambem soma.
@@ -16058,7 +16180,7 @@ const mxSeloTier=n=>n>=9?3:n>=6?2:n>=3?1:0;
 const MXAC=(()=>{const a=[0];MXCFG.passos.forEach(p=>a.push(a[a.length-1]+p));return a})();
 const MXMAX=MXAC.length;                    /* 10 */
 const mxArte=n=>IMG["mx_"+String(Math.max(1,Math.min(MXMAX,n))).padStart(2,"0")]||"";
-const mxEvo=de=>IMG["mxev_"+String(Math.max(1,Math.min(MXMAX-1,de))).padStart(2,"0")]||"";
+/* a78: as animações nivel-XX-para-YY (IMG.mxev_*) não são mais usadas: a forja (maestriaSobe) monta a medalha */
 
 /* nivel a partir dos pontos; o 10 fica travado sem os destaques */
 function mxNivel(pt,dest){let n=1;
@@ -16277,7 +16399,7 @@ function mxSelo(k){const r=mxDe(k);return mxSeloV(r.pt,mxDestNv(r),mxDest(r))}
 function mxSeloV(pt,dn,dt){pt=Math.max(0,+pt||0);dn=Math.max(0,+dn||0);const d=Math.max(0,dt==null?dn:+dt||0),r={pt:pt};
  const n=mxNivel(pt,dn);
  return "<i class='mxsl"+(n>=MXMAX?" max":"")+"' title='Maestria "+n+" · "+mxN(r.pt)+" pontos"+(d?" · "+d+" destaque"+(d>1?"s":""):"")+"'>"
-  +"<span class='mxsli'><img src='"+mxArte(n)+"' alt=''><b>"+n+"</b></span>"
+  +"<span class='mxsli'>"+mzHtml(n)+"<b>"+n+"</b></span>"
   +(d?"<u><i class='mxsld'></i>"+d+"</u>":"")+"</i>"}
 /* a maestria que este aparelho mostra aos outros: [pontos, destaques] por personagem */
 function mxPacote(){const M=mxLer(),o={};
@@ -16306,7 +16428,7 @@ function mxResumo(){const ks=ROS.filter(k=>C[k]);
 /* painel da ficha: progresso, numeros e recompensas */
 function mxPainel(k){const r=mxDe(k),d=mxDest(r),P=mxProg(r.pt,mxDestNv(r)),n=P.n;
  const premios=mxPremios(r,k);
- const cab="<div class='mxpc'><span class='mxsli mxslg'><img src='"+mxArte(n)+"' alt=''><b>"+n+"</b></span>"
+ const cab="<div class='mxpc'><span class='mxsli mxslg'>"+mzHtml(n)+"<b>"+n+"</b></span>"
   +"<div><small>Maestria</small><b>"+(n>=MXMAX?"Nível "+mxNivelInf(r.pt,mxDestNv(r)):"Nível "+n)+"</b>"
   +"<em>"+mxN(r.pt)+" pontos acumulados</em></div></div>";
  let meio;
@@ -16341,18 +16463,70 @@ function mxPainel(k){const r=mxDe(k),d=mxDest(r),P=mxProg(r.pt,mxDestNv(r)),n=P.
 function mxFesta(L,fim){if(!L||!L.length){if(fim)try{fim()}catch(e){}return}const it=L.shift();
  const ov=mk("div","mxfes");ov.id="mxfes";
  ov.innerHTML=it.missao
-  ?"<div class='mxfbx mxfmi'><img class='mxfev' src='"+mxArte(MXMAX)+"' alt=''>"
+  ?"<div class='mxfbx mxfmi'>"+mzHtml(MXMAX,"mxfev")
    +"<b>Missão final da Maestria</b><span>"+escH(shn(it.k))+"</span>"
    +"<small>Consiga "+MXCFG.destaques+" MVPs/SVPs com "+escH(shn(it.k))+" para completar a maestria</small></div>"
-  :"<div class='mxfbx'><img class='mxfev' src='"+(it.de>=MXMAX?mxArte(MXMAX):mxEvo(it.de))+"' alt=''>"
+  :"<div class='mxfbx'>"+mzHtml(it.de>=MXMAX?MXMAX:it.de,"mxfev")
    +"<b>Maestria "+it.para+"</b><span>"+escH(shn(it.k))+"</span>"
    +"<small>"+(it.para==MXMAX?"Desafio final concluído":"Nível "+it.de+" → "+it.para)+"</small>"
    +(MXCFG.premios[it.para]?"<em class='mxfdb'>Desbloqueado: "+escH(mxPremioTxt(it.k,it.para))+"</em>":"")+"</div>";
  let foi=0;const fecha=()=>{if(foi)return;foi=1;ov.remove();mxFesta(L,fim)};
  ov.onclick=fecha;document.body.append(ov);
  try{sfx("ok")}catch(e){}
- setTimeout(fecha,it.missao?5200:4200)}
+ /* a78: a forja monta a medalha nova; subida de mais de um nível toca uma depois da outra */
+ let dur=0;if(!it.missao&&it.de<MXMAX){const md=ov.querySelector(".mz.mxfev");if(md)dur=mzSobeVarios(md,it.de,Math.min(it.para,MXMAX))}
+ setTimeout(fecha,Math.max(it.missao?5200:4200,dur+1600))}
 
+/* ===== a78: MAESTRIA (prévia do dono, 11/12): medalha parada com efeito e subida em forja =====
+   Imagens: mx_01..mx_10 (paradas, também recorte da faixa de luz e peças da forja); mxbri_09/10 (com brilho). */
+Object.assign(IMG,{mxbri_09:"/_blob/3799ba5159a1167e72eef1a696830121",mxbri_10:"/_blob/81629834595d74eb83d85f5cca194ce3"});
+const MZT=[[13,22],[87,27],[80,80],[17,76],[50,5]];
+const mzCor=n=>n<4?"#e8a070":n<7?"#dfe6f2":n<9?"#ffd24a":n<10?"#5fe0b0":"#9fd4ff";
+/* mask-composite e container-type: sem eles a subida vira a troca simples */
+const MZOK=(()=>{try{return (CSS.supports("mask-composite","exclude")||CSS.supports("-webkit-mask-composite","xor"))&&CSS.supports("container-type","inline-size")}catch(e){return false}})();
+const mzN=n=>Math.max(1,Math.min(MXMAX,n|0||1));
+function mzIn(n){const p=mxArte(n),b=(n>=9&&IMG["mxbri_"+String(n).padStart(2,"0")])||p;
+ return'<z-fx class="mzG"></z-fx>'+(n>=9?'<z-fx class="mzR"></z-fx>':"")+'<img class="mzB" src="'+b+'" alt="Maestria nível '+n+'">'+(b!==p?'<img class="mzS" src="'+p+'" alt="">':"")+'<z-fx class="mzL"></z-fx>'
+  +(n==7||n==8?MZT.slice(0,n==7?3:5).map((q,k)=>'<z-fx class="mzT" style="left:'+q[0]+'%;top:'+q[1]+'%;animation-delay:'+-k*.55+'s"></z-fx>').join(""):"")}
+/* a medalha como texto, para as telas montadas por innerHTML; cls = classe de tamanho do lugar */
+function mzHtml(n,cls){n=mzN(n);return'<z-fx class="mz n'+n+(cls?" "+cls:"")+'" data-n="'+n+'" style="--m:url('+mxArte(n)+')">'+mzIn(n)+'</z-fx>'}
+/* maestriaMonta(elemento, nível): desenha a medalha parada com o efeito do nível (classes de tamanho do lugar ficam) */
+function maestriaMonta(el,n){n=mzN(n);el.className=["mz","n"+n].concat([...el.classList].filter(c=>!/^(mz|mzSub|mzPop|mzOff|n\d+)$/.test(c))).join(" ");el.dataset.n=n;
+ el.style.setProperty("--m","url("+mxArte(n)+")");el.innerHTML=mzIn(n);mzVe(el)}
+function mzPeca(el,cls,kf,ms,cor){const e=document.createElement("z-fx");e.className=cls;if(cor)e.style.setProperty("--c",cor);el.append(e);e.animate(kf,{duration:ms,easing:"ease-out",fill:"both"}).onfinish=()=>e.remove()}
+/* onde ficam o símbolo e a moldura em cada medalha: centro x, centro y, raio do símbolo, raio da moldura (em % da largura).
+   Se alguma imagem de maestria for trocada, a linha dela precisa ser refeita. */
+const MZG=[0,[50,60,18,25],[50,61,16,26],[50,60,18,26],[50,59,19,25],[50,58,19,25.5],[50,49.5,16,22],[50,53,17,24],[50,49.5,16,23.5],[50,49.5,15,26],[49,48,16,27]];
+const MZP=["moldura","asaE","asaD","fita","base","simbolo"],MZD={moldura:[0,0],asaE:[-1,0],asaD:[1,0],fita:[0,-1],base:[0,1],simbolo:[0,0]};
+function mzPecas(el,n){const g=MZG[n],m=document.createElement("z-fx");m.className="mzM";m.style.cssText="--cx:"+g[0]+"%;--cy:"+g[1]+"%;--r1:"+g[2]+"cqw;--r2:"+g[3]+"cqw";
+ m.innerHTML=MZP.map(p=>'<z-fx class="mzQ '+p+'" style="background-image:url('+mxArte(n)+')"></z-fx>').join("");el.append(m);const o={m};MZP.forEach((p,k)=>o[p]=m.children[k]);return o}
+function mzEstouro(el,cor){el.classList.add("mzPop");el.style.setProperty("--c",cor);setTimeout(()=>{el.classList.remove("mzPop");el.style.removeProperty("--c")},700);
+ mzPeca(el,"mzF",[{opacity:.95,transform:"scale(.6)"},{opacity:0,transform:"scale(1.5)"}],420);mzPeca(el,"mzA",[{transform:"scale(.5)",opacity:1},{transform:"scale(5)",opacity:0}],600,cor);
+ for(let k=0;k<14;k++){const a=k/14*6.283+Math.random()*.4,d=(110+Math.random()*90)+"%";mzPeca(el,"mzP",[{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate(calc(cos("+a+"rad)*"+d+"*8),calc(sin("+a+"rad)*"+d+"*8)) scale(.2)",opacity:0}],500+Math.random()*300,cor)}}
+const mzAn=(e,kf,ms,at,ez)=>e.animate(kf,{duration:ms,delay:at||0,easing:ez||"cubic-bezier(.2,.9,.3,1.2)",fill:"both"});
+const mzFaisca=(el,p,cor)=>{const d=MZD[p];for(let k=0;k<5;k++){const a=Math.random()*6.283;mzPeca(el,"mzP",[{transform:"translate("+d[0]*260+"%,"+d[1]*260+"%) scale(.8)",opacity:1},{transform:"translate(calc("+d[0]*260+"% + cos("+a+"rad)*500%),calc("+d[1]*260+"% + sin("+a+"rad)*500%)) scale(.2)",opacity:0}],380,cor)}};
+/* FORJA: cada peça é batida no lugar, uma de cada vez. Chega em brasa, esfria e solta faíscas a cada batida. Devolve a duração em ms */
+function mzForja(el,q,cor){["base","moldura","asaE","asaD","fita","simbolo"].forEach((p,k)=>{const at=250+k*250;mzAn(q[p],[{transform:"scale(1.4)",opacity:0,filter:"brightness(4) saturate(0)"},{transform:"scale(.96)",opacity:1,filter:"brightness(3) saturate(.4)",offset:.35},{transform:"none",opacity:1,filter:"brightness(1)"}],420,at,"ease-out");
+   setTimeout(()=>{if(!el.isConnected)return;mzFaisca(el,p,cor);el.animate([{transform:"translate(0,0)"},{transform:"translate(2px,3px)"},{transform:"none"}],{duration:120})},at+150)});return 250+5*250+430}
+/* maestriaSobe(elemento, novo nível, aoFim): a antiga sai, a nova é montada peça por peça e fecha com clarão, onda e faíscas.
+   Pedido com outra subida tocando no mesmo elemento é ignorado: quem chama enfileira (mzSobeVarios) */
+function maestriaSobe(el,para,aoFim){para=mzN(para);const de=Math.max(1,para-1),cor=mzCor(para),fim=()=>{maestriaMonta(el,para);aoFim&&aoFim()};if(el._sobe)return;
+ if(rvxLeve()||!MZOK){el._sobe=1;el.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:400});setTimeout(()=>{el._sobe=0;fim()},200);return}
+ el._sobe=1;el.classList.add("mzSub");const im=el.querySelector("img.mzB")||el.querySelector("img");im.src=mxArte(de);el.querySelectorAll("img.mzS").forEach(x=>x.remove());
+ im.animate([{transform:"none",opacity:1},{transform:"scale(.6)",opacity:0}],{duration:260,easing:"ease-in",fill:"forwards"});
+ const g=el.querySelector(".mzG");if(g)g.style.opacity=0;const q=mzPecas(el,para);MZP.forEach(p=>q[p].style.opacity=0);
+ const t=mzForja(el,q,cor);
+ setTimeout(()=>{el._sobe=0;if(!el.isConnected)return;fim();mzEstouro(el,cor)},t)}
+/* várias subidas seguidas no mesmo lugar (de 3 para 5: 3→4 e depois 4→5); devolve a duração aproximada */
+function mzSobeVarios(el,de,para,aoFim){const passo=n=>{if(n>para||!el.isConnected){aoFim&&aoFim();return}maestriaSobe(el,n,()=>setTimeout(()=>passo(n+1),n<para?450:0))};passo(de+1);
+ return (para-de)*((rvxLeve()||!MZOK)?650:2400)}
+/* efeito só nos que estão na tela: o resto fica com a imagem */
+let MZIO=null,MZVT=0;const MZVL=[];
+function mzVe(el){try{if(!window.IntersectionObserver||el._mzv)return;if(!MZIO)MZIO=new IntersectionObserver(L=>L.forEach(x=>x.target.classList.toggle("mzOff",!x.isIntersecting)),{rootMargin:"40px"});
+ el._mzv=1;MZVL.push(el);MZIO.observe(el)}catch(e){}}
+function mzVarre(){if(MZVT)return;MZVT=requestAnimationFrame(()=>{MZVT=0;try{for(let i=MZVL.length-1;i>=0;i--)if(!MZVL[i].isConnected){MZIO.unobserve(MZVL[i]);MZVL.splice(i,1)}
+ document.querySelectorAll(".mz,.rke").forEach(mzVe)}catch(e){}})}
+try{new MutationObserver(mzVarre).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 /* ===== fim da Maestria ===== */
 
 /* ---- o banco do artifact guarda o progresso da conta; o local e so espelho ----
@@ -16487,29 +16661,76 @@ function rkPromoShow(p){
  const comp=p.tipo=="comp";
  const r=comp?RKCFG.ranks:p.r,d=comp?1:p.d;
  const nome=comp?(RKN[RKCFG.ranks-1]+" · Classificação"):(RKN[r-1]+" "+rkDivN(d));
- const an=rkPromoArte(r,d),est=IMG["rk_"+r+"_"+d];
+ const de=comp?[r,d]:(p.de&&p.de[0]?p.de:null);
  const ov=mk("div","");ov.id="rkpr";
  const bx=mk("div","rkprbx");
- const art=mk("div","rkprart"+(an?"":" sem"));
- art.innerHTML="<i class='rkprglow'></i><img src='"+(an||est||"")+"' alt=''>";
+ const art=mk("div","rkprart");
+ art.innerHTML="<i class='rkprglow'></i>"+rkeHtml(de?de[0]:r,de?de[1]:d);
  bx.append(art);
  bx.append(mk("p","rkprtt",comp?"Você entrou na":"Você foi promovido para"));
- bx.append(mk("h2","rkprn",nome));
- if(p.sub)bx.append(mk("p","rkprsub",p.sub));
+ bx.append(mk("h2","rkprn rkprEsp",nome));
+ if(p.sub)bx.append(mk("p","rkprsub rkprEsp",p.sub));
  const b=mk("button","lam lam-g rkprgo","Continuar");
  const fecha=()=>{ov.remove();document.removeEventListener("keydown",esc,true)};
  const esc=e=>{if(e.key=="Escape"||e.key=="Enter"){e.stopPropagation();fecha()}};
  b.onclick=fecha;document.addEventListener("keydown",esc,true);
  bx.append(b);ov.append(bx);document.body.append(ov);
  try{zPlay&&zPlay("win")}catch(e){}
+ /* a79: o emblema novo é montado na tempestade; o nome (e o aviso de novo ranque) entra quando ele fecha */
+ {const el=art.querySelector(".rke"),vem=()=>bx.querySelectorAll(".rkprEsp").forEach(e=>{e.classList.remove("rkprEsp");e.classList.add("rkprVem")});
+  setTimeout(()=>{if(el&&el.isConnected)rankSobe(el,de,[r,d],vem);else vem()},de?450:200)}
  return ov}
 /* a promoção fica guardada no fim da partida e aparece na tela de resultado */
 function rkPromoPend(r,st){
  if(!r||!r.promo)return;
- G.rkProm=r.promo=="comp"?{tipo:"comp"}:{r:st.rank,d:st.div,
+ G.rkProm=r.promo=="comp"?{tipo:"comp"}:{r:st.rank,d:st.div,de:(r.rankAnt&&r.divAnt)?[+r.rankAnt,+r.divAnt]:(r.promo=="div"?[st.rank,st.div+1]:[st.rank-1,1]),
   sub:r.promo=="rank"?(st.rank==SUGRK?"Novo rank alcançado · daqui em diante você escolhe sem sugestão":"Novo rank alcançado"):""}}
 function rkPromoSolta(){const p=G.rkProm;if(!p)return;G.rkProm=null;setTimeout(()=>{try{rkPromoShow(p)}catch(e){}},420)}
 
+/* ===== a79: RANQUE (prévia do dono, 11/12): emblema parado com efeito e subida em tempestade ===== */
+Object.assign(IMG,{zfx_raio_branco:"/_blob/e1316408006605ad2d2116096bb1cef0"});
+const RKC=["","#cfd6e2","#f0a070","#dfe8f5","#ffc850","#5fe0b0","#5cd0ff","#c080ff"];
+/* onde ficam a gema e a moldura em cada emblema e quais peças ele tem (medido das 35 imagens): centro x, centro y, gema x/y,
+   moldura x/y, em % da largura. Se alguma imagem de ranque for trocada, a linha dela precisa ser refeita. */
+const RKG={"rk_1_1":[49.6,40.2,15.5,25.0,29.5,35.5,["moldura","topo","asaD","placa","asaE","gema"]],"rk_1_2":[49.4,43.4,10.5,17.0,20.0,24.2,["moldura","asaD","placa","asaE","gema"]],"rk_1_3":[49.4,44.2,9.3,15.0,17.7,21.4,["moldura","asaD","placa","asaE","gema"]],"rk_1_4":[49.8,44.2,8.9,14.3,14.6,20.4,["moldura","asaD","placa","asaE","gema"]],"rk_1_5":[49.5,44.9,7.7,12.4,10.8,17.6,["moldura","placa","gema"]],"rk_2_1":[49.6,40.4,15.6,25.2,29.7,35.7,["moldura","topo","asaD","placa","asaE","gema"]],"rk_2_2":[49.6,43.4,10.1,16.3,19.2,23.2,["moldura","asaD","placa","asaE","gema"]],"rk_2_3":[49.8,44.2,8.9,14.3,16.9,20.4,["moldura","topo","asaD","placa","asaE","gema"]],"rk_2_4":[49.9,44.9,7.7,12.4,14.6,17.6,["moldura","asaD","placa","asaE","gema"]],"rk_2_5":[49.6,45.5,7.1,11.4,13.4,16.2,["moldura","asaD","placa","asaE","gema"]],"rk_3_1":[49.9,40.2,16.0,25.7,30.3,36.5,["moldura","topo","asaD","placa","asaE","gema"]],"rk_3_2":[49.6,42.6,11.5,18.6,21.9,26.4,["moldura","topo","asaD","placa","asaE","gema"]],"rk_3_3":[49.6,43.1,10.6,17.2,20.2,24.4,["moldura","asaD","placa","asaE","gema"]],"rk_3_4":[49.8,44.1,9.1,14.6,15.4,20.8,["moldura","asaD","placa","asaE","gema"]],"rk_3_5":[49.6,44.9,7.7,12.4,10.8,17.6,["moldura","placa","gema"]],"rk_4_1":[49.8,40.0,15.9,25.6,30.1,36.3,["moldura","topo","asaD","placa","asaE","gema"]],"rk_4_2":[49.7,42.8,11.6,18.7,22.0,26.6,["moldura","topo","asaD","placa","asaE","gema"]],"rk_4_3":[49.7,43.1,10.6,17.2,20.2,24.4,["moldura","topo","asaD","placa","asaE","gema"]],"rk_4_4":[49.5,44.3,9.2,14.8,17.4,21.0,["moldura","asaD","placa","asaE","gema"]],"rk_4_5":[49.5,44.9,7.7,12.4,14.6,17.6,["moldura","asaD","placa","asaE","gema"]],"rk_5_1":[49.7,41.2,14.2,22.9,27.0,32.5,["moldura","topo","asaD","placa","asaE","gema"]],"rk_5_2":[49.6,43.3,10.7,17.3,20.4,24.6,["moldura","asaD","placa","asaE","gema"]],"rk_5_3":[49.6,43.4,10.1,16.3,19.2,23.2,["moldura","asaD","placa","asaE","gema"]],"rk_5_4":[49.7,44.5,8.8,14.2,16.7,20.2,["moldura","asaD","placa","asaE","gema"]],"rk_5_5":[49.5,45.3,7.4,12.0,14.1,17.0,["moldura","asaD","placa","asaE","gema"]],"rk_6_1":[49.9,41.0,14.6,23.5,27.7,33.3,["moldura","topo","asaD","placa","asaE","gema"]],"rk_6_2":[49.6,43.1,10.6,17.2,20.2,24.4,["moldura","asaD","placa","asaE","gema"]],"rk_6_3":[49.5,43.9,9.9,15.9,18.7,22.6,["moldura","asaD","placa","asaE","gema"]],"rk_6_4":[49.7,44.1,9.1,14.6,17.2,20.8,["moldura","asaD","placa","asaE","gema"]],"rk_6_5":[49.8,44.6,8.2,13.2,14.1,18.8,["moldura","placa","gema"]],"rk_7_1":[49.5,40.9,14.3,23.1,27.2,32.7,["moldura","topo","asaD","placa","asaE","gema"]],"rk_7_2":[49.7,42.9,11.0,17.7,20.9,25.2,["moldura","topo","asaD","placa","asaE","gema"]],"rk_7_3":[49.5,43.4,10.5,17.0,20.0,24.2,["moldura","asaD","placa","asaE","gema"]],"rk_7_4":[49.9,43.9,9.4,15.2,17.9,21.6,["moldura","asaD","placa","asaE","gema"]],"rk_7_5":[49.6,44.7,8.0,12.9,13.7,18.4,["moldura","topo","placa","gema"]]};
+const RKDIR={moldura:[0,0],asaE:[-1,0],asaD:[1,0],topo:[0,-1],placa:[0,1],gema:[0,0]};
+const rkeNome=(r,d)=>{try{return RKN[r-1]+" "+rkDivN(d)}catch(e){return""}};
+function rkeIn(r,d){const k="rk_"+r+"_"+d;return'<z-fx class="rkeG"></z-fx><img src="'+(IMG[k]||"")+'" alt="'+escH(rkeNome(r,d))+'"><z-fx class="rkeL"></z-fx>'}
+/* o emblema como texto, para as telas montadas por innerHTML; cls = classe de tamanho do lugar */
+function rkeHtml(r,d,cls){const k="rk_"+r+"_"+d;return'<z-fx class="rke'+(cls?" "+cls:"")+'" data-k="'+k+'" style="--c:'+RKC[r]+';--m:url('+(IMG[k]||"")+')">'+rkeIn(r,d)+'</z-fx>'}
+/* rankMonta(elemento, ranque 1-7, divisão 1-5): o emblema parado, com brilho na cor do ranque e a faixa de luz */
+function rankMonta(el,r,d){const k="rk_"+r+"_"+d;el.className=["rke"].concat([...el.classList].filter(c=>!/^(rke|rkeSub|rkePop|mzOff)$/.test(c))).join(" ");el.dataset.k=k;
+ el.style.setProperty("--c",RKC[r]);el.style.setProperty("--m","url("+(IMG[k]||"")+")");el.innerHTML=rkeIn(r,d);mzVe(el)}
+function rkPecas(el,k){const g=RKG[k],m=document.createElement("z-fx");m.className="rkeM";m.style.cssText="--cx:"+g[0]+"%;--cy:"+g[1]+"%;--x1:"+g[2]+"cqw;--y1:"+g[3]+"cqw;--x2:"+g[4]+"cqw;--y2:"+g[5]+"cqw";
+ m.innerHTML=g[6].map(p=>'<z-fx class="rkeQ '+p+'" style="background-image:url('+IMG[k]+')"></z-fx>').join("");el.append(m);const o={m,lista:g[6]};g[6].forEach((p,i)=>o[p]=m.children[i]);return o}
+function rkPeca(el,cls,kf,ms,cor){const e=document.createElement("z-fx");e.className=cls;if(cor)e.style.setProperty("--c",cor);el.append(e);e.animate(kf,{duration:ms,easing:"ease-out",fill:"both"}).onfinish=()=>e.remove()}
+function rkEstouro(el,cor,forte){el.classList.add("rkePop");setTimeout(()=>el.classList.remove("rkePop"),700);
+ rkPeca(el,"rkeF",[{opacity:.95,transform:"scale(.6)"},{opacity:0,transform:"scale("+(forte?2.2:1.5)+")"}],forte?600:420);rkPeca(el,"rkeA",[{transform:"scale(.5)",opacity:1},{transform:"scale("+(forte?8:5)+")",opacity:0}],forte?800:600,cor);
+ if(forte)setTimeout(()=>{if(el.isConnected)rkPeca(el,"rkeA",[{transform:"scale(.5)",opacity:1},{transform:"scale(6)",opacity:0}],700,cor)},160);
+ for(let j=0,n=forte?26:14;j<n;j++){const a=j/n*6.283+Math.random()*.4,q=(110+Math.random()*(forte?170:90))+"%";rkPeca(el,"rkeP",[{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate(calc(cos("+a+"rad)*"+q+"*8),calc(sin("+a+"rad)*"+q+"*8)) scale(.2)",opacity:0}],500+Math.random()*(forte?600:300),cor)}}
+const rkAn=(e,kf,ms,at,ez)=>e.animate(kf,{duration:ms,delay:at||0,easing:ez||"cubic-bezier(.2,.9,.3,1.2)",fill:"both"});
+const rkTreme=el=>el.animate([{transform:"translate(0,0)"},{transform:"translate(2px,3px)"},{transform:"none"}],{duration:120});
+/* onde fica cada peça, em % do emblema (para os raios caírem no lugar certo) */
+const rkPos=(k,p)=>{const g=RKG[k],v=RKDIR[p];return p=="moldura"?[g[0],g[1]-g[5]*.8]:[g[0]+v[0]*(g[4]+8),g[1]+v[1]*(g[5]+(v[1]>0?4:9))]};
+/* raio do pacote KanaWorks (thunder_strike_01, em branco): grade 8x7, célula 112x200, apoio em 50% / 91,7% */
+const RKS={raio:{k:"zfx_raio_branco",c:8,r:7,w:112,h:200,px:.5,py:.917}};
+function rkSpr(el,k,x,y,alt,o){const s=RKS[k],lg=alt*s.w/s.h,e=document.createElement("z-fx"),t0=performance.now();e.className="rkeS";
+ e.style.cssText="left:calc("+x+"cqw - "+lg*s.px+"cqw);top:calc("+y+"cqw - "+alt*s.py+"cqw);width:"+lg+"cqw;height:"+alt+"cqw;background-image:url("+IMG[s.k]+");background-size:"+s.c*100+"% "+s.r*100+"%;"+(o.css||"");el.append(e);
+ (function q(n){let f=o.de+Math.floor((n-t0)*o.fps/1000);if(o.volta&&n-t0<o.volta)f=o.de+(f-o.de)%(o.ate-o.de);if(f>=o.ate||!e.isConnected){e.remove();return}e.style.backgroundPosition=(f%s.c)/(s.c-1)*100+"% "+Math.floor(f/s.c)/(s.r-1)*100+"%";requestAnimationFrame(q)})(t0);return e}
+const RKORD=["placa","moldura","asaE","asaD","topo","gema"];
+/* TEMPESTADE: um raio cai em cada peça e ela aparece no clarão. O último raio, o maior, crava a gema. Devolve a duração em ms */
+function rkTempestade(el,q,cor,kp){const o=RKORD.filter(p=>q[p]);o.forEach((p,i)=>{const at=250+i*240,[x,y]=rkPos(kp,p),g=p=="gema";setTimeout(()=>{if(!el.isConnected)return;rkSpr(el,"raio",x,y+(g?10:4),g?150:95,{de:8,ate:30,fps:55,css:"filter:drop-shadow(0 0 5px "+cor+")"});rkTreme(el);
+    rkPeca(el,"rkeA",[{transform:"translate("+(x-50)*2.5+"%,"+(y-50)*2.5+"%) scale(.3)",opacity:1},{transform:"translate("+(x-50)*2.5+"%,"+(y-50)*2.5+"%) scale("+(g?3:1.6)+")",opacity:0}],350,cor)},at);
+   rkAn(q[p],[{opacity:0,transform:"scale(1.2)",filter:"brightness(5)"},{opacity:1,transform:"scale(1)",filter:"brightness(3)",offset:.3},{opacity:1,transform:"none",filter:"brightness(1)"}],380,at+90,"ease-out")});return 250+(o.length-1)*240+480}
+/* rankSobe(elemento, de [ranque,divisão] ou vazio, para [ranque,divisão], aoFim): o antigo sai e o novo é montado peça por peça.
+   Subir de ranque (e não só de divisão) tem o fecho mais forte. Com "de" vazio o emblema é montado do nada */
+function rankSobe(el,de,para,aoFim){const kp="rk_"+para[0]+"_"+para[1],cor=RKC[para[0]],novoRanque=!de||para[0]!=de[0],fim=()=>{rankMonta(el,para[0],para[1]);aoFim&&aoFim()};if(el._sobe)return;
+ if(rvxLeve()||!MZOK||!RKG[kp]){el._sobe=1;el.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:400});setTimeout(()=>{el._sobe=0;fim()},200);return}
+ el._sobe=1;el.classList.add("rkeSub");el.style.setProperty("--c",cor);
+ try{new Image().src=IMG.zfx_raio_branco}catch(e){}
+ const im=el.querySelector("img");if(!de)im.style.opacity=0;else im.animate([{transform:"none",opacity:1},{transform:"scale(.6)",opacity:0}],{duration:260,easing:"ease-in",fill:"forwards"});
+ const q=rkPecas(el,kp);q.lista.forEach(p=>q[p].style.opacity=0);
+ setTimeout(()=>{el._sobe=0;if(!el.isConnected)return;fim();rkEstouro(el,cor,novoRanque)},rkTempestade(el,q,cor,kp))}
 /* ===== lobby: onde o jogador escolhe o que vai jogar ===== */
 let LBM="fila";                                   /* o que está aberto no lobby */
 let RKFR={r:0,d:0};   /* filtro da Classificação: rank e divisão (0 = a lista toda) */
@@ -16783,6 +17004,7 @@ function rkPontosShow(r){
   "<p class='rkptr'>"+rkNome(st)+"</p>"+
   "<div class='rkptm'>"+rkMedalha(st)+"</div>";
  ov.append(bx);document.body.append(ov);
+ if(st.n===1&&!r.promo&&!rkComp(st)){const el=bx.querySelector(".rkptm .rke");if(el){el.querySelector("img").style.opacity=0;setTimeout(()=>{if(el.isConnected)rankSobe(el,null,[st.rank,st.div])},450)}}
  const alvo=Math.abs(r.pts|0),ini=r.prAnt|0,fim=r.promo?need:(r.prDep|0);
  const vEl=bx.querySelector("#rkptv"),pEl=bx.querySelector("#rkptpr"),fEl=bx.querySelector("#rkptf");
  if(fEl&&need)fEl.style.width=Math.max(0,Math.min(100,ini/need*100))+"%";
@@ -16855,7 +17077,7 @@ function rkBarra(st){const need=rkComp(st)?0:rkNeed(st),v=rkComp(st)?st.pc:st.pr
  return"<div class='rkbar'><i style='width:"+pct+"%'></i><span>"+v+(need?" / "+need+" PR":" PC")+"</span></div>"}
 function rkMedalha(st,g){const r=rkComp(st)?7:st.rank,dv=rkComp(st)?1:st.div;
  const im=IMG["rk_"+r+"_"+dv];                      /* arte própria do rank, quando já existe */
- if(im)return"<div class='rkmed art"+(g?" g":"")+"' title='"+rkNome(st)+"'><img src='"+im+"' alt=''></div>";
+ if(im)return"<div class='rkmed art"+(g?" g":"")+"' title='"+rkNome(st)+"'>"+rkeHtml(r,dv)+"</div>";
  return"<div class='rkmed r"+r+(rkComp(st)?" top":"")+(g?" g":"")+"'><b>"+r+"</b><small>"+(rkComp(st)?"★":rkDivN(st.div))+"</small></div>"}
 function rkTempo(){const f=rkSeasonFim(),ms=f-Date.now();if(ms<=0)return"encerrando";
  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
@@ -17011,9 +17233,9 @@ function rkBatalha(x){
    "<div class='rkbcol eu'>"+lado(0)+"</div>"+
    "<div class='rkbmid'>"+
     "<div class='rkbvs'>"+
-     "<div class='rkbp'>"+(medEu?"<img src='"+medEu+"' alt=''>":"")+"<b>"+eu+"</b></div>"+
+     "<div class='rkbp'>"+(medEu?rkeHtml(x.rank||1,x.div||5):"")+"<b>"+eu+"</b></div>"+
      "<span class='rkbvsx'>VS</span>"+
-     "<div class='rkbp'>"+(medOp?"<img src='"+medOp+"' alt=''>":"")+"<b>"+(x.opp||"Adversário")+"</b></div>"+
+     "<div class='rkbp'>"+(medOp?(x.oppPc!=null?rkeHtml(RKCFG.ranks,1):rkeHtml(x.oppRank,x.oppDiv||1)):"")+"<b>"+(x.opp||"Adversário")+"</b></div>"+
     "</div>"+
     "<p class='rkbid'>#"+String(x.id||"").replace(/^rk-/,"").slice(0,14)+"</p>"+
     "<p class='rkbrt'>Resultado</p>"+
@@ -18381,7 +18603,7 @@ async function cerCartas(X){X.c.classList.add("cPremios");await cerDorme(380);if
 async function cerAbre(P){const old=document.getElementById("surc");if(old)old.remove();const n=++cerN;
  const c=document.createElement("div");c.id="surc";c.className="cer";const vivo=()=>n===cerN&&document.body.contains(c);
  if(P.cor){c.style.setProperty("--ac",P.cor[0]);c.style.setProperty("--bd",P.cor[1])}
- c.innerHTML="<div class='cRaios'></div><div class='cFx'></div><button class='cPular'>Pular</button><div class='cTopo'><img class='cMi' src='"+P.icone+"' alt=''><div><span class='cBadge'>"+escH(P.badge)+"</span></div><h1 class='cTit'>"+escH(P.titulo)+"</h1><div class='cSelos'>"
+ c.innerHTML="<div class='cRaios'></div><div class='cFx'></div><button class='cPular'>Pular</button><div class='cTopo'>"+(P.rk&&IMG["rk_"+P.rk[0]+"_"+P.rk[1]]?rkeHtml(P.rk[0],P.rk[1],"cMi"):"<img class='cMi' src='"+P.icone+"' alt=''>")+"<div><span class='cBadge'>"+escH(P.badge)+"</span></div><h1 class='cTit'>"+escH(P.titulo)+"</h1><div class='cSelos'>"
   +(P.selos||[]).map(s=>"<span class='"+(s[1]||"")+"'>"+escH(s[0])+"</span>").join("")+"</div></div><div class='cPalco'><div class='cDica'></div></div>";
  document.body.append(c);const fx=c.querySelector(".cFx"),dica=c.querySelector(".cDica"),palco=c.querySelector(".cPalco"),topo=c.querySelector(".cTopo");
  let toque=null;const espera=ms=>new Promise(r=>{const t=setTimeout(()=>{toque=null;r()},ms);toque=()=>{clearTimeout(t);toque=null;r()}});
@@ -18510,7 +18732,7 @@ function pvResultado(p,_n){if(!p)return;
  t1.forEach(id=>{try{t1Rpc("pve_t1_visto",{p_item:id}).then(()=>{const y=T1.pv&&(T1.pv.lista||[]).find(z=>z.id===id);if(y)y.visto=true}).catch(()=>{})}catch(e){}})}
 /* moldura e borda da Temporada 1 liberadas fora de uma luta (Modo PvE) ou etapa nova da ranqueada */
 function cerT1(o){const it=[{tipo:"mo",id:o.id,nome:o.nome,t1:1},{tipo:"bo",id:o.id,nome:o.nome,t1:1}];
- cerAbre({titulo:"Moldura e borda liberadas!",badge:o.badge,icone:o.icone||"",cor:o.cor,selos:o.selos,itens:it,
+ cerAbre({titulo:"Moldura e borda liberadas!",badge:o.badge,icone:o.icone||"",rk:o.rk,cor:o.cor,selos:o.selos,itens:it,
   res:{titulo:o.tit,nota:o.nota},aoFechar:o.aoFechar})}
 const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem venceu 25 bots numa corrida","nesta temporada"],
  boss:["Quem zerou os 5 chefes","nesta temporada"],mut:["Quem venceu o mutador","nesta semana"],dia:["Quem cumpriu a meta","hoje"],
@@ -18950,10 +19172,10 @@ const t1Bts=(id,usa)=>[["Equipar moldura",()=>t1Equipa(id,"mo")],["Equipar borda
 async function t1RkConfere(f){if(!t1Pode()||t1Ocupado())return;const R=await t1RkLer(!!f);if(!R||t1Ocupado())return;
   const e=R.etapa,v=R.visto||0;if(!(e>=1)||e===v||(v===0&&e===1)||T1.av["rk"+v+"_"+e])return;T1.av["rk"+v+"_"+e]=1;
  const p0=pfLer(),usa=[t1EhRk(p0.mo),t1EhRk(T1.demo?T1.demoBo:p0.bo)],id="tp_t1rk_"+e,caiu=e<v;
- const topo=mk("div","dsfpopi",IMG["rk_"+e+"_1"]?"<img class='dsfpopim' src='"+IMG["rk_"+e+"_1"]+"' alt=''>":"");
+ const topo=mk("div","dsfpopi",IMG["rk_"+e+"_1"]?rkeHtml(e,1,"dsfpopim"):"");
  if(caiu)t1Aviso(topo,"Temporada 1 · Ranqueada","A sua moldura e a sua borda voltaram para "+RKN[e-1],id,
   "<small>Etapa</small><b>"+e+" de 7</b><p>Você caiu para "+RKN[e-1]+" na ranqueada, e as duas voltaram para a etapa "+e+".</p>",[],()=>setTimeout(()=>t1PvConfere(),400));
-  else cerT1({id,nome:"Temporada 1 · "+RKN[e-1],badge:"Temporada 1 · Ranqueada",icone:IMG["rk_"+e+"_1"]||"",cor:CERRK[e-1],selos:[["Etapa "+e+" de 7"],[RKN[e-1]]],
+  else cerT1({id,nome:"Temporada 1 · "+RKN[e-1],badge:"Temporada 1 · Ranqueada",icone:IMG["rk_"+e+"_1"]||"",rk:[e,1],cor:CERRK[e-1],selos:[["Etapa "+e+" de 7"],[RKN[e-1]]],
    tit:"A sua moldura e a sua borda subiram: "+RKN[e-1],nota:["As duas acompanham o seu rank atual na Temporada 1: sobem e descem com ele. A borda aparece em volta dos seus personagens antes da partida."]
    .concat(usa[0]||usa[1]?[(usa[0]&&usa[1]?"As duas já estão equipadas":usa[0]?"A moldura já está equipada":"A borda já está equipada")+" e mudaram de etapa sozinhas."]:[]),aoFechar:()=>setTimeout(()=>t1PvConfere(),400)});
  try{const x=await t1Rpc("t1rk_visto",{p_etapa:e});R.visto=(x&&x.visto)||e}catch(x){}}
