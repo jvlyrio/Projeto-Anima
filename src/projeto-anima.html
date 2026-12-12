@@ -8924,7 +8924,13 @@ const mxNivelInf=(pt,dn)=>mxProgInf(pt,dn).n;
 const mxNivelInfDe=k=>{const r=mxDe(k);return mxNivelInf(r.pt,mxDestNv(r))};
 
 /* a maestria de uma conta da populacao da ranqueada, pelas partidas da temporada */
-function rkMxCalc(id,n,wr,k){const sea=rkSeasonId(),sd=rkSH("mx|"+sea+"|"+id),L=ROS.filter(x=>C[x]);
+/* a90: a Maestria é de carreira, nunca da temporada (regra do dono): n e wr vêm da conta, não da escada */
+const rkMxDias=()=>Math.max(0,(Date.now()-RKPOP_RK.lanc)/864e5);
+function rkMxCarreira(id){const sd=rkSH("mxj|"+id),h=rkH(sd,1,7);let ent=0;
+ /* a conta joga desde o dia em que apareceu na população (não desde o lançamento) */
+ try{const m=/^p(\d+)$/.exec(id),B=m&&rkPopBase().L[+m[1]];if(B&&B.ent>0)ent=B.ent*RKPOP.tick/864e5}catch(e){}
+ return{n:Math.floor(Math.max(0,rkMxDias()-ent)*(h<.2?30:h<.6?14:7)),wr:.44+.14*rkH(sd,2,7)}}
+function rkMxCalc(id,n,wr,k){const cr=rkMxCarreira(id);n=cr.n;wr=cr.wr;const sd=rkSH("mx|2026-T4|"+id),L=ROS.filter(x=>C[x]);
  const pe=L.map((x,i)=>{const h=rkH(sd,i,5);return .25+7*Math.pow(h,4)}),tot=pe.reduce((a,b)=>a+b,0);
  const i=L.indexOf(k);if(i<0)return {pt:0,d:0,dn:0};
  const jg=3*n*pe[i]/tot,vit=jg*wr,der=jg-vit;
@@ -8959,7 +8965,8 @@ function mxRankLista(k){const L=[],eu=(typeof FR!="undefined"&&FR.pid)||(typeof 
  (MXRK.lista||[]).forEach(x=>{if(x.id===eu)return;const v=x.mx[k];if(!v||!v[0])return;vis[x.nome.toLowerCase()]=1;
   L.push({nome:x.nome,pt:v[0],nv:mxNivelInf(v[0],v[1]),pf:x.pf})});
  try{let P=rkPopLoad();try{if(P.t<rkPopTickAgora()){rkPopSync();P=rkPopLoad()}}catch(e){}const B=rkPopBase().L;
-  P.st.forEach((s,i)=>{const n=(s.w||0)+(s.l||0);if(!n||!B[i]||B[i].ent>P.t)return;const nome=(B[i]&&B[i].nome)||"";if(!nome||vis[nome.toLowerCase()])return;
+  const tCar=(Date.now()-RKPOP_RK.lanc)/RKPOP.tick;
+  P.st.forEach((s,i)=>{const n=(s.w||0)+(s.l||0);if(!B[i]||B[i].ent>tCar)return;const nome=(B[i]&&B[i].nome)||"";if(!nome||vis[nome.toLowerCase()])return;
    const wr=(s.w||0)/n,r=rkMxCalc("p"+i,n,wr,k);if(!r.pt)return;
    L.push({nome,pt:r.pt,nv:mxNivelInf(r.pt,r.dn),pop:[i,n,wr]})})}catch(e){}
  const me=mxDe(k);if(me.pt>0)L.push({nome:pfNick(),pt:me.pt,nv:mxNivelInfDe(k),pf:pfMini(),eu:1});
