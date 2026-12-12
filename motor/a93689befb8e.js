@@ -91,7 +91,7 @@ Para jogar é preciso entrar com uma conta Google ou Discord. Ao aceitar estes t
 - Não ofenda, ameace, assedie ou discrimine outros jogadores, no chat, no nick ou em qualquer lugar do jogo.
 - Não use nicks ofensivos ou que finjam ser outra pessoa ou a equipe do jogo.
 - Não tente invadir, sobrecarregar ou atrapalhar o servidor e as partidas de outras pessoas.
-- Numa partida online, sair do jogo (fechar a página, perder a conexão ou largar a partida) e não voltar em 1 minuto conta como derrota, também na Fila Ranqueada.
+- Numa partida online, sair do jogo (fechar a página, perder a conexão ou largar a partida) e não voltar em 1 minuto conta como derrota, também na Fila Ranqueada Draft.
 Quem descumprir estas regras pode ter o nick trocado, o progresso corrigido ou zerado e a conta suspensa, por um tempo ou de vez.
 
 # 4. Jogo em fase beta
@@ -209,9 +209,9 @@ IMG.ui_ord="media/b64/cbcfcdfa7dbbe44b.webp";
 IMG.ui_nob="media/b64/fdec81cc61b25777.webp";
 IMG.ui_dl="media/b64/bcc406086415dd07.webp";
 IMG.ui_nwhd="media/b64/33add559cda2aa5a.webp";
-/* icone_fila_ranked.png: a Fila Ranqueada tinha a mesma chave do VS da
+/* icone_fila_ranked.png: a Fila Ranqueada Draft tinha a mesma chave do VS da
    tela de loading, entao trocar um trocava o outro. Agora sao separados. */
-/* icones do lobby enviados pelo dono (29/11): Fila Casual (espadas) e Rank de Maestria (louros).
+/* icones do lobby enviados pelo dono (29/11): Fila Ranqueada Rápida (espadas) e Rank de Maestria (louros).
    Moram no deposito do artifact e em media/ no site (o arquivo esta no teto de 16 MB). */
 IMG.ui_casual="media/0a61a5edfae5b4eed77500a36757540a.webp";
 IMG.ui_mxrk="media/c6bf526ddd63e9a5791210a37fba3bb3.webp";
@@ -234,7 +234,7 @@ IMG.cur_cristal="media/b64/56538e19468de8b7.png";
 IMG.cur_marfim="media/b64/30d96f898f75eaea.png";
 IMG.cur_kunai="media/b64/e4acca2dd4ef01bd.png";
 IMG.cur_luva="media/b64/66a87e9f388b9141.png";
-/* troféu da Fila Ranqueada */
+/* troféu da Fila Ranqueada Draft */
 IMG.ui_draft="media/b64/7658bacf511ab7aa.webp";
 IMG.ui_pers="media/b64/5a059ac90f7af5f2.webp";
 IMG.ui_arc="media/b64/f28996abe4ca2721.webp";
@@ -781,7 +781,7 @@ function ctLer(){let c=null;try{c=JSON.parse(ls("za_conta")||"null")}catch(e){c=
 function ctGrava(c){try{ls("za_conta",JSON.stringify(c))}catch(e){}}
 const ctNivel=()=>ctProg(ctLer().xp).n;
 /* o que libera em cada nivel */
-const CTDESB={5:"Aba Ecos e Fila Casual",10:"Fila Ranqueada"};
+const CTDESB={5:"Aba Ecos e Fila Ranqueada Rápida",10:"Fila Ranqueada Draft"};
 const ctLiberado=o=>ctNivel()>=(o=="ecos"?CTCFG.ecos:CTCFG.rank);
 function ctDesbEntre(a,b){const L=[];Object.keys(CTDESB).map(Number).sort((x,y)=>x-y).forEach(n=>{if(n>a&&n<=b)L.push(CTDESB[n])});return L}
 /* paga uma partida: devolve antes, depois, ganho e o que desbloqueou (ou nada, se ja foi paga) */
@@ -941,7 +941,7 @@ function showPerfil(V,op){op=op||{};const ed=!!op.ed&&!V;
  if(!ed){const bt=mk("div","pfbot");
   const rk=mk("div","pfrk pfrk2");
   /* a83: as duas filas lado a lado, cada uma com o seu nome */
-  rk.innerHTML=[["rk","Fila Ranqueada"],["cs","Fila Casual"]].map(([f,n])=>{const x=D[f];
+  rk.innerHTML=[["rk","Fila Ranqueada Draft"],["cs","Fila Ranqueada Rápida"]].map(([f,n])=>{const x=D[f];
    if(!x)return"<div class='pfrkf'><h3>"+n+"</h3><div class='pfrkb'><div><b>Sem classificação</b><small>Ainda não jogou a "+n+"</small></div></div></div>";
    const st={rank:x.rank||1,div:x.div||5,pc:x.pc==null?null:x.pc};
    return"<div class='pfrkf'><h3>"+n+"</h3><div class='pfrkb'>"+rkMedalha(st)+"<div><b>"+escH(rkNome(st))+"</b>"+(x.pos?"<small>#"+fnum(x.pos)+" no ranking</small>":"")+"</div></div></div>"}).join("");
@@ -1339,7 +1339,13 @@ const mxNivelInf=(pt,dn)=>mxProgInf(pt,dn).n;
 const mxNivelInfDe=k=>{const r=mxDe(k);return mxNivelInf(r.pt,mxDestNv(r))};
 
 /* a maestria de uma conta da populacao da ranqueada, pelas partidas da temporada */
-function rkMxCalc(id,n,wr,k){const sea=rkSeasonId(),sd=rkSH("mx|"+sea+"|"+id),L=ROS.filter(x=>C[x]);
+/* a90: a Maestria é de carreira, nunca da temporada (regra do dono): n e wr vêm da conta, não da escada */
+const rkMxDias=()=>Math.max(0,(Date.now()-RKPOP_RK.lanc)/864e5);
+function rkMxCarreira(id){const sd=rkSH("mxj|"+id),h=rkH(sd,1,7);let ent=0;
+ /* a conta joga desde o dia em que apareceu na população (não desde o lançamento) */
+ try{const m=/^p(\d+)$/.exec(id),B=m&&rkPopBase().L[+m[1]];if(B&&B.ent>0)ent=B.ent*RKPOP.tick/864e5}catch(e){}
+ return{n:Math.floor(Math.max(0,rkMxDias()-ent)*(h<.2?30:h<.6?14:7)),wr:.44+.14*rkH(sd,2,7)}}
+function rkMxCalc(id,n,wr,k){const cr=rkMxCarreira(id);n=cr.n;wr=cr.wr;const sd=rkSH("mx|2026-T4|"+id),L=ROS.filter(x=>C[x]);
  const pe=L.map((x,i)=>{const h=rkH(sd,i,5);return .25+7*Math.pow(h,4)}),tot=pe.reduce((a,b)=>a+b,0);
  const i=L.indexOf(k);if(i<0)return {pt:0,d:0,dn:0};
  const jg=3*n*pe[i]/tot,vit=jg*wr,der=jg-vit;
@@ -1374,7 +1380,8 @@ function mxRankLista(k){const L=[],eu=(typeof FR!="undefined"&&FR.pid)||(typeof 
  (MXRK.lista||[]).forEach(x=>{if(x.id===eu)return;const v=x.mx[k];if(!v||!v[0])return;vis[x.nome.toLowerCase()]=1;
   L.push({nome:x.nome,pt:v[0],nv:mxNivelInf(v[0],v[1]),pf:x.pf})});
  try{let P=rkPopLoad();try{if(P.t<rkPopTickAgora()){rkPopSync();P=rkPopLoad()}}catch(e){}const B=rkPopBase().L;
-  P.st.forEach((s,i)=>{const n=(s.w||0)+(s.l||0);if(!n||!B[i]||B[i].ent>P.t)return;const nome=(B[i]&&B[i].nome)||"";if(!nome||vis[nome.toLowerCase()])return;
+  const tCar=(Date.now()-RKPOP_RK.lanc)/RKPOP.tick;
+  P.st.forEach((s,i)=>{const n=(s.w||0)+(s.l||0);if(!B[i]||B[i].ent>tCar)return;const nome=(B[i]&&B[i].nome)||"";if(!nome||vis[nome.toLowerCase()])return;
    const wr=(s.w||0)/n,r=rkMxCalc("p"+i,n,wr,k);if(!r.pt)return;
    L.push({nome,pt:r.pt,nv:mxNivelInf(r.pt,r.dn),pop:[i,n,wr]})})}catch(e){}
  const me=mxDe(k);if(me.pt>0)L.push({nome:pfNick(),pt:me.pt,nv:mxNivelInfDe(k),pf:pfMini(),eu:1});
@@ -1436,8 +1443,8 @@ function ctRetroShow(dps){const fim=()=>{if(dps)try{dps()}catch(e){}};
  const bx=mk("div","mxrtbx");bx.setAttribute("role","dialog");
  bx.innerHTML="<div class='ctrtz'>"+pfAv(pfVal(pfLer()).ic,pfVal(pfLer()).mo)+"</div><h2>Nível da Conta</h2>"+
   "<p class='ctrtg'>Você recebeu <b>"+fnum(R.xp)+" de EXP</b>"+(R.partidas?" pelas suas <b>"+fnum(R.partidas)+" partida"+(R.partidas==1?"":"s")+" anterior"+(R.partidas==1?"":"es")+"</b>":" pelo que você já jogava")+"! Nível atual: <b>"+fnum(nv)+"</b>.</p>"+
-  (R.gar?"<p>Como você já "+(R.gar>=CTCFG.rank?"jogava a Fila Ranqueada":"usava Ecos")+", a sua conta começa no mínimo no <b>nível "+R.gar+"</b>, para nada do que você já usava ficar trancado.</p>":"")+
-  "<p>"+(nv>=CTCFG.rank?"A aba <b>Ecos</b>, a <b>Fila Casual</b> e a <b>Fila Ranqueada</b> estão liberadas.":nv>=CTCFG.ecos?"A aba <b>Ecos</b> e a <b>Fila Casual</b> estão liberadas. A Fila Ranqueada libera no nível 10.":"A aba Ecos e a Fila Casual liberam no nível 5, e a Fila Ranqueada no 10.")+"</p>";
+  (R.gar?"<p>Como você já "+(R.gar>=CTCFG.rank?"jogava a Fila Ranqueada Draft":"usava Ecos")+", a sua conta começa no mínimo no <b>nível "+R.gar+"</b>, para nada do que você já usava ficar trancado.</p>":"")+
+  "<p>"+(nv>=CTCFG.rank?"A aba <b>Ecos</b>, a <b>Fila Ranqueada Rápida</b> e a <b>Fila Ranqueada Draft</b> estão liberadas.":nv>=CTCFG.ecos?"A aba <b>Ecos</b> e a <b>Fila Ranqueada Rápida</b> estão liberadas. A Fila Ranqueada Draft libera no nível 10.":"A aba Ecos e a Fila Ranqueada Rápida liberam no nível 5, e a Fila Ranqueada Draft no 10.")+"</p>";
  /* as recompensas de Maestria que ja estao liberadas */
  const L=pfRos().map(k=>({k,n:mxNivelDe(k)})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n);
  if(L.length){bx.append(mk("p","mxrtt","Recompensas de Maestria liberadas para o seu <b>Perfil</b>:"));
@@ -1812,7 +1819,7 @@ function rkPensa(on){try{
   bar.insertBefore(e,bar.firstChild)};
  draw();RKPT=setInterval(draw,500)}catch(x){}}
 function botWait(){if(G.rkm&&G.rkm.bot&&G.t>0)return Math.max(900,Math.round(RKTHINK[0]+Math.random()*(RKTHINK[1]-RKTHINK[0]))-1100);
- /* o adversario da Fila Casual tambem pensa como gente, um pouco mais rapido que o da ranqueada */
+ /* o adversario da Fila Ranqueada Rápida tambem pensa como gente, um pouco mais rapido que o da ranqueada */
  if(G.csm&&G.t>0)return Math.max(900,Math.round(CSTHINK[0]+Math.random()*(CSTHINK[1]-CSTHINK[0]))-1100);
  return G.t>1?BOTWAIT:700}
 /* a escolha do "Morra por mim!" do Boujack do bot e feita na vez dele, logo antes de jogar: assim entra na
@@ -2682,7 +2689,7 @@ const CURS=[["auto","Padrão do sistema",0,0],
 Object.assign(IMG,{cur_sl:"media/590c890ca5406058a7fffa9fa2da5f98.png",cur_aot:"media/475d1816de1359396c286fc836a0414d.png",
  cma_sl:"media/39355463fad25f9735444ea620e0ef01.webp",cma_aot:"media/55e3d268c996f5ea203ed40eb96165c2.webp"});
 /* ===== missoes de cursor (cosmetico, nunca mexe em combate) =====
-   Libera vencendo ranqueadas OU partidas da Fila Casual com um dos personagens
+   Libera vencendo ranqueadas OU partidas da Fila Ranqueada Rápida com um dos personagens
    da obra no time (lider ou lutador). Conta a partir de agora, neste aparelho. */
 const CMIS={
  sl:{co:"Solo Leveling",ch:["jw"],nm:"Sung Jin-Woo",rk:5,cs:10},
@@ -2694,7 +2701,7 @@ function cmGrava(x){try{ls("za_cmis",JSON.stringify(x))}catch(e){}}
 function cmDe(x,k){const r=x.p[k]&&typeof x.p[k]=="object"?x.p[k]:(x.p[k]={});
  r.rk=Math.max(0,Math.floor(+r.rk||0));r.cs=Math.max(0,Math.floor(+r.cs||0));return r}
 const cmNome=k=>{const c=CURS.find(x=>x[0]===k);return c?c[1]:k};
-const cmTxt=k=>{const m=CMIS[k];return m?"Vença "+m.rk+" ranqueadas ou "+m.cs+" partidas da Fila Casual com "+m.nm+" no time":""};
+const cmTxt=k=>{const m=CMIS[k];return m?"Vença "+m.rk+" partidas da Fila Ranqueada Draft ou "+m.cs+" da Fila Ranqueada Rápida com "+m.nm+" no time":""};
 function cmLivre(k){const m=CMIS[k];if(!m)return true;const x=cmLer();if(x.ok.indexOf(k)>=0)return true;
  const r=cmDe(x,k);return r.rk>=m.rk||r.cs>=m.cs}
 /* fim de partida: chamado pelo winAnn antes da ranqueada fechar a partida */
@@ -2726,8 +2733,8 @@ function cmSecao(bd){try{
    +"<div class='mxmsi'><small>Cursor · "+m.co+"</small><b>"+escH(cmNome(k))+"</b>"
    +(ok?"<p>Liberado! Escolha em Configurações › Cursor.</p>"
      :"<p>"+escH(cmTxt(k))+"</p>"
-      +"<span class='cmlb'>Ranqueada <em>"+r.rk+" / "+m.rk+"</em></span><div class='mxmspp' role='img' aria-label='"+r.rk+" de "+m.rk+"'>"+bar(r.rk,m.rk)+"</div>"
-      +"<span class='cmlb'>Fila Casual <em>"+r.cs+" / "+m.cs+"</em></span><div class='mxmspp cm10' role='img' aria-label='"+r.cs+" de "+m.cs+"'>"+bar(r.cs,m.cs)+"</div>")
+      +"<span class='cmlb'>Draft <em>"+r.rk+" / "+m.rk+"</em></span><div class='mxmspp' role='img' aria-label='"+r.rk+" de "+m.rk+"'>"+bar(r.rk,m.rk)+"</div>"
+      +"<span class='cmlb'>Rápida <em>"+r.cs+" / "+m.cs+"</em></span><div class='mxmspp cm10' role='img' aria-label='"+r.cs+" de "+m.cs+"'>"+bar(r.cs,m.cs)+"</div>")
    +"</div>");
   if(ok){const b=mk("button","cmeq",curLer()===k?"Em uso":"Usar este cursor");
    b.onclick=()=>{curSet(k);b.textContent="Em uso";try{zToast("Cursor "+cmNome(k)+" em uso.")}catch(e){}};
@@ -4778,12 +4785,12 @@ const TUT=[
   "<ol><li>No menu, vá em <b>Jogar → Modo Draft</b>.</li><li>Escolha <b>Contra o Bot</b> (comece pelo <b style='color:#3b8cff'>Iniciante</b>) ou jogue online com um amigo.</li><li>Siga as fases do draft. Cada uma tem tempo, e se acabar o jogo escolhe por você.</li></ol>"+
   "<div class='tcards'><button class='tcard hot' data-go='"+tIdx("Draft em 1 minuto")+"'><span>🏆</span><b>Aprender o Draft</b><small>7 tópicos curtos com vídeos e imagens de cada fase.</small></button><button class='tcard' data-go='"+tIdx("Em poucas palavras e Sugestão")+"'><span>💡</span><b>Em poucas palavras e Sugestão</b><small>Como escolher bem sem ler o kit inteiro.</small></button></div>"+tTip("Antes do Draft, jogue algumas partidas de Treino para conhecer os personagens.")},
  {g:"Modos de jogo",i:"🌐",n:"Jogar online",f:()=>tSum("Crie uma sala, mande o código para um amigo e joguem cada um na sua tela.")+
-  "<ol><li>No menu, entre em <b>Jogar → Jogar Online</b>, escolha seu apelido e crie uma sala.</li><li>Mande o <b>código da sala</b>. Seu amigo entra em Jogar Online e digita o código.</li><li>A sala tem <b>2 lugares de jogador</b> e <b>6 de espectador</b>. O dono da sala pode trocar as pessoas de lugar, mudar as regras e até colocar um bot.</li><li>Os dois apertam <b>Pronto</b> e o draft começa.</li></ol><p><b>Espectadores</b> veem os dois times e acompanham cada clique ao vivo.</p><h3>Assistir um amigo</h3><p>Na <b>lista de amigos</b>, quem está jogando aparece como <b>Em partida</b> e ganha o botão <b>Assistir</b>. Você entra direto na sala dele, sem precisar de código, e uma faixa no alto mostra de quem é a partida.</p><p>A diferença para entrar pelo código: por ali <b>você vê só as jogadas do seu amigo</b>. No turno do adversário, o que ele está montando só aparece depois de confirmado — do mesmo jeito que o próprio amigo enxerga.</p><h3>Sair no meio da partida</h3><p>Se você fechar o jogo, perder a conexão ou largar a partida, tem <b>1 minuto</b> para voltar. Depois disso a partida acaba e a vitória vai para o adversário, também na Fila Ranqueada. Se for o adversário que sumir, aparece um aviso e, passado o minuto, a vitória é sua. Numa partida contra o computador, se a página recarregar ou o jogo fechar sem querer, ao abrir de novo a partida volta do começo do turno em que estava.</p>"},
+  "<ol><li>No menu, entre em <b>Jogar → Jogar Online</b>, escolha seu apelido e crie uma sala.</li><li>Mande o <b>código da sala</b>. Seu amigo entra em Jogar Online e digita o código.</li><li>A sala tem <b>2 lugares de jogador</b> e <b>6 de espectador</b>. O dono da sala pode trocar as pessoas de lugar, mudar as regras e até colocar um bot.</li><li>Os dois apertam <b>Pronto</b> e o draft começa.</li></ol><p><b>Espectadores</b> veem os dois times e acompanham cada clique ao vivo.</p><h3>Assistir um amigo</h3><p>Na <b>lista de amigos</b>, quem está jogando aparece como <b>Em partida</b> e ganha o botão <b>Assistir</b>. Você entra direto na sala dele, sem precisar de código, e uma faixa no alto mostra de quem é a partida.</p><p>A diferença para entrar pelo código: por ali <b>você vê só as jogadas do seu amigo</b>. No turno do adversário, o que ele está montando só aparece depois de confirmado — do mesmo jeito que o próprio amigo enxerga.</p><h3>Sair no meio da partida</h3><p>Se você fechar o jogo, perder a conexão ou largar a partida, tem <b>1 minuto</b> para voltar. Depois disso a partida acaba e a vitória vai para o adversário, também na Fila Ranqueada Draft. Se for o adversário que sumir, aparece um aviso e, passado o minuto, a vitória é sua. Numa partida contra o computador, se a página recarregar ou o jogo fechar sem querer, ao abrir de novo a partida volta do começo do turno em que estava.</p>"},
  {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas do <b>Modo PvE</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
  {g:"Modos de jogo",i:"⭐",n:"Nível da conta",f:()=>tSum("A sua conta tem um <b>nível</b>, sem limite. Ele sobe com a EXP que você ganha em <b>toda partida</b>, em qualquer modo: Treino, Draft, contra o Bot e Online.")+
   "<ul><li><b>Vitória:</b> 275 de EXP.</li><li><b>Derrota ou empate:</b> 195 de EXP.</li><li>O tutorial não dá EXP.</li></ul>"+
   "<h3>Quanto falta para subir</h3><p>Do nível 1 para o 2 são 100 de EXP. Cada nível pede 25 a mais que o anterior: 125, 150, 175…</p>"+
-  "<h3>O que o nível libera</h3><ul><li><b>Nível 5:</b> a aba <b>Ecos</b>.</li><li><b>Nível 10:</b> a <b>Fila Ranqueada</b>.</li></ul>"+
+  "<h3>O que o nível libera</h3><ul><li><b>Nível 5:</b> a aba <b>Ecos</b>.</li><li><b>Nível 10:</b> a <b>Fila Ranqueada Draft</b>.</li></ul>"+
   "<p>No fim de cada partida aparece a barra de EXP enchendo. Quando você sobe de nível, o desbloqueio aparece ali mesmo.</p>"},
  {g:"Modos de jogo",i:"🪪",n:"Perfil",f:()=>tSum("O <b>Perfil</b> mostra o seu estandarte: ícone, nome, título, nível da conta, ranqueada e as suas três maiores maestrias.")+
   "<p>Para abrir, toque no <b>seu ícone</b> no canto superior direito do Menu Principal.</p><h3>Personalizar</h3><p>Toque em <b>Personalizar</b> para trocar o <b>ícone</b>, o <b>título</b>, a <b>moldura</b> e o <b>fundo</b>. A prévia muda na hora; depois é só <b>Salvar</b>.</p>"+
@@ -4841,7 +4848,7 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
  {const pa=document.getElementById("pann");if(pa&&pa.className&&G.win==null){if(c)c.style.visibility="hidden";const s0=document.getElementById("cspot");if(s0)s0.remove();clearTimeout(G._cpt);G._cpt=setTimeout(coach,500);return}}
  const T=G.tutd||(G.tutd={}),me=0;if(document.querySelector(".pvov")){T.vv=1;if(c)c.style.visibility="hidden";const s=document.getElementById("cspot");if(s)s.remove();return}if(c)c.style.visibility="";
  let k,t,btn=null,el=null,top=0;
- if(G.win!=null){k="win";t=empate()?"<b>Empate!</b> Ninguém conseguiu abrir vantagem.":G.win==me?"🎉 <b>Você venceu!</b> Agora você já sabe jogar. Dois próximos passos: suba o bot para <b>Fácil</b> no Modo Treino, e jogue partidas para chegar ao <b>nível 5</b> e liberar os <b>Ecos</b> e a <b>Fila Casual</b>.":"Não foi dessa vez, e tudo bem: cada partida ensina alguma coisa. Tente de novo: cada partida também dá EXP, e no <b>nível 5</b> liberam os <b>Ecos</b>, para deixar o seu time mais forte, e a <b>Fila Casual</b>."}
+ if(G.win!=null){k="win";t=empate()?"<b>Empate!</b> Ninguém conseguiu abrir vantagem.":G.win==me?"🎉 <b>Você venceu!</b> Agora você já sabe jogar. Dois próximos passos: suba o bot para <b>Fácil</b> no Modo Treino, e jogue partidas para chegar ao <b>nível 5</b> e liberar os <b>Ecos</b> e a <b>Fila Ranqueada Rápida</b>.":"Não foi dessa vez, e tudo bem: cada partida ensina alguma coisa. Tente de novo: cada partida também dá EXP, e no <b>nível 5</b> liberam os <b>Ecos</b>, para deixar o seu time mais forte, e a <b>Fila Ranqueada Rápida</b>."}
  else{let i=T.si||0;while(i<CSTEP.length&&CSTEP[i].done(T))i++;
   if(i<3&&cQ("g2"))i=Math.max(i,3);if(i<5&&cQ("a17"))i=Math.max(i,5);
   if(i<7&&(document.getElementById("qord")||G.cur!=0))i=Math.max(i,7);while(i<CSTEP.length&&CSTEP[i].done(T))i++;T.si=i;
@@ -4909,11 +4916,6 @@ IMG.st_CARGA="media/b64/4e0c184b5c8d94e8.webp";
 /* ícone do CONTROLE: antes das notas do patch, que já usam a imagem */
 IMG.st_CTRL="media/b64/808d4ce6287de209.webp";
 const PATCH=[
- {t:"Patch 0.0.9",d:"12/12/2026",nw:[],ch:[],sy:[],
- nvc:[{img:IMG.ui_rkbg,t:"A Temporada 1 recomeçou"},{img:IMG.fd_cell,t:"Fila Casual com classificação própria"},{img:IMG.fd_aincrad,t:"Aviso de personagem sem Ecos"}],
- nv:[{i:icHTML("ui_rank","tti",""),hl:1,n:"A Temporada 1 recomeçou",t:"A escalada da Fila Ranqueada e da Fila Casual recomeçou do zero em 12/12: todo mundo volta ao <b>Aprendiz V</b>, e a escada dos adversários também. A Temporada 1 continua e agora vai até <b>12/03/2027</b>. A borda e a moldura ranqueadas da Temporada 1 voltam para a etapa 1 e sobem junto com o seu rank."},
-  {i:icHTML("ui_fila","tti",""),n:"Fila Casual com classificação própria",t:"A Fila Casual ganhou pontos, divisões, classificação e histórico próprios, separados da Ranqueada. Todo mundo começa no <b>Aprendiz V</b>, com as mesmas regras de pontos da Ranqueada. Os adversários bots são as mesmas contas nas duas filas, e quem você enfrentou há pouco quase não volta. A Ranqueada continua exatamente como estava."},
-  {i:icHTML("ui_iv_mochila","tti",""),n:"Aviso de personagem sem Ecos",t:"Ao escolher um personagem sem os 5 Ecos equipados, o jogo avisa e leva direto para equipar. No draft o aviso é curto e não atrapalha a escolha; no fim da Ranqueada aparece quem jogou sem Ecos. Vale a partir do nível 5."}]},
  {t:"Patch 0.0.8",d:"05/12/2026",nw:["hange","armin","zeke"],
  nv:[{i:"<img src='"+(IMG.st_CARGA||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'>",hl:1,n:"Efeito novo: CARGA EXPLOSIVA",t:"<b>CARGA EXPLOSIVA</b> (debuff): depois de 2 turnos detona e causa 10 de DANO DIRETO para cada carga e ATORDOA o alvo por 1 turno. Cada carga é um debuff separado, com a própria contagem de 2 turnos. Chega com a Hange Zoë e já está no Tutorial, em Buffs e debuffs."},
   {i:"<img src='"+(IMG.st_CTRL||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'>",hl:1,n:"Efeito novo: CONTROLE",t:"<b>CONTROLE</b> (debuff): as habilidades que o alvo usaria em inimigos são usadas nos próprios aliados. O alvo escolhe qual aliado será atingido, e as habilidades em área atingem todos os aliados. Se não houver nenhum aliado vivo, o alvo usa as habilidades em si mesmo. Chega com o Zeke Yeager e já está no Tutorial, em Buffs e debuffs."}],
@@ -7941,7 +7943,7 @@ const RKCFG_RK={
  fichas:10                            /* quantas partidas o histórico guarda, cada uma com a ficha completa */
 };
 let RKCFG=RKCFG_RK;
-/* a83: a Fila Casual tem a sua tabela, com os mesmos valores da ranqueada, para poder mudar uma sem a outra */
+/* a83: a Fila Ranqueada Rápida tem a sua tabela, com os mesmos valores da ranqueada, para poder mudar uma sem a outra */
 const RKCFG_CS=JSON.parse(JSON.stringify(RKCFG_RK));
 const RKN=["Aprendiz","Discípulo","Desafiante","Guardião","Conquistador","Ascendente","Monarca"];
 const RKDV=["","I","II","III","IV","V"];
@@ -8225,7 +8227,7 @@ let RKPOP=RKPOP_RK;
 /* a83: população da Casual, com semente própria; começa a temporada no dia em que a Casual ganhou classificação */
 const RKPOP_CS=Object.assign(JSON.parse(JSON.stringify(RKPOP_RK)),{sd:"zarena-cs|",sim:"cs-sim|",lanc:Date.UTC(2026,11,12,0,0,0),corte:0});
 let RKPB=null,RKPS=null,RKPSY=0,RKPT2=null;
-/* ===== a83: partidas da Fila Casual valendo pontos da Casual ===== */
+/* ===== a83: partidas da Fila Ranqueada Rápida valendo pontos da Casual ===== */
 let CSOP=null,CSPVP=null;
 /* abre a partida da Casual contra o bot no servidor: id, MMR do adversário e quem começa */
 async function csBotSrv(n){n=n||0;
@@ -8244,7 +8246,7 @@ function csFimPartida(){try{if(G.sim||G.win==null)return;let m=null,eu=0;
  rkCom("cs",()=>{if(m.feito||rkJaFoi(m.id))return;m.feito=1;
   if(G.win===2){if(m.bot&&!G.online&&rkSrv()&&O.db){const fe=rkRpc("rk_bot_empate");(async()=>{try{if(REC)recGuarda(m.id)}catch(e){}
     try{if(recLer(m.id))await recConfere(m.id);await O.db.rpc(fe,{p_partida:m.id})}catch(e){}})()}
-   try{zToast("Empate: a partida não valeu pontos na Fila Casual.")}catch(e){}return}
+   try{zToast("Empate: a partida não valeu pontos na Fila Ranqueada Rápida.")}catch(e){}return}
   const win=G.win===eu,st=rkLoad();if(st.sea!==m.sea)return;
   const ficha=rkFicha();
   if(rkSrv())return rkFimServidor(m,win,ficha,false);
@@ -8257,7 +8259,7 @@ let LBRF="rk";
 const lbFila=()=>LBM=="casual"?"cs":(LBM=="top"||LBM=="hist")?LBRF:"rk";
 function lbTrocaFila(){if(LBM!="top"&&LBM!="hist")return null;
  const sw=mk("div","lbfs");sw.setAttribute("role","tablist");
- [["rk","Fila Ranqueada"],["cs","Fila Casual"]].forEach(([f,n])=>{const b=mk("button","lbfsb"+(LBRF==f?" on":""),n);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",LBRF==f?"true":"false");
+ [["rk","Fila Ranqueada Draft"],["cs","Fila Ranqueada Rápida"]].forEach(([f,n])=>{const b=mk("button","lbfsb"+(LBRF==f?" on":""),n);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",LBRF==f?"true":"false");
   b.onclick=()=>{if(LBRF==f)return;LBRF=f;RKHS=null;if(LBM=="top"){const e=rkCom(f,rkLoad);RKFR=rkComp(e)?{r:0,d:0}:{r:e.rank,d:0}}showLobby()};sw.append(b)});
  return sw}
 /* ===== a84 (ETAPA 2): uma lista única de contas de bot para as duas filas =====
@@ -8359,7 +8361,7 @@ function rkUsa(f){f=f==="cs"?"cs":"rk";if(f===RKF)return;
 function rkCom(f,fn){const v=RKF;rkUsa(f);try{return fn()}finally{rkUsa(v)}}
 const rkK=k=>RKF==="cs"?k.replace(/^za_rk/,"za_cs_rk"):k;
 const rkRpc=n=>RKF==="cs"?n.replace(/^rk_/,"cs_"):n;
-const rkFilaNome=f=>(f||RKF)==="cs"?"Fila Casual":"Fila Ranqueada";
+const rkFilaNome=f=>(f||RKF)==="cs"?"Fila Ranqueada Rápida":"Fila Ranqueada Draft";
 
 
 /* embaralhadores determinísticos: mesma entrada, mesma saída, em qualquer máquina */
@@ -8498,7 +8500,7 @@ async function rkFilaSrvLiga(){
   if(res.estado=="desligado"){clearInterval(RKPV);RKPV=null;return}
   if(res.estado=="termos"){clearInterval(RKPV);RKPV=null;try{rkFilaSair(0)}catch(e){}termosRecusa();return}
   if(res.estado=="nivel"){clearInterval(RKPV);RKPV=null;try{prgLer()}catch(e){}try{rkFilaSair(0)}catch(e){}
-   try{zToast("A Fila Ranqueada libera no Nível "+CTCFG.rank+".")}catch(e){}return}
+   try{zToast("A Fila Ranqueada Draft libera no Nível "+CTCFG.rank+".")}catch(e){}return}
   if(res.estado=="casado")rkAchouGente(res)};
  bate();RKPV=setInterval(bate,2500)}
 function rkFilaSrvDesliga(){clearInterval(RKPV);RKPV=null;
@@ -8662,7 +8664,7 @@ function rkComeça(){const p=RKQ.botP;RKQ.botP=null;
   if(!RKQ.on||RKQ.fase!="indo")return;                    /* saiu da fila enquanto esperava */
   if(sv&&sv.erro){rkFilaSair(0);
    if(sv.erro=="termos")return termosRecusa();
-   if(sv.erro=="nivel"){try{prgLer()}catch(e){}RKQ.msg="A Fila Ranqueada libera no Nível "+CTCFG.rank+"."}
+   if(sv.erro=="nivel"){try{prgLer()}catch(e){}RKQ.msg="A Fila Ranqueada Draft libera no Nível "+CTCFG.rank+"."}
    else if(sv.erro=="limite")RKQ.msg="Muitas partidas na última hora. Espere um pouco e tente de novo.";
    else RKQ.msg="Não deu para abrir a partida agora. Tente de novo.";
    return showLobby()}
@@ -8761,7 +8763,7 @@ async function prgLer(){if(!prgOn())return;
 function prgIni(id,tipo,n){if(!prgOn()||!id)return;n=n||0;
  if(PRG.ini[id]&&!n)return;PRG.ini[id]=1;
  O.db.rpc("partida_iniciar",{p_id:id,p_tipo:tipo}).then(r=>{
-   if(r&&r.ok===false&&r.motivo=="nivel"&&PRG.estrito)try{zToast("A Fila Ranqueada libera no Nível "+CTCFG.rank+".")}catch(e){}
+   if(r&&r.ok===false&&r.motivo=="nivel"&&PRG.estrito)try{zToast("A Fila Ranqueada Draft libera no Nível "+CTCFG.rank+".")}catch(e){}
    if(r&&r.ok===false&&r.motivo=="termos")termosRecusa()})
   .catch(()=>{if(n<3)setTimeout(()=>prgIni(id,tipo,n+1),[4000,12000,30000][n])})}
 /* a partida que este aparelho esta jogando: id e tipo, sempre os mesmos dos dois lados da regra */
@@ -9170,7 +9172,7 @@ function mzForja(el,q,cor){["base","moldura","asaE","asaD","fita","simbolo"].for
 /* maestriaSobe(elemento, novo nível, aoFim): a antiga sai, a nova é montada peça por peça e fecha com clarão, onda e faíscas.
    Pedido com outra subida tocando no mesmo elemento é ignorado: quem chama enfileira (mzSobeVarios) */
 function maestriaSobe(el,para,aoFim){para=mzN(para);const de=Math.max(1,para-1),cor=mzCor(para),fim=()=>{maestriaMonta(el,para);aoFim&&aoFim()};if(el._sobe)return;
- if(rvxLeve()||!MZOK){el._sobe=1;el.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:400});setTimeout(()=>{el._sobe=0;fim()},200);return}
+ if(!MZOK){el._sobe=1;el.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:400});setTimeout(()=>{el._sobe=0;fim()},200);return}
  el._sobe=1;el.classList.add("mzSub");const im=el.querySelector("img.mzB")||el.querySelector("img");im.src=mxArte(de);el.querySelectorAll("img.mzS").forEach(x=>x.remove());
  im.animate([{transform:"none",opacity:1},{transform:"scale(.6)",opacity:0}],{duration:260,easing:"ease-in",fill:"forwards"});
  const g=el.querySelector(".mzG");if(g)g.style.opacity=0;const q=mzPecas(el,para);MZP.forEach(p=>q[p].style.opacity=0);
@@ -9178,7 +9180,7 @@ function maestriaSobe(el,para,aoFim){para=mzN(para);const de=Math.max(1,para-1),
  setTimeout(()=>{el._sobe=0;if(!el.isConnected)return;fim();mzEstouro(el,cor)},t)}
 /* várias subidas seguidas no mesmo lugar (de 3 para 5: 3→4 e depois 4→5); devolve a duração aproximada */
 function mzSobeVarios(el,de,para,aoFim){const passo=n=>{if(n>para||!el.isConnected){aoFim&&aoFim();return}maestriaSobe(el,n,()=>setTimeout(()=>passo(n+1),n<para?450:0))};passo(de+1);
- return (para-de)*((rvxLeve()||!MZOK)?650:2400)}
+ return (para-de)*(!MZOK?650:2400)}
 /* efeito só nos que estão na tela: o resto fica com a imagem */
 let MZIO=null,MZVT=0;const MZVL=[];
 function mzVe(el){try{if(!window.IntersectionObserver||el._mzv)return;if(!MZIO)MZIO=new IntersectionObserver(L=>L.forEach(x=>x.target.classList.toggle("mzOff",!x.isIntersecting)),{rootMargin:"40px"});
@@ -9278,7 +9280,7 @@ function rkFimLocal(m,win,st,ficha,fc,tarde){
  rkRegistra(m,win,o.r,o.st,ficha,fc,tarde);
 }
 
-const RKMOT={curta:"A partida acabou rápido demais e não valeu pontos na ranqueada.",nivel:"A Fila Ranqueada libera no Nível "+CTCFG.rank+": a partida não valeu pontos.",
+const RKMOT={curta:"A partida acabou rápido demais e não valeu pontos na ranqueada.",nivel:"A Fila Ranqueada Draft libera no Nível "+CTCFG.rank+": a partida não valeu pontos.",
  conflito:"Os dois lados informaram vitória: a partida não valeu pontos para ninguém.",conflito_perde:"Os dois lados informaram vitória e a sua conta já tem vários resultados assim: a partida contou como derrota.",sem_inicio:"A partida não foi registrada no servidor e não valeu pontos.",
  alheia:"Essa partida não é sua: não valeu pontos.",
  abandono:"Você saiu no meio dessa partida e ela já tinha contado como derrota.",empate:"Empate: a partida não valeu pontos.",
@@ -9294,7 +9296,7 @@ async function rkFimServidor(m,win,ficha,fc){
   try{zToast("A conexão com o servidor falhou: a partida vai contar assim que ela voltar.")}catch(x){}
   setTimeout(()=>{try{mxGanhoShow(MXGID)}catch(x){}},900);
   return}
- if(res&&res.recusada&&RKMOT[res.motivo])try{zToast(f==="cs"?RKMOT[res.motivo].replace(/Fila Ranqueada/g,"Fila Casual").replace(/na ranqueada/g,"na Fila Casual"):RKMOT[res.motivo])}catch(x){}
+ if(res&&res.recusada&&RKMOT[res.motivo])try{zToast(f==="cs"?RKMOT[res.motivo].replace(/Fila Ranqueada Draft/g,"Fila Ranqueada Rápida").replace(/na ranqueada/g,"na Fila Ranqueada Rápida"):RKMOT[res.motivo])}catch(x){}
  if(!res||res.repetida){try{await rkSincroniza(f)}catch(x){}return}
  rkCom(f,()=>{const st=rkDoServidor(Object.assign({},res.st,{sea:res.sea}));
  rkSave(st);
@@ -9311,7 +9313,7 @@ function rkRegistra(m,win,r,st,ficha,fc,tarde){const f=RKF;
   bot:m.bot?1:0,at:Date.now(),sn:ficha});
  if(f==="rk")try{rkPublica(st)}catch(e){}
  try{roomEsquece()}catch(e){}
- if(tarde){try{zToast((f==="cs"?"Sua partida da Fila Casual contou: ":"Sua partida ranqueada contou: ")+(win?"+":"−")+Math.abs(+r.pts||0)+" pontos.")}catch(e){}try{if(G.scr=="lb")showLobby()}catch(e){}return}
+ if(tarde){try{zToast((f==="cs"?"Sua partida da Fila Ranqueada Rápida contou: ":"Sua partida ranqueada contou: ")+(win?"+":"−")+Math.abs(+r.pts||0)+" pontos.")}catch(e){}try{if(G.scr=="lb")showLobby()}catch(e){}return}
  if(!G.sim)setTimeout(()=>{try{const L=G.rkLast;rkCom(L&&L.f||"rk",()=>rkPontosShow(L))}catch(e){}},fc?320:1700)}
 
 /* ===== promoção de rank: fundo escuro, a animação do ícone e o novo posto ===== */
@@ -9328,7 +9330,7 @@ function rkPromoShow_(p){
  const art=mk("div","rkprart");
  art.innerHTML="<i class='rkprglow'></i>"+rkeHtml(de?de[0]:r,de?de[1]:d);
  bx.append(art);
- bx.append(mk("p","rkprtt",(comp?"Você entrou na":"Você foi promovido para")+(RKF==="cs"?" · Fila Casual":"")));
+ bx.append(mk("p","rkprtt",(comp?"Você entrou na":"Você foi promovido para")+(RKF==="cs"?" · Fila Ranqueada Rápida":"")));
  bx.append(mk("h2","rkprn rkprEsp",nome));
  if(p.sub)bx.append(mk("p","rkprsub rkprEsp",p.sub));
  const b=mk("button","lam lam-g rkprgo","Continuar");
@@ -9422,8 +9424,8 @@ function lbTickBotao(){const g=document.querySelector(".lbgo");if(!g)return;
   g.innerHTML="<i class='lbsp'></i><span class='lbgt'><em>"+t+"</em><b>Cancelar</b></span>"}
  else{const e=g.querySelector(".lbgt em");if(e&&e.textContent!==t)e.textContent=t}}
 const LBIT=[
- ["fila","Fila Ranqueada","Valendo rank","ui_fila"],
- ["casual","Fila Casual","Classificação própria","ui_casual"],
+ ["fila","Fila Ranqueada Draft","Valendo rank","ui_fila"],
+ ["casual","Fila Ranqueada Rápida","Classificação própria","ui_casual"],
  ["sala","Criar sala","Jogue com um amigo","ui_sala"],
  ["hist","Histórico","Suas últimas partidas","ui_hist"],
  ["top","Classificação","Os melhores da temporada","ui_rank"],
@@ -9515,7 +9517,7 @@ function showLobby0f(){
    RKQ.de="lb";rkEntraFila(1)};
   C2.append(go);try{lbTickBotao()}catch(e){}
   if(LBM=="sala"){const e=mk("button","lbsub","Entrar com um código");e.onclick=showOnline;C2.append(e)}
-  else{const e=mk("button","lbsub","Como funciona a Fila Ranqueada");e.onclick=lbComoFunciona;C2.append(e)}}}
+  else{const e=mk("button","lbsub","Como funciona a Fila Ranqueada Draft");e.onclick=lbComoFunciona;C2.append(e)}}}
  wrap.append(C2);
 
  /* ---- direita: os modos ---- */
@@ -9532,12 +9534,12 @@ function showLobby0f(){
  try{lbPos();setTimeout(lbPos,260);setTimeout(lbPos,900)}catch(e){}
  if(LBM=="top")try{lbVaiPraMim();setTimeout(lbVaiPraMim,120)}catch(e){}
  return w}
-/* ===== Fila Casual: PvP sem rank, so contra jogadores de verdade (sem bot). Libera no nivel 5, junto com os Ecos.
+/* ===== Fila Ranqueada Rápida: PvP sem rank, so contra jogadores de verdade (sem bot). Libera no nivel 5, junto com os Ecos.
    O servidor junta quem espera ha mais tempo e monta uma sala comum; aparece "Partida encontrada" e, com os dois aceitos, a batalha comeca
    com os times montados no lobby (a82: sem draft).
    Vale EXP de conta como qualquer partida online; nao mexe na Ranqueada. */
 const CSQ={on:0,t0:0,poll:null,tick:null,botT:null};
-/* os 100 adversarios da Fila Casual: jogam no nivel Medio e aparecem como jogadores comuns */
+/* os 100 adversarios da Fila Ranqueada Rápida: jogam no nivel Medio e aparecem como jogadores comuns */
 const CSBOTN=["Tiozinho_","BrisaDoNorte","LuaVermelha7","RasenganDoce","TioSaiyajin","NevoaAzul","ChakraLento","Pipocao","SombraLeve","RaioDeOuro","Takezo99","Mirai_br","ZoioDeGato","KameDaQuebrada","OndaNegra","Ventania22","PeixeFrito","ChidoriFofo","Machadinha_","TrovaoManso","Kurogane","NinjaDoSofa","Yuzuki","MonteFuji","Kenjiro_","Sakuno","CafeComLeite","PaoDeQueijo","GaloCego","FarofaBR","Prefeito_da_vila","Tenpo","Ryuuko","Nekomata","Shirogane","Alvorada_br","FeijaoComArroz","Akira_77","Hayate","PortaoNorte","Kiriyama","Seiryu","LiraAzul","Bambuzal","Raposinha9","VelhoGuerreiro","Toshi_br","Kaminari","PedraLunar","Musashi_","CobraDeVidro","Naginata","EstrelaCadente","CometaVerde","Kitsunebi","Mangaka_","Tsubasa_br","Haruki","CapivaraNinja","JabutiVeloz","SushiDePastel","Yokai_br","ChuvaDeMaio","Fenix_bra","GingaLeve","Mugetsu","Hitoshi","LoboDaSerra","TatuBola_","CorujaNoturna","Kumo_br","Shinra","TiaDoChakra","GorilaZen","BemTeVi_","TucanoAzul","Ikigai_","Takumi_br","FogoFatuo","Sanhaco_","LuaMinguante7","Tengu_br","NuvemCinza","ArcoIrisZ","Mizuki","MochiDoce","Lamparina_br","Natsuki","BigodeRalo","Sabiazinho","Raijin_","Fujin_br","Kagerou","Ookami_7","Daichi_","Kazuma_br","Tamashii","Yamato_77","Hoshizora","Sayuri_"];
 const CSCFG={blv:2,espera:[18000,32000],semTime:9000};
 const CSTHINK=[5000,15000];   /* nivel do bot (Medio) e quanto a busca espera alguem de verdade */
@@ -9556,7 +9558,7 @@ function csAchouBot(){if(!CSQ.on)return;
  if(ia)try{if(rkDb())O.db.rpc("fila_casual_sair",{}).catch(()=>{})}catch(e){}
  try{sfx("achou")}catch(e){}
  csAceiteIni({bot:1,nome})}
-/* "Partida encontrada" da Fila Casual: a mesma janela e as mesmas regras da Ranqueada
+/* "Partida encontrada" da Fila Ranqueada Rápida: a mesma janela e as mesmas regras da Ranqueada
    (os dois aceitam, tempo de RKCFG.aceite; o adversario da casual aceita em RKCFG.botAceita) */
 const CSA={fase:"",t0:0,eu:0,op:0,nome:"",bot:0,sala:null,tm:null,botT:null};
 function csAceiteIni(o){CSA.fase="aceite";CSA.t0=Date.now();CSA.nome=o.nome||"Adversário";CSA.bot=o.bot?1:0;CSA.sala=o.sala||null;
@@ -9598,15 +9600,15 @@ function csMeio(C2){const tr=!ctLiberado("ecos");
  if(tr)C2.append(mk("p","lbmsg","Você está no nível "+ctNivel()+". Jogue partidas em qualquer modo para ganhar EXP de conta."));
  go.onclick=()=>{if(tr)return zToast("Desbloqueia no nível "+CTCFG.ecos);if(CSQ.on){csSai();return lbTickBotao()}csEntra()};
  C2.append(go);try{lbTickBotao()}catch(e){}
- const e=mk("button","lbsub","Como funciona a Fila Casual");e.onclick=csComoFunciona;C2.append(e)}
+ const e=mk("button","lbsub","Como funciona a Fila Ranqueada Rápida");e.onclick=csComoFunciona;C2.append(e)}
 function csEntra(){if(!ctLiberado("ecos")){zToast("Desbloqueia no nível "+CTCFG.ecos);return}
- if(!csTimeOk(csTimeLer())){try{csSelAtualiza()}catch(e){}zToast(LBM=="casual"&&G.scr=="lb"?"Escolha o líder e 3 personagens antes de buscar.":"Monte o seu time na aba Fila Casual.");if(G.scr!="lb"){LBM="casual";showLobby()}return}
+ if(!csTimeOk(csTimeLer())){try{csSelAtualiza()}catch(e){}zToast(LBM=="casual"&&G.scr=="lb"?"Escolha o líder e 3 personagens antes de buscar.":"Monte o seu time na aba Fila Ranqueada Rápida.");if(G.scr!="lb"){LBM="casual";showLobby()}return}
  try{if(RKQ.on)rkFilaSair(0)}catch(e){}
  CSQ.on=1;CSQ.t0=Date.now();clearInterval(CSQ.poll);clearInterval(CSQ.tick);clearTimeout(CSQ.botT);try{csSelAtualiza()}catch(e){}
  CSQ.botT=setTimeout(()=>{if(CSQ.on)csAchouBot()},Math.round(CSCFG.espera[0]+Math.random()*(CSCFG.espera[1]-CSCFG.espera[0])));
  const bate=async()=>{if(!CSQ.on||!rkDb())return;let r=null;try{r=await O.db.rpc("fila_casual_entrar",{p_nick:oNick()})}catch(e){return}
   if(!r||!CSQ.on)return;
-  if(r.estado=="nivel"){csSai();try{prgLer()}catch(e){}try{zToast("A Fila Casual libera no Nível "+CTCFG.ecos+".")}catch(e){}return}
+  if(r.estado=="nivel"){csSai();try{prgLer()}catch(e){}try{zToast("A Fila Ranqueada Rápida libera no Nível "+CTCFG.ecos+".")}catch(e){}return}
   if(r.estado=="termos"){csSai();termosRecusa();return}
   if(r.estado=="casado"&&r.sala)csAchou(r)};
  bate();CSQ.poll=setInterval(bate,2500);
@@ -9628,13 +9630,13 @@ function csAchou(r){CSQ.on=0;clearInterval(CSQ.poll);clearInterval(CSQ.tick);cle
  csAceiteIni({bot:0,nome,sala:r.sala})}
 function csComoFunciona(){if(document.querySelector(".mmopt"))return;
  const ov=mk("div","mmopt"),bx=mk("div","mmobox");bx.setAttribute("role","dialog");
- bx.innerHTML="<h2>Como funciona a Fila Casual</h2><ul class='lbfaq'>"+
-  "<li>A Fila Casual tem classificação própria: ranks, divisões, pontos, MMR, histórico e ranking só dela, com as mesmas regras e datas de temporada da Fila Ranqueada. Todo mundo começa no Aprendiz V.</li>"+
-  "<li>As duas filas são separadas: uma partida da Casual nunca mexe na sua Ranqueada, e uma da Ranqueada nunca mexe na sua Casual.</li>"+
+ bx.innerHTML="<h2>Como funciona a Fila Ranqueada Rápida</h2><ul class='lbfaq'>"+
+  "<li>A Fila Ranqueada Rápida tem classificação própria: ranks, divisões, pontos, MMR, histórico e ranking só dela, com as mesmas regras e datas de temporada da Fila Ranqueada Draft. Todo mundo começa no Aprendiz V.</li>"+
+  "<li>As duas filas são separadas: uma partida da Rápida nunca mexe na sua Draft, e uma da Draft nunca mexe na sua Rápida.</li>"+
   "<li>Libera no nível "+CTCFG.ecos+" da conta, junto com os Ecos.</li>"+
   "<li>A busca junta quem está esperando há mais tempo. Se demorar, o jogo encontra um adversário para você. Quando acha alguém, aparece \"Partida encontrada\": os dois aceitam e a batalha começa.</li>"+
   "<li>Não tem draft. Antes de buscar, toque nos retratos para escolher o líder e 3 personagens. O mesmo personagem pode estar nos dois times, e o campo é sorteado.</li>"+
-  "<li>Toda partida dá EXP de conta: é um bom lugar para subir até o nível "+CTCFG.rank+" e chegar pronto na Fila Ranqueada.</li>"+
+  "<li>Toda partida dá EXP de conta: é um bom lugar para subir até o nível "+CTCFG.rank+" e chegar pronto na Fila Ranqueada Draft.</li>"+
   "<li>Você pode cancelar a busca a qualquer momento. Sair do lobby também cancela.</li></ul>";
  const close=()=>{ov.remove();document.removeEventListener("keydown",esc,true)},
   esc=e=>{if(e.key=="Escape"){e.stopPropagation();close()}};
@@ -9644,7 +9646,7 @@ function csComoFunciona(){if(document.querySelector(".mmopt"))return;
  ov.append(bx);document.body.append(ov)}
 /* as regras da fila, que antes ficavam no pé da tela da ranqueada */
 try{addEventListener("resize",()=>{if(G.scr=="lb"){try{lbPos()}catch(e){}try{csFit()}catch(e){}}})}catch(e){}
-/* ===== a82: Fila Casual rápida: o time é montado no lobby e a batalha começa sem draft ===== */
+/* ===== a82: Fila Ranqueada Rápida rápida: o time é montado no lobby e a batalha começa sem draft ===== */
 const CSK="za_cs_time";
 /* [líder, a, b, c] guardado no aparelho; na primeira vez vem do último time jogado, se servir */
 function csTimeLer(){let t=null;try{t=JSON.parse(ls(CSK)||"null")}catch(e){t=null}
@@ -9740,7 +9742,7 @@ async function csComecaBot(nome){const t=csTimeLer();
  let sv=null;if(op.botP)sv=await Promise.race([op.botP,new Promise(z=>setTimeout(()=>z(null),8000))]);
  if(sv&&sv.erro){LBM="casual";
   if(sv.erro=="termos"){showLobby();return termosRecusa()}
-  RKQ.msg=sv.erro=="nivel"?"A Fila Casual libera no Nível "+CTCFG.ecos+".":sv.erro=="limite"?"Muitas partidas na última hora. Espere um pouco e tente de novo.":"Não deu para abrir a partida agora. Tente de novo.";
+  RKQ.msg=sv.erro=="nivel"?"A Fila Ranqueada Rápida libera no Nível "+CTCFG.ecos+".":sv.erro=="limite"?"Muitas partidas na última hora. Espere um pouco e tente de novo.":"Não deu para abrir a partida agora. Tente de novo.";
   return showLobby()}
  const st=rkCom("cs",rkLoad);
  if(sv&&sv.id){op.mmr=sv.mmr;if(op.pop!=null){const pp=rkCom("cs",()=>rkPopPerto(sv.mmr,st));if(pp)Object.assign(op,pp)}}
@@ -9753,7 +9755,7 @@ async function csComecaBot(nome){const t=csTimeLer();
  const b=csBotTime(),fd=csCampo();await csCampoPronto(fd);
  G.tm=[t.slice(),b];G.ann=t[0]===b[0]?1:0;G.dsnapN=null;G.intro=1;
  const k=G.fd;G.fd=fd;if(G.csm.sv!=null)G.curF=G.csm.sv&1;try{newGame()}finally{G.fd=k;G.curF=null}}
-/* sala da Fila Casual: cada jogador publica o próprio time; o líder da sala abre a batalha quando os dois chegam */
+/* sala da Fila Ranqueada Rápida: cada jogador publica o próprio time; o líder da sala abre a batalha quando os dois chegam */
 let CSPUB="";
 function csPubTime(d){const s=d.p0===O.pid?0:d.p1===O.pid?1:-1;if(s<0||d["tc"+s])return;
  const t=csTimeLer();if(!csTimeOk(t))return;const m=(O.code||"")+":"+s;if(CSPUB===m)return;CSPUB=m;
@@ -9777,7 +9779,7 @@ function csPrep(nome){let ov=document.getElementById("csprep");if(ov)ov.remove()
 
 function lbComoFunciona(){if(document.querySelector(".mmopt"))return;
  const ov=mk("div","mmopt"),bx=mk("div","mmobox");bx.setAttribute("role","dialog");
- bx.innerHTML="<h2>Como funciona a Fila Ranqueada</h2><ul class='lbfaq'>"+
+ bx.innerHTML="<h2>Como funciona a Fila Ranqueada Draft</h2><ul class='lbfaq'>"+
   "<li>São "+RKCFG.ranks+" ranks, cada um com 5 divisões (V até I). Cada divisão pede "+RKCFG.prDiv+" PR e a divisão I pede "+RKCFG.prRank+" PR.</li>"+
   "<li>Quanto mais alto o rank, menos pontos a vitória dá — e mais cada ponto vale.</li>"+
   "<li>Vencer alguém mais forte rende mais pontos; perder para alguém mais forte dói menos.</li>"+
@@ -9981,8 +9983,8 @@ function rkPainelTop(st,nav){const L=rkTopLista(),t=mk("div","rktop");
   if(meu>=lim)t.append(mk("p","rknada","Você está em "+(meu+1)+"º, fora dos "+lim+" mostrados."));
   return t}
 function rkPainelHist(st,nav){const H=rkHist(),t=mk("div","rktop");
-  t.append(mk("h3","","Histórico · "+rkFilaNome()),mk("p","rknada",RKF==="cs"?"Resultados e os times das suas partidas da Fila Casual.":"Resultados e o draft completo das suas partidas ranqueadas."));
-  if(!H.length)t.append(mk("p","rknada",RKF==="cs"?"Nenhuma partida da Fila Casual ainda.":"Nenhuma partida ranqueada ainda."));
+  t.append(mk("h3","","Histórico · "+rkFilaNome()),mk("p","rknada",RKF==="cs"?"Resultados e os times das suas partidas da Fila Ranqueada Rápida.":"Resultados e o draft completo das suas partidas ranqueadas."));
+  if(!H.length)t.append(mk("p","rknada",RKF==="cs"?"Nenhuma partida da Fila Ranqueada Rápida ainda.":"Nenhuma partida ranqueada ainda."));
   else{const lst=mk("div","rkhl");
    H.slice(0,RKCFG.fichas).forEach(x=>{
     const it=mk("div","rkhi "+(x.win?"v":"d"));
@@ -10050,7 +10052,7 @@ function rkBatalha(x){
     "<p class='rkbid'>#"+String(x.id||"").replace(/^rk-/,"").slice(0,14)+"</p>"+
     "<p class='rkbrt'>Resultado</p>"+
     "<h3 class='rkbres "+(x.win?"v":"d")+"'>"+(x.win?"Vitória":"Derrota")+"</h3>"+
-    "<p class='rkbsub'>Fila Ranqueada · "+rkQuando(x.at)+"</p>"+
+    "<p class='rkbsub'>Fila Ranqueada Draft · "+rkQuando(x.at)+"</p>"+
     "<div class='rkchips rkbchips'>"+
      "<span class='rkch'>Pontos <b>"+x.prAnt+" → "+x.pr+"</b></span>"+
      "<span class='rkch'>Rank <b>"+RKN[(x.rank||1)-1]+" "+rkDivN(x.div||5)+"</b></span>"+
@@ -10121,7 +10123,7 @@ function showMenu(){
 dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da ranqueada: a próxima partida é comum de novo */if(typeof O!="undefined"&&(O.code||G.online))oLeave();G.scr="m";document.body.classList.remove("bt");document.body.classList.add("dm");const r=$("#dr");r.innerHTML="";
  const go=sub=>{MSUB=sub;MSEL=0;showMenu()},leave=f=>()=>{MSUB=null;MSEL=0;f()};
  const IT=MSUB=="play"?[["Jogar Offline","Sozinho ou com alguém no mesmo aparelho: Modo Draft e Modo Treino.",()=>go("off"),4,"off"],
-  ["Jogar Online","O lobby da arena: entre na Fila Casual, na Fila Ranqueada valendo rank, ou crie uma sala para jogar com um amigo.",leave(showLobby),7,"gl"],
+  ["Jogar Online","O lobby da arena: entre na Fila Ranqueada Rápida, na Fila Ranqueada Draft valendo rank, ou crie uma sala para jogar com um amigo.",leave(showLobby),7,"gl"],
   ["Modo PvE","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"ui_pve_desafios"],
   ["Voltar","Voltar ao menu principal.",()=>go(null),3,"bk"]]
  :MSUB=="off"?[["Modo Draft","Partida competitiva: votação e sorteio do campo, pré-líderes às cegas, bans, picks em dupla e ban final.",leave(()=>mmVs("Modo Draft",startDraft)),4,"dr"],
@@ -10753,7 +10755,7 @@ function oApply(){const d=O.d;if(!d)return;if(O.eaSeen===undefined)O.eaSeen=d.ea
    sea:me.sea,mmrAnt:me.mmr,oppRank:+d["rr"+q]||null,oppDiv:+d["rd"+q]||null,
    oppPc:(+d["rp"+q]>=0?+d["rp"+q]:null)};
   try{ls("za_room",O.code)}catch(e){}}
- /* sala da Fila Casual: cada jogador publica o proprio nome e perfil nela, como na ranqueada */
+ /* sala da Fila Ranqueada Rápida: cada jogador publica o proprio nome e perfil nela, como na ranqueada */
  if(d.cs&&d.ph=="lobby"){try{rkPubNome(d)}catch(e){}try{csPubTime(d)}catch(e){}}
  if(!O.inRoom&&d.ph=="lobby"&&!O.claiming&&!O.left){O.claiming=1;oClaimSlot().finally(()=>{O.claiming=0})}
  if(oIsHost()&&d.ph=="lobby"&&!O.busy){const all=d.p0&&d.p1&&d.lr0&&d.lr1;if(all&&!d.cd){O.busy=1;O.ref.update({cd:Date.now()+3600}).then(oAfterWrite,()=>{O.busy=0})}else if(!all&&d.cd){O.busy=1;O.ref.update({cd:0}).then(oAfterWrite,()=>{O.busy=0})}}
@@ -11612,7 +11614,7 @@ const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem v
 /* os 15 bots do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
 function pvRkBots(){try{const B=rkPopBase().L,t=rkPopTickAgora(),o=(a,b)=>a.ent-b.ent||b.hab-a.hab||a.i-b.i;
  /* so quem ja entrou na ranqueada desta temporada, por ordem de chegada (os 15 primeiros sao os de sempre);
-    depois, os adversarios da Fila Casual: todo bot dos rankings e alguem que joga no PvP */
+    depois, os adversarios da Fila Ranqueada Rápida: todo bot dos rankings e alguem que joga no PvP */
  const E=B.filter(x=>x.ent<=t).sort(o).map(x=>x.nome),v=new Set(E.map(n=>n.toLowerCase()));
  return E.concat(CSBOTN.filter(n=>!v.has(n.toLowerCase())))}catch(e){return []}}
 /* o time de quem completou: lider (borda dourada) e os 3 personagens */
@@ -12245,7 +12247,7 @@ async function oMove(a,b){const d=O.d;if(!d||!oIsHost()||a===b||O.busy)return;co
 async function oSetRules(r){if(!oIsHost()||!O.ref||O.busy)return;O.busy=1;try{await O.ref.update({ru:JSON.stringify(r),lr0:false,lr1:false,cd:0});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível salvar as regras.";oRender()}}
 async function oSetNick(n){n=(n||"").trim().replace(/\s+/g," ").slice(0,18);if(!n)return;if(nickRuim(n)){zToast("Esse nome não é permitido.");return}ls("za_nick",n);if(O.ref)try{await O.ref.update({mem:oMemJunta(O.d,O.pid,oMeMem(n))})}catch(e){}}
 function oLobbyTick(){const d=O.d;if(!d||d.ph!="lobby")return;
- /* Fila Casual: os dois times chegaram, a batalha abre direto; sem o time do outro (versão antiga) volta ao draft */
+ /* Fila Ranqueada Rápida: os dois times chegaram, a batalha abre direto; sem o time do outro (versão antiga) volta ao draft */
  if(d.cs&&oIsHost()&&!O.busy&&d.p0&&d.p1&&csSalaTimes(d))return csSalaComeca(d);
  if(d.cd&&oIsHost()&&!O.busy&&Date.now()>=d.cd+(d.cs?CSCFG.semTime:0)&&d.lr0&&d.lr1&&d.p0&&d.p1)oStartDraft()}
 function oCdLoop(){const e=document.getElementById("ocd");if(!e){clearInterval(O.cdT);O.cdT=null;return}const d=O.d;if(!d||!d.cd){e.remove();return}const n=Math.max(0,Math.ceil((d.cd-Date.now())/1000));const b=e.querySelector("b");const t=n>0?String(Math.min(3,n)):"JÁ!";if(b.textContent!==t){b.textContent=t;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");if(n>0)sfx("sel");else sfx("ok")}}
@@ -13178,21 +13180,21 @@ function termosRecusa(){try{const t=termosLer();
 ["mmVs","startDraft","showLobby","showOnline","showTut","rkEntraFila","csEntra","oJoin","oCreate"].forEach(n=>{try{const f=window[n];if(typeof f!="function")return;
  window[n]=function(){if(!termosOk()){termosShow();return}return f.apply(this,arguments)}}catch(e){}});
 {const f=window.oVolta;if(typeof f=="function")window.oVolta=function(){if(!termosOk())return;return f.apply(this,arguments)}}
-/* ===== a87 (12/12): Notícias da Fila Casual com classificação própria e do aviso de Ecos ===== */
+/* ===== a87 (12/12): Notícias da Fila Ranqueada Rápida com classificação própria e do aviso de Ecos ===== */
 FEAT.unshift({k:"csecos",n:"Aviso de Ecos",d:"12/12/2026",sb:"Montagem do time",im:"fd_aincrad",h:"Aviso de personagem sem Ecos",
  tx:"Escolheu alguém sem os 5 Ecos equipados? O jogo avisa e leva direto para equipar.",
- li:[[icHTML("ui_iv_mochila","tti",""),"Na <b>Fila Casual</b>, no <b>Treino</b> e no <b>Modo PvE</b>, ao montar o time"],
+ li:[[icHTML("ui_iv_mochila","tti",""),"Na <b>Fila Ranqueada Rápida</b>, no <b>Treino</b> e no <b>Modo PvE</b>, ao montar o time"],
   [icHTML("ui_vs","tti",""),"No <b>draft</b>, um aviso rápido que não atrapalha a escolha"],
-  [icHTML("ui_rank","tti",""),"No fim da <b>Ranqueada</b>, a lista de quem jogou sem Ecos"]],
+  [icHTML("ui_rank","tti",""),"No fim da <b>Fila Ranqueada Draft</b>, a lista de quem jogou sem Ecos"]],
  ft:"Vale a partir do nível 5, quando os Ecos liberam.",vm:"Ir para os Ecos",ir:()=>{try{showInv()}catch(e){}}});
-FEAT.unshift({k:"csrank",n:"Fila Casual",d:"12/12/2026",sb:"Classificação própria",im:"fd_cell",h:"Fila Casual com classificação própria",
- tx:"A Fila Casual agora tem pontos, divisões, classificação e histórico próprios, separados da Ranqueada.",
- li:[[icHTML("ui_fila","tti",""),"<b>Todo mundo começa no Aprendiz V</b>, com as mesmas regras de pontos da Ranqueada"],
-  [icHTML("ui_rank","tti",""),"<b>Classificação e histórico da Casual</b> no lobby; no perfil, as duas filas lado a lado"],
+FEAT.unshift({k:"csrank",n:"Fila Ranqueada Rápida",d:"12/12/2026",sb:"Classificação própria",im:"fd_cell",h:"Fila Ranqueada Rápida com classificação própria",
+ tx:"A Fila Ranqueada Rápida agora tem pontos, divisões, classificação e histórico próprios, separados da Fila Ranqueada Draft.",
+ li:[[icHTML("ui_fila","tti",""),"<b>Todo mundo começa no Aprendiz V</b>, com as mesmas regras de pontos da Draft"],
+  [icHTML("ui_rank","tti",""),"<b>Classificação e histórico da Rápida</b> no lobby; no perfil, as duas filas lado a lado"],
   [icHTML("ui_vs","tti",""),"<b>Adversários variados</b>: quem você enfrentou há pouco quase não volta, e a fila não junta as mesmas duas pessoas mais de 2 vezes seguidas"]],
- ft:"A Ranqueada continua exatamente como estava. A Fila Casual libera no nível 5.",vm:"Ir para a Fila Casual",ir:()=>{try{LBM="casual";showLobby()}catch(e){}}});
+ ft:"A Fila Ranqueada Draft continua exatamente como estava. A Fila Ranqueada Rápida libera no nível 5.",vm:"Ir para a Fila Ranqueada Rápida",ir:()=>{try{LBM="casual";showLobby()}catch(e){}}});
 /* ===== a86 (12/12, ETAPA 5): aviso de personagem sem Ecos =====
-   A: janela "CUIDADO !!" ao escolher o personagem (Modo Treino, time da Fila Casual, times do Modo PvE).
+   A: janela "CUIDADO !!" ao escolher o personagem (Modo Treino, time da Fila Ranqueada Rápida, times do Modo PvE).
    B: aviso curto no draft (ranqueada, sala particular, Modo Draft), sem travar nada.
    C: no fim da partida ranqueada (contra gente ou bot, vitória ou derrota), depois dos pontos e da Maestria.
    Vale a partir do nível 5 (quando os Ecos liberam). Fica de fora: o líder (não entra em campo), o lado do bot,
