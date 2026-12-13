@@ -1339,7 +1339,13 @@ const mxNivelInf=(pt,dn)=>mxProgInf(pt,dn).n;
 const mxNivelInfDe=k=>{const r=mxDe(k);return mxNivelInf(r.pt,mxDestNv(r))};
 
 /* a maestria de uma conta da populacao da ranqueada, pelas partidas da temporada */
-function rkMxCalc(id,n,wr,k){const sea=rkSeasonId(),sd=rkSH("mx|"+sea+"|"+id),L=ROS.filter(x=>C[x]);
+/* a90: a Maestria é de carreira, nunca da temporada (regra do dono): n e wr vêm da conta, não da escada */
+const rkMxDias=()=>Math.max(0,(Date.now()-RKPOP_RK.lanc)/864e5);
+function rkMxCarreira(id){const sd=rkSH("mxj|"+id),h=rkH(sd,1,7);let ent=0;
+ /* a conta joga desde o dia em que apareceu na população (não desde o lançamento) */
+ try{const m=/^p(\d+)$/.exec(id),B=m&&rkPopBase().L[+m[1]];if(B&&B.ent>0)ent=B.ent*RKPOP.tick/864e5}catch(e){}
+ return{n:Math.floor(Math.max(0,rkMxDias()-ent)*(h<.2?30:h<.6?14:7)),wr:.44+.14*rkH(sd,2,7)}}
+function rkMxCalc(id,n,wr,k){const cr=rkMxCarreira(id);n=cr.n;wr=cr.wr;const sd=rkSH("mx|2026-T4|"+id),L=ROS.filter(x=>C[x]);
  const pe=L.map((x,i)=>{const h=rkH(sd,i,5);return .25+7*Math.pow(h,4)}),tot=pe.reduce((a,b)=>a+b,0);
  const i=L.indexOf(k);if(i<0)return {pt:0,d:0,dn:0};
  const jg=3*n*pe[i]/tot,vit=jg*wr,der=jg-vit;
@@ -1374,7 +1380,8 @@ function mxRankLista(k){const L=[],eu=(typeof FR!="undefined"&&FR.pid)||(typeof 
  (MXRK.lista||[]).forEach(x=>{if(x.id===eu)return;const v=x.mx[k];if(!v||!v[0])return;vis[x.nome.toLowerCase()]=1;
   L.push({nome:x.nome,pt:v[0],nv:mxNivelInf(v[0],v[1]),pf:x.pf})});
  try{let P=rkPopLoad();try{if(P.t<rkPopTickAgora()){rkPopSync();P=rkPopLoad()}}catch(e){}const B=rkPopBase().L;
-  P.st.forEach((s,i)=>{const n=(s.w||0)+(s.l||0);if(!n||!B[i]||B[i].ent>P.t)return;const nome=(B[i]&&B[i].nome)||"";if(!nome||vis[nome.toLowerCase()])return;
+  const tCar=(Date.now()-RKPOP_RK.lanc)/RKPOP.tick;
+  P.st.forEach((s,i)=>{const n=(s.w||0)+(s.l||0);if(!B[i]||B[i].ent>tCar)return;const nome=(B[i]&&B[i].nome)||"";if(!nome||vis[nome.toLowerCase()])return;
    const wr=(s.w||0)/n,r=rkMxCalc("p"+i,n,wr,k);if(!r.pt)return;
    L.push({nome,pt:r.pt,nv:mxNivelInf(r.pt,r.dn),pop:[i,n,wr]})})}catch(e){}
  const me=mxDe(k);if(me.pt>0)L.push({nome:pfNick(),pt:me.pt,nv:mxNivelInfDe(k),pf:pfMini(),eu:1});
@@ -2301,7 +2308,7 @@ function skTip(x,u){const s=SKI[x.k],ow=s[1],nm=s[2]=="p"?C[ow].ps.n:C[ow].sk[s[
  return"<b>"+nm+"</b><small>Habilidade de "+shn(ow)+" · "+t+(x.nr?" · não pode ser removido":"")+"</small><p>"+ex+"</p>"}
 function fxShow(){const L=G.fx;G.fx=[];if(!L||!L.length||!document.body.classList.contains("bt"))return;if(G.scr=="p"){RVXFX.push(...L);return}const dmg=L.filter(f=>!f.h&&f.d>0),TOP=dmg.length?dmg.slice().sort((a,b)=>(b.cr?1e4:0)+b.d-((a.cr?1e4:0)+a.d))[0]:L.filter(f=>f.h).sort((a,b)=>b.h-a.h)[0];const cards=[...document.querySelectorAll("#b .u")];
  L.forEach((f,n)=>{const u=G.u[f.i];if(!u)return;const ix=G.u.filter(x=>true).indexOf(u),el=cards[ix];if(!el)return;const fw=el.querySelector(".fw");if(!fw)return;
-  const sm=L.slice(0,n).filter(o=>o.i===f.i).length,p=mk("div","dpop"+(f.h?" hl":f.cr?" cr":""),f.h?"+"+f.h:(f.cr?"<small>CRÍTICO!</small>":"")+(f.d>0?"-"+f.d:"0"));p.style.animationDelay=(sm*.45)+"s";if(f===TOP)sfx(f.h?"heal":f.m?(f.cr?"mcrit":"melee"):f.cr?"crit":"hit",n*90+sm*450);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200+sm*450)})}
+  const sm=L.slice(0,n).filter(o=>o.i===f.i).length,p=mk("div","dpop"+(f.h?" hl":f.cr?" cr":""),f.h?"+"+f.h:(f.cr?"<small>CRÍTICO!</small>":"")+(f.d>0?"-"+f.d:"0"));p.style.animationDelay=(sm*.45)+"s";if(f===TOP&&f.h)sfx("heal",n*90+sm*450);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200+sm*450)})}
 const AU={"kf": "media/b64/c6c53b066540b982.mp3", "tu": "media/b64/5f20467cc74921ac.mp3", "rd": "media/b64/05a90940bc624666.mp3", "black": "media/b64/8522a0ec2a4fabd5.mp3", "gg": "media/b64/af7ae04f08118ed8.mp3", "mg": "media/b64/8b5a7c07bac01bbb.mp3", "vs": "media/b64/961ffab5f9949ad3.mp3", "a17": "media/b64/7d489c898ed71c27.mp3", "tr": "media/b64/416df988ff2b1646.mp3", "za": "media/b64/003b452cb95d1795.mp3", "a18": "media/b64/1ab79ea8fc9e6c86.mp3", "gi": "media/b64/1c9109498be5085f.mp3", "gu": "media/b64/5a3cc6f15bb80ce7.mp3", "mv": "media/b64/50780230695672d0.mp3", "gd": "media/b64/e98e79625578b78e.mp3", "beast": "media/b64/896feced1e9d6480.mp3", "ar": "media/b64/618bb7fb6cbd2467.mp3"};IMG.ui_vs="media/171ffb3140f818734e24ea840b6fbb80.webp";
 
 AU.cl="media/b64/9d4a2edd728ff6a6.mp3";
@@ -2326,11 +2333,11 @@ AU.g2="media/b64/eb8e1038ebfd0a05.mp3";Object.assign(AU,{bo:"media/82bded0c6b373
 const AUK={ab:["a18"]};let IN=null;
 const VOL=(()=>{let v={g:45,v:80,m:35,e:55};try{const s=JSON.parse(localStorage.getItem("za_vol")||"null");if(s&&localStorage.getItem("za_vol2")){v=Object.assign(v,s)}else if(s){const o={g:80,v:100,m:60,e:80};Object.keys(v).forEach(k=>{if(s[k]!=null&&s[k]!==o[k])v[k]=s[k]})}localStorage.setItem("za_vol2","1")}catch(e){}return v})();
 const vol=k=>Math.max(0,Math.min(1,VOL.g/100*VOL[k]/100));
-const SFXM=["media/b64/b6196ebeb5ec2b6f.mp3","media/b64/c581848dcfc84d80.mp3","media/b64/b6df8bbbd5d20e4f.mp3","media/b64/0ccd940d23cd5995.mp3","media/b64/020f07e7448833cb.mp3","media/b64/5cceb76fdf3e1f96.mp3","media/b64/9e7b35f3f1ef9f36.mp3","media/b64/c8f6b1d5be24ac45.mp3","media/b64/dadbf928767315f0.mp3","media/b64/0f634a668ad28bc4.mp3","media/b64/d24a13a0df0739b9.mp3","media/b64/07e97358c7674d93.mp3","media/b64/5dd0dc7a236eedc4.mp3","media/b64/f4b3953d4d3d50a3.mp3"];let ACX=null,BUS=null;const SBUF={},SLAST={};let SFXN=0;
+let ACX=null,BUS=null;const SBUF={},SLAST={};let SFXN=0;
 function acx(){try{if(!ACX){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ACX=new A();const cmp=ACX.createDynamicsCompressor();cmp.threshold.value=-18;cmp.knee.value=12;cmp.ratio.value=4;cmp.attack.value=.004;cmp.release.value=.25;BUS=ACX.createGain();BUS.gain.value=vol("e");BUS.connect(cmp);cmp.connect(ACX.destination);sload()}if(ACX.state=="suspended")ACX.resume();BUS.gain.setTargetAtTime(typeof busAlvo=="function"?busAlvo():vol("e"),ACX.currentTime,.05);return ACX}catch(e){return null}}
 /* aviso de chefe: sirene + pancada grave aos 2,3 s (som original do dono) */
 AU.bossalerta="media/b64/23b47913a233059c.mp3";
-const SSRC=()=>Object.assign({ban:AU.ban,cd10:AU.cd10,achou:AU.achou,ergase:AU.ergase,bossalerta:AU.bossalerta,rng:"media/b64/5354d405697dabeb.mp3",rngc:"media/b64/01520d6a8d8756cc.mp3"},Object.fromEntries(SFXM.map((s,i)=>["m"+i,s])));
+const SSRC=()=>Object.assign({ban:AU.ban,cd10:AU.cd10,achou:AU.achou,ergase:AU.ergase,bossalerta:AU.bossalerta});
 /* O som pode chegar de duas formas: embutido na página (data:...;base64) ou como
    arquivo do site (media/...). O build tira as mídias grandes para fora, então
    ler só base64 deixava o jogo mudo. Aqui os dois caminhos viram bytes. */
@@ -2361,10 +2368,7 @@ function sfx(kind,delay){if(vol("e")<=0)return;const c=acx();if(!c)return;const 
  const noise=(d,f,q,g,at)=>{const b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2.2);const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;const gg=c.createGain();gg.gain.value=g;s.connect(bp);bp.connect(gg);gg.connect(o);s.start(at)};
  const osc=(type,f0,f1,d,g,at)=>{const s=c.createOscillator(),gg=c.createGain();s.type=type;s.frequency.setValueAtTime(f0,at);s.frequency.exponentialRampToValueAtTime(Math.max(20,f1),at+d);gg.gain.setValueAtTime(g,at);gg.gain.exponentialRampToValueAtTime(.001,at+d);s.connect(gg);gg.connect(o);s.start(at);s.stop(at+d+.02)};
  const spark=at=>{osc("triangle",1300,700,.25,.22,at);osc("square",2200,1800,.12,.05,at+.03)};
- if(kind=="melee"||kind=="mcrit"){let i;do{i=Math.floor(Math.random()*SFXM.length)}while(i===SLAST._m&&SFXM.length>1);SLAST._m=i;if(!splay("m"+i,t)){osc("sine",150,45,.18,.9,t);noise(.14,900,.8,1.1,t)}if(kind=="mcrit")spark(t+.04)}
- else if(kind=="hit"){if(!splay("rng",t)){osc("sine",150,45,.18,.9,t);noise(.14,900,.8,1.1,t)}}
- else if(kind=="crit"){if(!splay("rngc",t)){osc("sine",120,35,.28,1,t);noise(.22,1400,.6,1.4,t);spark(t+.02)}}
- else if(kind=="ban"){splay("ban",t,1.1)}
+ if(kind=="ban"){splay("ban",t,1.1)}
  else if(kind=="cd10"){splay("cd10",t,1)}
  else if(kind=="achou"){splay("achou",t,1)}
  else if(kind=="ergase"){splay("ergase",t,1)}
@@ -2389,7 +2393,7 @@ function sndSave(){try{localStorage.setItem("za_vol",JSON.stringify(VOL))}catch(
 function volRow(k,n){const r=mk("label","sndr"),t=mk("span","",n),s=mk("input"),o=mk("em","",VOL[k]+"%");s.type="range";s.min=0;s.max=100;s.step=1;s.value=VOL[k];s.setAttribute("aria-label","Volume "+n);
   s.oninput=()=>{VOL[k]=+s.value;o.textContent=VOL[k]+"%";s.style.setProperty("--p",s.value+"%");sndSave();document.querySelectorAll(".sndr input[data-k='"+k+"']").forEach(x=>{if(x!==s){x.value=s.value;const e=x.closest(".sndr").querySelector("em");if(e)e.textContent=VOL[k]+"%"}})};s.dataset.k=k;s.style.setProperty("--p",s.value+"%");const sb=(d,lab)=>{const x=mk("button","sndpm",lab);x.type="button";x.setAttribute("aria-label",(d<0?"Diminuir ":"Aumentar ")+n);x.onclick=ev=>{ev.preventDefault();ev.stopPropagation();s.value=Math.max(0,Math.min(100,(+s.value)+d));s.oninput()};return x};r.append(t,sb(-1,"−"),s,sb(1,"+"),o);return r}
 function sndRows(p,quais){(quais||[["g","Geral"],["v","Voz"],["m","Música"],["e","Efeitos"]]).forEach(([k,n])=>p.append(volRow(k,n)));
- const tr=mk("div","sndtr"),tst=mk("button","sndt","▶ Testar voz"),te=mk("button","sndt","▶ Testar efeito");tst.onclick=()=>vox(AU.vs);te.onclick=()=>sfx("melee");tr.append(tst,te);p.append(tr);
+ const tr=mk("div","sndtr"),tst=mk("button","sndt","▶ Testar voz"),te=mk("button","sndt","▶ Testar efeito");tst.onclick=()=>vox(AU.vs);te.onclick=()=>sfx("heal");tr.append(tst,te);p.append(tr);
  p.append(mk("div","cfgsub","Dublagem dos vídeos"),dubPick(),
   mk("p","cfgnote","A dublagem brasileira está sendo feita aos poucos. Enquanto um vídeo não tiver versão dublada, ele toca em japonês com legenda, mesmo com a dublagem brasileira escolhida."));
  p.append(mk("div","cfgsub","Diálogos"),dlgOpcao(),mk("p","cfgnote","Toca as conversas entre personagens durante a partida."));
@@ -3344,7 +3348,7 @@ const rvxMarca=()=>({sg:RVXS.sg||0,sgk:RVXS.ctx?RVXS.ctx.k:null,al:RVXS.al!=null
 /* número de dano ou cura (o que o fxShow fazia), agora na hora do efeito do personagem */
 function rvxNum(f,sm,som){const u=G.u[f.i];if(!u)return;const el=[...document.querySelectorAll("#b .u")][f.i],fw=el&&el.querySelector(".fw");if(!fw)return;
  const p=mk("div","dpop"+(f.h?" hl":f.cr?" cr":""),f.h?"+"+f.h:(f.cr?"<small>CRÍTICO!</small>":"")+(f.d>0?"-"+f.d:"0"));
- if(som)sfx(f.h?"heal":f.m?(f.cr?"mcrit":"melee"):f.cr?"crit":"hit",0);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200)}
+ if(som&&f.h)sfx("heal",0);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200)}
 /* posição na tela (de cima para baixo e, na mesma linha, da esquerda para a direita) */
 function rvxOrdemTela(L){const P=new Map();L.forEach(i=>{let r=null;try{const f=rvxRet(i);if(f){const q=f.getBoundingClientRect();if(q.width)r=q}}catch(e){}P.set(i,r)});
  return L.slice().sort((a,b)=>{const A=P.get(a),B=P.get(b);if(!A||!B)return(A?0:1)-(B?0:1)||a-b;const lin=Math.max(8,Math.min(A.height,B.height)*.5);
@@ -9165,7 +9169,7 @@ function mzForja(el,q,cor){["base","moldura","asaE","asaD","fita","simbolo"].for
 /* maestriaSobe(elemento, novo nível, aoFim): a antiga sai, a nova é montada peça por peça e fecha com clarão, onda e faíscas.
    Pedido com outra subida tocando no mesmo elemento é ignorado: quem chama enfileira (mzSobeVarios) */
 function maestriaSobe(el,para,aoFim){para=mzN(para);const de=Math.max(1,para-1),cor=mzCor(para),fim=()=>{maestriaMonta(el,para);aoFim&&aoFim()};if(el._sobe)return;
- if(rvxLeve()||!MZOK){el._sobe=1;el.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:400});setTimeout(()=>{el._sobe=0;fim()},200);return}
+ if(!MZOK){el._sobe=1;el.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:400});setTimeout(()=>{el._sobe=0;fim()},200);return}
  el._sobe=1;el.classList.add("mzSub");const im=el.querySelector("img.mzB")||el.querySelector("img");im.src=mxArte(de);el.querySelectorAll("img.mzS").forEach(x=>x.remove());
  im.animate([{transform:"none",opacity:1},{transform:"scale(.6)",opacity:0}],{duration:260,easing:"ease-in",fill:"forwards"});
  const g=el.querySelector(".mzG");if(g)g.style.opacity=0;const q=mzPecas(el,para);MZP.forEach(p=>q[p].style.opacity=0);
@@ -9173,7 +9177,7 @@ function maestriaSobe(el,para,aoFim){para=mzN(para);const de=Math.max(1,para-1),
  setTimeout(()=>{el._sobe=0;if(!el.isConnected)return;fim();mzEstouro(el,cor)},t)}
 /* várias subidas seguidas no mesmo lugar (de 3 para 5: 3→4 e depois 4→5); devolve a duração aproximada */
 function mzSobeVarios(el,de,para,aoFim){const passo=n=>{if(n>para||!el.isConnected){aoFim&&aoFim();return}maestriaSobe(el,n,()=>setTimeout(()=>passo(n+1),n<para?450:0))};passo(de+1);
- return (para-de)*((rvxLeve()||!MZOK)?650:2400)}
+ return (para-de)*(!MZOK?650:2400)}
 /* efeito só nos que estão na tela: o resto fica com a imagem */
 let MZIO=null,MZVT=0;const MZVL=[];
 function mzVe(el){try{if(!window.IntersectionObserver||el._mzv)return;if(!MZIO)MZIO=new IntersectionObserver(L=>L.forEach(x=>x.target.classList.toggle("mzOff",!x.isIntersecting)),{rootMargin:"40px"});
