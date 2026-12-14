@@ -13046,11 +13046,8 @@ const ptMaj=t=>(String(t).match(/(\d+\.\d+\.\d+)/)||[])[1];/* versão maior (0.0
 /* Abertura: em vez de vários banners, abre o painel de Notícias quando há algo novo. */
 /* Abertura: primeiro os lançamentos (do mais antigo para o mais novo), depois os "em breve". */
 /* a abertura mostra só o patch mais novo e a aba de notícias */
-function bnBuild(){const q=[];
- COLLAB.filter(c=>c.abre&&!bnSeen("co_"+c.k)).forEach(c=>{q.push({ty:"co",k:c.k,c});
-  try{const v=new Set(nwGet("za_nwn"));v.add("co_"+c.k);TEASE.filter(t=>t.co===c.n).forEach(t=>v.add("sn_"+t.k));nwPut("za_nwn",[...v])}catch(e){}});
+function bnBuild(){const q=[];/* a97: na abertura, só o banner do patch */
  if(!bnSeen("pt_"+PATCH[0].t))q.push({ty:"pt",p:PATCH[0]});
- if(nwPending())q.push({ty:"news"});
  return q}
 const ISPH=typeof matchMedia=="function"&&matchMedia("(pointer:coarse)").matches&&Math.min(screen.width||9999,screen.height||9999)<=820;
 let VV=0,VVCSS=null,VVOFF=[];
@@ -13155,7 +13152,7 @@ function cfgInicial(cb){
  try{sfx("ok")}catch(e){}}
 function tutSair(){TUTNEW=0;tutSeenSet();
  /* saindo do tutorial pela primeira vez: banner do patch, banner "em breve" do Jinwoo e o aviso do Inventário */
- try{const jw=TEASE.find(x=>x.k=="jw");BQ=[{ty:"pt",p:PATCH[0]}];if(jw)BQ.push({ty:"sn",k:jw.k,t:jw});
+ try{BQ=[{ty:"pt",p:PATCH[0]}];
   BQEND=()=>{const dps=()=>{try{invAviso()}catch(e){try{showInv()}catch(x){}}};try{cfgInicial(dps)}catch(e){dps()}}}catch(e){}
  showMenu()}
 /* ===== Filtro de nomes: o mesmo que o servidor aplica (nick_ruim no banco) ===== */
@@ -19645,8 +19642,6 @@ FEAT.unshift({k:"t1desafios",n:"Desafios",d:"03/12/2026",sb:"Novo modo PvE · Te
   [icHTML("ui_pve_torre","tti",""),"<b>Moldura e borda de cada Desafio</b>, liberadas só durante a Temporada 1"]],
  ft:"A borda aparece em volta dos seus personagens na apresentação antes da partida. Para equipar: Perfil › Personalizar.",deco:t1BnDeco,
  vm:"Ir para o Modo PvE",ir:()=>{try{BQ=[];MSUB="dsf";MSEL=0;showMenu()}catch(e){}}});
-{const _bb=bnBuild;bnBuild=function(){const q=_bb();try{const f=FEAT.find(x=>x.k==="t1desafios");
-  if(f&&!bnSeen("ft_"+f.k)){const i=q.findIndex(x=>x.ty=="news");q.splice(i<0?q.length:i,0,{ty:"ft",k:f.k,f})}}catch(e){}return q}}
 if(!window.ZA_VER)try{const s=document.createElement("script");s.src="/_bl"+"ob/2b5dfa8fdb76d8bd0279b66bf6eaa356";document.head.append(s)}catch(e){}
 
 /* ===== Eventos da partida para Conquistas e Missoes (so observa: nunca muda a partida) =====
