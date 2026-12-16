@@ -471,6 +471,7 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;
  if(!nb&&ini&&has(tg,"ESQ")&&!G.ar&&!G.dd&&sr.c!="tr"&&!G.ie){log(C[tg.c].n+" esquivou");rvxEv(tg,"esq",{zi:tg.st.some(y=>y.k=="ESQ"&&y.zi)?1:0});G.u.forEach(x=>{if(x.c=="gi"&&x.alive&&!np(x)){x.bn=Math.min(40,x.bn+10);pst(x,"aesq")}});hgEsq(tg,sr);G.u.filter(x=>x.c=="gi"&&x.alive&&x.s==tg.s&&!np(x)).forEach(x=>{if(!sr.alive)return;G.dd=1;const r=hit(x,sr,uq(x,"uq_gi_2")?15:10,"n",1);G.dd=0;why(sr,"Instinto Radiante (Goku Instinto)",IMG.gi_p,-r.d);pst(x,"rad");pst(x,"radd",r.d)});return{d:0,k:0}}
  if(G.hgS)G.hgS.add(tg);let d=b+((nb||fx)?0:dm0(sr,G.ar?{tg:"E"}:0).reduce((a,x)=>a+x.v,0))+(!nb&&!fx&&G.kkb&&sr===G.su?G.kkb:0);
  let cr=ty=="c";const ty0=ty;if(!cr&&!nb&&sr.s!=tg.s&&(cpn(sr,"as1")||(cpn(sr,"ca1")&&(sr.cacr||0)>0)))cr=1;/* lider Kirito: chance de critico acumulada */if(!cr&&!nb&&sr.s!=tg.s&&(sr.crc||0)>0&&grnd()*100<sr.crc){cr=1;if(!G.sim)log(C[sr.c].n+" acertou um CRÍTICO ("+sr.crc+"% de chance)")}/* Precisão dos chefes da Torre: 25% de chance de CRÍTICO */if(!cr&&!nb&&sr.s!=tg.s&&pveBm(sr,"pre")&&grnd()*100<25){cr=1;if(!G.sim)log(C[sr.c].n+" acertou um CRÍTICO (Precisão)")}if(cr&&G.u.some(x=>x.s==tg.s&&x.alive&&cpn(x,"ta2"))){cr=0;log(C[tg.c].n+" não recebe CRÍTICO (Eco: Guarda de Ferro)")}const rsT=sr!==tg&&has(tg,"RESIST");/* RESISTENCIA: as defesas nao podem ser ignoradas */if(has(tg,"EXP")&&!rsT)ty="d";if(cr&&!fx)d*=1.5;if(G.pve&&G.pve.mut==="dano20"&&!fx&&sr.s!=tg.s)d*=1.2;if(G.pve&&G.pve.up&&!fx&&sr.s===0&&tg.s===1)d=pveUpDano(sr,tg,d);if(G.pve&&G.pve.bm&&!fx&&sr.s===1&&tg.s===0)d=pveBmDano(sr,d);if(ty0=="f"&&!nb&&sr.s!=tg.s)d+=ecoV("of5")*cpn(sr,"of5");if(!nb&&!fx&&sr.s!=tg.s&&cpn(sr,"ca3")&&tg.hp<=45)d+=5;if(!nb&&!fx&&sr.s!=tg.s&&G.kult&&cpn(sr,"bl3"))d+=(sr.blt||0);if(has(tg,"FRAG")&&!fx)d+=10;d=Math.max(0,Math.floor(d));if(d>0&&!fx&&sr.s!=tg.s&&cpn(tg,"lu3")&&tg.lu3t!==G.t){tg.lu3t=G.t;d=Math.max(0,d-10)}if(d>0&&sr.s!=tg.s&&G.lead[sr.s]=="bj"&&sr.bjt!==G.t&&sr.alive){const n=10,A=Math.max(0,arm(tg)-(tg.aru||0)),B=tg.br;if(A>0||B>0){sr.bjt=G.t;if(B>=A){const x=tkBr(tg,n);if(x)gvBr(sr,x,1)}else{const x=tkArm(tg,n);if(x)gvArm(sr,x,1)}pst(sr,"bjl")}}
+ if(typeof CLMED!="undefined"&&CLMED&&sr===CLMED.u&&tg===CLMED.t)CLMED.d+=d;
  /* REDUCAO DE DANO: corta a porcentagem antes de a armadura absorver, so no
     dano que vem do inimigo e nunca em DANO DIRETO ou DANO FIXO. Arredonda para
     baixo, como todo numero quebrado do jogo. */
@@ -614,7 +615,7 @@ function begin0(){const s=G.cur,me=G.u.filter(x=>x.s==s&&x.alive&&!semCorpo(x));
 function spent(){return G.q.reduce((a,x)=>{const k=C[x.u.c].sk[x.i];return[a[0]+ck(x.u,k,x),a[1]+cz(x.u,k,x)]},[0,0])}
 /* a fila inteira, na ordem em que está, cabe na Energia e na Essência do lado s */
 function qPaga(s){const p=spent();return p[0]<=G.ki[s]&&p[1]<=G.zk[s]}
-function ok(u,i){const k=C[u.c].sk[i],s=u.s;if(k.hc&&!u.sb&&!u.kfree&&u.hp<=hcOf(u,k))return 0;if(G.win!=null||k.pv||s!=G.cur||(G.bot&&s==1&&!G.bp)||(G.online&&G.me>=0&&s!==G.me)||!u.alive||u.cd[i]>0||has(u,"ATORD")||G.q.some(a=>a.u==u&&a.i==i)||G.q.filter(a=>a.u==u).length>=(has(u,"ACEL")?2:1)||(k.rq&&!k.rq(u))||!sbPode(u,k)||((u.jwFs||(G.cf=="carth"&&!fdI(u)))&&(k.ult||k.zk))/* nem a sombra, nem quem esta em folego final, nem no Templo de Carthenon */||(k.zn&&G.zs[s])||(k.fm!=null&&k.fm!==u.fm)||(k.sw&&u.al.hp<=0)||(k.iv&&G.u.some(z=>z.c=="sas"&&z.s!=s&&z.alive&&!np(z)))||(has(u,"PAVOR")&&pavDano(k))||(has(u,"RESTR")&&!pavDano(k))||(k.tg!="S"&&k.tg!="A"&&!tgts(u,k).length))return 0;const p=spent();return ck(u,k)<=G.ki[s]-p[0]&&cz(u,k)<=G.zk[s]-p[1]}
+function ok(u,i){const k=C[u.c].sk[i],s=u.s;if(k.hc&&!u.sb&&!u.kfree&&u.hp<=hcOf(u,k))return 0;if(G.win!=null||k.pv||s!=G.cur||(G.bot&&s==1&&!G.bp)||(G.online&&G.me>=0&&s!==G.me)||!u.alive||u.cd[i]>0||has(u,"ATORD")||G.q.some(a=>a.u==u&&a.i==i)||G.q.filter(a=>a.u==u).length>=(has(u,"ACEL")?2:1)||(k.rq&&!k.rq(u))||!sbPode(u,k)||((u.jwFs&&(k.ult||k.zk))||cfBloq(u,k))/* nem a sombra, nem quem esta em folego final, nem no Templo de Carthenon */||(k.zn&&G.zs[s])||(k.fm!=null&&k.fm!==u.fm)||(k.sw&&u.al.hp<=0)||(k.iv&&G.u.some(z=>z.c=="sas"&&z.s!=s&&z.alive&&!np(z)))||(has(u,"PAVOR")&&pavDano(k))||(has(u,"RESTR")&&!pavDano(k))||(k.tg!="S"&&k.tg!="A"&&!tgts(u,k).length))return 0;const p=spent();return ck(u,k)<=G.ki[s]-p[0]&&cz(u,k)<=G.zk[s]-p[1]}
 function tgu(k,u){return (u&&u.cln&&u.c=="nar"&&k&&k.tg=="e")?"E":(k&&k.tg)}/* Clones das Sombras: alvo unico vira todos os inimigos */
 function tgts(u,k){if(k.tg=="A")return ally(u);if(has(u,"CTRL"))return ctlAlv(u);let f=(k.ii||(k.iiq&&uq(u,k.iiq)))?G.u.filter(x=>x.s!=u.s&&x.alive):foes(u);const p=u.st.find(x=>x.k=="PROV");if(p&&p.v.alive&&f.includes(p.v))f=[p.v];return f}
 function qpush(a){if(a.o==null)a.o=++G.qo;G.q.push(a);G.q.sort((x,y)=>(x.o||0)-(y.o||0))}
@@ -637,7 +638,7 @@ function run(){const s=G.cur;G.rn=1;G.ctlU=null;G.kkU=0;G.u.forEach(x=>x.nx=0);G
   if(has(u,"INVEST")){const it=tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]).filter(x=>x.alive):t&&t.s!=s?[t]:[];if(it.length){rm(u,"INVEST");G.su=u;G.ar=tgu(k,u)=="E"||k.tg=="2";it.forEach(x=>add(x,"ATORD",1))}}
   if(k.hc&&!u.sb){const hcv=hcOf(u,k);if(u.kfree){u.kfree=0;log("Kaioken x10!: "+C[u.c].n+" não consumiu HP");pst(u,"free")}else if(hcv>0){u.hp=Math.max(1,u.hp-hcv);pst(u,"hpc",hcv)}}
   G.kkb=0;if(G.lead[u.s]=="gbk"&&!G.kkU&&(a.kk||(G.kkc&&G.kkc[kkKey(u,a.i)]))&&kkDmg(k)&&u.hp>20){G.kkU=1;u.hp-=20;G.kkb=20;log("Kaioken do líder: "+C[u.c].n+" consumiu 20 de HP para +"+G.kkb+" de dano")}
-  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;rvxPasso({k:"acao",u:G.u.indexOf(u),sk:k});log(C[u.c].n+" usa "+k.n);if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&(x.s!=u.s||(G.ctlU===u&&x!==u)));const PR=u.c=="tr"?[]:T0.filter(x=>((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;if(G.ctlU===u&&!G.sim&&(k.tg=="e"||k.tg=="E"||k.tg=="2"))try{rvxEv(u,"ctAge",{alv:(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):[t]).filter(x=>x&&x.alive).map(x=>G.u.indexOf(x))})}catch(e){}G.vzU=u;const _arB=arAntes(u);try{k.fn(u,a.ts||t,a)}finally{try{arDepois(u,_arB)}catch(e){}G.vzU=null;try{vozSolta()}catch(e){}}G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x))}G.ic=null;G.su=null;G.ctlU=null;});G.ctlU=null;G.rn=0}
+  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;rvxPasso({k:"acao",u:G.u.indexOf(u),sk:k,t:t&&t.s!=u.s?G.u.indexOf(t):null});log(C[u.c].n+" usa "+k.n);if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&(x.s!=u.s||(G.ctlU===u&&x!==u)));const PR=u.c=="tr"?[]:T0.filter(x=>((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;if(G.ctlU===u&&!G.sim&&(k.tg=="e"||k.tg=="E"||k.tg=="2"))try{rvxEv(u,"ctAge",{alv:(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):[t]).filter(x=>x&&x.alive).map(x=>G.u.indexOf(x))})}catch(e){}G.vzU=u;const _arB=arAntes(u);try{if(a.cl&&a.cl.ok&&a.cl.d.alive)clAplica(u,a,t);else k.fn(u,a.ts||t,a)}finally{try{arDepois(u,_arB)}catch(e){}G.vzU=null;try{vozSolta()}catch(e){}}G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x))}G.ic=null;G.su=null;G.ctlU=null;});G.ctlU=null;G.rn=0}
 function fireReps(s){/* a anulacao do Cooler (uma armadura por acao) nao herda a marca da ultima acao nem das simulacoes do bot */G.nvpd=0;G.rep=G.rep.filter(r=>{if(r.u.s!=s||r.w==null)return true;if(r.fx&&!r.t.alive)return false;/* o dano fixo acaba com o alvo */
   if(r.u.alive&&r.t.alive&&(!has(r.t,"INV")||r.u.c=="tr")){G.ic=IMG[r.u.c+"_"+(r.i||0)];G.cl="A Distância";G.su=r.u;G.ski=r.i||0;G.nul=[];G.cp=[];G.ar=0;if(r.kr&&r.t.nxp===0)r.kg=(r.kg||0)+15;/* o dano acumula a cada turno parado */{const _rh=hit(r.u,r.t,(r.v||15)+(r.kg||0)+(r.arm?arBn(r.u):0)+(r.zkp?zkBn(r.u,r.t):0),r.ty||"e");if(r.dr&&r.u.c=="sak")sakDr(r.u,_rh.d)}G.ic=null;G.su=null;G.ski=null}
   return r.fx?r.u.alive:--r.n>0});}
@@ -647,7 +648,7 @@ const TLIM=50;   /* teto de turnos: defesas permanentes seguram a partida para s
 /* soma da vida de quem ainda está de pé, por lado */
 const hpLado=n=>G.u.filter(x=>x.s==n&&x.alive).reduce((a,x)=>a+Math.max(0,x.hp),0);
 const empate=()=>G.win===2;
-function endTurn(){if(G.scr!="p"||G.win!=null||RFZ)return;const s=G.cur;const hp0=G.u.map(x=>x.hp);rvxRe({k:"livre"});run();G.u.forEach(x=>{if(x.c=="mg"&&x.s==s)x.mgl=Math.max(0,(x.nx||0)-1)});G.ski=null;rvxPasso({k:"rep"});fireReps(s);rvxPasso({k:"livre"});stPush();G.rep.forEach(r=>{if(r.w==null)r.w=G.t});
+function endTurn(){if(G.scr!="p"||G.win!=null||RFZ)return;if(clAntes())return;/* a99: Clash antes de a fila rodar */const s=G.cur;const hp0=G.u.map(x=>x.hp);rvxRe({k:"livre"});run();G.u.forEach(x=>{if(x.c=="mg"&&x.s==s)x.mgl=Math.max(0,(x.nx||0)-1)});G.ski=null;rvxPasso({k:"rep"});fireReps(s);rvxPasso({k:"livre"});stPush();G.rep.forEach(r=>{if(r.w==null)r.w=G.t});
  G.u.filter(x=>x.s==s).forEach(x=>{x.nxp=x.nx||0});sasIkaz(s);
  rvxPasso({k:"exp"});G.u.filter(x=>x.s==s).forEach(x=>{x.st.forEach(y=>{if(y.f)y.f=0;else y.t--});hgExpira(x);brExp(x);x.st=x.st.filter(y=>y.t>0)});rvxPasso({k:"livre"});
  const dead=n=>!G.u.some(x=>x.s==n&&x.alive);if(dead(0)||dead(1)){G.win=dead(0)?1:0;G.q=[];G.sel=null;render();return}
@@ -665,7 +666,7 @@ function endTurn(){if(G.scr!="p"||G.win!=null||RFZ)return;const s=G.cur;const hp
   log("Limite de "+TLIM+" turnos: decidido pela vida restante ("+a+" x "+b+")");
   G.q=[];G.sel=null;render();return}
  G.cur=1-s;G.q=[];G.sel=null;G.kkc={};rvxPasso({k:"inicio"});begin();rvxPasso(null);if(!G.sim&&!RVXREM&&RVXQ.length)setTimeout(()=>{try{rvxTocar()}catch(e){}},0)}
-function newGame(){pannOff();G.veh=[];G.vcv=[];G.vch=[];G.vah=[];try{bnNova()}catch(e){}/* a Energia extra do lider Levi vale so para a partida em que foi ganha */G.lvki=[0,0];G.zeZ=null;G.zkLT=["",""];G.ctlU=null;G._ctk=null;G._ctr=null;G._ctAnim=0;G._wan=null;G._prk=null;G._prf=0;G._prkG=null;setTimeout(()=>{try{prgComeca()}catch(e){}},0);G.dsnap=G.dsnapN||null;G.dsnapN=null;G.tutp=G._tutn?1:0;G._tutn=0;const T=G.tm;try{lbSalvaTime()}catch(e){}try{if(!G.sim)voxPre(T)}catch(e){}try{VPS.forEach(([c,v])=>{if(T&&T.some(t=>t.slice(1).includes(c)))vPre(v)});ULTV.forEach(V=>{if(T&&T.some(t=>t.slice(1).includes(V.c)))vPre(V.src)})}catch(e){}RFZ=0;G.g2m=0;G.g2v=0;G.g2seen={};G.erSeen={};SBV=[0,0];Object.assign(G,{rs:0,t:0,ki:[0,0],zk:[0,0],zg:[0,0],tc:[0,0],sbcd:[0,0],q:[],sel:null,u:[],rep:[],log:[],win:null,bp:0,sim:0,nul:[],ar:0,dd:0,su:null,kz:0,zs:[0,0],zd:[0,0],dr:[0,0],lead:G.ann?["none","none"]:[T[0][0],T[1][0]],ldisp:[T[0][0],T[1][0]],scr:"p",cf:G.fd=="x"?"x":G.fd&&G.fd!="r"?G.fd:FDS[Math.floor(Math.random()*FDS.length)].k});
+function newGame(){pannOff();G.clZ=[];G.veh=[];G.vcv=[];G.vch=[];G.vah=[];try{bnNova()}catch(e){}/* a Energia extra do lider Levi vale so para a partida em que foi ganha */G.lvki=[0,0];G.zeZ=null;G.zkLT=["",""];G.ctlU=null;G._ctk=null;G._ctr=null;G._ctAnim=0;G._wan=null;G._prk=null;G._prf=0;G._prkG=null;setTimeout(()=>{try{prgComeca()}catch(e){}},0);G.dsnap=G.dsnapN||null;G.dsnapN=null;G.tutp=G._tutn?1:0;G._tutn=0;const T=G.tm;try{lbSalvaTime()}catch(e){}try{if(!G.sim)voxPre(T)}catch(e){}try{VPS.forEach(([c,v])=>{if(T&&T.some(t=>t.slice(1).includes(c)))vPre(v)});ULTV.forEach(V=>{if(T&&T.some(t=>t.slice(1).includes(V.c)))vPre(V.src)})}catch(e){}RFZ=0;G.g2m=0;G.g2v=0;G.g2seen={};G.erSeen={};SBV=[0,0];Object.assign(G,{rs:0,t:0,ki:[0,0],zk:[0,0],zg:[0,0],tc:[0,0],sbcd:[0,0],q:[],sel:null,u:[],rep:[],log:[],win:null,bp:0,sim:0,nul:[],ar:0,dd:0,su:null,kz:0,zs:[0,0],zd:[0,0],dr:[0,0],lead:G.ann?["none","none"]:[T[0][0],T[1][0]],ldisp:[T[0][0],T[1][0]],scr:"p",cf:G.fd=="x"?"x":G.fd&&G.fd!="r"?G.fd:FDS[Math.floor(Math.random()*FDS.length)].k});
  T.forEach((t,s)=>t.slice(1).forEach(c=>G.u.push({s,c,hp:100,mx:100,ar:0,br:0,st:[],cd:C[c].sk.map(()=>0),bn:0,rec:0,alive:true,im:0,rv:0,dbl:0,rvt:0,nx:0,fm:0,gk:0,gz:0,ept:0,al:{hp:100,mx:100}})));
  /* G.ann diz que os dois times tiraram o mesmo lider e as habilidades de lider
     se anulam. Nao tem nada a ver com eco: a flag estava desligando a build
@@ -688,13 +689,13 @@ const EVK={a:75,m:1.15,s:1.6,k:2,z:4};
 function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)));if(!al[1-s])return 1e6;if(!al[s])return -1e6;
  let v=EVK.z*(G.zk[s]-G.zk[1-s])+EVK.k*.75*(G.ki[s]-G.ki[1-s]);{/* limite de Energia: Energia que vai transbordar no próximo turno vale menos */const ov=t=>Math.max(0,G.ki[t]+G.u.filter(x=>x.s==t&&x.alive&&!semCorpo(x)).length-KIMAX);v-=EVK.k*.45*(ov(s)-ov(1-s))}
  G.u.forEach(x=>{if(!x.alive||semCorpo(x))return;/* sombra nao tem vida para pesar */const m=x.s==s?1:-EVK.m;let w=x.hp+.8*x.br+1.2*arm(x)+EVK.a;
-  if(x.c=="tu"&&!x.rv)w+=x.mx+20;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv)w+=x.mx+20;if(x.c=="black"&&!x.im)w+=22;
+  if(x.c=="tu"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="black"&&!x.im)w+=22;
   if(x.hp<=30)w-=(30-x.hp)*.4;
   if(x.mx<100)w-=(100-x.mx)*.3;/* HP maximo perdido deixa o personagem mais fragil: o bot valoriza devolver */
   if(x.crc)w+=Math.min(100,x.crc)*.25;/* chance de CRITICO acumulada vale como poder de dano */
   if(x.bn||x.jwB)w+=Math.min(40,(x.bn||0)+(x.jwB||0))*2.5;/* dano extra permanente tambem e poder guardado: sem isto o bot
     nao via valor nenhum em acumular (Gohan Beast, Goku Instinto) nem em invocar o Igris */
-  x.st.forEach(y=>{/* DILACERAÇÃO: vale o dano dos próximos tiques (acúmulos × dano por acúmulo, com a passiva da Mikasa) */if(y.k=="CARGA"){w-=1.2*HGDANO*Math.max(1,y.v||1)+8;return}if(y.k=="DILAC"){w-=1.5*Math.max(1,Math.min(DILMAX,y.v||1))*(DILDANO+dilBon(x,y));return}const b=SV[y.k];if(!b)return;w+=EVK.s*b*(y.t>=2&&y.t<99?1.25:1)});
+  x.st.forEach(y=>{if(y.k=="REVV"){if(!semRev(x))w+=x.mx+EVK.a;return}/* a103 */ /* DILACERAÇÃO: vale o dano dos próximos tiques (acúmulos × dano por acúmulo, com a passiva da Mikasa) */if(y.k=="CARGA"){w-=1.2*HGDANO*Math.max(1,y.v||1)+8;return}if(y.k=="DILAC"){w-=1.5*Math.max(1,Math.min(DILMAX,y.v||1))*(DILDANO+dilBon(x,y));return}const b=SV[y.k];if(!b)return;w+=EVK.s*b*(y.t>=2&&y.t<99?1.25:1)});
   G.rep.forEach(r=>{if(r.t===x&&r.u.alive)w-=(r.v||15)*(r.fx?2:Math.min(r.n,2))*.8});
   if(x.c=="tu"&&!x.rv){const B=G.u.find(b=>b.c=="beast"&&b.alive&&b.s!=x.s);if(B&&B.cd[3]<=1&&G.zk[B.s]>=cz(B,C.beast.sk[3]))w-=has(x,"EXP")?45:15}
   v+=m*w});return v}
@@ -1529,8 +1530,8 @@ function zStep(u,k,a,queued){const z=a.z||1,mx=zMax(u,k,a,queued),e=mk("div","zs
    portugues. A dublagem brasileira vai chegando aos poucos: enquanto o video
    nao tiver versao dublada, toca o japones, mesmo com a dublagem brasileira
    escolhida. DUBBR liga um ao outro: a chave e o video japones. */
-const SUBV={pt:"media/dc540e82be667267a467e05879cb259d.mp4"};
-const DUBBR={
+const SUBV={pt:"media/b639ede07c9c13e32c55743bef9bb989.mp4"};
+const DUBBR={ /* Android 17 — ultimate */ "media/b2a383786d76d7192de782428db23d71.mp4":"media/b7192eb4942d91289a6c0debc01e672c.mp4", /* Android 17 + 18 — ultimate */ "media/43350b4ef6fdac7719e4394bbbf98afc.mp4":"media/f143e0f5a8c230a96b716611dc52617c.mp4", /* Arale — ultimate */ "media/53d62431a0990f623b83b011d9790296.mp4":"media/02f7cf2915b4deae92e0598236a4552f.mp4", /* Gohan Ultimate — ultimate */ "media/e41eb6d91717839abf7b7f0e6dc1afda.mp4":"media/7db49f7bc92b3dbfdffe03ff0896ccdb.mp4", /* Gogeta SSJ Blue — ultimate */ "media/b87ee093f236e989d9627b2284d00fe7.mp4":"media/c14f0107af179d182824cfc84c4963c5.mp4", /* Gohan Ultimate — entrada */ "media/f049f74faa29bde82facce77760c61f7.mp4":"media/3a474747494f81553740ab497b84faac.mp4", /* Boujack — ultimate */ "media/343a38516a2742f7f3a2dccacdb5b097.mp4":"media/ae675b6c9e522b46eb83219e8f7ec702.mp4", /* Gohan SSJ2 — ultimate */ "media/ea854d82f22d03599b3e82e9c611ae3b.mp4":"media/251b861929e2a42daafc546e55c92a9c.mp4", /* Raditz — ultimate */ "media/99fde8593f8a693210f9c6714c98c5dc.mp4":"media/4f99eca3671bf0c1ff24d1bc0012c06f.mp4", /* Gohan Beast — ultimate */ "media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4":"media/7a1c039f966105ebe68c962840257fd7.mp4", /* Gohan SSJ2 — revive da passiva */ "media/b639ede07c9c13e32c55743bef9bb989.mp4":"media/9c5ae1e582cd6e110722160d7b61e021.mp4",
  /* Levi — introdução  */ "media/0a8b604f3a519b9d1456ed94c059629c.mp4":"media/e74a5b325450dede40ec808fe82f0005.mp4",
  /* Levi — ultimate    */ "media/aa421bebf3d9d2b796dd57911c0f0189.mp4":"media/28f5549b02702f1203730136dc3669c1.mp4",
  /* Boruto — introdução*/ "media/c42252a88032db386274a308f92a7f16.mp4":"media/5da2ebb7340fe16bd2d076882751035b.mp4",
@@ -1603,7 +1604,7 @@ function dubPick(){const box=mk("div","dbwrap"),w=mk("div","subpk dbpk");
   b.type="button";b.dataset.v=v;b.onclick=e=>{e.preventDefault();dubSet(v)};w.append(b)});
  box.append(w,dubCustom());
  return box}
-const ZAV={zekeps:"media/24f33039a22975d16ecf3811f4846086.mp4",zekezona:"media/20de2d57dd591823c56d0cfecfa3fc73.mp4",zekeult:"media/fcd37377ca5c66ce6e6d792272502d01.mp4",arminult:"media/d4c75eb998abf83a2381a90df40637e3.mp4",hangeps:"media/47f06177915b010fbf6cd588a5412305.mp4",hangeult:"media/6080bf1107d531f344e049f780bb0427.mp4",giult:"media/6f929c275b8d874f8b566471b4b46830.mp4",kfps:"media/412f921cd29d09bbfdd9c65501a283dd.mp4",kfcampo:"media/58c837609d950a6c2ec9bbd4e75a2704.mp4",kfult:"media/dae9862fe28619fb3c684afe935b2a52.mp4",mikps:"media/38aa715eca088c56c6a6fd9aea53b9bd.mp4",mikult:"media/15f70f3950eaeff74aa5754e331069ac.mp4",erult:"media/1a931dc5147d99d7443ef347dd37ccb1.mp4",erups:"media/3ca723c085bb26880a4123109c4f1788.mp4",ervolta:"media/4169bd75dc3dc942a6958bab8a866b4f.mp4",jwps:"media/d7685d6ec4b325eaf961e28e3d5c9526.mp4",jwult:"media/5b625ad6db133912e7f7645dfa5cbdc3.mp4",tuv:"media/372bf85252c50ce970c3e8de12df6465.mp4",lvps:"media/0a8b604f3a519b9d1456ed94c059629c.mp4",lvult:"media/aa421bebf3d9d2b796dd57911c0f0189.mp4",boups:"media/c42252a88032db386274a308f92a7f16.mp4",boult:"media/f4c62a6494314d76ef24bd9f88891b85.mp4",ps:"media/5c883791508c3d9442b032be1d96d709.mp4",ult:"media/d1202f407a9b2843cd1dd1c110662671.mp4",beast:"media/34a3f36af5c7e77db47c6049e282a904.mp4",bult:"media/533eb248272cf7e749aa192bd865c478.mp4",mvps:"media/9d0b535d0713e1a16ef1e68d26f1668a.mp4",mvult:"media/af0246c64979c43a16501a4e9bfb474f.mp4",gdps:"media/e5702d769d4f7fb89fdd5ec549c72794.mp4",mgps:"media/0d3d80ffa4c75411675152fdcab9b3c1.mp4",mgult:"media/88e0980ef176f18cdfae3d412745871c.mp4",trps:"media/a291e6474de812aaca3fec2dd2c147d8.mp4",trult:"media/ed49863e9b78965b0b57010dce0b540f.mp4",sasult:"media/b1fd44c0be98b0ff74772b6807e6aba6.mp4",narult:"media/21c3dcbb90be95fd4a3a9a524ced5a32.mp4",clps:"media/7f4ffad3a8ebd907b5ae3f8ad9cc0340.mp4",clult:"media/11010bc51df86e44e227b28231f46055.mp4",gbkps:"media/fa567be3a2c372c007cdc28642678e74.mp4",gbkult:"media/63d993c04a5a3b4c2dfd527684ec78b0.mp4",gdult:"media/8cda131e26807eeeaf9d43a7b1933f8e.mp4",kirult:"media/30da2f55e9ecfe8c229a468b6d6f1267.mp4",sakult:"media/b0b5095fabcc17f3492f32e7aea9d5a1.mp4",tuult:"media/b31dcb764eca81a4876e61714057ad57.mp4",blackult:"media/6cea91f6a2fd54d56165b58f1a51c062.mp4"};const VPRE={};
+const ZAV={zekeps:"media/24f33039a22975d16ecf3811f4846086.mp4",zekezona:"media/20de2d57dd591823c56d0cfecfa3fc73.mp4",zekeult:"media/fcd37377ca5c66ce6e6d792272502d01.mp4",arminult:"media/d4c75eb998abf83a2381a90df40637e3.mp4",hangeps:"media/47f06177915b010fbf6cd588a5412305.mp4",hangeult:"media/6080bf1107d531f344e049f780bb0427.mp4",giult:"media/6f929c275b8d874f8b566471b4b46830.mp4",kfps:"media/412f921cd29d09bbfdd9c65501a283dd.mp4",kfcampo:"media/58c837609d950a6c2ec9bbd4e75a2704.mp4",kfult:"media/dae9862fe28619fb3c684afe935b2a52.mp4",mikps:"media/38aa715eca088c56c6a6fd9aea53b9bd.mp4",mikult:"media/15f70f3950eaeff74aa5754e331069ac.mp4",erult:"media/1a931dc5147d99d7443ef347dd37ccb1.mp4",erups:"media/3ca723c085bb26880a4123109c4f1788.mp4",ervolta:"media/4169bd75dc3dc942a6958bab8a866b4f.mp4",jwps:"media/d7685d6ec4b325eaf961e28e3d5c9526.mp4",jwult:"media/5b625ad6db133912e7f7645dfa5cbdc3.mp4",tuv:"media/372bf85252c50ce970c3e8de12df6465.mp4",lvps:"media/0a8b604f3a519b9d1456ed94c059629c.mp4",lvult:"media/aa421bebf3d9d2b796dd57911c0f0189.mp4",boups:"media/c42252a88032db386274a308f92a7f16.mp4",boult:"media/f4c62a6494314d76ef24bd9f88891b85.mp4",ps:"media/5c883791508c3d9442b032be1d96d709.mp4",ult:"media/d1202f407a9b2843cd1dd1c110662671.mp4",beast:"media/34a3f36af5c7e77db47c6049e282a904.mp4",bult:"media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4",bjult:"media/343a38516a2742f7f3a2dccacdb5b097.mp4",g2ult:"media/ea854d82f22d03599b3e82e9c611ae3b.mp4",a17ult:"media/b2a383786d76d7192de782428db23d71.mp4",abult:"media/43350b4ef6fdac7719e4394bbbf98afc.mp4",arult:"media/53d62431a0990f623b83b011d9790296.mp4",guult:"media/e41eb6d91717839abf7b7f0e6dc1afda.mp4",ggult:"media/b87ee093f236e989d9627b2284d00fe7.mp4",guint:"media/f049f74faa29bde82facce77760c61f7.mp4",rdult:"media/99fde8593f8a693210f9c6714c98c5dc.mp4",mvps:"media/9d0b535d0713e1a16ef1e68d26f1668a.mp4",mvult:"media/af0246c64979c43a16501a4e9bfb474f.mp4",gdps:"media/e5702d769d4f7fb89fdd5ec549c72794.mp4",mgps:"media/0d3d80ffa4c75411675152fdcab9b3c1.mp4",mgult:"media/88e0980ef176f18cdfae3d412745871c.mp4",trps:"media/a291e6474de812aaca3fec2dd2c147d8.mp4",trult:"media/ed49863e9b78965b0b57010dce0b540f.mp4",sasult:"media/b1fd44c0be98b0ff74772b6807e6aba6.mp4",narult:"media/21c3dcbb90be95fd4a3a9a524ced5a32.mp4",clps:"media/7f4ffad3a8ebd907b5ae3f8ad9cc0340.mp4",clult:"media/11010bc51df86e44e227b28231f46055.mp4",gbkps:"media/fa567be3a2c372c007cdc28642678e74.mp4",gbkult:"media/63d993c04a5a3b4c2dfd527684ec78b0.mp4",gdult:"media/8cda131e26807eeeaf9d43a7b1933f8e.mp4",kirult:"media/30da2f55e9ecfe8c229a468b6d6f1267.mp4",sakult:"media/b0b5095fabcc17f3492f32e7aea9d5a1.mp4",tuult:"media/b31dcb764eca81a4876e61714057ad57.mp4",blackult:"media/6cea91f6a2fd54d56165b58f1a51c062.mp4"};const VPRE={};
 /* Pre-carga dos videos em FILA, um de cada vez. Antes todos os videos da partida
    (aberturas e ultimates dos 6 personagens) baixavam juntos, disputando a
    conexao com as falas do narrador e com o video que estava tocando: no
@@ -1635,9 +1636,9 @@ function vidPlay(src,capHtml,cb){if(typeof UFXS!="undefined"&&(UFXS.on||(UFXS.vi
  sk.onclick=()=>{G.vskd=1;fin()};v.onended=fin;v.onerror=fin;let started=0;v.onplaying=()=>{started=1;vspdApply(v);vdayMark(src)};setTimeout(()=>{if(!done&&!started&&v.currentTime==0)fin()},5000);setTimeout(fin,30000);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}
 var RFZ=0;/* desenho da batalha congelado enquanto toca o vídeo de uma ultimate (Zamasu, Gohan Beast): dano, barras, números e log só aparecem quando o vídeo termina */
 function zaCheck(){if(G.sim||G.scr!="p")return;ULTV.forEach(V=>{if(G.u.some(u=>u.c==V.c))vPre(V.src)})}
-/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
+/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"a17",re:/Android 17 \(S\).* usa Canhão de Energia/,src:ZAV.a17ult,n:"Canhão de Energia!"},{c:"ab",re:/Android 17 \+ Android 18.* usa Violência Extrema/,src:ZAV.abult,n:"Violência Extrema!"},{c:"ar",re:/Arale.* usa Toon Force/,src:ZAV.arult,n:"Toon Force"},{c:"gu",re:/Gohan Ultimate.* usa Sem Truques/,src:ZAV.guult,n:"Sem Truques!"},{c:"gg",re:/Gogeta SSJ Blue.* usa Ultimate Kameha-meha/,src:ZAV.ggult,n:"Ultimate Kameha-meha!!!"},{c:"bj",re:/Boujack.* usa Explosão Galáctica/,src:ZAV.bjult,n:"Explosão Galáctica!!"},{c:"g2",re:/Gohan SSJ2.* usa Golpe Explosivo/,src:ZAV.g2ult,n:"Golpe Explosivo!"},{c:"rd",re:/Raditz.* usa Retribuição Dupla/,src:ZAV.rdult,n:"Retribuição Dupla!"},{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
 /* videos de entrada e de passiva de cada personagem (as ultimates ficam no ULTV) */
-const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["tu",ZAV.tuv],["eren",ZAV.erups],["eren",ZAV.ervolta],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps]];
+const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["tu",ZAV.tuv],["eren",ZAV.erups],["eren",ZAV.ervolta],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["gu",ZAV.guint]];
 /* Hange: com um Levi vivo no time dela, o diálogo vem antes do vídeo da ultimate e o adeus dele 2 s depois do vídeo.
    A Hange que usou a ultimate fica marcada em u.hgUlt (ela já está derrotada quando o vídeo toca). */
 const HGDLG=["media/ac29e614387e1ecad365fdf040c3b098.webm","media/52eef5016f336263103ca51bd25810bd.webm","media/54311642d7ef9790f5c0b7d01a9f5e05.webm"],HGADEUS="media/8f72ed25779a891719697c7f0cf99820.webm";
@@ -1663,9 +1664,9 @@ function hgUltVid(V,cap,gid,fim){fim=fim||(()=>{RFZ=0;if(G.gid===gid&&G.scr=="p"
     vozReserva(hgLevi()?4600:0);setTimeout(()=>{if(G.gid===gid&&G.scr=="p"&&hgLevi()){hgBal(3,HGADEUS);vox(HGADEUS)}},2000)})},1000)})}
 function zaPre(){if(G.sim)return 0;const k=G.gid||"x";G.zaSeen=G.zaSeen||{};
  let V=null,best=-1;const L=G.log||[];for(const W of ULTV.concat(typeof ULTN!="undefined"?ULTN:[])){const ix=[];L.forEach((l,j)=>{if(W.re.test(l.m||""))ix.push(j)});const n=ix.length,kk=k+":"+(W.id||W.c);if(G.zaSeen[kk]==null)G.zaSeen[kk]=G.t>1?n:0;if(n<G.zaSeen[kk])G.zaSeen[kk]=n;if(n>G.zaSeen[kk]){const pos=ix[n-1-G.zaSeen[kk]];/* registro é do mais novo para o mais antigo: toca primeiro a ultimate usada antes */if(pos>best){best=pos;V=W}}}
- if(V){const kk=k+":"+(V.id||V.c);G.zaSeen[kk]++;
+ if(V){const kk=k+":"+(V.id||V.c);G.zaSeen[kk]++;/* a99: depois do Clash a ultimate não repete o vídeo (recusa) ou não toca nada (Clash aceito) */const zi=(G.clZ||[]).findIndex(z=>V.re.test(z.t)),cz0=zi>=0?G.clZ.splice(zi,1)[0].m:null;if(cz0=="tudo")return zaPre();
   /* a93: com "Efeitos de Ultimate", vídeo > quadro > animação > aplicação; sem vídeo (ou vídeo pulado) começa no quadro */
-  const cod=V.cod||(typeof ufxCod=="function"?ufxCod(V.c,V.n):null),fx=!!(cod&&typeof ufxOk=="function"&&ufxOk()),semV=!V.src||vidSkip(V.src);
+  const cod=V.cod||(typeof ufxCod=="function"?ufxCod(V.c,V.n):null),fx=!!(cod&&typeof ufxOk=="function"&&ufxOk()),semV=!V.src||vidSkip(V.src)||cz0=="nv";
   if(semV&&!fx)return zaPre();
   const gid=G.gid;let tries=0;RFZ=1;const VW={n:0};
   let w=0;const fim=()=>{RFZ=0;if(G.gid===gid&&G.scr=="p")render()},seq=()=>{UFXS.vid=null;if(G.gid!==gid||G.scr!="p"){RFZ=0;UFXS.on=0;return}if(fx&&ufxOk()){/* o quadro entra depois que o vídeo sai da tela; outro vídeo que chegar agora espera (UFXS.on) */UFXS.on=1;if(document.getElementById("g2v")&&++w<12)return void setTimeout(seq,80);ufxSeq(V,cod,gid,fim)}else fim()};
@@ -1931,7 +1932,9 @@ const mrPerda=u=>Math.min(MRMAX,u.mrP||0);
 /* campo pela chave; chave que nao existe mais (sala aberta antes da atualizacao) cai no neutro */
 const fdDe=k=>FDS.find(x=>x.k==k)||FDS[0];
 /* a ultimate travada pelo Templo de Carthenon */
-const cfBloq=(u,k)=>!!(k&&(k.ult||k.zk)&&G.cf=="carth"&&!fdI(u));
+/* Zona e Troca custam Essência mas não são ultimates */
+const cfUlt=k=>!!(k&&(k.ult||k.zk)&&!k.zn&&!/\bTroca\b/.test(k.cl||""));
+const cfBloq=(u,k)=>!!(k&&cfUlt(k)&&G.cf=="carth"&&!fdI(u));
 const knhN=s=>G.u.filter(x=>x.s==s&&x.knhD).length;
 /* reviver bloqueado: devolve o motivo, ou "" quando nada impede */
 const semRev=u=>(G.dst||has(u,"DESTR"))?"DESTRUIÇÃO":G.zeZ?"Plano de Eutanásia!":((G.cf=="aincrad"&&!fdI(u))?"Aincrad":"");
@@ -2315,7 +2318,7 @@ function skTip(x,u){const s=SKI[x.k],ow=s[1],nm=s[2]=="p"?C[ow].ps.n:C[ow].sk[s[
  return"<b>"+nm+"</b><small>Habilidade de "+shn(ow)+" · "+t+(x.nr?" · não pode ser removido":"")+"</small><p>"+ex+"</p>"}
 function fxShow(){const L=G.fx;G.fx=[];if(!L||!L.length||!document.body.classList.contains("bt"))return;if(G.scr=="p"){RVXFX.push(...L);return}const dmg=L.filter(f=>!f.h&&f.d>0),TOP=dmg.length?dmg.slice().sort((a,b)=>(b.cr?1e4:0)+b.d-((a.cr?1e4:0)+a.d))[0]:L.filter(f=>f.h).sort((a,b)=>b.h-a.h)[0];const cards=[...document.querySelectorAll("#b .u")];
  L.forEach((f,n)=>{const u=G.u[f.i];if(!u)return;const ix=G.u.filter(x=>true).indexOf(u),el=cards[ix];if(!el)return;const fw=el.querySelector(".fw");if(!fw)return;
-  const sm=L.slice(0,n).filter(o=>o.i===f.i).length,p=mk("div","dpop"+(f.h?" hl":f.cr?" cr":""),f.h?"+"+f.h:(f.cr?"<small>CRÍTICO!</small>":"")+(f.d>0?"-"+f.d:"0"));p.style.animationDelay=(sm*.45)+"s";if(f===TOP&&f.h)sfx("heal",n*90+sm*450);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200+sm*450)})}
+  const sm=L.slice(0,n).filter(o=>o.i===f.i).length,p=mk("div","dpop"+(f.h?" hl":f.cr?" cr":""),f.h?"+"+f.h:(f.cr?"<small>CRÍTICO!</small>":"")+(f.d>0?"-"+f.d:"0"));p.style.animationDelay=(sm*.45)+"s";if(f===TOP)sfx(f.h?"heal":f.m?(f.cr?"mcrit":"melee"):f.cr?"crit":"hit",n*90+sm*450);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200+sm*450)})}
 const AU={"kf": "media/b64/c6c53b066540b982.mp3", "tu": "media/b64/5f20467cc74921ac.mp3", "rd": "media/b64/05a90940bc624666.mp3", "black": "media/b64/8522a0ec2a4fabd5.mp3", "gg": "media/b64/af7ae04f08118ed8.mp3", "mg": "media/b64/8b5a7c07bac01bbb.mp3", "vs": "media/b64/961ffab5f9949ad3.mp3", "a17": "media/b64/7d489c898ed71c27.mp3", "tr": "media/b64/416df988ff2b1646.mp3", "za": "media/b64/003b452cb95d1795.mp3", "a18": "media/b64/1ab79ea8fc9e6c86.mp3", "gi": "media/b64/1c9109498be5085f.mp3", "gu": "media/b64/5a3cc6f15bb80ce7.mp3", "mv": "media/b64/50780230695672d0.mp3", "gd": "media/b64/e98e79625578b78e.mp3", "beast": "media/b64/896feced1e9d6480.mp3", "ar": "media/b64/618bb7fb6cbd2467.mp3"};IMG.ui_vs="media/171ffb3140f818734e24ea840b6fbb80.webp";
 
 AU.cl="media/b64/9d4a2edd728ff6a6.mp3";
@@ -2340,11 +2343,11 @@ AU.g2="media/b64/eb8e1038ebfd0a05.mp3";Object.assign(AU,{bo:"media/82bded0c6b373
 const AUK={ab:["a18"]};let IN=null;
 const VOL=(()=>{let v={g:45,v:80,m:35,e:55};try{const s=JSON.parse(localStorage.getItem("za_vol")||"null");if(s&&localStorage.getItem("za_vol2")){v=Object.assign(v,s)}else if(s){const o={g:80,v:100,m:60,e:80};Object.keys(v).forEach(k=>{if(s[k]!=null&&s[k]!==o[k])v[k]=s[k]})}localStorage.setItem("za_vol2","1")}catch(e){}return v})();
 const vol=k=>Math.max(0,Math.min(1,VOL.g/100*VOL[k]/100));
-let ACX=null,BUS=null;const SBUF={},SLAST={};let SFXN=0;
+const SFXM=["media/b64/b6196ebeb5ec2b6f.mp3","media/b64/c581848dcfc84d80.mp3","media/b64/b6df8bbbd5d20e4f.mp3","media/b64/0ccd940d23cd5995.mp3","media/b64/020f07e7448833cb.mp3","media/b64/5cceb76fdf3e1f96.mp3","media/b64/9e7b35f3f1ef9f36.mp3","media/b64/c8f6b1d5be24ac45.mp3","media/b64/dadbf928767315f0.mp3","media/b64/0f634a668ad28bc4.mp3","media/b64/d24a13a0df0739b9.mp3","media/b64/07e97358c7674d93.mp3","media/b64/5dd0dc7a236eedc4.mp3","media/b64/f4b3953d4d3d50a3.mp3"];let ACX=null,BUS=null;const SBUF={},SLAST={};let SFXN=0;
 function acx(){try{if(!ACX){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ACX=new A();const cmp=ACX.createDynamicsCompressor();cmp.threshold.value=-18;cmp.knee.value=12;cmp.ratio.value=4;cmp.attack.value=.004;cmp.release.value=.25;BUS=ACX.createGain();BUS.gain.value=vol("e");BUS.connect(cmp);cmp.connect(ACX.destination);sload()}if(ACX.state=="suspended")ACX.resume();BUS.gain.setTargetAtTime(typeof busAlvo=="function"?busAlvo():vol("e"),ACX.currentTime,.05);return ACX}catch(e){return null}}
 /* aviso de chefe: sirene + pancada grave aos 2,3 s (som original do dono) */
 AU.bossalerta="media/b64/23b47913a233059c.mp3";
-const SSRC=()=>Object.assign({ban:AU.ban,cd10:AU.cd10,achou:AU.achou,ergase:AU.ergase,bossalerta:AU.bossalerta});
+const SSRC=()=>Object.assign({ban:AU.ban,cd10:AU.cd10,achou:AU.achou,ergase:AU.ergase,bossalerta:AU.bossalerta,rng:"media/b64/5354d405697dabeb.mp3",rngc:"media/b64/01520d6a8d8756cc.mp3"},Object.fromEntries(SFXM.map((s,i)=>["m"+i,s])));
 /* O som pode chegar de duas formas: embutido na página (data:...;base64) ou como
    arquivo do site (media/...). O build tira as mídias grandes para fora, então
    ler só base64 deixava o jogo mudo. Aqui os dois caminhos viram bytes. */
@@ -2375,7 +2378,10 @@ function sfx(kind,delay){if(vol("e")<=0)return;const c=acx();if(!c)return;const 
  const noise=(d,f,q,g,at)=>{const b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2.2);const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;const gg=c.createGain();gg.gain.value=g;s.connect(bp);bp.connect(gg);gg.connect(o);s.start(at)};
  const osc=(type,f0,f1,d,g,at)=>{const s=c.createOscillator(),gg=c.createGain();s.type=type;s.frequency.setValueAtTime(f0,at);s.frequency.exponentialRampToValueAtTime(Math.max(20,f1),at+d);gg.gain.setValueAtTime(g,at);gg.gain.exponentialRampToValueAtTime(.001,at+d);s.connect(gg);gg.connect(o);s.start(at);s.stop(at+d+.02)};
  const spark=at=>{osc("triangle",1300,700,.25,.22,at);osc("square",2200,1800,.12,.05,at+.03)};
- if(kind=="ban"){splay("ban",t,1.1)}
+ if(kind=="melee"||kind=="mcrit"){let i;do{i=Math.floor(Math.random()*SFXM.length)}while(i===SLAST._m&&SFXM.length>1);SLAST._m=i;if(!splay("m"+i,t)){osc("sine",150,45,.18,.9,t);noise(.14,900,.8,1.1,t)}if(kind=="mcrit")spark(t+.04)}
+ else if(kind=="hit"){if(!splay("rng",t)){osc("sine",150,45,.18,.9,t);noise(.14,900,.8,1.1,t)}}
+ else if(kind=="crit"){if(!splay("rngc",t)){osc("sine",120,35,.28,1,t);noise(.22,1400,.6,1.4,t);spark(t+.02)}}
+ else if(kind=="ban"){splay("ban",t,1.1)}
  else if(kind=="cd10"){splay("cd10",t,1)}
  else if(kind=="achou"){splay("achou",t,1)}
  else if(kind=="ergase"){splay("ergase",t,1)}
@@ -2400,7 +2406,7 @@ function sndSave(){try{localStorage.setItem("za_vol",JSON.stringify(VOL))}catch(
 function volRow(k,n){const r=mk("label","sndr"),t=mk("span","",n),s=mk("input"),o=mk("em","",VOL[k]+"%");s.type="range";s.min=0;s.max=100;s.step=1;s.value=VOL[k];s.setAttribute("aria-label","Volume "+n);
   s.oninput=()=>{VOL[k]=+s.value;o.textContent=VOL[k]+"%";s.style.setProperty("--p",s.value+"%");sndSave();document.querySelectorAll(".sndr input[data-k='"+k+"']").forEach(x=>{if(x!==s){x.value=s.value;const e=x.closest(".sndr").querySelector("em");if(e)e.textContent=VOL[k]+"%"}})};s.dataset.k=k;s.style.setProperty("--p",s.value+"%");const sb=(d,lab)=>{const x=mk("button","sndpm",lab);x.type="button";x.setAttribute("aria-label",(d<0?"Diminuir ":"Aumentar ")+n);x.onclick=ev=>{ev.preventDefault();ev.stopPropagation();s.value=Math.max(0,Math.min(100,(+s.value)+d));s.oninput()};return x};r.append(t,sb(-1,"−"),s,sb(1,"+"),o);return r}
 function sndRows(p,quais){(quais||[["g","Geral"],["v","Voz"],["m","Música"],["e","Efeitos"]]).forEach(([k,n])=>p.append(volRow(k,n)));
- const tr=mk("div","sndtr"),tst=mk("button","sndt","▶ Testar voz"),te=mk("button","sndt","▶ Testar efeito");tst.onclick=()=>vox(AU.vs);te.onclick=()=>sfx("heal");tr.append(tst,te);p.append(tr);
+ const tr=mk("div","sndtr"),tst=mk("button","sndt","▶ Testar voz"),te=mk("button","sndt","▶ Testar efeito");tst.onclick=()=>vox(AU.vs);te.onclick=()=>sfx("melee");tr.append(tst,te);p.append(tr);
  p.append(mk("div","cfgsub","Dublagem dos vídeos"),dubPick(),
   mk("p","cfgnote","A dublagem brasileira está sendo feita aos poucos. Enquanto um vídeo não tiver versão dublada, ele toca em japonês com legenda, mesmo com a dublagem brasileira escolhida."));
  p.append(mk("div","cfgsub","Diálogos"),dlgOpcao(),mk("p","cfgnote","Toca as conversas entre personagens durante a partida."));
@@ -3354,7 +3360,7 @@ const rvxMarca=()=>({sg:RVXS.sg||0,sgk:RVXS.ctx?RVXS.ctx.k:null,al:RVXS.al!=null
 /* número de dano ou cura (o que o fxShow fazia), agora na hora do efeito do personagem */
 function rvxNum(f,sm,som){const u=G.u[f.i];if(!u)return;const el=[...document.querySelectorAll("#b .u")][f.i],fw=el&&el.querySelector(".fw");if(!fw)return;
  const p=mk("div","dpop"+(f.h?" hl":f.cr?" cr":""),f.h?"+"+f.h:(f.cr?"<small>CRÍTICO!</small>":"")+(f.d>0?"-"+f.d:"0"));
- if(som&&f.h)sfx("heal",0);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200)}
+ if(som)sfx(f.h?"heal":f.m?(f.cr?"mcrit":"melee"):f.cr?"crit":"hit",0);p.style.marginTop=(sm%3*14)+"px";fw.append(p);setTimeout(()=>p.remove(),3200)}
 /* posição na tela (de cima para baixo e, na mesma linha, da esquerda para a direita) */
 function rvxOrdemTela(L){const P=new Map();L.forEach(i=>{let r=null;try{const f=rvxRet(i);if(f){const q=f.getBoundingClientRect();if(q.width)r=q}}catch(e){}P.set(i,r)});
  return L.slice().sort((a,b)=>{const A=P.get(a),B=P.get(b);if(!A||!B)return(A?0:1)-(B?0:1)||a-b;const lin=Math.max(8,Math.min(A.height,B.height)*.5);
@@ -4260,7 +4266,7 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
   else if(!rkEmJogo()&&!G.pve){const bb=botBox();bb.classList.add("opt");bar.append(bb)}}
  {const tb=mk("button","tgl",BCOL?"▾ Mais opções":"▴ Menos opções");tb.setAttribute("aria-expanded",String(!BCOL));tb.onclick=()=>{BCOL=!BCOL;try{localStorage.setItem("za_bcol",BCOL?"1":"0")}catch(e){}render()};bar.append(tb);bar.classList.toggle("col",BCOL)}
  hovRe();resTrack();fxShow();try{rvxTocar()}catch(e){}try{bmbSync()}catch(e){}try{ctSync()}catch(e){}try{vozSync()}catch(e){}try{zfxSync()}catch(e){}try{if(ERG.esc.size||ERG.n.length){if(ergVale())ergMarca();else ergLimpa()}}catch(e){}g2Check();rvCheck();erCheck();zaCheck();coach();try{bnCheck()}catch(e){}winAnn();if(G.win!=null&&G._endAt&&Date.now()>=G._endAt)endScreen();if(G.annB&&!G.sim){G.annB=0;const _meu=(typeof G.me=="number"&&G.me>=0)?G.me:0,_dele=c=>G.u.some(u=>u.c==c&&u.s==_meu)?0:1,
-  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
+  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["gu",ZAV.guint]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
 const DRV={cl:7,gbk:7,gi:9,gd:8,a17:8,gu:8,ab:8,black:7,beast:7,tr:7,kf:7,za:7,gg:7,mg:7,ar:6,rd:6,tu:6,mv:6},
 LRV={cl:5,gbk:6,beast:8,gi:8,a17:8,gd:7,gg:7,mg:7,tu:7,gu:6,mv:6,rd:6,kf:6,za:6,ar:6,tr:5,black:3,ab:3};
 const CLS=["Blaster","Lutador","Suporte","Assassino","Carregador","Debuffer","Tanque"],cls=k=>C[k].cl.split("/").map(x=>x.trim());
@@ -4678,8 +4684,8 @@ const tStIc=k=>IMG["st_"+k]?"<img src='"+IMG["st_"+k]+"' alt=''>":"";
 const TUT=[
  {g:"Comece aqui",i:"👋",n:"Bem-vindo!",f:()=>"<p class='tbig'>Que bom ter você no <b>Projeto Ânima</b>! Se você nunca jogou um jogo de turnos, fique tranquilo: <b>ninguém precisa decorar nada</b> para começar.</p>"+
   tSum("Dois times se enfrentam. Cada um tem <b>3 lutadores</b> em campo. Na sua vez, você escolhe um golpe para cada lutador e encerra o turno. Quem derrubar os 3 lutadores do outro time primeiro vence.")+
-  "<h3>O jeito mais fácil de aprender</h3><div class='tcards'><button class='tcard hot' data-go='1'><span>"+icHTML("ui_kame","tti","","\ud83d\udda5\ufe0f")+"</span><b>Ler em 3 minutos</b><small>Os 5 primeiros tópicos já bastam para jogar.</small></button><button class='tcard' data-go='"+tIdx("Draft em 1 minuto")+"'><span>"+icHTML("ui_draft","tti","","\ud83c\udfc6")+"</span><b>Entender o Draft</b><small>A parte mais importante: como montar o seu time. Com vídeos.</small></button><button class='tcard' data-go='"+tIdx("Ecos")+"'><span>"+icHTML("ui_inv","tti","","\ud83c\udf92")+"</span><b>Ecos</b><small>Os Ecos que melhoram os números do seu personagem.</small></button><button class='tcard' data-play='1'><span>"+icHTML("ui_tt_jogando","tti","","\ud83c\udfae")+"</span><b>Aprender jogando</b><small>Uma partida pronta contra o bot Iniciante, com o guia na tela.</small></button></div>"+
-  "<h3>Combinados para não se perder</h3><ul><li>Errou um clique? Dá para <b>desfazer</b> antes de encerrar o turno. Nada acontece até você confirmar.</li><li>Não sabe o que um ícone faz? <b>"+(HOVPC?"Passe o mouse em cima":"Segure o dedo em cima")+"</b> e o jogo explica.</li><li>Os tópicos marcados com <b class='tck'>✓</b> são os que você já viu. Pode voltar quando quiser.</li><li>No fim do tutorial tem o <b>Aprender jogando</b>: uma partida com o guia na tela explicando cada passo.</li></ul>"},
+  "<h3>O jeito mais fácil de aprender</h3><div class='tcards'><button class='tcard hot' data-go='1'><span>"+icHTML("ui_kame","tti","","\ud83d\udda5\ufe0f")+"</span><b>Ler em 3 minutos</b><small>Os 5 primeiros tópicos já bastam para jogar.</small></button><button class='tcard' data-go='"+tIdx("Draft em 1 minuto")+"'><span>"+icHTML("ui_draft","tti","","\ud83c\udfc6")+"</span><b>Entender o Draft</b><small>A parte mais importante: como montar o seu time. Com vídeos.</small></button><button class='tcard' data-go='"+tIdx("Ecos")+"'><span>"+icHTML("ui_inv","tti","","\ud83c\udf92")+"</span><b>Ecos</b><small>Os Ecos que melhoram os números do seu personagem.</small></button><button class='tcard' data-play='1'><span>"+icHTML("ui_tt_jogando","tti","","\ud83c\udfae")+"</span><b>Aprender jogando</b><small>6 etapas curtas com o guia na tela, do primeiro clique ao Clash.</small></button></div>"+
+  "<h3>Combinados para não se perder</h3><ul><li>Errou um clique? Dá para <b>desfazer</b> antes de encerrar o turno. Nada acontece até você confirmar.</li><li>Não sabe o que um ícone faz? <b>"+(HOVPC?"Passe o mouse em cima":"Segure o dedo em cima")+"</b> e o jogo explica.</li><li>Os tópicos marcados com <b class='tck'>✓</b> são os que você já viu. Pode voltar quando quiser.</li><li>No fim do tutorial tem o <b>Aprender jogando</b>: 6 etapas curtas com o guia na tela, do primeiro clique a uma partida de verdade.</li></ul>"},
  {g:"Comece aqui",i:"🖥️",n:"Conhecendo a tela",f:()=>tSum("Do lado esquerdo fica o seu time, do direito o inimigo. No meio, o painel do turno com o botão para encerrar a sua vez.")+tImg("tt_tela","Tela da batalha com as partes numeradas","","wide")+
   tLeg([["1","Seu time e seus recursos: Energia e Essência guardados."],["2","Vida (HP), barreira e a barra de defesa (armadura e redução de dano) de cada lutador."],["3","Efeitos ativos no lutador (buffs e debuffs), com os turnos que faltam."],["4","As habilidades do lutador. A primeira, redonda, é a passiva."],["5","Energia e Essência que você ainda pode gastar neste turno."],["6","<b>Encerrar turno</b>: confirma tudo o que você escolheu."],["7","<b>Vovó Uranai</b>: mostra uma previsão do turno antes de confirmar."],["8","O time inimigo. As habilidades dele ficam escondidas."],["9","Histórico: tudo o que aconteceu na partida."]])+tTip("Você não precisa olhar tudo de uma vez. No começo, preste atenção só no <b>HP</b> (barra verde) e no botão <b>Encerrar turno</b>.")+tSum("No canto da tela fica o <b>⇅ Habilidades</b>: ele muda a ordem dos ícones na barra. Dá para deixar por <b>custo de Energia</b> ou por <b>tempo de recarga</b>, o que ajuda a achar o golpe certo mais rápido. A ultimate e a habilidade de campo ficam sempre no fim, porque são as que custam Essência.")},
  {g:"Comece aqui",i:"🕹️",n:"Seu primeiro turno",f:()=>tSum("Clique numa habilidade, clique no alvo, repita para os outros lutadores e aperte <b>Encerrar turno</b>.")+
@@ -4760,19 +4766,41 @@ const TUT=[
   "<ul><li>O líder <b>não luta</b>: ele só dá a <b>habilidade de líder</b> dele.</li><li>Se os dois times tiverem o <b>mesmo líder</b>, os dois bônus são anulados.</li><li>A <b>passiva</b> é o ícone redondo, o primeiro das habilidades. Ela não custa nada e não precisa ser clicada.</li><li>Quando a passiva acumula cargas, o número aparece no próprio ícone dela.</li><li>Uma passiva pode até colocar <b>mais um lutador em campo</b>: a <b>SOMBRA</b> do Jin Woo entra com as habilidades do inimigo derrotado, age sozinha, não tem vida e <b>não pode ser alvo</b> de nada. Ela divide o espaço dele na tela: a setinha <b>⇅</b> em cima do personagem troca qual dos dois você está vendo.</li></ul>"+tTip("Na aba <b>Personagens</b> do menu você vê o líder, a passiva e as habilidades de cada um com calma.")},
  {g:"Jogando melhor",i:icHTML("ui_tt_campo","tti","")+"",n:"Campos",f:()=>tSum("Cada batalha acontece num campo, e o campo muda uma regra para os dois times.")+"<div class='ttfd'>"+FDS.map(f=>"<div style=\"background-image:linear-gradient(90deg,#0b1f33ee 40%,#0b1f3388),url('"+IMG["fd_"+f.k]+"')\"><b>"+f.n+"</b><p>"+f.d+"</p></div>").join("")+"</div>"},
  {g:"Jogando melhor",i:"🎒",n:"Ecos",f:()=>tSum("Cada personagem equipa <b>5 Ecos</b>. O Eco não muda <i>o que</i> a habilidade faz na maioria das vezes — ele muda <i>o quanto</i>. Fica tudo em <b>Ecos</b>, no menu principal, que libera no <b>nível 5</b> da conta.")+"<h3>Tela 1: escolher o personagem</h3>"+tImg("tt_eco1","Tela de escolher o personagem, com as partes numeradas","","wide")+tLeg([["1","<b>Personagem escolhido</b>: nome, classes e a arte."],["2","<b>Atributos</b>: a soma de tudo o que ele tem equipado. O que está com um tracinho ainda não recebeu nada."],["3","<b>Botões</b>: Gerenciar Ecos, Equipar em lote (os Ecos recomendados de uma vez) e Desequipar tudo."],["4","<b>Filtros</b>: toque numa classe, ou em duas para ver quem tem as duas, e use a busca."],["5","<b>Personagens</b>: o número no canto mostra quantos Ecos ele já tem."],["6","<b>Confirmar</b> leva para a tela de equipar."]])+"<h3>Tela 2: equipar</h3>"+tImg("tt_eco2","Tela de equipar os Ecos, com as partes numeradas","","wide")+tLeg([["1","<b>Personagens</b> volta para a grade; <b>Ver habilidades</b> mostra o kit já com os Ecos somados."],["2","<b>Eco Despertado</b>: aprimora uma habilidade desse personagem."],["3","<b>Eco de Classe</b>: um efeito forte da classe dele."],["4","<b>Eco de Ritmo</b>: mexe em recarga, Energia e Essência."],["5","<b>Eco de Combate</b>: dois slots com números de dano, HP, armadura, barreira ou cura."],["6","<b>Lado</b>: Ofensivo ou Defensivo. Os 2 Ecos de Combate são sempre do mesmo lado."]])+"<h3>Os quatro tipos</h3><div class='ttips'>"+"<div><span><img src='"+(IMG["ui_eco"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Despertado</b><p>Aprimora <b>uma habilidade</b> desse personagem. Cada um tem três para escolher.</p></div>"+"<div><span><img src='"+(IMG["eco_ta3"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Classe</b><p>Três por classe. Quem tem duas classes vê os Ecos das duas.</p></div>"+"<div><span><img src='"+(IMG["eco_ut1"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Ritmo</b><p>Menos recarga, menos Essência, mais Energia ou a chance de não gastar nada.</p></div>"+"<div><span><img src='"+(IMG["eco_of1"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Combate</b><p><b>Ofensivo</b>: dano e HP máximo. <b>Defensivo</b>: armadura, barreira e cura.</p></div>"+"</div>"+"<h3>Escolhendo um Eco</h3><p>Toque num slot e as opções abrem <b>do lado dele</b>, na mesma tela, com <b>só os Ecos que servem</b> naquele slot e naquele personagem. <b>Segure o toque</b> numa opção (ou passe o mouse, no PC) para ler o que ela faz; toque para equipar. O <b>✕</b> deixa o slot vazio, e tocar fora fecha as opções.</p>"+tImg("tt_eco3","Opções do Eco de Classe abertas ao lado do slot","Passando o mouse numa opção, o efeito aparece por cima.")+tTip("Embaixo dos slots fica <b>Exibir descrições detalhadas dos Ecos</b>. Marcado, cada Eco mostra o efeito embaixo do nome; desmarcado, fica só o nome, com menos texto na tela. A escolha fica guardada.")+"<h3>As regras</h3><div class='tduo'><div class='tbox ki'><b>⚔️ Eco de Combate</b><ul><li>Escolha o lado: <b>Ofensivo</b> ou <b>Defensivo</b>.</li><li>Equipe <b>2 Ecos diferentes</b> desse lado: não dá para misturar lados nem repetir o mesmo.</li><li>Trocar de lado <b>limpa os 2 slots</b>.</li></ul></div><div class='tbox zk'><b>⚠️ Uma regra do time</b><ul><li>O <b>Eco de Classe</b> não acumula: se dois personagens do seu time levarem o mesmo, só vale o do primeiro.</li><li>No Draft é quem foi escolhido antes; no Treino é a ordem dos slots.</li><li>O <b>Despertado</b> nunca tem esse problema: ele é de um personagem só.</li></ul></div></div>"+"<h3>Veja o número mudar</h3><p>Em <b>Ver habilidades</b>, o dano, a cura, a barreira e a recarga aparecem <b>já somados</b>. O selo verde embaixo de cada habilidade mostra quanto veio dos Ecos. <b>Simular turno 1 a 3</b> serve para os Ecos que crescem a cada turno (como Fúria Crescente e Aura Protetora): do 3º turno em diante eles param de crescer.</p>"+"<h3>Montando os seus primeiros</h3><div class='tsteps'><div class='tstep'><i>1</i><div><b>Abra os Ecos</b><p>Menu → <b>Ecos</b> → toque no personagem que você mais usa → <b>Confirmar</b>.</p></div></div><div class='tstep'><i>2</i><div><b>Comece pelo lote</b><p><b>Equipar em lote</b> põe os Ecos recomendados de uma vez. Depois troque o que quiser, sem perder nada.</p></div></div><div class='tstep'><i>3</i><div><b>Escolha o lado do Combate</b><p><b>Ofensivo</b> se você gosta de atacar (Punho Pesado, Fúria Crescente), <b>Defensivo</b> se você costuma apanhar (Placa de Batalha, Escudo de Energia).</p></div></div><div class='tstep'><i>4</i><div><b>Confira as habilidades</b><p>Abra <b>Ver habilidades</b> e veja se o número que você queria subiu mesmo.</p></div></div></div>"+"<p class='tbig'>Os Ecos valem em <b>todos os modos</b>: Treino, Draft, contra o Bot e no Online — cada jogador leva os seus, e o bot monta os recomendados.</p>"},
- {g:"Modos de jogo",i:"🧪",n:"Treino",f:()=>tSum("O melhor lugar para começar: você monta os times como quiser e joga sem pressão.")+
+ {g:"Jogando melhor",i:"⚔️",n:"Clash",f:()=>tSum("Quando uma ultimate de dano mira um inimigo que tem uma ultimate do mesmo tipo pronta, ele pode responder. As duas se chocam e só uma acerta.")+
+ "<h3>Quando acontece</h3><ul><li>As duas ultimates causam dano e são do mesmo grupo: <b>corpo a corpo</b> ou <b>a distância</b>, e <b>um alvo</b> ou <b>em área</b>.</li>"+
+ "<li>Quem responde tem de estar entre os alvos e poder usar a ultimate agora: sem recarga, com Energia e Essência para pagar e sem atordoamento.</li>"+
+ "<li>Quem responde tem <b>10 s</b> para escolher a ultimate ou recusar. Na recusa, a ultimate de quem atacou acerta normalmente.</li></ul>"+
+ "<h3>Passo a passo</h3><ol><li>Toca o vídeo da ultimate de quem atacou e aparece o aviso do Clash.</li>"+
+ "<li>Se o outro aceitar, toca o vídeo da ultimate dele.</li>"+
+ "<li><b>Investimento em segredo (30 s)</b>: cada Energia soma <b>+5</b> de poder e cada Essência, <b>+10</b>. Um só vê o do outro no fim. O que foi gasto não volta.</li>"+
+ "<li><b>Desafio</b>, sorteado: <b>Rastro de Energia</b> (toque de 1 a 6 em ordem; vence quem terminar mais rápido, e cada erro soma 0,5 s) ou <b>Ponto de Ruptura</b> (pare a barra no centro três vezes; vence quem errar menos). Quem vence o desafio ganha <b>+20</b> de poder.</li>"+
+ "<li>O filme mostra os dois poderes e quem venceu. Só então a ultimate vencedora acerta.</li></ol>"+
+ "<h3>A conta</h3><ul><li><b>Poder</b>: o dano que a ultimate causaria naquele momento, mais o investimento, mais os 20 de quem venceu o desafio. Em área vale o dano da ultimate, o mesmo em todos os alvos; quando ele muda de um alvo para outro, vale o maior.</li>"+
+ "<li>Vence quem tiver mais poder. A ultimate vencedora causa a <b>soma dos dois poderes dividida por 2</b>, no tipo de dano dela. Em área, cada alvo leva esse dano inteiro.</li>"+
+ "<li><b>Empate</b>: as duas ultimates são anuladas e nenhuma acerta.</li></ul>"+
+ "<p>O relógio do turno para durante o Clash. Contra o bot também tem Clash: ele responde sempre que pode.</p>"+
+ tTip("Essência guardada pesa no Clash: cada uma vale +10 de poder. Antes de usar a ultimate, veja se o inimigo tem uma ultimate do mesmo grupo pronta.")},
+{g:"Modos de jogo",i:"🧪",n:"Treino",f:()=>tSum("O melhor lugar para começar: você monta os times como quiser e joga sem pressão.")+
   "<ol><li>No menu, vá em <b>Jogar → Modo Treino</b>.</li><li>Escolha <b>Contra o Bot</b> e o nível. Comece pelo <b style='color:#3b8cff'>Iniciante</b>.</li><li>Monte os times: o 1º espaço é o <b>líder</b>, os outros 3 são os lutadores. Ou aperte <b>Sortear</b>.</li><li>Escolha o campo e aperte <b>Iniciar batalha</b>.</li></ol>"+
-  "<div class='tcards'><button class='tcard hot' data-play='1'><span>"+icHTML("ui_tt_jogando","tti","","\ud83c\udfae")+"</span><b>Aprender jogando</b><small>Já começa uma partida pronta contra o bot Iniciante, com dicas na tela.</small></button></div>"},
+  "<div class='tcards'><button class='tcard hot' data-play='1'><span>"+icHTML("ui_tt_jogando","tti","","\ud83c\udfae")+"</span><b>Aprender jogando</b><small>6 etapas curtas com o guia na tela, do primeiro clique ao Clash.</small></button></div>"},
  {g:"Modos de jogo",i:"🏆",n:"Modo Draft",f:()=>tSum("O modo competitivo: os dois jogadores montam os times ao mesmo tempo, com bans e picks, e o líder fica em segredo até o fim.")+
   "<ol><li>No menu, vá em <b>Jogar → Modo Draft</b>.</li><li>Escolha <b>Contra o Bot</b> (comece pelo <b style='color:#3b8cff'>Iniciante</b>) ou jogue online com um amigo.</li><li>Siga as fases do draft. Cada uma tem tempo, e se acabar o jogo escolhe por você.</li></ol>"+
   "<div class='tcards'><button class='tcard hot' data-go='"+tIdx("Draft em 1 minuto")+"'><span>🏆</span><b>Aprender o Draft</b><small>7 tópicos curtos com vídeos e imagens de cada fase.</small></button><button class='tcard' data-go='"+tIdx("Em poucas palavras e Sugestão")+"'><span>💡</span><b>Em poucas palavras e Sugestão</b><small>Como escolher bem sem ler o kit inteiro.</small></button></div>"+tTip("Antes do Draft, jogue algumas partidas de Treino para conhecer os personagens.")},
  {g:"Modos de jogo",i:"🌐",n:"Jogar online",f:()=>tSum("Crie uma sala, mande o código para um amigo e joguem cada um na sua tela.")+
   "<ol><li>No menu, entre em <b>Jogar → Jogar Online</b>, escolha seu apelido e crie uma sala.</li><li>Mande o <b>código da sala</b>. Seu amigo entra em Jogar Online e digita o código.</li><li>A sala tem <b>2 lugares de jogador</b> e <b>6 de espectador</b>. O dono da sala pode trocar as pessoas de lugar, mudar as regras e até colocar um bot.</li><li>Os dois apertam <b>Pronto</b> e o draft começa.</li></ol><p><b>Espectadores</b> veem os dois times e acompanham cada clique ao vivo.</p><h3>Assistir um amigo</h3><p>Na <b>lista de amigos</b>, quem está jogando aparece como <b>Em partida</b> e ganha o botão <b>Assistir</b>. Você entra direto na sala dele, sem precisar de código, e uma faixa no alto mostra de quem é a partida.</p><p>A diferença para entrar pelo código: por ali <b>você vê só as jogadas do seu amigo</b>. No turno do adversário, o que ele está montando só aparece depois de confirmado — do mesmo jeito que o próprio amigo enxerga.</p><h3>Sair no meio da partida</h3><p>Se você fechar o jogo, perder a conexão ou largar a partida, tem <b>1 minuto</b> para voltar. Depois disso a partida acaba e a vitória vai para o adversário, também na Fila Ranqueada Draft. Se for o adversário que sumir, aparece um aviso e, passado o minuto, a vitória é sua. Numa partida contra o computador, se a página recarregar ou o jogo fechar sem querer, ao abrir de novo a partida volta do começo do turno em que estava.</p>"},
- {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas do <b>Modo PvE</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
+ {g:"Modos de jogo",i:"📈",n:"Filas ranqueadas",f:()=>tSum("Duas filas valendo classificação. Cada uma tem ranks, pontos, histórico e ranking próprios, e uma nunca mexe na outra.")+
+ "<h3>Fila Ranqueada Rápida</h3><ul><li>Libera no <b>nível 5</b> da conta.</li><li>Sem draft: a partida começa com o time que você montou no lobby.</li></ul>"+
+ "<h3>Fila Ranqueada Draft</h3><ul><li>Libera no <b>nível 10</b> da conta.</li><li>Partida com o draft completo: campo, bans, picks e ban final.</li></ul>"+
+ "<h3>Como entrar</h3><ol><li>No menu, vá em <b>Jogar → Jogar Online</b>.</li><li>No lobby, escolha a fila e aperte <b>Encontrar Adversário</b>.</li><li>Quando aparecer <b>Partida encontrada</b>, aceite dentro do tempo.</li></ol>"+
+ "<h3>Temporada</h3><p>Todo mundo começa no <b>Aprendiz V</b>. As duas filas seguem as mesmas datas de temporada. Em <b>Classificação</b>, no lobby, você escolhe de qual fila quer ver a tabela; o <b>Histórico</b> também separa as duas.</p>"},
+{g:"Modos de jogo",i:"🗼",n:"Modo PvE",f:()=>tSum("Desafios contra o bot, com recordes e recompensas. Fica em <b>Jogar → Modo PvE</b> e precisa da conta conectada.")+
+ "<h3>Os modos</h3><ul>"+PVMS.map(m=>"<li><b>"+PVN[m]+"</b>: "+PVS[m]+"</li>").join("")+"</ul>"+
+ "<p>As lutas do Modo PvE dão metade dos pontos de Maestria da fila ranqueada (veja em Maestria).</p>"},
+{g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas do <b>Modo PvE</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
  {g:"Modos de jogo",i:"⭐",n:"Nível da conta",f:()=>tSum("A sua conta tem um <b>nível</b>, sem limite. Ele sobe com a EXP que você ganha em <b>toda partida</b>, em qualquer modo: Treino, Draft, contra o Bot e Online.")+
   "<ul><li><b>Vitória:</b> 275 de EXP.</li><li><b>Derrota ou empate:</b> 195 de EXP.</li><li>O tutorial não dá EXP.</li></ul>"+
   "<h3>Quanto falta para subir</h3><p>Do nível 1 para o 2 são 100 de EXP. Cada nível pede 25 a mais que o anterior: 125, 150, 175…</p>"+
-  "<h3>O que o nível libera</h3><ul><li><b>Nível 5:</b> a aba <b>Ecos</b>.</li><li><b>Nível 10:</b> a <b>Fila Ranqueada Draft</b>.</li></ul>"+
+  "<h3>O que o nível libera</h3><ul><li><b>Nível 5:</b> a aba <b>Ecos</b> e a <b>Fila Ranqueada Rápida</b>.</li><li><b>Nível 10:</b> a <b>Fila Ranqueada Draft</b>.</li></ul>"+
   "<p>No fim de cada partida aparece a barra de EXP enchendo. Quando você sobe de nível, o desbloqueio aparece ali mesmo.</p>"},
  {g:"Modos de jogo",i:"🪪",n:"Perfil",f:()=>tSum("O <b>Perfil</b> mostra o seu estandarte: ícone, nome, título, nível da conta, ranqueada e as suas três maiores maestrias.")+
   "<p>Para abrir, toque no <b>seu ícone</b> no canto superior direito do Menu Principal.</p><h3>Personalizar</h3><p>Toque em <b>Personalizar</b> para trocar o <b>ícone</b>, o <b>título</b>, a <b>moldura</b> e o <b>fundo</b>. A prévia muda na hora; depois é só <b>Salvar</b>.</p>"+
@@ -4780,10 +4808,10 @@ const TUT=[
   "<p>O que ainda está trancado aparece com cadeado e diz como liberar.</p>"+
   "<h3>Perfil dos outros</h3><p>O seu ícone, título, moldura e nível aparecem ao lado do seu nome no draft, na partida e na lista de amigos. Na lista de amigos, toque no ícone ou no nome de alguém para ver o perfil dele.</p>"},
  {g:"Modos de jogo",i:"💡",n:"Dicas de iniciante",f:()=>"<div class='ttips'>"+[["🎯","Foque um alvo","Derrubar um inimigo de cada vez é melhor do que machucar todos um pouco: lutador caído não ataca."],["🔢","A ordem importa","Atordoe antes do inimigo agir e quebre a barreira antes do golpe forte."],["🔥","Essência é rara","Guarde para a ultimate que vai fazer diferença."],[icHTML("ui_tt_oponente","tti","")+"","Olhe os efeitos do inimigo","Inalvejável, Esquiva e Anulador podem fazer o seu golpe não pegar."],["🛡️","Escolha o tipo de dano","Muita barreira? Use ENERGIZADO. Muita armadura? Use PERFURANTE."],["🔮","Na dúvida, Vovó","A previsão mostra o resultado antes de confirmar."]].map(x=>"<div><span>"+x[0]+"</span><b>"+x[1]+"</b><p>"+x[2]+"</p></div>").join("")+"</div>"+
-  "<p class='tbig'>Agora é a hora de jogar. Perder faz parte: cada partida ensina alguma coisa, e quando se sentir pronto é só subir o nível do bot.</p><div class='tcards'><button class='tcard hot' data-play='1'><span>"+icHTML("ui_tt_jogando","tti","","\ud83c\udfae")+"</span><b>Aprender jogando</b><small>Uma partida inteira contra o bot Iniciante, com o guia na tela: cada clique, os efeitos, a recarga, os tipos de dano e a ultimate.</small></button></div>"}];
+  "<p class='tbig'>Agora é a hora de jogar. Perder faz parte: cada partida ensina alguma coisa, e quando se sentir pronto é só subir o nível do bot.</p><div class='tcards'><button class='tcard hot' data-play='1'><span>"+icHTML("ui_tt_jogando","tti","","\ud83c\udfae")+"</span><b>Aprender jogando</b><small>6 etapas curtas com o guia na tela. No fim de cada uma aparece a próxima.</small></button></div>"+tutEtapasHTML()+""}];
 const TUTVID="media/f5757587d5fb16780b71ddeb46635830.mp4";
 
-function tutPlay(){blvSet(0);G.bot=1;G.mode="t";G.fd="cell";G.tm=[["gd","g2","a17","gu"],["none","rd","mg","bj"]].map(t=>t.map(k=>C[k]||k=="none"?k:Object.keys(C).find(x=>!t.includes(x))));G.ann=0;G.intro=1;G._tutn=1;G.tutd={};try{const oc=document.getElementById("och");if(oc&&!oc.classList.contains("min")&&CH.open){const mb=[...oc.querySelectorAll("button")].find(x=>x.textContent=="–");if(mb)mb.click()}}catch(e){}document.body.classList.remove("dm");newGame()}
+/* a111: tutPlay(n) mora junto do guia (Aprender jogando em 6 etapas) */
 function showTut(){G.scr="t";const w=pgShell("Tutorial","tut"),bd=mk("div","ttbd"),side=mk("div","ttside"),nav=mk("div","ttnav"),ct=mk("div","ttct"),pr=mk("div","tprog");side.append(pr,nav);bd.append(side,ct);w.append(bd);
  const save=()=>{try{localStorage.setItem("za_tutv2",JSON.stringify(TUTV))}catch(e){}},prog=()=>{const n=TUT.filter(t=>TUTV[t.n]).length;pr.innerHTML="<b>"+n+" de "+TUT.length+" vistos</b><i><u style='width:"+Math.round(n/TUT.length*100)+"%'></u></i>"};
  const go=i=>{TUTI=(i+TUT.length)%TUT.length;TUTV[TUT[TUTI].n]=1;save();[...nav.querySelectorAll(".ttn")].forEach((b,x)=>{b.classList.toggle("on",x===TUTI);b.classList.toggle("ok",!!TUTV[TUT[x].n])});prog();const t=TUT[TUTI];
@@ -4792,7 +4820,7 @@ function showTut(){G.scr="t";const w=pgShell("Tutorial","tut"),bd=mk("div","ttbd
   const ft=mk("div","ttft"),pv=mk("button","ttpv","◀ Anterior"),nx=mk("button","ttnx",TUTI==TUT.length-1?"Voltar ao menu":"Próximo: "+TUT[TUTI+1].n+" ▶");pv.disabled=TUTI==0;pv.onclick=()=>go(TUTI-1);nx.onclick=()=>TUTI==TUT.length-1?(TUTNEW?tutSair():showMenu()):go(TUTI+1);ft.append(pv,mk("span","",(TUTI+1)+" / "+TUT.length),nx);ct.append(ft);ct.scrollTop=0;
   const a=nav.querySelector(".ttn.on");if(a&&a.scrollIntoView&&document.body.classList.contains("ph"))try{a.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}
   const q=ct.querySelector(".tqs");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();ct.querySelectorAll(".ttst[data-q]").forEach(e=>e.style.display=!v||e.dataset.q.includes(v)?"":"none")}};
- ct.addEventListener("click",e=>{const g=e.target.closest("[data-go]"),p=e.target.closest("[data-play]"),im=e.target.closest(".timg img");if(g){e.preventDefault();go(+g.dataset.go)}else if(p){e.preventDefault();tutPlay()}else if(im){const o=mk("div","tzoom","<img src='"+im.src+"' alt=''><span>Toque para fechar</span>");o.onclick=()=>o.remove();document.body.append(o)}});
+ ct.addEventListener("click",e=>{const g=e.target.closest("[data-go]"),p=e.target.closest("[data-play]"),im=e.target.closest(".timg img");if(g){e.preventDefault();go(+g.dataset.go)}else if(p){e.preventDefault();const v=p.dataset.play;if(/^e[1-6]$/.test(v))tutPlay(+v.slice(1));else tutEscolha()}else if(im){const o=mk("div","tzoom","<img src='"+im.src+"' alt=''><span>Toque para fechar</span>");o.onclick=()=>o.remove();document.body.append(o)}});
  let lg="";TUT.forEach((t,i)=>{if(t.g!=lg){lg=t.g;nav.append(mk("div","ttgh",t.g))}const b=mk("button","ttn","<span class='ttnum'>"+String(i+1).padStart(2,"0")+"</span><em>"+t.n+"</em><b class='tck'>✓</b>");b.onclick=()=>go(i);nav.append(b)});
  if(!document._tutk){document._tutk=1;document.addEventListener("keydown",e=>{if(G.scr!="t"||e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const b=e.key=="ArrowRight"?".ttnx":e.key=="ArrowLeft"?".ttpv":null;if(b){const x=document.querySelector(b);if(x&&!x.disabled&&!/menu/i.test(x.textContent)){e.preventDefault();x.click()}}})}
  if(TUTNEW){const bk=w.querySelector(".pgbk");if(bk)bk.onclick=tutSair;
@@ -4827,14 +4855,15 @@ function cSpot(el,top){let s=document.getElementById("cspot");const L=(Array.isA
  if(!s){s=mk("div","");s.id="cspot";document.body.append(s)}Object.assign(s.style,{left:(x0-p)+"px",top:(y0-p)+"px",width:(x1-x0+2*p)+"px",height:(y1-y0+2*p)+"px"});return{x0,y0,x1,y1}}
 function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.remove();const s=document.getElementById("cspot");if(s)s.remove();clearInterval(G._cpi)};
  if(!G.tutp||G.online||G.scr!="p")return kill();
- {const pa=document.getElementById("pann");if(pa&&pa.className&&G.win==null){if(c)c.style.visibility="hidden";const s0=document.getElementById("cspot");if(s0)s0.remove();clearTimeout(G._cpt);G._cpt=setTimeout(coach,500);return}}
- const T=G.tutd||(G.tutd={}),me=0;if(document.querySelector(".pvov")){T.vv=1;if(c)c.style.visibility="hidden";const s=document.getElementById("cspot");if(s)s.remove();return}if(c)c.style.visibility="";
+ {const pa=document.getElementById("pann");if(pa&&pa.className&&G.win==null){if(c)c.style.visibility="hidden";const s0=document.getElementById("cspot");if(s0)s0.remove();clearInterval(G._cpi);clearTimeout(G._cpt);G._cpt=setTimeout(coach,500);return}}
+ const T=G.tutd||(G.tutd={}),me=0,SL=tutSL();if(G.tutE==6&&G.win===0&&!empate()){tutFim(6);return kill()}if(G.tutOk)return kill();if(CL||document.getElementById("clsh")){T.clv=1;clearInterval(G._cpi);const s=document.getElementById("cspot");if(s)s.remove();if(tutClash(c))return;if(c)c.style.visibility="hidden";return}if(document.querySelector(".pvov")){T.vv=1;clearInterval(G._cpi);if(c)c.style.visibility="hidden";const s=document.getElementById("cspot");if(s)s.remove();return}if(c)c.style.visibility="";
  let k,t,btn=null,el=null,top=0;
  if(G.win!=null){k="win";t=empate()?"<b>Empate!</b> Ninguém conseguiu abrir vantagem.":G.win==me?"🎉 <b>Você venceu!</b> Agora você já sabe jogar. Dois próximos passos: suba o bot para <b>Fácil</b> no Modo Treino, e jogue partidas para chegar ao <b>nível 5</b> e liberar os <b>Ecos</b> e a <b>Fila Ranqueada Rápida</b>.":"Não foi dessa vez, e tudo bem: cada partida ensina alguma coisa. Tente de novo: cada partida também dá EXP, e no <b>nível 5</b> liberam os <b>Ecos</b>, para deixar o seu time mais forte, e a <b>Fila Ranqueada Rápida</b>."}
- else{let i=T.si||0;while(i<CSTEP.length&&CSTEP[i].done(T))i++;
-  if(i<3&&cQ("g2"))i=Math.max(i,3);if(i<5&&cQ("a17"))i=Math.max(i,5);
-  if(i<7&&(document.getElementById("qord")||G.cur!=0))i=Math.max(i,7);while(i<CSTEP.length&&CSTEP[i].done(T))i++;T.si=i;
-  if(i<CSTEP.length){const S=CSTEP[i];k=S.id;t=S.t();btn=S.btn||null;el=S.el?S.el():null;top=S.top||0}
+ else{let i=T.si||0;while(i<SL.length&&SL[i].done(T))i++;
+  if(!G.tutE&&i<3&&cQ("g2"))i=Math.max(i,3);if(!G.tutE&&i<5&&cQ("a17"))i=Math.max(i,5);
+  if(!G.tutE&&i<7&&(document.getElementById("qord")||G.cur!=0))i=Math.max(i,7);while(i<SL.length&&SL[i].done(T))i++;if(G.tutE)i=tutPula(SL,T,i);T.si=i;
+  if(i<SL.length){const S=SL[i];k=S.id;t=S.t();btn=S.btn||null;el=S.el?S.el():null;top=S.top||0}
+  else if(G.tutE&&G.tutE<6){tutFim(G.tutE);return kill()}
   else{const mine=G.u.filter(u=>u.s==me&&u.alive),qd=(G.q||[]).filter(a=>a.u&&a.u.s==me).length,ord=!!document.getElementById("qord");
    if(G.cur!=me){k="bot";t=rkEmJogo()?("⏳ Vez de "+pn(1)+". Acompanhe o histórico para ver o que ele fez."):"🤖 Vez do bot. Acompanhe o histórico para ver o que ele fez."}
    else if(ord){k="ord";t="Arrume a ordem se quiser e toque em <b>OK</b>.";el=document.querySelector("#qord .qobox");top=1}
@@ -4850,11 +4879,161 @@ function coach(){let c=document.getElementById("coach");const kill=()=>{if(c)c.r
    else if(G.zk[me]>=3&&!T.zk){k="zk";t="🔥 Você já tem <b>Essência</b> para uma <b>ultimate</b> — é a última habilidade de cada lutador, a mais forte. A Essência não volta: gaste no momento que decide a partida.";btn="Legal!";el=(()=>{const u=mine[0];return u?cSk(u.c,C[u.c].sk.length-1):null})()}
    else{k="pick";t="Escolha um golpe para cada lutador ("+qd+" de "+mine.length+") e encerre o turno."}}}
  if(!c){c=mk("div","");c.id="coach";document.body.append(c)}
- {const e0=Array.isArray(el)?el[0]:el;if(e0&&e0.getBoundingClientRect){const r=e0.getBoundingClientRect();if(r.bottom>innerHeight*.66||r.top<0){try{e0.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}}}
- const box=cSpot(el,top);c.classList.toggle("top",!!top||(box&&box.y1>innerHeight*.62&&box.y0>innerHeight*.45));
- if(c.dataset.k!==k){c.dataset.k=k;c.innerHTML="<img src='"+(IMG.ui_baba||"")+"' alt=''><p>"+t+"</p><div>"+(k=="win"?"<button data-a='again'>Jogar de novo</button><button data-a='menu'>Menu</button>":(btn?"<button class='cgo' data-a='next'>"+btn+"</button>":"")+"<button data-a='off'>Sair do guia</button>")+"</div>"}
- c.onclick=e=>{const a=e.target.closest("button");if(!a)return;const A=a.dataset.a;if(A=="off"){G.tutp=0;kill()}else if(A=="again")tutPlay();else if(A=="menu"){G.tutp=0;kill();showMenu()}else if(A=="next"){if(k=="intro")T.go=1;else if(k=="ki")T.ki=1;else if(k=="vovo")T.vv=1;else if(k=="free")T.free=1;else T[k]=1;coach()}};
- clearInterval(G._cpi);if(el)G._cpi=setInterval(()=>{if(!G.tutp||G.scr!="p")return clearInterval(G._cpi);const S=CSTEP[T.si];const bx=cSpot(S&&S.el?S.el():el,top),cc=document.getElementById("coach");if(cc)cc.classList.toggle("top",!!top||(bx&&bx.y1>innerHeight*.62&&bx.y0>innerHeight*.45))},400)}
+ {const e0=Array.isArray(el)?el[0]:el;if(T._sc!==k&&e0&&e0.getBoundingClientRect){T._sc=k;const r=e0.getBoundingClientRect();if(r.bottom>innerHeight*.66||r.top<0){try{e0.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}}}}
+ const box=cSpot(el,top);{const L=cLado(c,box,top);c.classList.toggle("top",L);c.classList.toggle("bx",!L&&!!box)}
+ if(T._kk!==k){T._kk=k;T._kt=Date.now()}if(c.dataset.k!==k||c.dataset.tx!==t){c.dataset.k=k;c.dataset.tx=t;c.innerHTML="<img src='"+(IMG.ui_baba||"")+"' alt=''><p>"+tutCab()+t+"</p><div>"+(k=="win"?"<button data-a='again'>Jogar de novo</button><button data-a='menu'>Menu</button>":(btn?"<button class='cgo' data-a='next'>"+btn+"</button>":"")+"<button data-a='off'>Sair do guia</button>")+"</div>"}
+ c.onclick=e=>{const a=e.target.closest("button");if(!a)return;const A=a.dataset.a;if(A=="off"){G.tutp=0;kill();if(G.tutE){G.tutE=0;showTut()}}else if(A=="again")tutPlay(G.tutE||6);else if(A=="menu"){G.tutp=0;kill();showMenu()}else if(A=="next"){if(k=="intro")T.go=1;else if(k=="ki")T.ki=1;else if(k=="vovo")T.vv=1;else if(k=="free")T.free=1;else T[k]=1;coach()}};
+ clearInterval(G._cpi);if(el)G._cpi=setInterval(()=>{if(!G.tutp||G.scr!="p")return clearInterval(G._cpi);const S=SL[T.si];const bx=cSpot(S&&S.el?S.el():el,top),cc=document.getElementById("coach");if(cc){const L=cLado(cc,bx,top);cc.classList.toggle("top",L);cc.classList.toggle("bx",!L&&!!bx)}},400)}
+
+/* ===== a111: Aprender jogando em 6 etapas (dono, 15/12). Cada etapa monta a sua cena, o guia mostra os passos e, no fim,
+   aparece a tela de etapa vencida com "Próxima etapa". Nas etapas 1 a 5 o inimigo não joga. ===== */
+const TUTEK="za_tutet";
+const tutFeitas=()=>{try{return Math.max(0,Math.min(6,+localStorage.getItem(TUTEK)||0))}catch(e){return 0}};
+const cE=c=>{const L=G.u.filter(x=>x.s==1),i=L.findIndex(x=>x.c==c);return i<0?null:document.querySelectorAll("#b .row.t1 .u")[i]};
+const cSi=(s,c,k)=>{const u=s?cE(c):cU(c);return u?u.querySelector('.si[data-k="'+k+'"]'):null};
+const cBar=(s,c,k)=>{const u=s?cE(c):cU(c);return u?u.querySelector(".bar."+k):null};
+const cRes=k=>document.querySelector("#b .row.t0 .hd ."+k);
+const cOrd=()=>document.querySelector("#qord .qobox");
+const cOk=()=>document.querySelector("#qord .qok");
+const cRow=()=>document.querySelector("#qord .qorow");
+const cEnd=()=>cOrd()?cOk():document.querySelector("#bar .endt");
+const cSeg=()=>HOVPC?"Segure o clique":"Segure o dedo";
+/* o guia fica em cima ou embaixo, do lado que cobre menos o que está em destaque */
+function cLado(c,b,top){if(document.getElementById("qord"))return true;/* com a janela da ordem aberta, o guia fica em cima: embaixo estão o OK e a Vovó */const velho=!!top||!!(b&&b.y1>innerHeight*.62&&b.y0>innerHeight*.45);if(!b||!c)return velho;const h=(c.offsetHeight||110)+14,H=innerHeight,oT=Math.max(0,Math.min(b.y1,h)-Math.max(b.y0,0)),oB=Math.max(0,Math.min(b.y1,H)-Math.max(b.y0,H-h));return oT===oB?velho:oT<oB}
+const cHov=()=>HOVPC?"Passe o mouse":"Segure o dedo";
+const cAlvo=(c,i,s)=>cS(c,i)?(s==null?cTg(0).concat(cTg(1)):cTg(s)):cSk(c,i);
+const cFim=()=>cOrd()?"Toque em <b>OK</b> para confirmar o turno.":"Toque em <b>Encerrar turno</b>.";
+const tU=(s,c)=>G.u.find(x=>x.s==s&&x.c==c);
+const ETP={
+ 1:{n:"O básico",tm:[["none","g2","a17","tu"],["none","rd","mg","bj"]],ki:3,zk:1,
+  ap:["Onde ficam o seu time, os inimigos e o painel do turno","A <b>Energia</b> paga as habilidades comuns; a <b>Essência</b>, as ultimates","Ver o custo, a recarga e o tipo de uma habilidade e usar um golpe"],
+  s:[
+  {id:"e1b",el:()=>[...document.querySelectorAll("#b .row.t0 .u")],t:()=>"Nesta etapa os inimigos não atacam. À esquerda fica o <b>seu time</b>: 3 lutadores. A barra verde é o <b>HP</b>. Quando ela zera, o lutador sai da partida.",btn:"Entendi",done:T=>T.e1b},
+  {id:"e1c",el:()=>[...document.querySelectorAll("#b .row.t1 .u")],t:()=>"À direita ficam os <b>inimigos</b>. Você vence quando os 3 caem.",btn:"Entendi",done:T=>T.e1c},
+  {id:"e1d",el:()=>cRes("rsk"),t:()=>"Esta é a sua <b>Energia</b>. Ela paga as habilidades comuns. A cada turno seu chega <b>1 de Energia por lutador vivo</b>, e dá para guardar até 6.",btn:"Entendi",done:T=>T.e1d},
+  {id:"e1e",el:()=>cRes("rsz"),t:()=>"Esta é a <b>Essência</b>. Ela é mais rara, chega <b>1 por turno</b>, e só paga as <b>ultimates</b>, as habilidades mais fortes.",btn:"Entendi",done:T=>T.e1e},
+  {id:"e1f",toca:1,el:()=>{const u=cU("g2");return u?u.querySelector(".sk"):null},t:()=>"Estas são as habilidades do Gohan SSJ2. "+cHov()+" em uma delas: o jogo mostra o que ela faz e, logo abaixo do nome, o <b>custo</b>, como <b>2 Energia</b>.",btn:"Entendi",done:T=>T.e1f},
+  {id:"e1f2",toca:1,el:()=>cSk("g2",0),t:()=>"Na mesma linha do custo aparecem a <b>recarga</b> e o <b>tipo</b>. Recarga é quantos turnos seus a habilidade leva para voltar depois de usada (<b>Recarga 0</b>: dá para usar todo turno). O tipo diz como ela age: <b>Corpo a Corpo</b>, <b>A Distância</b>, <b>Buff</b>, <b>Debuff</b>.",btn:"Entendi",done:T=>T.e1f2},
+  {id:"e1g",el:()=>cSk("g2",3),t:()=>"A última é a <b>ultimate</b>. Ela custa <b>"+C.g2.sk[3].zk+" de Essência</b> e você tem "+G.zk[0]+", por isso está apagada. Habilidade apagada não pode ser usada agora: falta Energia, falta Essência ou ela está em recarga.",btn:"Entendi",done:T=>T.e1g},
+  {id:"e1h",el:()=>cAlvo("g2",0,1),t:()=>cS("g2",0)?"Agora toque num <b>inimigo</b> com contorno <b class='tred'>vermelho</b>: é nele que o golpe acerta.":"Vamos usar uma. Toque em <b>"+cNm("g2",0)+"</b>, do Gohan SSJ2, e depois no inimigo que vai levar o golpe. Ela "+cCu("g2",0)+".",done:()=>cQ("g2")},
+  {id:"e1i",el:()=>document.querySelector("#bar .rsb.k"),t:()=>"No painel do meio, a Energia já desconta o golpe escolhido: sobram <b>"+(G.ki[0]-spent()[0])+" de "+G.ki[0]+"</b>. Nada foi gasto de verdade ainda: até encerrar o turno, dá para desfazer.",btn:"Entendi",done:T=>T.e1i},
+  {id:"e1j",el:()=>document.getElementById("bar"),t:()=>"No meio fica o <b>painel do turno</b>: de quem é a vez, os seus recursos, o botão <b>Encerrar turno</b>, a <b>Vovó</b> (que mostra o resultado antes de você confirmar) e <b>Desfazer</b>.",btn:"Entendi",done:T=>T.e1j},
+  {id:"e1k",ft:1,el:cEnd,t:()=>cOrd()?"Esta janela mostra os golpes do turno, na ordem em que acontecem. Toque em <b>OK</b> para confirmar.":"Toque em <b>Encerrar turno</b> para confirmar o golpe.",done:()=>G.cur!=0}]},
+ 2:{n:"Tipos de habilidade",tm:[["none","g2","gd","tu"],["none","rd","mg","bj"]],ki:5,zk:1,turnos:2,ki2:4,
+  ap:["<b>Alvo único</b> acerta um inimigo; <b>área</b> acerta todos","<b>Buff</b> ajuda quem recebe; <b>debuff</b> atrapalha o inimigo","Os ícones nos lutadores mostram os efeitos e quantos turnos faltam","A habilidade usada fica em <b>recarga</b>: o número diz quantos turnos faltam"],
+  s:[
+  {id:"e2b",el:()=>cAlvo("tu",2,1),t:()=>cS("tu",2)?"Agora toque em <b>um</b> inimigo.":"Cada lutador usa <b>1 habilidade por turno</b>. <b>Alvo único</b> acerta só um inimigo. Toque em <b>"+cNm("tu",2)+"</b>, do Turles, e depois em um inimigo.",done:()=>cQ("tu",2)},
+  {id:"e2c",el:()=>cAlvo("g2",2,1),t:()=>cS("g2",2)?"Agora toque em qualquer inimigo para confirmar: a habilidade acerta todos.":"<b>Área</b> acerta <b>todos</b> os inimigos de uma vez. Toque em <b>"+cNm("g2",2)+"</b>, do Gohan SSJ2, e depois em qualquer inimigo.",done:()=>cQ("g2",2)},
+  {id:"e2d",el:()=>cAlvo("gd",2),t:()=>cS("gd",2)?"Agora toque num dos seus lutadores para confirmar.":"<b>Buff</b> é um efeito bom. A <b>"+cNm("gd",2)+"</b>, do Goku SSJ Deus, dá <b>RAIVA</b> aos aliados: +10 de dano por 2 turnos. Toque nela e depois num dos seus lutadores.",done:()=>cQ("gd",2)},
+  {id:"e2e",ft:1,el:cEnd,t:cFim,done:()=>G.cur==0&&G.t>1},
+  {id:"e2f",toca:1,el:()=>cSi(0,"g2","RAIVA"),t:()=>"Os ícones que apareceram nos lutadores são os <b>efeitos</b>. Este é a RAIVA que você deu. Ícone <b class='tgrn'>verde</b> é buff, <b class='tred'>vermelho</b> é debuff, e o número diz quantos turnos faltam. "+cSeg()+" em cima do ícone para ler o efeito.",btn:"Entendi",done:T=>T.e2f},
+  {id:"e2f2",toca:1,el:()=>cSk("g2",2),t:()=>{const u=tU(0,"g2"),n=u?u.cd[2]:0;return "A <b>"+cNm("g2",2)+"</b> que você usou ficou apagada com um número: é a <b>recarga</b>. "+(n>0?"Faltam <b>"+n+"</b> turno"+(n>1?"s":"")+" seus para ela voltar.":"Ela já voltou.")+" Habilidade apagada <b>sem</b> número é falta de Energia ou de Essência."},btn:"Entendi",done:T=>T.e2f2},
+  {id:"e2g",el:()=>cAlvo("tu",1,1),t:()=>cS("tu",1)?"Agora toque no inimigo que vai ficar atordoado.":"<b>Debuff</b> é um efeito ruim no inimigo. O <b>"+cNm("tu",1)+"</b>, do Turles, aplica <b>ATORDOAMENTO</b>: o inimigo fica 2 turnos sem jogar. Toque nele e depois em um inimigo.",done:()=>cQ("tu",1)},
+  {id:"e2h",ft:1,el:cEnd,t:cFim,done:()=>G.cur!=0}]},
+ 3:{n:"Lendo o inimigo",tm:[["none","g2","gd","tu"],["none","rd","mg","bj"]],ki:3,zk:1,
+  prep:()=>{const r=tU(1,"rd"),g=tU(0,"g2"),b=tU(1,"bj");if(r)add(r,"RAIVA",2);if(g)add(g,"EXAU",2);if(b)b.br=20},
+  ap:["Abrir as habilidades do inimigo e ver quanto custam","Reconhecer buff (verde) e debuff (vermelho) e quantos turnos faltam","Barreira, armadura e redução de dano seguram o dano antes do HP"],
+  s:[
+  {id:"e3b",el:()=>{const u=cE("rd");return u?u.querySelector(".fw"):null},t:()=>"Nesta etapa você só olha, sem atacar. Toque no <b>rosto do Raditz</b> para ver as habilidades dele.",done:()=>{if(document.getElementById("einfo"))G.tutd.eiv=1;return !!G.tutd.eiv}},
+  {id:"e3c",toca:1,el:()=>document.getElementById("einfo"),t:()=>"Aqui estão as habilidades dele e quanto cada uma custa. "+cHov()+" numa delas para ler o que ela faz. O que ele já usou e as recargas ficam escondidos: acompanhe pelo histórico.",btn:"Entendi",done:T=>T.e3c},
+  {id:"e3d",el:()=>document.querySelector("#einfo .eix"),t:()=>"Feche a janela no <b>✕</b>.",done:()=>!!G.tutd.eiv&&!document.getElementById("einfo")},
+  {id:"e3e",toca:1,el:()=>cSi(1,"rd","RAIVA"),t:()=>"Este ícone no Raditz é um <b>buff</b>: <b>RAIVA</b>, +10 de dano. O número diz quantos turnos faltam. "+cSeg()+" em cima do ícone para ler o efeito.",btn:"Entendi",done:T=>T.e3e},
+  {id:"e3f",toca:1,el:()=>cSi(0,"g2","EXAU"),t:()=>"E este no seu Gohan SSJ2 é um <b>debuff</b>: <b>EXAUSTÃO</b>, −15 de dano. Ícone <b class='tgrn'>verde</b> ajuda, <b class='tred'>vermelho</b> atrapalha. "+cSeg()+" em cima para ler.",btn:"Entendi",done:T=>T.e3f},
+  {id:"e3g",toca:1,el:()=>cBar(1,"bj","b"),t:()=>"<b>Barreira</b>, <b>armadura</b> e <b>redução de dano</b> ficam nas barras embaixo do HP. O Boujack tem 20 de barreira: ela segura o dano antes de chegar no HP.",btn:"Entendi",done:T=>T.e3g},
+  {id:"e3h",toca:1,el:()=>cSk("g2",0),t:()=>cHov()+" numa habilidade sua: o jogo mostra o dano que ela causa agora, já com os efeitos. A EXAUSTÃO deixa o golpe do Gohan mais fraco.",btn:"Concluir",done:T=>T.e3h}]},
+ 4:{n:"Ultimate, ordem e previsão",tm:[["none","black","a17","bj"],["none","rd","mg","kf"]],ki:4,zk:3,
+  prep:()=>{const r=tU(1,"rd");if(r)r.br=30},
+  ap:["A <b>ultimate</b> usa Essência e é a habilidade mais forte","As habilidades acontecem na ordem da fila: quebrar a barreira antes dos golpes rende mais dano","A <b>Vovó</b> mostra o resultado do turno antes de você confirmar"],
+  s:[
+  {id:"e4b",el:()=>cRes("rsz"),t:()=>"Aqui você usa uma <b>ultimate</b>, vê por que a <b>ordem</b> importa e usa a <b>Vovó</b>. Você tem <b>"+G.zk[0]+" de Essência</b>. A ultimate do <b>Boujack</b> custa "+C.bj.sk[3].zk+": dá para usar. A Essência demora a juntar, então guarde a ultimate para quando ela fizer diferença.",btn:"Entendi",done:T=>T.e4b},
+  {id:"e4c",el:()=>cAlvo("bj",3,1),t:()=>cS("bj",3)?"Agora toque em qualquer inimigo para confirmar: ela acerta todos.":"Toque em <b>"+cNm("bj",3)+"</b>, a ultimate do Boujack, e depois em qualquer inimigo.",done:()=>cQ("bj",3)},
+  {id:"e4d",el:()=>cBar(1,"rd","b"),t:()=>"O <b>Raditz</b> tem <b>30 de barreira</b>, que segura o dano antes do HP. O Goku Black tem um golpe que quebra toda a barreira.",btn:"Entendi",done:T=>T.e4d},
+  {id:"e4e",el:()=>cS("a17",0)?cE("rd"):cSk("a17",0),t:()=>cS("a17",0)?"Agora toque no <b>Raditz</b>.":"Toque em <b>"+cNm("a17",0)+"</b>, do Android 17, e depois no <b>Raditz</b>.",done:()=>cQ("a17",0)},
+  {id:"e4f",el:()=>cS("black",2)?cE("rd"):cSk("black",2),t:()=>cS("black",2)?"Agora toque no <b>Raditz</b>.":"Agora toque em <b>"+cNm("black",2)+"</b>, do Goku Black, e depois no <b>Raditz</b>. Ela quebra toda a barreira do alvo.",done:()=>cQ("black",2)},
+  {id:"e4g",el:()=>document.querySelector("#bar .pvb"),t:()=>"Toque na <b>Vovó</b> para ver a previsão do turno. Ela não gasta nada.",done:T=>T.vv},
+  {id:"e4h",el:()=>cOrd()?cRow():document.querySelector("#bar .endt"),t:()=>cOrd()?"As habilidades acontecem da esquerda para a direita. Para mudar, <b>arraste</b> a <b>"+cNm("black",2)+"</b> até o 1º lugar ou toque na seta <b>◀</b> embaixo dela. Por quê: com ela primeiro, a barreira do Raditz cai antes dos outros golpes e ele perde mais HP.":"Na previsão, a barreira do Raditz segurou parte do dano, porque a "+cNm("black",2)+" vem por último. Toque em <b>Encerrar turno</b>: na janela que abre dá para mudar a ordem.",done:()=>G.cur!=0||(cOrd()&&G.q[0]&&G.q[0].u.c=="black")},
+  {id:"e4i",ft:1,el:cEnd,t:()=>"Pronto: a "+cNm("black",2)+" vem primeiro e quebra a barreira antes dos outros golpes. Toque em <b>OK</b> para confirmar.",done:()=>G.cur!=0}]},
+ 5:{n:"Clash",tm:[["none","bj","a17","black"],["none","rd","mg","kf"]],ki:4,zk:4,zk1:5,
+  ap:["Ultimate contra ultimate do mesmo tipo vira <b>Clash</b>","Energia vale +5 e Essência +10 de poder; o desafio vale +20","Vence quem tiver mais poder, e só a ultimate vencedora acerta, com o dano reduzido em 50%"],
+  s:[
+  {id:"e5a",t:()=>"Quando uma ultimate de dano mira um inimigo que tem uma ultimate do mesmo tipo pronta, ele pode responder. Exemplos: ultimate de dano <b>em área</b> responde ultimate de dano em área; <b>corpo a corpo</b> contra corpo a corpo; <b>a distância</b> contra a distância. É o <b>Clash</b>: as duas se chocam e só uma acerta.",btn:"Entendi",done:T=>T.e5a},
+  {id:"e5b",el:()=>cE("rd"),t:()=>"O <b>Raditz</b> tem a <b>"+cNm("rd",3)+"</b> pronta, que também acerta em área. Se você usar a ultimate do Boujack, ele vai responder.",btn:"Entendi",done:T=>T.e5b},
+  {id:"e5c",t:()=>"O Clash tem 2 partes. <b>1. Investir:</b> você pode gastar Energia (<b>+5</b> de poder cada) e Essência (<b>+10</b> cada) para deixar a sua ultimate mais forte; o Raditz não vê quanto você pôs. <b>2. Desafio:</b> um minijogo rápido, e quem vencer ganha <b>+20</b>. No fim, quem tiver mais poder ganha e só a ultimate do vencedor acerta. Porém, o dano é reduzido em <b>50%</b>.",btn:"Entendi",done:T=>T.e5c},
+  {id:"e5d",el:()=>cAlvo("bj",3,1),t:()=>cS("bj",3)?"Agora toque em qualquer inimigo para confirmar.":"Toque em <b>"+cNm("bj",3)+"</b>, a ultimate do Boujack, e depois em qualquer inimigo.",done:()=>cQ("bj",3)},
+  {id:"e5e",ft:1,el:cEnd,t:cFim,done:T=>T.clv||G.cur!=0},
+  {id:"e5f",t:()=>"Clash encerrado.",done:()=>!CL&&G.cur!=0}]},
+ 6:{n:"Partida de verdade",tm:[["gd","g2","a17","gu"],["none","rd","mg","bj"]],
+  ap:["Você jogou uma partida inteira contra o bot","Próximo passo: o <b>Modo Treino</b>, subindo o nível do bot aos poucos","No <b>nível 5</b> da conta liberam os <b>Ecos</b> e a <b>Fila Ranqueada Rápida</b>"],
+  s:[
+  {id:"e6a",t:()=>"Agora é uma partida inteira contra o bot <b>Iniciante</b>, e ele joga de verdade. Eu fico aqui comentando o que aparecer. Lembre: "+cHov().toLowerCase()+" em qualquer habilidade para ler o que ela faz.",done:()=>(G.q||[]).length>0||G.cur!=0||G.t>1}]}};
+function tutClash(c){if(!(G.tutp&&G.tutE==5&&CL&&CL.fase=="lance"))return false;const pn=document.querySelector("#clsh .clp");if(!pn)return false;
+ const t=(CL.ok&&CL.ok[0])?"Lance confirmado. Agora vem o <b>desafio</b>: leia as instruções no cartão e jogue.":"Use <b>+</b> e <b>−</b> para investir: cada Energia vale <b>+5</b> de poder e cada Essência, <b>+10</b>. O Raditz não vê o que você pôs. Depois toque em <b>Confirmar em segredo</b>.";
+ if(!c){c=mk("div","");c.id="coach";document.body.append(c)}if(c.dataset.tx!==t){c.dataset.k="clash";c.dataset.tx=t;c.innerHTML="<img src='"+(IMG.ui_baba||"")+"' alt=''><p>"+tutCab()+t+"</p>";c.onclick=null}
+ c.style.visibility="hidden";const r=pn.getBoundingClientRect(),h=c.offsetHeight+16;
+ if(r.top>=h){c.classList.add("top");c.classList.remove("bx")}else if(innerHeight-r.bottom>=h){c.classList.remove("top");c.classList.add("bx")}else return false;
+ c.style.visibility="";return true}
+/* o jogador pode jogar sem tocar em "Entendi": se um passo de ação mais adiante (até o fim do turno) já foi feito,
+   o guia pula para depois dele e dá os avisos do meio como vistos */
+function tutPula(SL,T,i){for(let n=0;n<SL.length&&i<SL.length;n++){let k=-1;for(let j=i;j<SL.length;j++){let d=0;try{d=SL[j].done(T)}catch(e){}if(d)k=j;if(SL[j].ft)break}
+  if(k<0)break;for(let j=i;j<=k;j++)if(SL[j].btn)T[SL[j].id]=1;i=k+1;while(i<SL.length&&SL[i].done(T))i++}return i}
+/* etapas 1 a 5: só responde o que o guia está destacando (e o próprio guia). Tocar em outro lugar não faz nada
+   e a caixa do guia balança. Com a Vovó, o Clash ou o aviso de início na frente, o guia some e nada fica travado. */
+function tutTrava(e){try{if(!G.tutp||!(G.tutE>=1&&G.tutE<=5)||G.tutOk||G.scr!="p")return;
+ const c=document.getElementById("coach");if(!c||c.style.visibility=="hidden"||CL||document.getElementById("clsh")||document.querySelector(".pvov"))return;
+ const t=e.target;if(!t||!t.closest||c.contains(t)||t.closest("#tutfim,#tutesc"))return;
+ const S=tutSL()[(G.tutd||{}).si];if(!S)return;let L=[];try{L=[].concat(S.el?S.el():[]).filter(x=>x&&x.contains)}catch(x){}
+ if((!S.btn||S.toca)&&L.some(x=>x.contains(t))){if(e.type=="pointerdown"&&S.btn&&Date.now()-((G.tutd||{})._kt||0)>800){const b=c.querySelector(".cgo");setTimeout(()=>{if(b&&b.isConnected)b.click()},0)}return}
+ e.stopPropagation();if(e.cancelable&&!/^touch/.test(e.type))e.preventDefault();/* toque segue livre para rolar a tela */
+ if(e.type=="pointerdown"){c.classList.remove("cshk");void c.offsetWidth;c.classList.add("cshk")}}catch(x){}}
+["pointerdown","mousedown","mouseup","click","dblclick","contextmenu","touchstart","touchend"].forEach(ev=>document.addEventListener(ev,tutTrava,{capture:true,passive:false}));
+const tutSL=()=>(G.tutp&&G.tutE&&ETP[G.tutE])?ETP[G.tutE].s:CSTEP;
+const tutCab=()=>(G.tutp&&G.tutE&&ETP[G.tutE])?"<small class='cet'>Etapa "+G.tutE+" de 6 · "+ETP[G.tutE].n+"</small>":"";
+function tutPlay(n){n=+n||0;if(!(n>=1&&n<=6))n=Math.min(6,tutFeitas()+1);const E=ETP[n];
+ {const f=document.getElementById("tutfim");if(f)f.remove()}
+ blvSet(0);G.bot=1;G.mode="t";G.fd="cell";G.tm=E.tm.map(t=>t.map(k=>C[k]||k=="none"?k:Object.keys(C).find(x=>!t.includes(x))));G.ann=0;G.intro=n==6?1:0;G._tutn=1;G.tutd={};G.tutE=n;G.tutOk=0;
+ try{const oc=document.getElementById("och");if(oc&&!oc.classList.contains("min")&&CH.open){const mb=[...oc.querySelectorAll("button")].find(x=>x.textContent=="–");if(mb)mb.click()}}catch(e){}
+ document.body.classList.remove("dm");newGame();G.tutE=n;
+ try{if(E.ki!=null)G.ki[0]=E.ki;if(E.zk!=null)G.zk[0]=E.zk;if(E.zk1!=null)G.zk[1]=E.zk1;if(E.prep)E.prep()}catch(e){}
+ try{render()}catch(e){}}
+/* etapa vencida: espera o turno terminar de animar e mostra a tela */
+function tutFim(n){const T=G.tutd||(G.tutd={});if(T.fim)return;T.fim=1;G.tutOk=1;try{if(tutFeitas()<n)localStorage.setItem(TUTEK,String(n))}catch(e){}tutObrigMarca();
+ let w=0;const vai=()=>{if(G.tutE!==n||G.scr!="p")return;const anda=(G.holdT||0)>Date.now()||G.g2v||CL||document.getElementById("g2v")||(typeof UFXS!="undefined"&&UFXS.on);if(anda&&w++<80)return void setTimeout(vai,300);setTimeout(()=>{if(G.tutE===n&&G.scr=="p")tutFimTela(n)},700)};vai()}
+function tutFimTela(n){const E=ETP[n],ult=n>=6;let o=document.getElementById("tutfim");if(o)o.remove();o=mk("div","");o.id="tutfim";
+ o.innerHTML="<div class='tfbox' role='dialog' aria-label='Etapa concluída'><small>Etapa "+n+" de 6 · "+E.n+"</small><h2>"+(ult?"Tutorial concluído!":"Você venceu a etapa!")+"</h2>"+
+  "<div class='tfdots'>"+[1,2,3,4,5,6].map(i=>"<i class='"+(i<=n?"on":"")+"'>"+i+"</i>").join("")+"</div>"+
+  "<b class='tfap'>"+(ult?"Agora você sabe jogar.":"Você aprendeu:")+"</b><ul>"+E.ap.map(x=>"<li>"+x+"</li>").join("")+"</ul>"+
+  "<div class='tfbt'>"+(ult?"<button class='lam lam-g' data-a='menu'>Ir para o menu</button><button class='lam' data-a='tut'>Voltar ao tutorial</button>":"<button class='lam lam-g' data-a='prox'>Próxima etapa</button><button class='lam' data-a='tut'>Sair do tutorial</button>")+"</div></div>";
+ o.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;o.remove();if(a=="prox")return tutPlay(n+1);G.tutp=0;G.tutE=0;G.tutOk=0;["coach","cspot"].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()});if(a=="menu")showMenu();else showTut()};
+ document.body.append(o);try{const b=o.querySelector("button");if(b)b.focus()}catch(e){}}
+/* "Aprender jogando": tela para escolher a etapa (a próxima vem em destaque) */
+const TUTD={1:"Tela, Energia, Essência e o primeiro golpe.",2:"Alvo único, área, buff e debuff.",3:"As habilidades do inimigo e os efeitos em campo.",4:"A ultimate, a ordem dos golpes e a Vovó.",5:"Ultimate contra ultimate: investir e vencer o desafio.",6:"Uma partida inteira contra o bot Iniciante."};
+function tutEscolha(){let o=document.getElementById("tutesc");if(o)o.remove();const f=tutFeitas(),px=Math.min(6,f+1),ob=tutObrig();o=mk("div","");o.id="tutesc";
+ o.innerHTML="<div class='tebox' role='dialog' aria-label='Aprender jogando'><h2>Aprender jogando</h2><p class='tesub'>"+(ob?(f?"Antes de jogar, termine o Aprender jogando. Você fez "+f+" de 6.":"Antes de jogar, faça o Aprender jogando: 6 etapas curtas, uma depois da outra."):f>=6?"Você já concluiu todas. Escolha uma etapa para refazer.":f?"Você fez "+f+" de 6. Continue na próxima ou refaça uma etapa.":"6 etapas curtas com o guia na tela. Comece pela primeira.")+"</p><div class='telst'>"+
+  [1,2,3,4,5,6].map(i=>"<button class='tesb"+(i<=f?" ok":"")+(i==px&&f<6?" prox":"")+(ob&&i>px?" tranc":"")+"' data-e='"+i+"'"+(ob&&i>px?" disabled aria-disabled='true'":"")+"><em>"+(i<=f?"✓":ob&&i>px?"🔒":i)+"</em><span><b>"+ETP[i].n+"</b><small>"+TUTD[i]+"</small></span>"+(i==px&&f<6?"<i>Próxima</i>":"")+"</button>").join("")+
+  "</div>"+(ob?"":"<button class='lam tevolta' data-e='0'>Voltar</button>")+"</div>";
+ o.onclick=e=>{const b=e.target.closest("button");if(!b){if(e.target===o&&!ob)o.remove();return}if(b.disabled)return;const n=+b.dataset.e;if(ob&&!n)return;o.remove();if(n)tutPlay(n)};
+ document.body.append(o);try{const b=o.querySelector(".tesb.prox")||o.querySelector(".tesb");if(b)b.focus()}catch(e){}}
+
+/* ===== a115: Aprender jogando obrigatório na primeira entrada ===== */
+function tutObrig(){try{if(tutFeitas()>=6)return false;if(localStorage.getItem("za_tutdone")=="1")return false;return !(ctLer().xp>0)}catch(e){return false}}
+function tutObrigMarca(){try{document.body.classList.toggle("tutobr",tutObrig())}catch(e){}}
+let TOBW=0;
+function tutObrigVer(){try{tutObrigMarca();if(G.scr!="m"||!tutObrig()||document.getElementById("tutesc"))return;
+ /* login, nick e termos vêm antes; com conta, espera o servidor dizer a EXP (até 8 s) */
+ if(document.getElementById("nkm")||document.getElementById("tmov")||document.getElementById("zlog")||(typeof termosOk=="function"&&!termosOk())||(prgOn()&&!PRG.lido&&TOBW++<16))return void setTimeout(tutObrigVer,500);
+ TOBW=0;if(!tutObrig())return tutObrigMarca();["bnr","nws"].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()});tutEscolha()}catch(e){}}
+{const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);setTimeout(tutObrigVer,600);return r}}
+
+/* lista das etapas no tutorial */
+function tutEtapasHTML(){const f=tutFeitas();return "<div class='tetp'>"+[1,2,3,4,5,6].map(i=>"<button class='tetb"+(i<=f?" ok":"")+(i==Math.min(6,f+1)?" prox":"")+"' data-play='e"+i+"'><em>"+(i<=f?"✓":i)+"</em><span>"+ETP[i].n+"</span></button>").join("")+"</div>"}
+/* nas etapas 1 a 5 o inimigo não joga; na 2, que tem dois turnos, o bot só passa a vez */
+{const _bp=botPlay;botPlay=function(){if(G.tutp&&G.tutE>=1&&G.tutE<=5){const E=ETP[G.tutE];if(E.turnos>1&&!G.tutOk&&G.cur==1&&G.win==null&&G.scr=="p"&&!(G.tutd||{}).passou){G.tutd.passou=1;
+   const vai=()=>{if(!G.tutp||G.cur!=1||G.win!=null||G.scr!="p")return;if((G.holdT||0)>Date.now()||CL)return void setTimeout(vai,300);G.q=[];G.sel=null;endTurn();try{if(E.ki2!=null)G.ki[0]=Math.max(G.ki[0],E.ki2);render()}catch(e){}};setTimeout(vai,900)}return}
+  return _bp.apply(this,arguments)}}
+/* partida nova fora do guia: a etapa sai */
+{const _ng=newGame;newGame=function(){if(!G._tutn){G.tutE=0;G.tutOk=0}return _ng.apply(this,arguments)}}
+/* o guia acompanha o que muda sem redesenhar a batalha (janela do inimigo, Clash) */
+setInterval(()=>{try{if(G.tutp&&G.tutE&&G.scr=="p"&&!G.tutOk){if(CL)(G.tutd||(G.tutd={})).clv=1;coach()}}catch(e){}},600);
 
 
 /* VERSÕES: antes do lançamento online tudo é 0.x (0.2, 0.2.1, 0.2.2...). Sobe para 0.3 quando juntar +3 personagens novos e o próximo patch de balanceamento. 1.0 só no lançamento online. PATCH: cada mudança é [personagem,[textos],tipo]; tipo: "b"=buff, "n"=nerf, "r"=rework/rebalanceamento (buff+nerf ou mudança drástica), "nw"=personagem novo */
@@ -7394,7 +7573,7 @@ function bnMostra(b,bf){bnFecha();if(!b||!b.K||!b.V)return;
  const esq=b.K,dir=b.V,tx=BNTX[b.nos][b.tp];
  const o=mk("div","");o.id="kbn";const pc=bnPC();o.className=b.tp+(b.tp=="s1"?"":" big")+(b.nos?" az":" vm")+(pc?" pc":"");
  o.setAttribute("role","status");o.setAttribute("aria-live","polite");
- o.innerHTML="<div class='kbf L'><img src='"+bnFoto(esq)+"' alt='"+shn(esq.c)+"'></div><div class='kbt'><b>"+tx+"</b><i class='kbl'></i></div><div class='kbf R'><img src='"+bnFoto(dir)+"' alt='"+shn(dir.c)+"'></div>";
+ const tm=x=>x.s===bnMeu()?" nos":" ini";o.innerHTML="<div class='kbf L"+tm(esq)+"'><img src='"+bnFoto(esq)+"' alt='"+shn(esq.c)+"'></div><div class='kbt'><b>"+tx+"</b><i class='kbl'></i></div><div class='kbf R"+tm(dir)+"'><img src='"+bnFoto(dir)+"' alt='"+shn(dir.c)+"'></div>";
  o.style.visibility="hidden";document.body.append(o);
  /* o texto nunca quebra linha: se nao couber, a fonte diminui */
  const t=o.querySelector(".kbt b");for(let i=0;i<30&&(o.getBoundingClientRect().width>innerWidth*.94||o.scrollWidth>o.clientWidth+1||t.parentNode.scrollWidth>t.parentNode.clientWidth+1||t.scrollWidth>t.clientWidth+1);i++){const f=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=(f-1)+"px"}
@@ -8234,9 +8413,17 @@ function csFimPartida(){try{if(G.sim||G.win==null)return;let m=null,eu=0;
    try{rkModoLer()}catch(e){}return}
   rkFimLocal(m,win,st,ficha,false)})}catch(e){}}
 /* qual fila o lobby está mostrando: a aba da fila, ou a escolhida na Classificação e no Histórico */
-let LBRF="rk";
+let LBRF="rk",LBTE=0;   /* a98: LBTE=1 = tela de escolha da Classificação aberta */
 const lbFila=()=>LBM=="casual"?"cs":(LBM=="top"||LBM=="hist")?LBRF:"rk";
-function lbTrocaFila(){if(LBM!="top"&&LBM!="hist")return null;
+const LBFN={rk:["Fila Ranqueada Draft","ui_fila"],cs:["Fila Ranqueada Rápida","ui_casual"]};
+function lbEscolhaTop(){const d=mk("div","lbesc");d.append(mk("h2","lbesct","Classificação"));
+ const l=mk("div","lbescl");
+ ["rk","cs"].forEach(f=>{const b=mk("button","lbescb","<img src='"+(IMG[LBFN[f][1]]||"")+"' alt=''><b>"+LBFN[f][0]+"</b>");b.type="button";
+  b.onclick=()=>{LBRF=f;LBTE=0;RKHS=null;const e=rkCom(f,rkLoad);RKFR=rkComp(e)?{r:0,d:0}:{r:e.rank,d:0};showLobby()};l.append(b)});
+ d.append(l);return d}
+function lbTopFila(st){const d=mk("div","lbtopf"),h=mk("div","lbtoph"),v=mk("button","lbvolta","◀ Voltar");v.type="button";
+ v.onclick=()=>{LBTE=1;showLobby()};h.append(v,mk("h2","lbtopt","Classificação · "+LBFN[LBRF][0]));d.append(h,rkPainelTop(st,showLobby));return d}
+function lbTrocaFila(){if(LBM!="hist")return null;
  const sw=mk("div","lbfs");sw.setAttribute("role","tablist");
  [["rk","Fila Ranqueada Draft"],["cs","Fila Ranqueada Rápida"]].forEach(([f,n])=>{const b=mk("button","lbfsb"+(LBRF==f?" on":""),n);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",LBRF==f?"true":"false");
   b.onclick=()=>{if(LBRF==f)return;LBRF=f;RKHS=null;if(LBM=="top"){const e=rkCom(f,rkLoad);RKFR=rkComp(e)?{r:0,d:0}:{r:e.rank,d:0}}showLobby()};sw.append(b)});
@@ -9476,7 +9663,7 @@ function showLobby0f(){
  const C2=mk("div","lbC");
  if(LBM=="top"||LBM=="hist"||LBM=="mx"||LBM=="pm"){
   const pan=mk("div","lbpan");{const sw=lbTrocaFila();if(sw)pan.append(sw)}
-  pan.append(LBM=="pm"?pmPainel():LBM=="top"?rkPainelTop(st,showLobby):LBM=="mx"?mxPainelRank():rkPainelHist(st,showLobby));
+  pan.append(LBM=="pm"?pmPainel():LBM=="top"?(LBTE?lbEscolhaTop():lbTopFila(st)):LBM=="mx"?mxPainelRank():rkPainelHist(st,showLobby));
   C2.append(pan)}
  else{
   const tm=mk("div","lbteam"),t=lbTime();
@@ -9506,12 +9693,12 @@ function showLobby0f(){
    "<img src='"+(IMG[ic]||"")+"' alt=''><span>"+((k=="fila"&&!ctLiberado("rank"))||(k=="casual"&&!ctLiberado("ecos"))?"<i class='mmcad' aria-hidden='true'>\ud83d\udd12</i>":"")+n+"<small>"+(k=="fila"&&!ctLiberado("rank")?"Desbloqueia no nível 10":k=="casual"&&!ctLiberado("ecos")?"Desbloqueia no nível "+CTCFG.ecos:k=="pm"?pmSub(d):d)+"</small></span>");b.dataset.k=k;
   b.onclick=()=>{if(k===LBM&&k!="fila")return;
    if(k=="fila")LBRF="rk";if(k=="casual")LBRF="cs";
-   if(k=="top"&&LBM!="top"){const e=rkCom(LBRF,rkLoad);RKFR=rkComp(e)?{r:0,d:0}:{r:e.rank,d:0}}
+   if(k=="top"&&LBM!="top")LBTE=1;
    LBM=k;RKHS=null;showLobby()};
   R.append(b)});
  wrap.append(R);
  try{lbPos();setTimeout(lbPos,260);setTimeout(lbPos,900)}catch(e){}
- if(LBM=="top")try{lbVaiPraMim();setTimeout(lbVaiPraMim,120)}catch(e){}
+if(LBM=="top"&&!LBTE)try{lbVaiPraMim();setTimeout(lbVaiPraMim,120)}catch(e){}
  return w}
 /* ===== Fila Ranqueada Rápida: PvP sem rank, so contra jogadores de verdade (sem bot). Libera no nivel 5, junto com os Ecos.
    O servidor junta quem espera ha mais tempo e monta uma sala comum; aparece "Partida encontrada" e, com os dois aceitos, a batalha comeca
@@ -10805,7 +10992,7 @@ let TMR={ch:"",fim:0,av:0};
 /* de quem e a vez do lado deste aparelho: online vem do assento da sala, e na
    partida local quem joga e sempre o assento 0 */
 function tEu(){return G.online?G.me:0}
-function tAtiva(){try{
+function tAtiva(){try{if(CL)return false;
  if(G.scr!="p"||G.win!=null)return false;
  /* a ranqueada contra bot roda local, mas vale pontos da temporada: tem relogio
     igual ao das salas. So no turno do jogador, porque o bot joga sozinho. */
@@ -10872,7 +11059,7 @@ const _newGameR=newGame;newGame=function(){if(!G._pveNovo)G.pve=null;G._pveNovo=
  G.cl="";
  if(recVale()){G.rsOff=1;G.gid=recNovoId();G.afk=[0,0];G.porTempo=0}else if(!G.online)G.rsOff=0;
  rtTira();const r=_newGameR.apply(this,arguments);try{recIni(fd)}catch(e){REC=null}setTimeout(()=>{try{rtGuarda()}catch(e){}},60);return r};
-const _endTurn=endTurn;endTurn=function(){if(G.online&&(G.cur!==G.me||O.sending||O.retry))return;if(G.online){oAcMarca("t",G.me);tZera(G.cur)}else recMarca("t");G.cl="";const w=G.win;_endTurn();if(!G.online){recDepois();rtGuarda()}if(G.online&&(G.win!==w||G.scr=="p"))oPush()};
+const _endTurn=endTurn;endTurn=function(){if(G.online&&(G.cur!==G.me||O.sending||O.retry))return;if(G.scr=="p"&&G.win==null&&!RFZ&&clAntes())return;if(G.online){oAcMarca("t",G.me);tZera(G.cur)}else recMarca("t");G.cl="";const w=G.win;_endTurn();if(!G.online){recDepois();rtGuarda()}if(G.online&&(G.win!==w||G.scr=="p"))oPush()};
 
 /* ===== Partida contra bot conferida no servidor =====
    O aparelho grava como a partida comecou (o estado e o que foi usado para monta-lo) e cada jogada
@@ -10969,9 +11156,9 @@ function oAcQ(){const ix=x=>G.u.indexOf(x),un=v=>v&&typeof v=="object"&&G.u.incl
   if(Array.isArray(v))o[k]=v.map(un);else if(v&&typeof v=="object"){if(G.u.includes(v))o[k]={__u:ix(v)}}
   else if(typeof v!="function")o[k]=v});
   /* Kaioken do lider Goku Blue marcado no botao: vai junto com a jogada */
-  try{if(G.kkc&&G.kkc[kkKey(a.u,a.i)])o.kk=1}catch(e){}return o})}
+  try{if(G.kkc&&G.kkc[kkKey(a.u,a.i)])o.kk=1}catch(e){}if(a.cl)o.cl=a.cl.ok?Object.assign({},a.cl,{d:{__u:ix(a.cl.d)}}):{nao:1};return o})}
 function oAcQDes(L){const un=v=>v&&typeof v=="object"&&v.__u!=null?G.u[v.__u]:v;
- return (Array.isArray(L)?L:[]).map(a=>{const o={};Object.keys(a||{}).forEach(k=>{const v=a[k];o[k]=Array.isArray(v)?v.map(un):un(v)});return o})}
+ return (Array.isArray(L)?L:[]).map(a=>{const o={};Object.keys(a||{}).forEach(k=>{const v=a[k];o[k]=Array.isArray(v)?v.map(un):un(v)});if(o.cl&&o.cl.d&&o.cl.d.__u!=null)o.cl=Object.assign({},o.cl,{d:G.u[o.cl.d.__u]});return o})}
 function oAcPre(){return oAcPreDe(O.bst)}
 function oAcPreDe(base){try{if(!base)return null;const A=JSON.parse(base),B=JSON.parse(ser()),d={};
  Object.keys(B).forEach(k=>{if(k=="log"||k=="u"||k=="sth"||k=="lk")return;if(JSON.stringify(A[k])!==JSON.stringify(B[k]))d[k]=B[k]});
@@ -15965,7 +16152,7 @@ try{Object.keys(UFXCOD).forEach(k=>{const [c,n]=k.split("|"),cod=UFXCOD[k];if(!C
   ULTN.push({c,id:cod,re:new RegExp(ufxEsc(shn(c))+".* usa "+ufxEsc(n)),n,cod})})}catch(e){}
 /* anota cada ultimate que o motor executa e em que trecho da fila de efeitos ela caiu */
 {const _re=rvxRe;rvxRe=function(ctx){const r=_re.apply(this,arguments);try{if(ctx&&ctx.k=="acao"&&ctx.sk&&G.u[ctx.u]){const c=G.u[ctx.u].c,cod=ufxCod(c,ctx.sk.n);
-  if(cod){if(UFXA.gid!==G.gid){UFXA.length=0;UFXA.gid=G.gid}UFXA.push({u:ctx.u,c,n:ctx.sk.n,sg:RVXS.sg,cod});if(UFXA.length>12)UFXA.shift()}}}catch(e){}return r}}
+  if(cod){if(UFXA.gid!==G.gid){UFXA.length=0;UFXA.gid=G.gid}UFXA.push({u:ctx.u,c,n:ctx.sk.n,sg:RVXS.sg,cod,tg:ctx.t});if(UFXA.length>12)UFXA.shift()}}}catch(e){}return r}}
 /* imagens: as do jogo (IMG) e as próprias das animações (media/ no site, depósito no artifact) */
 var UFXIM={};
 function ufxImg(src){if(!src)return null;let i=UFXIM[src];if(!i){i=UFXIM[src]=new Image();i.decoding="async";i.src=src;i._p=(i.decode?i.decode():Promise.resolve()).catch(()=>{})}return i}
@@ -15976,6 +16163,10 @@ function ufxArtes(){/* rostos e ícones que os motores usam, mais as artes próp
 {const _zc=zaCheck;zaCheck=function(){const r=_zc.apply(this,arguments);try{if(!G.sim&&G.scr=="p"&&UFXON)ufxArtes()}catch(e){}return r}}
 /* quem usou: o registro do motor; sem ele (partida vista de fora), o personagem em campo */
 function ufxUsuario(V,cod){for(let j=UFXA.length-1;j>=0;j--){const a=UFXA[j];if(a.cod==cod&&!a.feito&&G.u[a.u]){a.feito=1;return a}}
+ /* jogada que veio pela sala (online): quem usou e o alvo escolhido */
+ try{const ac=typeof O!="undefined"&&O.d&&O.d.ac,A=typeof ac=="string"?JSON.parse(ac):ac,ix=v=>v&&v.__u!=null?v.__u:null;
+  for(const x of (A&&Array.isArray(A.q)?A.q:[])){const ui=ix(x&&x.u),u=G.u[ui],k=u&&u.c==V.c&&C[u.c].sk[x.i];if(!k||ufxCod(u.c,k.n)!=cod)continue;
+   const ti=ix(x.t),t=G.u[ti];return {u:ui,c:V.c,cod,sg:null,n:k.n,tg:t&&t.s!=u.s?ti:null}}}catch(e){}
  const i=G.u.findIndex(u=>u.c==V.c&&u.al!==false);return i<0?null:{u:i,c:V.c,cod,sg:null}}
 const ufxVivo=u=>u&&u.hp>0&&u.alive!==false;
 /* alvos reais: quem recebeu algum efeito no trecho da ultimate (e que este jogador pode ver); sem trecho, pelo tipo de alvo */
@@ -15984,6 +16175,7 @@ function ufxAlvos(a,d){const eu=G.u[a.u],S=new Set();
  RVXQ.concat(RVXFX).forEach(e=>{if(e&&e.i!=null&&(a.sg==null||e.sg===a.sg)&&e.sgk!="custo"&&G.u[e.i]){try{if(!rvxVe(e))return}catch(x){}S.add(e.i)}});
  let en=[...S].filter(i=>G.u[i].s!==eu.s),al=[...S].filter(i=>G.u[i].s===eu.s&&i!==a.u);
  const vivosE=G.u.map((u,i)=>i).filter(i=>G.u[i].s!==eu.s&&ufxVivo(G.u[i])),vivosA=G.u.map((u,i)=>i).filter(i=>G.u[i].s===eu.s&&i!==a.u&&ufxVivo(G.u[i]));
+ {const sk=C[eu.c]&&C[eu.c].sk.find(s=>s.n==a.n);if(sk&&sk.tg=="e"&&a.tg!=null&&G.u[a.tg])en=[a.tg]}/* a100: ultimate individual: só quem foi escolhido como alvo */
  if(!en.length&&!["self","team"].includes(d.mode))en=d.mode=="one"?vivosE.slice(0,1):vivosE;
  if(!al.length&&d.mode=="team")al=vivosA;
  return {en,al,vivosE}}
@@ -16001,10 +16193,10 @@ function ufxCena(d,a,al){const Ws=innerWidth,Hs=innerHeight,cl=p=>({x:Math.min(W
  let T=ord(al.al);if(d.mode=="chaos"&&!T.length)T=outrosF.length?outrosF:[B];
  const team=[T[0]||A,A,T[1]||T[0]||A];
  const self=d.mode=="self"||d.mode=="team",dx=cen.x-A.x,dy=cen.y-A.y,dist=Math.hypot(dx,dy)||Ws*.6,vert=!self&&Math.abs(dy)>Math.abs(dx)*1.2;
- const s=Math.min(2.2,Math.max(.5,dist/560));let m=new DOMMatrix(),Wv,Hv,rot=0,mir=false;
- if(!vert){mir=self?A.x>Ws/2:dx<0;m=mir?m.translate(Ws,0).scale(-s,s):m.scale(s,s);Wv=Ws/s;Hv=Hs/s}
- else if(dy<0){m=m.translate(0,Hs).rotate(-90).scale(s,s);Wv=Hs/s;Hv=Ws/s;rot=-90}
- else{m=m.translate(Ws,0).rotate(90).scale(s,s);Wv=Hs/s;Hv=Ws/s;rot=90}
+ const s0=Math.min(2.2,Math.max(.5,dist/560)),K=.55,s=s0*K,ox=Ws*(1-K)/2,oy=Hs*(1-K)/2;/* a100/a102: efeitos em 55%, em volta do centro da tela */let m=new DOMMatrix(),Wv,Hv,rot=0,mir=false;
+ if(!vert){mir=self?A.x>Ws/2:dx<0;m=mir?m.translate(Ws-ox,oy).scale(-s,s):m.translate(ox,oy).scale(s,s);Wv=Ws/s0;Hv=Hs/s0}
+ else if(dy<0){m=m.translate(ox,Hs-oy).rotate(-90).scale(s,s);Wv=Hs/s0;Hv=Ws/s0;rot=-90}
+ else{m=m.translate(Ws-ox,oy).rotate(90).scale(s,s);Wv=Hs/s0;Hv=Ws/s0;rot=90}
  const inv=m.inverse(),V=p=>{const q=inv.transformPoint(new DOMPoint(p.x,p.y));return {x:q.x,y:q.y}};
  return {m,Wv,Hv,s,Ws,Hs,rot,mir,A:V(A),B:V(B),team:team.map(V),foes:foes.map(V)}}
 /* duração de cada uma: até o último quadro em que a animação ainda desenha algo (medido), mais 0,15 s */
@@ -16032,11 +16224,17 @@ function ufxLeveDesenha(c,d,t,cn){const D=.7,k=Math.min(1,t/D),col=(d.colors&&d.
  const alvos=self?(d.mode=="team"?[...new Set(cn.team)]:[cn.A]):[...new Set(cn.foes)];
  alvos.forEach(p=>{if(!self&&k<.5){const u=k/.5;c.save();c.strokeStyle=col;c.lineWidth=10;c.globalAlpha=.9;c.lineCap="round";c.beginPath();c.moveTo(cn.A.x,cn.A.y);c.lineTo(cn.A.x+(p.x-cn.A.x)*u,cn.A.y+(p.y-cn.A.y)*u);c.stroke();c.restore()}
   const h=self?k:(k-.45)/.55;if(h>0){c.save();c.globalAlpha=1-h;c.strokeStyle=col;c.lineWidth=8*(1-h)+2;c.beginPath();c.arc(p.x,p.y,30+90*h,0,Math.PI*2);c.stroke();c.fillStyle="#fffef2";c.globalAlpha=.6*(1-h);c.beginPath();c.arc(p.x,p.y,40*(1-h)+6,0,Math.PI*2);c.fill();c.restore()}})}
+function ufxTela(c){if(c.__tela)return;c.__tela=1;const f=c.fillRect;
+ c.fillRect=function(x,y,w,h){const st=this.fillStyle;if(typeof st=="string"&&x<=0&&y<=0&&w>=900&&h>=500){
+   const n=st[0]=="#"?[1,3,5].map(i=>parseInt(st.substr(i,2),16)):(st.match(/\d+(\.\d+)?/g)||[]).slice(0,3).map(Number);
+   if(n.length==3&&(n[0]+n[1]+n[2])/3>170)return;
+   this.save();this.setTransform(1,0,0,1,0,0);f.call(this,0,0,this.canvas.width,this.canvas.height);this.restore();return}
+  return f.call(this,x,y,w,h)}}
 function ufxAnima(cod,a,al,fim){const d=UFXCAT[cod],leve=rvxLeve(),cv=ufxCanvas(),c=cv.getContext("2d"),o=ufxPar(cod,a);let cn=ufxCena(d,a,al);
- const dur=leve?.7:ufxDur(d),t0=performance.now();c.__rot=-(cn.rot||0)*Math.PI/180;c.__mir=cn.mir;
+ const dur=leve?.7:ufxDur(d),t0=performance.now(),vel=leve?1:Math.max(1,dur/2.8);ufxTela(c);c.__rot=-(cn.rot||0)*Math.PI/180;c.__mir=cn.mir;
  let esc=1,ult=0;const dts=[];
  UFXS.rs=()=>{try{ufxCanvas(esc);cn=ufxCena(d,a,al);c.__rot=-(cn.rot||0)*Math.PI/180;c.__mir=cn.mir}catch(e){}};addEventListener("resize",UFXS.rs);
- const passo=now=>{if(!UFXS.on)return;const t=(now-t0)/1000;if(t>=dur)return fim();
+ const passo=now=>{if(!UFXS.on)return;const t=(now-t0)/1000*vel;if(t>=dur)return fim();
   /* aparelho lento: se os quadros passam de ~22 ms, desenha em resolução menor (até a metade) para manter a fluidez */
   if(ult){dts.push(now-ult);if(dts.length>10)dts.shift();if(dts.length==10&&esc>.5&&dts.reduce((s,x)=>s+x,0)/10>22){esc=Math.max(.5,esc*.75);dts.length=0;ufxCanvas(esc)}}ult=now;
   try{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);const m=cn.m,r=cv._dpr;c.setTransform(m.a*r,m.b*r,m.c*r,m.d*r,m.e*r,m.f*r);c.globalAlpha=1;
@@ -16060,7 +16258,7 @@ function ufxQuadro(cod,a,pronto){const d=UFXCAT[cod],u=G.u[a.u],k=d.key,ti=cod==
  const im=ufxImg(ti?UFXMED.erent:IMG[k+"_h"]),idx=C[k].sk.findIndex(s=>s.n==a.n),ic=d.rev?"":(IMG[k+"_"+(idx<0?d.index:idx)]||"");
  /* entra pelo lado da tela em que está quem usa (o mesmo da animação) */
  const pt=innerHeight>innerWidth*1.1,r=ufxRet(a.u),meu=rvxLadoS(a.u)>0,lado=pt?((r?r.y>innerHeight/2:meu)?"B":"T"):((r?r.x<innerWidth/2:meu)?"L":"R");
- const vai=()=>{if(!UFXS.on)return;UFXS.q=ulqMostra({host:{x:0,y:0,w:innerWidth,h:innerHeight},im,ic,foco:ULQF[ti?"erent":k],aj:ULQAJ[ti?"erent":k],per:shn(k)+(ti?" · Titã":""),nome:a.n,lado,leve:rvxLeve()});UFXS.q.fim.then(()=>{UFXS.q=null;pronto()})};
+ const vai=()=>{if(!UFXS.on)return;UFXS.q=ulqMostra({host:(()=>{const W=innerWidth,H=innerHeight,w=Math.round(W*(H>W?.8:.55)),h=Math.round(H*.55);return{x:Math.round((W-w)/2),y:Math.round((H-h)/2),w,h}})(),im,ic,foco:ULQF[ti?"erent":k],aj:ULQAJ[ti?"erent":k],per:shn(k)+(ti?" · Titã":""),nome:a.n,lado,leve:rvxLeve()});UFXS.q.fim.then(()=>{UFXS.q=null;pronto()})};
  /* a arte já está carregada quase sempre; se não estiver, espera no máximo 0,8 s */
  if(im&&im.complete&&im.naturalWidth)vai();else Promise.race([im?im._p:0,new Promise(r=>setTimeout(r,800))]).then(vai)}
 function ufxSeq(V,cod,gid,fim,a0,al0){
@@ -16088,4 +16286,889 @@ function ufxRevive(k,i,solta){const cod=k=="tu"?"tuR":"g2R";if(!ufxOk()||!G.u[i]
   const fim=()=>{UFXS.sol=null;RFZ=0;try{solta()}catch(e){}if(G.gid===gid&&G.scr=="p")render()};
   ufxSeq({c:k},cod,gid,fim,{u:i,c:k,n:C[k].ps.n,cod,sg:null},{en:[],al:[],vivosE:G.u.map((q,j)=>j).filter(j=>G.u[j].s!==G.u[i].s&&ufxVivo(G.u[j]))})};
  go()}
+
+
+/* ===== a99: CLASH (14/12) — duas ultimates de dano do mesmo alcance e da mesma abrangência se enfrentam =====
+   Ordem: vídeo do atacante > oferta (10 s) > vídeo do defensor > investimento secreto (30 s) > desafio > revelação e animação > dano.
+   Regra da tarefa de 14/12 e da demonstração aprovada (Clash-Completo.html). */
+/* quem participa sai dos campos da habilidade: alcance pelo "cl" (Corpo a Corpo ou A Distância), abrangência pelo "tg"
+   (e = um alvo, E = área) e o tipo de dano pelo primeiro "N de DANO" do texto. Ficam de fora, até decisão do dono, as do
+   levantamento de 14/12: dano por turno, execução, roubo de HP, transformação, dano em aliados, a Hange e o dano variável */
+const CLFORA=new Set();/* a105 (regra de 14/12, 21h51): toda ultimate de dano entra; o poder é o dano que ela causaria naquele momento */
+const CLTY={n:"normal",d:"DIRETO",p:"PERFURANTE",f:"FIXO"};
+/* ultimate de dano cujo "cl" não diz o alcance (PADRÃO, a confirmar com o dono) */
+const CLALC={"gi#4":"C"};
+const CLCFG={oferta:10000,lance:30000,botInv:[.2,.3,.4,.5,.9],botDes:[.25,.3,.35,.4,.55]};
+let CL=null;
+function clEsp(c,i){const k=C[c]&&C[c].sk[i];if(!k||!(k.ult||k.zk)||CLFORA.has(c+"#"+i)||(k.tg!="e"&&k.tg!="E"))return null;
+ const cl=String(k.cl||""),al=CLALC[c+"#"+i],cc=al?al=="C":/Corpo a Corpo/i.test(cl),dd=al?al=="D":/Dist[âa]ncia/i.test(cl),tx=String(k.t||"").replace(/<[^>]+>/g,"");
+ /* a105: dano sem número (HP perdido, metade das BARREIRAS, EXECUTA, roubo de HP, CARGAS EXPLOSIVAS) também conta */
+ if(cc===dd||!(temDano(tx)||/\bDANO\b|EXECUTA|rouba [^.]*HP|CARGAS EXPLOSIVAS/.test(tx)))return null;
+ const m=tx.match(/DANO( DIRETO| PERFURANTE| FIXO)?/);const ty=m&&m[1]?{" DIRETO":"d"," PERFURANTE":"p"," FIXO":"f"}[m[1]]:"n";
+ return[cc?"C":"D",k.tg=="E"?1:0,ty]}
+/* a105: o poder é o dano que a ultimate causaria naquele momento (barreiras do Android 17, acúmulos, HP perdido do Eren, execução...).
+   Roda a ultimate numa simulação, depois das jogadas que vêm antes dela na fila (pre), e soma o dano que sai de quem usa
+   antes das defesas do alvo. Alvo: o escolhido; em área, o primeiro inimigo vivo (o mesmo em todos os aparelhos e no refazer).
+   Sem sorteio (sem CRÍTICO por chance), sem ESQUIVA e sem ANULADOR, como no Clash. */
+let CLMED=null;
+/* área (dono, 15/12): vale o dano da ultimate naquele momento, o mesmo em todos os alvos; quando muda por alvo (cargas, dilaceração), o maior */
+function clBase(u,k,alvo,pre){const i=C[u.c].sk.indexOf(k),area=k.tg=="E",Ts=area?foes(u).filter(x=>x.alive):alvo?[alvo]:[];if(i<0||!Ts.length)return 0;
+ let m=0;for(const t of Ts)m=Math.max(m,clBase1(u,k,t,pre,i,area));return m}
+function clBase1(u,k,t,pre,i,area){
+ const S=snap(),Gs={cur:G.cur,q:G.q,sim:G.sim,bp:G.bp,ie:G.ie,nan:G.nan},Rn=Math.random,ti=G.u.indexOf(t),ui=G.u.indexOf(u);
+ /* a fila inteira numa execução só (acúmulos do turno, como o do Mini Goku, contam); o dano da ultimate é a diferença com e sem ela */
+ const med=q=>{rs(S);const U=G.u[ui],T=G.u[ti];if(!q.length)return 0;G.sim=1;G.bp=1;G.ie=1;G.nan=1;G.cur=U.s;const h0=T.hp;CLMED={u:U,t:T,d:0};G.q=q;run();return Math.max(CLMED.d,h0-Math.max(0,T.hp))};
+ let d=0;try{Math.random=()=>.999;const P=(pre||[]).slice();d=Math.max(0,med(P.concat([{u,i,t:area?null:t}]))-med(P))}
+ catch(e){d=0}finally{CLMED=null;Math.random=Rn;rs(S);Object.assign(G,Gs)}return d}
+const clPre=a=>{const n=G.q.indexOf(a);return n>0?G.q.slice(0,n):null};
+/* a ultimate do defensor pode ser usada agora (mesmas travas do jogo: recarga, custo, atordoado, forma, Carthenon...) */
+function clOk(d,j){const S={cur:G.cur,q:G.q,bp:G.bp,me:G.me};try{G.cur=d.s;G.q=[];G.bp=1;if(G.online)G.me=d.s;return !!ok(d,j)}catch(e){return false}finally{Object.assign(G,S)}}
+function clCands(a){const u=a.u,e=clEsp(u.c,a.i);if(!e||!u.alive||has(u,"ATORD")||has(u,"CTRL"))return[];
+ const alvos=e[1]?foes(u):[a.t].filter(x=>x&&x.alive&&x.s!=u.s),r=[];
+ alvos.forEach(d=>C[d.c].sk.forEach((kd,j)=>{const f=clEsp(d.c,j);if(f&&f[0]==e[0]&&f[1]==e[1]&&clOk(d,j))r.push({d,j})}));return r}
+/* recurso livre: o que sobra depois do custo das jogadas da fila (atacante) ou da ultimate (defensor)
+   shortcut: avalia no começo do turno, antes das jogadas da fila; uma jogada que tire recurso antes da ultimate não entra na conta */
+function clLivre(lado,a,d,j){if(a){let k=0,z=0;G.q.forEach(x=>{const kk=C[x.u.c].sk[x.i];k+=ck(x.u,kk,x);z+=cz(x.u,kk,x)});return[Math.max(0,G.ki[lado]-k),Math.max(0,G.zk[lado]-z)]}
+ const kd=C[d.c].sk[j];return[Math.max(0,G.ki[lado]-ck(d,kd,null)),Math.max(0,G.zk[lado]-cz(d,kd,null))]}
+/* quem joga por este aparelho: contra o bot, o lado 0; online, o assento */
+const clHumano=s=>G.online?s===G.me:!(G.bot&&s==1);
+function clModo(){if(G.sim||(G.tutp&&!(G.tutE>=5))||G.win!=null||RVXREM)return 0;/* Aprender jogando: o Clash entra a partir da etapa 5 */if(G.online)return clDb()&&G.me>=0&&G.cur===G.me&&oBotSeat()<0?1:0;return G.bot?1:0}
+/* chamado no começo do endTurn: abre o Clash da primeira ultimate da fila que tenha defensor possível */
+function clAntes(){if(RVXREM&&!G.sim)clConfere();if(CL&&!G.sim)return 1;/* um Clash por vez */if(!clModo())return 0;const s=G.cur;
+ for(const a of G.q){if(a.cl||a.u.s!=s||!clEsp(a.u.c,a.i))continue;const cs=clCands(a);if(!cs.length){a.cl={nao:1};continue}clInicia(a,cs);return 1}
+ return 0}
+const clFora=()=>!CL||G.gid!==CL.gid||G.scr!="p";
+function clAborta(){clFecha();RFZ=0;G.holdT=0;CL=null}
+function clEspera(fn){const VW={n:0};const go=()=>{if(clFora())return clAborta();if(vozVidEspera(VW)||G.g2v||document.getElementById("g2v")||(typeof UFXS!="undefined"&&UFXS.on))return void setTimeout(go,300);fn()};go()}
+function clVideo(u,k,fim){const tx=C[u.c].n+" usa "+k.n,V=ULTV.find(x=>x.c==u.c&&x.re.test(tx));
+ if(!V||!V.src||vidSkip(V.src))return fim();const ov=document.getElementById("clsh");if(ov)ov.style.display="none";
+ vidPlay(V.src,"<b>"+V.n+"</b><span>"+shn(V.c)+" usa a ultimate</span>",()=>{if(ov)ov.style.display="";fim()})}
+function clInicia(a,cs){const u=a.u,k=C[u.c].sk[a.i];RFZ=1;G.holdT=Date.now()+864e5;
+ CL={a,u,k,e:clEsp(u.c,a.i),cs,gid:G.gid,fase:"video",inv:[[0,0],[0,0]],ok:[0,0],grad:[null,null],qs:oAcQ(),ai:G.q.indexOf(a)};
+ try{G.sel=null;render()}catch(e){}try{CLX.pre(G.u.filter(x=>x.alive).map(x=>x.c))}catch(e){}
+ if(G.online)return void clOnInicia(a,cs);
+ clEspera(()=>clVideo(u,k,()=>{if(clFora())return clAborta();clOferta()}))}
+/* grava a decisão do Clash na jogada certa da fila (refeita pelos índices) */
+function clMarca(r){if(CL.id)r.id=CL.id;const Q=oAcQDes(CL.qs),x=Q[CL.ai];if(x)x.cl=r.ok?Object.assign({},r,{d:G.u[CL.dI]}):r;G.q=Q}
+/* ---------- oferta ---------- */
+function clOferta(){const cs=CL.cs,ds=cs[0].d.s;CL.fase="oferta";
+ if(!clHumano(ds)){/* bot: responde sempre que pode, com a ultimate de maior poder */
+  const m=cs.map(x=>({x,b:clBase(x.d,C[x.d.c].sk[x.j],CL.u)})).sort((p,q)=>q.b-p.b)[0];return clResponde(m?m.x:null)}
+ clAbre();const P=clPainel(),T=Date.now()+CLCFG.oferta,area=CL.e[1];
+ P.innerHTML="<p class='clk'>"+(area?"Ultimate em área":"Ultimate individual")+" · "+(CL.e[0]=="C"?"Corpo a corpo":"À distância")+"</p>"+
+  "<h2>"+escH(shn(CL.u.c))+" usa "+escH(CL.k.n)+"</h2><h3>"+(area?"Quem vai responder?":"Responder ao ataque?")+"</h3>";
+ cs.forEach((x,n)=>{const kd=C[x.d.c].sk[x.j],b=mk("button","clbt clresp","<img src='"+(IMG[x.d.c+"_f"]||"")+"' alt=''><span><b>Responder com "+escH(shn(x.d.c))+"</b><small>"+escH(kd.n)+" · "+cz(x.d,kd,null)+" <img class='clic' src='"+(IMG.ui_zk||"")+"' alt='Essência'> · poder "+clBase(x.d,kd,CL.u)+"</small></span>");
+  b.type="button";b.onclick=()=>clResponde(x);P.append(b)});
+ const r=mk("button","clbt clrec","Recusar Clash");r.type="button";r.onclick=()=>clResponde(null);P.append(r);
+ P.append(clRelogio(T,CLCFG.oferta,()=>clResponde(null)))}
+function clResponde(x){if(!CL||CL.fase!="oferta")return;clTimer(0);
+ if(!x){/* recusa: a ultimate segue do quadro em diante, sem repetir o vídeo */
+  clMarca({nao:1});(G.clZ=G.clZ||[]).push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"nv"});try{log(shn(CL.u.c)+": Clash recusado")}catch(e){}return clFim()}
+ CL.d=x.d;CL.dI=G.u.indexOf(x.d);CL.j=x.j;CL.kd=C[x.d.c].sk[x.j];CL.fase="video2";clFecha();
+ clVideo(CL.d,CL.kd,()=>{if(clFora())return clAborta();clLance()})}
+/* a104 (ordem do dono): vídeo de quem ataca > aviso > vídeo de quem responde > Clash > só então o quadro e a animação da ultimate que venceu (empate: nenhuma) */
+function clDepois(fim){const R=CL&&CL.res;if(!R||!R.win)return fim();const at=R.win>0,W=at?CL.u:CL.d,k=at?CL.k:CL.kd,e=at?CL.e:clEsp(CL.d.c,CL.j);
+ clFecha();clEfeitos(W,k,e[1]?foes(W):[at?CL.d:CL.u],fim)}
+function clEfeitos(u,k,alvos,fim){const cod=typeof ufxCod=="function"?ufxCod(u.c,k.n):null;if(!cod||!ufxOk())return fim();
+ const ix=alvos.map(x=>G.u.indexOf(x)).filter(x=>x>=0),eu=CL;ufxSeq({c:u.c},cod,G.gid,()=>{if(CL!==eu)return;/* outro Clash já começou: este acabou */if(clFora())return clAborta();fim()},{u:G.u.indexOf(u),c:u.c,n:k.n,cod,sg:null},{en:ix,al:[],vivosE:ix})}
+/* ---------- investimento secreto (30 s, os dois ao mesmo tempo) ---------- */
+function clLance(){CL.fase="lance";const s=CL.u.s,ds=CL.d.s;
+ CL.base=[clBase(CL.u,CL.k,CL.a.t,clPre(CL.a)),clBase(CL.d,CL.kd,CL.u)];CL.livre=[clLivre(s,CL.a),clLivre(ds,null,CL.d,CL.j)];
+ [0,1].forEach(i=>{const lado=i?ds:s;if(!clHumano(lado)){const f=CLCFG.botInv[Math.max(0,Math.min(4,blv()))],L=CL.livre[i];CL.inv[i]=[Math.floor(L[0]*f),Math.floor(L[1]*f)];CL.ok[i]=1}});
+ if(CL.ok[0]&&CL.ok[1])return clDesafio();
+ const i=clHumano(s)?0:1;clLanceUI(i,Date.now()+CLCFG.lance,null)}
+function clLanceUI(i,T,env){clAbre();const P=clPainel(),L=CL.livre[i],v=CL.inv[i];let tm=0;
+ /* a108: tela de investimento do dono (14/12, "novas telas do Clash", tema Eclipse) */
+ const eu=i?CL.d:CL.u,ele=i?CL.u:CL.d,rosto=x=>"<i class='ecf'><img src='"+(IMG[x.c+"_f"]||"")+"' alt=''></i>",nm=x=>escH(shn(x.c));
+ const ICO=["<svg viewBox='-16 -16 32 32' aria-hidden='true'><path d='M4 -15L-11 2L-2 2L-4 15L11 -3L2 -3Z'/></svg>","<svg viewBox='-16 -16 32 32' aria-hidden='true'><path d='M0 -15C-35 24 35 24 0 -15Z'/></svg>"];
+ const linha=(j,n,m)=>"<div class='ecrow e"+j+"'>"+ICO[j]+"<div class='ecrn'><b>"+n+" <em>+"+m+"</em></b><small class='ecat'>"+n+" atual: "+L[j]+"</small><small data-r='"+j+"'></small></div><button type='button' class='ecpm' data-j='"+j+"' data-m='"+n+"' data-d='-1' aria-label='Tirar "+n+"'>−</button><b class='ecv' data-v='"+j+"'>0</b><button type='button' class='ecpm' data-j='"+j+"' data-m='"+n+"' data-d='1' aria-label='Somar "+n+"'>+</button></div>";
+ P.className="clp ecl";
+ P.innerHTML="<i class='ecst a'></i><i class='ecst b'></i><i class='ecst c'></i><i class='ecst d'></i><div class='echd'>"+rosto(eu)+"<b>"+nm(eu)+"</b><span>VS</span>"+rosto(ele)+"<b>"+nm(ele)+"</b><span class='ecanel'></span></div>"+
+  "<p class='ecsp'>Seu poder</p><p class='ecpw'><i>✦</i><b data-p></b><i>✦</i></p><p class='ecbs' data-c></p>"+linha(0,"Energia",5)+linha(1,"Essência",10);
+ const adv=mk("p","ecadv cladv","");CL.advEl=adv;clAdv(CL.ok[1-i]);
+ const ok=mk("button","ecgo clgo","Confirmar em segredo");ok.type="button";
+ const upd=()=>{[0,1].forEach(j=>{P.querySelector("[data-v='"+j+"']").textContent=v[j];P.querySelector("[data-r='"+j+"']").textContent="Saldo após uso: "+(L[j]-v[j]);
+   P.querySelectorAll(".ecpm[data-j='"+j+"']").forEach(b=>{b.disabled=+b.dataset.d<0?!v[j]:v[j]>=L[j]})});
+  const bo=5*v[0]+10*v[1];P.querySelector("[data-p]").textContent=CL.base[i]+bo;P.querySelector("[data-c]").textContent=CL.base[i]+" de base  +  "+bo+" de bônus"};
+ P.querySelectorAll(".ecpm").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;v[j]=Math.max(0,Math.min(L[j],v[j]+(+b.dataset.d)));upd();
+  /* online: o último valor válido fica guardado no servidor (vale se a conexão cair) */if(env){clearTimeout(tm);tm=setTimeout(()=>env(v[0],v[1],0),250)}});
+ const fecha=()=>{if(!CL||CL.fase!="lance"||CL.ok[i])return;CL.ok[i]=1;clTimer(0);
+  if(env){clearTimeout(tm);env(v[0],v[1],1);P.className="clp";P.innerHTML="<p class='clk'>Escolha guardada</p><p class='clesp'>Aguardando o adversário…</p>";return}
+  if(CL.ok[0]&&CL.ok[1])clDesafio()};
+ ok.onclick=fecha;P.append(adv,ok);P.querySelector(".ecanel").append(clAnel(T,CLCFG.lance,fecha));upd()}
+/* relógio em anel (tela de investimento) */
+function clAnel(T,dur,fim){const w=mk("span","ecrel","<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='24' cy='24' r='21'/><circle class='p' cx='24' cy='24' r='21'/></svg><b></b>");
+ const b=w.querySelector("b"),c=w.querySelector(".p"),L=2*Math.PI*21;c.style.strokeDasharray=L;let feito=0;
+ const tk=()=>{if(!w.isConnected)return;const ms=Math.max(0,T-Date.now());b.textContent=Math.ceil(ms/1000)+"s";c.style.strokeDashoffset=L*(1-ms/dur);w.classList.toggle("fim",ms<=4000);
+  if(!ms){if(!feito){feito=1;fim()}return}CLT=requestAnimationFrame(tk)};CLT=requestAnimationFrame(tk);return w}
+/* ---------- desafio (Rastro de Energia ou Ponto de Ruptura, 50% cada, mesmas posições para os dois) ---------- */
+function clDesafio(){CL.fase="desafio";const q=CLX.sorteia();CL.des=q;
+ const i=clHumano(CL.u.s)?0:clHumano(CL.d.s)?1:-1;CL.eu=i;
+ if(i<0)return clRevela();
+ clAbre();clPainel().innerHTML="";clPainel().style.display="none";
+ const eu=CL;CLX.joga(q,shn((i?CL.d:CL.u).c),g=>{if(CL!==eu)return;/* desafio de um Clash que já acabou */CL.grad[i]=g;clBotDesafio();clRevela()})}
+/* resultado do bot no desafio: sorteado pelo nível (Difícil vence ~40%, Extremo ~55%); sem concluir, o bot vence */
+function clBotDesafio(){const i=CL.eu,o=1-i;if(CL.grad[o]!=null)return;const g=CL.grad[i],T=g>=1e5;
+ const p=CLCFG.botDes[Math.max(0,Math.min(4,blv()))],vence=T||Math.random()<p;
+ CL.grad[o]=T?Math.round((CL.des.mode?400:4200)*(.8+Math.random()*.5)):Math.round(g*(vence?.7+Math.random()*.25:1.08+Math.random()*.4));
+ if(!T&&vence&&CL.grad[o]>=g)CL.grad[o]=Math.max(0,g-1);if(!T&&!vence&&CL.grad[o]<=g)CL.grad[o]=g+1}
+/* ---------- revelação e animação ---------- */
+/* a conta do Clash (igual à do servidor): bônus de 20 para o melhor desafio (menor nota), maior poder vence, dano = metade da soma */
+function clConta(B,I,g){const bon=g[0]==null||g[1]==null||g[0]===g[1]?-1:g[0]<g[1]?0:1,P=[0,1].map(i=>B[i]+5*I[i][0]+10*I[i][1]+(bon===i?20:0)),win=Math.sign(P[0]-P[1]);
+ return{P,win,bon,dmg:win?Math.floor((P[0]+P[1])/2):0}}
+function clRevela(){CL.fase="revela";const R=clConta(CL.base,CL.inv,CL.grad),eu=CL;
+ CL.res=Object.assign(R,{ty:R.win?(R.win>0?CL.e[2]:clEsp(CL.d.c,CL.j)[2]):""});
+ clAbre();clPainel().style.display="none";
+ const fim=()=>{if(CL!==eu)return;if(clFora())return clAborta();const R=CL.res;
+  const L=G.clZ=G.clZ||[];L.push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"tudo"});clDepois(()=>{clMarca({ok:1,j:CL.j,inv:CL.inv,P:R.P,win:R.win,bon:R.bon,dmg:R.dmg,ty:R.ty});clFim()})};
+ if(!ufxOk()||rvxLeve())return clCurta(fim);
+ document.getElementById("clsh").classList.add("clfilme");CLX.filme(clCena(),fim);
+ /* celular em pé: o filme fica pequeno; os números da revelação aparecem também embaixo, no mesmo instante (3,5 s) */
+ if(innerHeight>innerWidth)setTimeout(()=>{if(CL&&CL.fase=="revela")clResumo(clPainel(),clCena(),1)},4500)}
+/* a cena na ordem da tela: quem joga por este aparelho fica à esquerda */
+function clCena(){const R=CL.res,esq=clHumano(CL.d.s)&&!clHumano(CL.u.s)?1:0,o=esq?[1,0]:[0,1],un=[CL.u,CL.d];
+ return{v:CL.e[0]=="C"?5:0,area:!!CL.e[1],ids:o.map(i=>un[i].c),nomes:o.map(i=>shn(un[i].c).toUpperCase()),rot:o.map(i=>i?"RESPOSTA":"ATAQUE"),
+  venc:esq?["CONTRA-ATAQUE VENCEU","ATAQUE VENCEU"]:["ATAQUE VENCEU","CONTRA-ATAQUE VENCEU"],
+  sides:o.map(i=>({base:CL.base[i],ki:CL.inv[i][0],z:CL.inv[i][1],bonus:R.bon===i?20:0})),totals:o.map(i=>R.P[i]),win:esq?-R.win:R.win,
+  damage:R.dmg,type:R.ty?CLTY[R.ty]:"",bonus:R.bon<0?-1:o.indexOf(R.bon),grades:o.map(i=>CL.grad[i]),mode:CL.des?CL.des.mode:0,
+  times:o.map(i=>(CL.e[1]?foes(un[1-i]):[un[i]]).filter(x=>x&&x.alive).map(x=>x.c).slice(0,3))}}
+/* "Efeitos de Ultimate" desligado ou modo leve: a mesma revelação, curta e sem a animação */
+function clCurta(fim){clResumo(clPainel(),clCena());setTimeout(fim,2400)}
+function clResumo(P,c,baixo){P.style.display="";P.classList.toggle("clbaixo",!!baixo);
+ P.innerHTML="<p class='clk'>Revelação</p><div class='clrv'>"+[0,1].map(i=>"<div><b>"+escH(c.nomes[i])+"</b><big>"+c.totals[i]+"</big><small>"+c.sides[i].base+" de dano agora + "+c.sides[i].ki+" de Energia + "+c.sides[i].z+" de Essência"+(c.sides[i].bonus?" + 20 do desafio":"")+"</small></div>").join("<i>×</i>")+"</div>"+
+ "<h2>"+(c.win?c.venc[c.win>0?0:1]:"EMPATE — ULTIMATES ANULADAS")+"</h2><p class='clk'>"+(c.win?"("+c.totals.join(" + ")+") ÷ 2 = "+c.damage+" de dano "+c.type+(c.area?" por alvo":""):"0 de dano")+"</p>";
+ P.classList.add("clpop")}
+/* ---------- fim: a partida volta de onde estava ---------- */
+function clFim(){clFecha();RFZ=0;G.holdT=0;CL=null;if(G.scr=="p"&&G.win==null)endTurn()}
+/* aplicação dentro do run(), no lugar da habilidade do atacante */
+function clAplica(u,a,t){const R=a.cl,d=R.d,kd=C[d.c].sk[R.j],s=u.s,ds=d.s;
+ G.ki[s]=Math.max(0,G.ki[s]-R.inv[0][0]);G.zk[s]=Math.max(0,G.zk[s]-R.inv[0][1]);
+ G.ki[ds]=Math.max(0,G.ki[ds]-ck(d,kd,null)-R.inv[1][0]);G.zk[ds]=Math.max(0,G.zk[ds]-cz(d,kd,null)-R.inv[1][1]);
+ d.cd[R.j]=kd.cd?Math.max(2,kd.cd+1-(G.lead[ds]=="hange"&&kd.cd<50?1:0)-(d.cp?(capUlt(kd)?cpn(d,"ut3"):cpn(d,"ut1")):0)-cdUp(d,kd)):0;
+ log(C[d.c].n+" responde com "+kd.n+" (Clash)");
+ log("Clash: "+shn(u.c)+" "+R.P[0]+" × "+R.P[1]+" "+shn(d.c));
+ if(!R.win){log("Clash: EMPATE — ULTIMATES ANULADAS");return}
+ const W=R.win>0?u:d,eW=R.win>0?clEsp(u.c,a.i):clEsp(d.c,R.j),alvos=eW[1]?foes(W):[R.win>0?(t&&t.alive?t:d):u];
+ log("Clash: "+shn(W.c)+" venceu ("+R.dmg+" de dano "+CLTY[R.ty]+(eW[1]?" por alvo":"")+")");
+ const su=G.su,ar=G.ar;G.su=W;G.ar=!!eW[1];alvos.filter(x=>x&&x.alive).forEach(x=>hit(W,x,R.dmg,R.ty,1));G.su=su;G.ar=ar}
+/* ---------- camada (dentro da batalha, fundo escurecido) ---------- */
+function clAbre(){let o=document.getElementById("clsh");if(!o){o=mk("div","");o.id="clsh";o.innerHTML="<canvas id='clshC' width='960' height='540'></canvas><div class='clp'></div>";document.body.append(o);CLX.liga(o.firstChild)}o.style.display="";return o}
+const clPainel=()=>{const p=document.querySelector("#clsh .clp");p.style.display="";p.classList.remove("clpop","ecl","cllan");return p};
+function clFecha(){clTimer(0);CLX.para();const o=document.getElementById("clsh");if(o)o.remove()}
+let CLT=0;function clTimer(on){if(!on){cancelAnimationFrame(CLT);CLT=0}}
+function clAdv(on){const e=CL&&CL.advEl;if(e){e.textContent=on?"✓  Adversário confirmado":"Adversário escolhendo…";e.classList.toggle("on",!!on)}}
+/* relógio visível; ao zerar chama fim() uma vez */
+function clRelogio(T,dur,fim){const w=mk("div","clrel","<b></b><i><s></s></i>");const b=w.firstChild,s=w.querySelector("s");let feito=0;
+ const tk=()=>{if(!w.isConnected)return;const ms=Math.max(0,T-Date.now());b.textContent=Math.ceil(ms/1000)+" s";s.style.transform="scaleX("+ms/dur+")";w.classList.toggle("fim",ms<=4000);
+  if(!ms){if(!feito){feito=1;fim()}return}CLT=requestAnimationFrame(tk)};CLT=requestAnimationFrame(tk);return w}
+/* ---------- partida contra o bot conferida no servidor: o Clash vai junto com a jogada e é refeito igual ---------- */
+/* no refazer (servidor ou aparelho do adversário) nada abre: confere se o Clash gravado é possível e aplica o mesmo resultado */
+function clConfere(){G.q.forEach(a=>{const R=a.cl;if(!R||!R.ok)return;const d=R.d,u=a.u;
+ const ruim=()=>{throw Error("clash invalido")};if(!d||!G.u.includes(d)||!u)ruim();
+ const kd=C[d.c].sk[R.j],k=C[u.c].sk[a.i];
+ if(!clCands(a).some(x=>x.d===d&&x.j===R.j))ruim();
+ const B=[clBase(u,k,a.t,clPre(a)),clBase(d,kd,u)],L=[clLivre(u.s,a),clLivre(d.s,null,d,R.j)];
+ [0,1].forEach(i=>{const v=R.inv&&R.inv[i];if(!Array.isArray(v)||v.length!==2||v.some((x,j)=>!Number.isInteger(x)||x<0||x>L[i][j]))ruim()});
+ if(![-1,0,1].includes(R.bon))ruim();const P=[0,1].map(i=>B[i]+5*R.inv[i][0]+10*R.inv[i][1]+(R.bon===i?20:0)),w=Math.sign(P[0]-P[1]);
+ if(P[0]!==R.P[0]||P[1]!==R.P[1]||w!==R.win||R.dmg!==(w?Math.floor((P[0]+P[1])/2):0))ruim();
+ const ty=w?(w>0?clEsp(u.c,a.i)[2]:clEsp(d.c,R.j)[2]):"";if((R.ty||"")!==ty)ruim();
+ const S=R.id&&G.clFeito&&G.clFeito[R.id];if(S&&JSON.stringify([S.P,S.win,S.bon,S.dmg,S.ty,S.inv,S.u,S.j])!==JSON.stringify([R.P,R.win,R.bon,R.dmg,R.ty,R.inv.flat(),G.u.indexOf(d),R.j]))ruim()})}
+/* ---------- online: o servidor guarda o investimento e o desafio; os aparelhos só mostram ---------- */
+const clDb=()=>typeof O!="undefined"&&O.db&&O.db.rpc&&O.code;
+async function clRpc(n,a){try{return await O.db.rpc(n,a||{})}catch(e){return{__erro:String(e&&e.message||e)}}}
+/* abre no aparelho de quem ataca; os outros (defensor e espectadores) entram pela sala */
+async function clOnInicia(a,cs){const u=a.u,k=C[u.c].sk[a.i],e=clEsp(u.c,a.i);
+ const info={u:G.u.indexOf(u),i:a.i,alc:e[0],area:!!e[1],ty:e[2],base:clBase(u,k,a.t,clPre(a)),livre:clLivre(u.s,a),
+  cands:cs.map(x=>{const kd=C[x.d.c].sk[x.j];return{u:G.u.indexOf(x.d),j:x.j,base:clBase(x.d,kd,u),custo:cz(x.d,kd,null),ty:clEsp(x.d.c,x.j)[2],livre:clLivre(x.d.s,null,x.d,x.j)}})};
+ const v=await clRpc("clash_abrir",{p_sala:O.code,p_seq:G.seq||0,p_info:info});
+ if(!v||v.__erro||!v.id){clMarca({nao:1});CL=null;RFZ=0;G.holdT=0;return endTurn()}
+ CL.id=v.id;CL.papel=0;try{await O.ref.update({cl:{id:v.id,a:info.u,i:a.i,seq:G.seq||0}})}catch(x){}
+ clEspera(()=>clVideo(u,k,()=>{if(clFora())return clAborta();clOnLoop()}))}
+function clOnDoc(d){if(!d||!d.cl||!d.cl.id||CL||G.scr!="p"||!G.online)return;const c=d.cl;G.clVisto=G.clVisto||{};
+ if(G.clVisto[c.id]||(d.seq||0)>c.seq)return;const u=G.u[c.a];if(!u||u.s===G.me)return;G.clVisto[c.id]=1;
+ const k=C[u.c].sk[c.i];RFZ=1;CL={remoto:1,id:c.id,a:null,u,k,e:clEsp(u.c,c.i),gid:G.gid,papel:G.me===1-u.s?1:-1,fase:"video",inv:[[0,0],[0,0]],grad:[null,null],ok:[0,0]};
+ clEspera(()=>clVideo(u,k,()=>{if(clFora())return clAborta();clOnLoop()}))}
+function clOnLoop(){if(clFora())return clAborta();const id=CL.id;
+ clRpc("clash_estado",{p_id:id}).then(v=>{if(!CL||CL.id!==id)return;if(v&&!v.__erro)clOnFase(v);if(CL&&CL.id===id&&!CL.fimLoop)setTimeout(clOnLoop,600)})}
+function clOnFase(v){CL.v=v;const f=v.fase,i=CL.papel;if(CL.f===f&&f!="lance"&&f!="desafio")return;const nova=CL.f!==f;CL.f=f;CL.fase=f;
+ const nome=x=>escH(shn(x.c)),T=Date.now()+(v.resta||0);
+ if(f=="oferta"&&nova){clAbre();const P=clPainel();
+  if(i==1){clRpc("clash_oferta_vista",{p_id:CL.id});const area=v.info.area;
+   P.innerHTML="<p class='clk'>"+(area?"Ultimate em área":"Ultimate individual")+" · "+(v.info.alc=="C"?"Corpo a corpo":"À distância")+"</p><h2>"+nome(CL.u)+" usa "+escH(CL.k.n)+"</h2><h3>"+(area?"Quem vai responder?":"Responder ao ataque?")+"</h3>";
+   v.info.cands.forEach(x=>{const d=G.u[x.u],kd=d&&C[d.c].sk[x.j];if(!kd)return;const b=mk("button","clbt clresp","<img src='"+(IMG[d.c+"_f"]||"")+"' alt=''><span><b>Responder com "+nome(d)+"</b><small>"+escH(kd.n)+" · "+x.custo+" <img class='clic' src='"+(IMG.ui_zk||"")+"' alt='Essência'> · poder "+x.base+"</small></span>");
+    b.type="button";b.onclick=()=>{P.querySelectorAll("button").forEach(z=>z.disabled=true);clRpc("clash_responder",{p_id:CL.id,p_u:x.u,p_j:x.j,p_conf:{base:clBase(d,kd,CL.u),livre:clLivre(d.s,null,d,x.j)}})};P.append(b)});
+   const r=mk("button","clbt clrec","Recusar Clash");r.type="button";r.onclick=()=>{P.querySelectorAll("button").forEach(z=>z.disabled=true);clRpc("clash_responder",{p_id:CL.id,p_u:null,p_j:null,p_conf:null})};P.append(r);
+   P.append(clRelogio(Date.now()+CLCFG.oferta,CLCFG.oferta,()=>{}))}
+  else{P.innerHTML="<p class='clk'>Clash</p><h2>"+nome(CL.u)+" usa "+escH(CL.k.n)+"</h2><p class='clesp'>Aguardando a resposta do adversário…</p>"}}
+ if(f=="recusa"){CL.fimLoop=1;(G.clZ=G.clZ||[]).push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"nv"});
+  if(!CL.remoto){clMarca({nao:1});const id=CL.id;try{log(shn(CL.u.c)+": Clash recusado")}catch(e){}clFim();clRpc("clash_aplicado",{p_id:id})}else clSai();return}
+ if(f=="video2"&&nova){const e=v.escolha;CL.dI=e.u;CL.d=G.u[e.u];CL.j=e.j;CL.kd=C[CL.d.c].sk[e.j];clFecha();
+  clVideo(CL.d,CL.kd,()=>{if(clFora())return clAborta();if(i>=0)clRpc("clash_pronto",{p_id:CL.id});clAbre();clPainel().innerHTML="<p class='clesp'>Preparando o Clash…</p>"})}
+ if(f=="lance"&&nova){if(!CL.d){const e=v.escolha;CL.d=G.u[e.u];CL.j=e.j;CL.kd=C[CL.d.c].sk[e.j]}clAbre();
+  if(i<0){clPainel().innerHTML="<p class='clk'>Clash</p><h2>Investimento secreto</h2>";clPainel().append(clRelogio(T,CLCFG.lance,()=>{}));return}
+  CL.base=v.base;const L=[[v.livre[0],v.livre[1]],[v.livre[2],v.livre[3]]];CL.livre=L;CL.inv[i]=(v.meu||[0,0]).slice();
+  clLanceUI(i,T,(e,z,fin)=>clRpc("clash_lance",{p_id:CL.id,p_e:e,p_z:z,p_final:!!fin}))}
+ if(f=="lance"&&i>=0)clAdv(v.ok&&v.ok[1-i]);
+ if(f=="desafio"&&nova&&i>=0&&v.minha_nota==null){clAbre();clPainel().style.display="none";
+  CLX.joga(v.des,shn((i?CL.d:CL.u).c),n=>{clRpc("clash_desafio",{p_id:CL.id,p_nota:n});clPainel().innerHTML="<p class='clesp'>Aguardando o adversário…</p>"})}
+ if(f=="desafio"&&nova&&i<0){clAbre();clPainel().innerHTML="<p class='clk'>Clash</p><h2>Desafio em andamento</h2>"}
+ if(f=="revela"){CL.fimLoop=1;const e=v.escolha;CL.dI=e.u;CL.d=G.u[e.u];(G.clFeito=G.clFeito||{})[CL.id]=Object.assign({inv:v.inv,u:e.u,j:e.j},v.res);CL.j=e.j;CL.kd=C[CL.d.c].sk[e.j];CL.base=v.base;
+  CL.inv=[[v.inv[0],v.inv[1]],[v.inv[2],v.inv[3]]];CL.grad=v.nota.slice();CL.des=v.des;CL.res=v.res;
+  const fim=()=>{if(clFora())return clAborta();(G.clZ=G.clZ||[]).push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"tudo"});
+   if(CL.remoto)return clDepois(clSai);const R=CL.res,id=CL.id;clDepois(()=>{/* a fila é refeita só agora: a sala pode ter sido atualizada durante a animação */clMarca({ok:1,j:CL.j,inv:CL.inv,P:R.P,win:R.win,bon:R.bon,dmg:R.dmg,ty:R.ty});clFim();clRpc("clash_aplicado",{p_id:id})})};
+  clAbre();clPainel().style.display="none";if(!ufxOk()||rvxLeve())return clCurta(fim);
+  document.getElementById("clsh").classList.add("clfilme");CLX.filme(clCena(),fim);
+  if(innerHeight>innerWidth)setTimeout(()=>{if(CL&&CL.fase=="revela")clResumo(clPainel(),clCena(),1)},4500)}}
+/* defensor e espectador: o resultado chega com a jogada de quem atacou */
+function clSai(){clFecha();RFZ=0;CL=null;try{render()}catch(e){}}
+
+/* a104: durante o Clash o bot não começa outra jogada (o fim de uma animação de ultimate chama o botPlay) */
+{const _bp=botPlay;botPlay=function(){if(CL)return;return _bp.apply(this,arguments)}}
+
+/* a99: cena do Clash — o desenho da demonstração aprovada (D1 "Choque de ki" e C1+C5 "Do céu ao chão") e os dois desafios,
+   num canvas da própria batalha. Tudo pelo tempo decorrido (requestAnimationFrame); girar a tela só refaz o tamanho. */
+const CLX=(()=>{
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24';
+const FONTE='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const fmt=n=>String(n).replace('.',',');
+/* artes do próprio jogo: _f rosto, _b arte larga (a do quadro da ultimate), _p passiva, _0.._3 habilidades */
+const IMC={};
+const art=new Proxy({},{get(o,k){if(typeof k!="string")return undefined;const m=/^(.+)_(f|b|p|[0-3])$/.exec(k);if(!m)return undefined;
+ const src=IMG[m[1]+"_"+(m[2]=="b"?"h":m[2])];if(!src)return undefined;let im=IMC[src];if(!im){im=IMC[src]=new Image();im.src=src}return im.complete&&im.naturalWidth?im:undefined}});
+const layer=document.createElement('canvas');layer.width=960;layer.height=540;const c=layer.getContext('2d');
+let field=null,gc=null,raf=0,v=0,area=false,result=null,waiting=false,finishAt=0,bonus=-1,grades=[],mode=0,names={},IDS=['',''],ROT=['ATAQUE','RESPOSTA'],VENC=['ATAQUE VENCEU','CONTRA-ATAQUE VENCEU'];
+let TEAMS=[[],[]];const cast=()=>IDS,teams=()=>TEAMS;
+const portrait=()=>innerWidth<660&&innerHeight>innerWidth;
+function score(t,i){
+ const cap=result.totals[i],common=Math.floor(Math.min(...result.totals)*.9);
+ if(t<.9)return 0;
+ if(t>=3.5)return cap;
+ if(t<2.94){const u=(t-.9)/2.04;return Math.max(0,Math.floor(common*(u+.035*Math.sin(u*Math.PI*4)*(i?1:-1))))}
+ return Math.min(cap-1,common+Math.floor((cap-common)*soft((t-2.94)/.56)))
+}
+function gradeText(i){const n=grades[i];if(n==null)return '';if(n>=100000)return 'Não concluiu';return mode?'Erro médio   '+fmt((n/30).toFixed(1))+'%':fmt((n/1000).toFixed(2))+' s'}
+function draw(t){
+const W=960,H=540,zero=pt(0,0),m=pt(480,283),ink='#080b15',C='#45deff',pure=false,melee=v>=5,colors=[v===8||v===3?'#ae55ff':v===7?'#64faff':'#15bfff',v===7?'#ff4472':melee?'#ffc337':'#ff9223'],ids=cast(),{win,damage,type,totals,sides}=result;
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px '+FONTE;c.textBaseline='middle';c.fillText(a,x,y)}
+ function sprite(id,p,w,hh=w){let im=art[id];if(!im)return;/* a107: recorta sem esticar; na arte larga o recorte sobe para o rosto */const iw=im.naturalWidth,ih=im.naturalHeight,ta=w/hh;let sx=0,sy=0,sw=iw,sh=ih;if(iw/ih>ta){sw=ih*ta;sx=(iw-sw)/2}else{sh=iw/ta;sy=Math.max(0,Math.min(ih-sh,ih*(/_b$/.test(id)?.3:.5)-sh/2))}c.drawImage(im,sx,sy,sw,sh,p.x-w/2,p.y-hh/2,w,hh)}
+ function chip(p,R,co,ang=0){space(p,ang,1,1,()=>{shape([[-R,0],[0,-R],[R,0],[0,R]],co);shape([[-R,0],[0,-R],[R,0],[0,R*.35]],white,.48)})}
+ function shards(p,u,col,N=32,rad=215,fall=60){
+ if(u<=0||u>=1)return;
+ for(let i=0;i<N;i++){
+ let a=i*2.4,q=off(polar(p,a,rad*(.2+.84*r(i+5))*ease(u)),0,fall*u*u),l=(1-u*u)*(r(i)*11+3);
+ space(q,a+u*4,l,l,()=>{shape([[-1,-.6],[2,0],[-.4,1]],i%4?col:white,.91);shape([[-1,-.6],[2,0],[0,0]],white,.75)})
+ }}
+ function slash(p,a,u,col,len=170,wide=1,curve=1){
+ if(u<=0||u>=1)return;
+ space(p,a,1,curve,()=>{
+ const tip=ease(u/.5),tail=soft((u-.27)/.73);
+ const sl=(width,o,hue,y)=>{
+ let outer=[],inner=[];
+ for(let j=0;j<=18;j++){
+ let l=mix(tail,tip,j/18),x=(2*l-1)*len,bow=len*(l-.5)**2*1.19,weight=sin(PI*j/18)*(1-u*u)*wide;
+ outer.push(pt(x,bow+y));inner.unshift(pt(x,bow+y+weight*width))
+ }
+ poly(outer.concat(inner),hue,o)
+ };
+ sl(42,.27,col,-9);sl(26,.8,col,-3);sl(12,1,white,0);sl(3,.72,col,-18);
+ if(u<.4)glint(pt(len*(tip*2-1),len*(tip-.5)**2*1.19),26,col)
+ })
+ }
+
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font='900 '+size+'px '+FONTE;c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+function zap(a,b,col,seed,amp=18,w=2){
+ let l=[a];for(let i=1;i<13;i++)l.push(polar(lerp(a,b,i/13),angle(a,b)+PI/2,(r(i+seed+Math.floor(t*15)*19)-.5)*amp*2));
+ l.push(b);line(l,col,w*5,.21);line(l,col,w*2);line(l,white,w*.67)
+}
+function ribbon(l,w,col){if(w<.1)return;for(let [f,h,a] of [[2.1,col,.13],[1.32,col,.42],[1,col,.94],[.55,white,.96]])line(l,h,w*f,a)}
+function core(p,R,col){
+ glow(p,R*2.65,col,.96);circ(p,col,R);circ(p,white,R*.72);
+ each(6,(i,s)=>arc(p,R*(1.02+.18*sin(i+t*8)),i%2?white:col,2+i%3,.44,.89,t*9+i,t*9+i+4,t*3+s*PI))
+}
+function flash(p,u,col,R=186){
+ if(u<0||u>1.2)return;
+ ring(p,u,R,col);ring(p,u-.09,R*1.28,white,.65,.75,.4);
+ sparks(p,u,R*1.4,46,col);shards(p,u,col,29,R);
+ alpha(1-u/.48,()=>{each(20,(i,s)=>edge(p,polar(p,i*2.4,R*(.7+r(i))*ease(u*6)),4+9*r(i),col));glint(p,R*.89,col,.16)})
+}
+if(t<ENTRA)return entrada(t);t=t-ENTRA+.74;
+function entrada(t){
+ const mid=pt(480,270),D=[pt(135,283),pt(825,283)],amber='#ffda94',out=soft((t-2.18)/.61),show=gate(t,.06,2.81,.34),vs=gate(t,.4,2.53,.29);
+ function shadow(y,h){let gr=c.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#06061500');gr.addColorStop(1,'#070613fa');rect(-600,y,2200,h,gr)}
+ function mask(l,fn){c.save();path(l);c.closePath();c.clip();fn();c.restore()}
+ function icon(i,P,R,round=false){const col=colors[i];glow(P,R*2,col,.52);
+  c.save();c.beginPath();if(round)c.arc(P.x,P.y,R,0,tau);else c.roundRect(P.x-R,P.y-R,R*2,R*2,11);
+  c.strokeStyle=ink;c.lineWidth=9;c.stroke();c.strokeStyle=col;c.lineWidth=5;c.stroke();c.clip();sprite(ids[i]+'_f',P,R*2);c.restore()}
+ function badge(i,P,R=43){const d=1-i*2;let pos=lerp(P,D[i],out);let f=ease(t/.29);pos=lerp(D[i],pos,f);
+  icon(i,pos,mix(51,R,f*(1-out)));
+  alpha(show*(1-out),()=>{let x=P.x+d*(R+16),al=i?'right':'left',nm=names[ids[i]].toUpperCase();
+   word(ROT[i].toUpperCase(),pt(x,P.y-18),18,colors[i],al);word(nm,pt(x,P.y+12),Math.min(36,Math.floor(560/nm.length)),white,al)})}
+ function emblem(){alpha(vs,()=>{let k=1+.32*(1-ease((t-.39)/.31));
+  space(mid,-.05,k,k,()=>{glow(zero,120,ink,.95);shape([[-48,-47],[65,-47],[46,47],[-65,47]],ink,.92);line([pt(-54,40),pt(46,-52)],amber,2,.8);word('VS',pt(-2,0),77,amber)})})}
+ c.save();c.clearRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+ alpha(show,()=>{
+  each(2,i=>{
+   let d=1-2*i,col=colors[i],a=ease((t-.09*i)/.48),x=(i?625:335)+d*(-860*(1-a)+37*(t-1)+910*out*out),y=270-d*105;
+   each(18,j=>{let yy=y+240*(r(j+30)-.5),xx=((r(j+11)+t*1.4)%1)*1220-130;edge(pt(xx-d*155,yy+8*d),pt(xx,yy),1+r(j)*4,col,.47)});
+   space(pt(x,y),-.063,1,1,()=>{
+    const L=[pt(-d*495,-99),pt(d*370,-99),pt(d*314,99),pt(-d*495,99)];
+    mask(L,()=>{rect(-600,-120,1200,240,ink);painel(ids[i],d,col);glow(pt(-d*360,0),234,ink,.9);shadow(18,88)});
+    line([...L,L[0]],col,4);edge(pt(-d*410,105),pt(d*340,105),3,col);
+   })
+  })
+ });
+ emblem();each(2,i=>badge(i,pt(i?878:82,i?441:99),40));
+ if(t>2.67)each(2,i=>{let d=i?-1:1,a=off(D[i],d*53,0),col=colors[i],u=soft((t-2.67)/.5);
+  glow(a,123*u,col,.84);arc(a,35*u,col,3);circ(a,white,16*u);
+  if(u>.25){let b=off(a,d*(245*soft((t-2.94)/.42)),0);ribbon([a,b],17*u,col)}});
+ c.restore()}
+const h=t-1.64,dec=t-3.5,impact=t-4.34,show=t>=3.5,travel=soft((dec-.21)/.63),alive=gate(t,.74,win?4.55:4.12,.21),lock=gate(h,0,win?2.78:2.47,.14);
+let lean=(sides[0].base-sides[1].base)/max(1,sides[0].base+sides[1].base)*140;
+let center=off(m,(lean+sin(h*9)*11+sin(h*21)*3)*sat(h*5)*(1-travel),v===7?sin(h*8)*48*(1-travel):0);
+let ends=[pt(135,283),pt(825,283)],loser=ends[win>0?1:0],p=win?lerp(center,loser,travel):center;
+let level=1+.08*sin(t*31)+.14*soft(dec*7),hit=win?impact:dec-.48;
+c.save();c.clearRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+if(false){
+ sprite('fd_cell',pt(480,270),960,540);
+ rect(0,0,W,H,'#071527',.24);
+ const lineup=teams().map((team,i)=>[...team.filter(k=>k!==ids[i]).slice(0,1),ids[i],...team.filter(k=>k!==ids[i]).slice(1)]);
+ each(2,i=>{
+ let d=i?-1:1,xx=x=>i?960-x:x;
+ each(3,j=>{
+ let key=lineup[i][j],y=132+j*151;
+ rect(xx(191)-90,y-51,180,102,'#0a2825',.89);
+ line([pt(xx(186),y-51),pt(xx(370),y-51),pt(xx(370),y+51),pt(xx(186),y+51)],'#73dfb3',1.5);
+ each(5,k=>{let x=xx(208+k*35);rect(x-17,y-17,34,34,gold);sprite(key+(k?'_'+(k-1):'_p'),pt(x,y),31)});
+ let x=xx(135);
+ rect(x-56,y-58,112,116,'#9cdada');sprite(key+'_f',pt(x,y),109,113);
+ word(({g2:'Gohan',kf:'Kefla',black:'Rosé',beast:'Beast'})[key]||names[key],pt(xx(40),y-32),16);
+ each(3,k=>{let a=xx(40)-36,Y=y-15+17*k;rect(a,Y,72,14,'#081521');rect(a,Y,[68,29,15][k],14,['#24e280','#35acff','#dca962'][k]);word(['HP 150','Barreira','Defesa'][k],pt(a+36,Y+7),12)})
+ })
+ });
+ rect(390,75,180,404,'#101925',.85);
+ word('ARENA DO CELL',pt(480,128),24,gold);word('TURNO  03',pt(480,156),23);
+ each(3,j=>{rect(405,192+53*j,150,45,'#263947');word('Ação '+(j+1),pt(480,214+53*j),18)});
+ rect(406,411,148,42,'#407462');word('Finalizar turno',pt(480,432),20);
+ rect(0,0,W,H,'#030613',.73);glow(m,235,'#030613',.94);
+}
+
+if(waiting){
+ each(2,i=>{let a=ends[i];glow(a,104,colors[i],.67);rect(a.x-55,a.y-55,110,110,colors[i]);sprite(ids[i]+'_f',a,104)})
+}else if(melee){
+const sky=v===5,cross=v===6,steel=v===7,chi=v===8,drop=v===9;
+const duo=fn=>each(2,i=>fn(1-2*i,colors[i],i));
+const grad=(top,mid,base)=>{let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(.63,mid);g.addColorStop(1,base);rect(0,0,W,H,g)};
+const sweep=(b,R,start,len,w,col,ratio=1,rot=0)=>{
+ space(b,rot,1,ratio,()=>{let l=[],f=[];each(35,j=>{let u=j/34,a=start+u*len,th=w*sin(u*PI)**.8;l.push(polar(zero,a,R+th));f.unshift(polar(zero,a,R-th*.3))});poly(l.concat(f),col)})
+};
+function cloud(x,y,L,k){
+ space(pt(x,y),0,L,L,()=>{
+ for(let j=0;j<3;j++){
+ let fill=['#ebfeff','#a4d5f5','#649dda'][j];
+ each(15,(i,u)=>{let R=7+48*r(k+i)*sin(PI*u),b=pt(228*u,y*0+18*j-.78*R);circ(b,fill,R*1.58,.7)});
+ shape([[0,j*15],[236,j*15],[321,j*15+5],[136,j*15+12],[-63,j*15+6]],fill)
+ }
+ })
+}
+const beats=sky?[[1.18,432,244,1.1],[1.59,690,143,.76],[1.94,291,328,.85],[2.21,376,156,.57],[2.45,639,302,1.27],[2.73,274,205,.73],[2.95,549,117,.59],[3.17,660,353,.79],[3.43,480,251,1.58]]:
+ drop?[[1.27,489,337,.98],[1.73,503,205,.77],[2.08,483,106,.6],[2.48,543,154,1.14],[2.9,460,255,.81],[3.29,480,393,1.46]]:
+ steel?[[1.38,413,245,.93],[1.95,590,295,.82],[2.55,475,257,1.2]]:
+ cross?[[1.31,488,265,.87],[1.82,442,245,.72],[2.36,480,270,1.1]]:[[1.66,480,276,1]];
+const slam=sky&&win!==0,pan=slam?soft((t-3.72)/.62):0,ground=pt(480+win*101,371);
+let kick=slam?gate(impact,0,.38,.036)*1.55*sat(1-impact/.42):0;
+for(let [stamp,x,y,z] of beats)kick+=z*gate(t-stamp,0,.21,.035)*sat(1-(t-stamp)/.22);
+c.save();c.translate((kick+gate(hit,0,.28,.07))*sin(t*137)*6,kick*cos(t*115)*6);
+if(!pure){
+ c.save();c.globalAlpha=.19*gate(t,.75,4.92,.4);
+ if(sky||drop){
+ if(sky)grad('#123883','#3ea1eb','#d3f7ff');else grad('#4b2251','#ec6650','#ffce82');
+ glow(pt(740,97),266,drop?gold:white,.48);
+ if(sky){
+ c.save();c.translate(0,-610*pan);
+ each(14,(i,s)=>alpha(.44,()=>cloud(1140*s-124-18*t,107+76*sin(2+i*12),.34+.24*r(i),i*5)));
+ each(9,(i,s)=>cloud(1320*s-180-t*27,440+74*sin(i*2),.7+r(i)*.7,i*16));
+ alpha(.59,()=>{cloud(-225+17*t,297,1.1,63);cloud(753-18*t,302,.91,24)});
+ each(40,(i,s)=>edge(pt(1150*s-45*t,92+380*r(i)),pt(1150*s-45*t+90*r(i),91+380*r(i)),1,white,.3));
+ c.restore();
+ if(pan>0){
+ alpha(pan,()=>{grad('#4b2251','#ec6650','#ffce82');circ(pt(725,178+195*(1-pan)),'#ffefb8',93)});
+ for(let j=0;j<3;j++){
+ let dy=(1-pan)*(475+122*j);
+ let l=[pt(-25,590)];
+ each(64,(i,s)=>{let y=dy+197+55*j+85*sin(s*3)-r(i+18*j)*79;l.push(pt(s*1024-17,y),pt(s*1024-3,y))});
+ poly(l.concat(pt(990,570)),['#a14145','#692944','#341d39'][j])
+ }
+ let base=345+780*(1-pan);rect(-20,base,1000,245,'#26182c');
+ each(25,(i,s)=>edge(pt(ground.x,base),pt(-250+1560*s,base+228),2,'#ff7246',.42))
+ }
+ }else{
+ circ(pt(725,190),'#ffefb8',93);
+ each(3,j=>{let l=[pt(-20,570)];each(61,(i,s)=>{let y=240+j*54+98*sin(s*3)-r(i+18*j)*83;l.push(pt(s*1000-12,y),pt(s*1000+1,y))});poly(l.concat(pt(980,570)),['#a14145','#692944','#341d39'][j])});
+ rect(-10,395,1000,160,'#26182c');
+ each(25,(i,s)=>edge(pt(480,392),pt(-250+1560*s,570),2,'#ff7246',.38))
+ }
+ }else if(steel){
+ grad('#0a0927','#423662','#ce507b');glow(m,302,'#fd9bc4');circ(m,'#ffe9d6',153);
+ each(31,(j,s)=>circ(pt(480+sin(31*j)*118,284+cos(j*3.8)*70),'#edacc0',r(j)*18,.65,.29));
+ for(let i=0;i<3;i++)cloudFog(i);
+ function cloudFog(i){each(18,(j,s)=>circ(pt(960*s,(i*63)+203+sin(j*4+t)*8),'#311f54',55+27*r(j),.13,.27))}
+ each(48,(j,s)=>{let x=s*1000,y=459-187*abs(s-.5)-r(j)*55;shape([[x-55,550],[x,y],[x+60,550]],'#12102c')});
+ }else if(cross){grad('#080f38','#234b89','#6acbeb');glow(m,394,'#86e4ff',.72);each(23,(j,s)=>edge(pt(r(j)*1330-300,544*s),pt(r(j)*1330+120,536*s),5,ice,.19))}
+ else{rect(-12,-12,995,580,'#090817');glow(m,405,'#4a2a63',.59)}
+ let fade=c.createLinearGradient(0,0,0,540);fade.addColorStop(0,'#05081af0');fade.addColorStop(.24,'#05081a00');fade.addColorStop(.72,'#05081a00');fade.addColorStop(1,'#05081aad');rect(-10,-10,990,570,fade);c.restore()
+}
+function wind(b,age,R,ang=0){
+ if(age<0||age>.82)return;
+ let u=age/.82,L=R*ease(u),z=1-u;
+ alpha(z,()=>{
+ arc(b,L,white,2*z+.6,.85,.8,0,tau,ang);
+ each(5,(i,s)=>{sweep(b,L*(1+.028*sin(i)),ang+s*tau+u,1.18,9*z,white,.85,ang);sweep(b,L*1.12,s*tau-u,.95,3,ice,.88,ang)});
+ arc(b,L*1.21,ice,3,.22,.96,0,tau,ang+.36);
+ })
+}
+function smash(b,u,R,rot,col){
+ if(u<0||u>.78)return;
+ wind(b,u,R*1.56,rot);
+ alpha((1-sat(u/.32))**1.5,()=>{
+ glow(b,R*1.42,col,.89);glow(b,R*.79,white);
+ space(b,rot,1,1,()=>{each(22,(j,s)=>{
+ let l=R*(.22+r(j)*.92)*(j%5===0?1.7:1),a=s*tau;
+ poly([polar(zero,a-.28,R*.13),polar(zero,a,l),polar(zero,a+.19,R*.15)],j%4?white:col)
+ });circ(zero,white,R*.24);edge(pt(-R*2,0),pt(R*2,0),10,white)});
+ });
+ alpha(1-u/.41,()=>each(25,(j,s)=>{let a=j*2.4+rot,l=R*(.48+r(j))*ease(u/.4);edge(polar(b,a,l*.69),polar(b,a,l*1.49),2+r(j)*3,white)}))
+}
+// Each shadow is drawn in the direction of its punch. The fist is at the local origin.
+function shadow(b,d,a,z,col,pose=0,blade=false){
+ space(b,a,d*z,z,()=>{
+ let dark='#070b1e',shade='#172341';
+ function limb(l,hue=dark){stroke(l,col,4);shape(l,hue)}
+ limb([[-91,18],[-121,20],[-150,8],[-161,13],[-133,38],[-104,44],[-74,39]]);
+ limb([[-86,16],[-113,35],[-146,64],[-161,72],[-156,80],[-134,76],[-96,56],[-72,45],[-62,24]]);
+ limb([[-69,-9],[-95,-26],[-119,-17],[-122,-9],[-110,-4],[-97,-10],[-82,12]]);
+ limb([[-41,-11],[-58,-21],[-78,-6],[-83,6],[-101,19],[-89,37],[-64,33],[-50,16],[-36,7]]);
+ shape([[-55,-13],[-78,7],[-90,19],[-73,10],[-54,2]],shade);
+ limb([[-65,-15],[-74,-24],[-69,-42],[-56,-49],[-43,-42],[-39,-30],[-36,-26],[-40,-24],[-42,-15],[-52,-12]]);
+ shape([[-39,-35],[-45,-49],[-60,-56],[-58,-49],[-85,-56],[-77,-45],[-93,-42],[-76,-32],[-81,-26],[-61,-22],[-48,-38]],dark);
+ stroke([[-86,-55],[-59,-50],[-63,-55],[-47,-49]],col,1.7);
+ shape([[-52,-32],[-41,-30],[-45,-27]],white);
+ limb([[-61,3],[-52,-8],[-39,-8],[-30,-5],[-14,-9],[-5,-10],[1,-6],[2,1],[-7,7],[-13,5],[-36,12],[-52,13]]);
+ stroke([[-54,-4],[-40,-6],[-33,-3],[-18,-6]],col,2.6);stroke([[-16,-6],[-14,5]],shade,4);
+ stroke([[-95,16],[-72,28]],col,3);
+ if(blade){stroke([[-18,29],[8,-13]],dark,8);stroke([[-17,-7],[15,12]],col,5);shape([[0,-5],[9,0],[99,-165],[82,-147]],'#182449');stroke([[9,0],[99,-165]],white,3);stroke([[0,-5],[89,-157]],col,2)}
+ })
+}
+function dash(a,b,col,w){
+ edge(a,b,w,col,.74);each(8,(j,s)=>{let p=polar(lerp(a,b,s*.61),angle(a,b)+1.57,(r(j)-.5)*w*4);edge(p,b,w*.09,j%2?white:ink,.86)})
+}
+function speed(b,z){
+ alpha(z,()=>each(68,(j,s)=>{let a=s*tau,l=240+110*r(j);edge(polar(b,a,l+420),polar(b,a,l*.76),2+6*r(j),j%4?ink:white,.64)}))
+}
+function crater(b,u){
+ let rad=232*ease(u/.4);circ(b,ink,rad,.19);arc(b,rad,'#ff8141',3,.19);
+ each(17,(k,s)=>{let a=s*PI,R=rad*(1.25+.93*r(k));line([off(b,rad*cos(a),rad*.19*sin(a)),off(b,1.14*rad*cos(a+.05),rad*.34*sin(a)),off(b,R*cos(a),R*.45*sin(a))],'#ed663a',2.1)});
+ 
+ alpha(gate(u,0,1.94,.16),()=>each(36,(k,s)=>{
+ let d=k%2?1:-1,l=62+355*r(k),p=off(b,d*l*ease(u/1.18),(-470-202*r(k+10))*u+576*u*u);
+ space(p,k+u*6,1,1,()=>{let R=6+19*r(k+4);shape([[-R,0],[-R*.5,-R],[R,-R*.7],[R*.6,R*.56],[0,R]],'#240f26');shape([[-R,0],[-R*.5,-R],[R,-R*.7],[-R*.25,0]],'#ffb459')})
+ }));
+ ring(b,u,615,fireColor(),.19,1.45);
+ function fireColor(){return '#ff7933'}
+ each(44,(k,s)=>{let q=sat(u/1.3),p=off(b,(k%2?1:-1)*(64+470*r(k))*ease(q),32-97*r(k+11)*sin(PI*q));circ(p,'#f79b65',62*sin(q*PI),.9,.8);circ(off(p,0,9),'#78333c',60*sin(q*PI),.87,.9)})
+}
+const finish=pt(beats.at(-1)[1],beats.at(-1)[2]);
+if(sky||drop){
+ beats.forEach(([stamp,x,y,z],j)=>{
+ let u=t-stamp,b=pt(x,y),angle1=drop?-1.23+.5*sin(j):sin(7.9*j+.51)*.86;
+ let prev=j?pt(beats[j-1][1],beats[j-1][2]):null;
+ if(u<-.25||u>.88)return;
+ duo((d,col,i)=>{
+ let q=soft((u+.174)/.18),from=prev?polar(prev,angle1,-d*54):ends[i];
+ let dest=polar(b,angle1,-d*5),curr=lerp(from,dest,q);
+ alpha(gate(u,-.167,.048,.038),()=>dash(from,curr,col,9*z));
+ alpha(gate(u,-.105,.159,.047),()=>{
+ for(let g=2;g>=0;g--)alpha(g?.12:1,()=>shadow(polar(curr,angle1,-d*(g*23+53*sq(u/.14))),d,angle1,(sky?.48:.52)*z,col))
+ })
+ });
+ smash(b,u,77*z,angle1+.91,drop?gold:ice);
+ if(drop&&j===5&&u>0){
+ crater(b,u)
+ }
+ });
+ if(drop){alpha(gate(t,2.85,3.51,.14),()=>each(40,(i,s)=>edge(pt(960*s,70),pt(960*s,315+r(i)*140),3,gold,.58)))}
+ if(sky)wind(finish,t-3.52,345,.81)
+}else{
+ let active=beats.filter(a=>a[0]<t+.22).at(-1)||beats[0],u=t-active[0],b=pt(active[1],active[2]),lastBeat=active===beats.at(-1),hold=gate(t,.73,4.18,.23),arr=soft((u+.26)/.26);
+ alpha(hold,()=>{
+ speed(b,(chi?.42:.8)*gate(t,1,4,.5));
+ if(cross){
+ let z=active[3]*(lastBeat?1.48+.15*soft(u):1);
+ space(b,-.17+.14*sin(t*4),z,z,()=>{
+ duo((d,col,i)=>{
+ let fist=pt(d*(43-(1-arr)*165),i?16:-16);
+ dash(pt(-d*309,53),fist,col,19);
+ shadow(fist,d,0,1.65,col)
+ });
+ duo((d,col,i)=>{
+ let punch=pt(d*43,i?-65:-33);
+ if(arr>.67)alpha(soft((arr-.67)*3),()=>{
+ let pos=pt(-49*d,i?15:-11),mid=lerp(pos,punch,.48);
+ line([pos,mid,punch],col,19);line([pos,mid,punch],ink,16);
+ space(punch,d*-.48,d,1,()=>{shape([[-14,-7],[0,-11],[7,-5],[6,4],[0,9],[-15,6]],col);shape([[-11,-6],[0,-9],[5,-4],[4,4],[0,7],[-11,5]],ink)})
+ });
+ alpha(gate(u,0,lastBeat?1.59:.4,.1),()=>{
+ let a=u*3.2+i*PI;
+ each(4,(j,s)=>{sweep(punch,45+26*j,a+j*1.1,2.45,4+2*j,white,.8,d*.57);sweep(punch,42+26*j,a+j*1.1,2.36,5,col,.8,d*.57)});
+ glint(punch,32,col,u);each(22,(j,s)=>{let k=(s+u*1.13)%1;edge(polar(punch,j*2.4,39+90*k),polar(punch,j*2.4,42+110*k),3*(1-k),ice)})
+ })
+ })
+ });
+ beats.forEach(([stamp,x,y,z])=>{for(let d of [-1,1])smash(pt(x+d*64,y-d*27),t-stamp,65*z,d*.38,ice)})
+ }else if(steel){
+ let pivot=off(b,0,68),ang=.12*sin(t*7);
+ duo((d,col,i)=>{
+ let hand=off(pivot,-d*(46+270*(1-arr)),0);
+ slash(b,d*(i?-.53:.61)+active[0],(u+.18)/.61,col,369,1.23,d);
+ shadow(hand,d,ang,1.29,col,0,true);
+ if(u>=0){sparks(b,u,240,36,gold);each(26,(j,s)=>{let q=(s+max(u,0)*1.2)%1;edge(polar(b,j*2.4,9+q*133),polar(b,j*2.4,11+q*175),2,gold,1-q)})}
+ });glint(b,78*arr,ice,ang);
+ each(35,(j,s)=>{let p=pt((s*960+93*t)%960,(r(j)*540+79*t)%540);space(p,t*4+j,1,1,()=>circ(zero,'#ff91ae',7,.41,.91))})
+ }else{
+ let q=soft((t-.86)/.8);
+ duo((d,col,i)=>{
+ let hand=lerp(ends[i],off(b,-d*72,0),q);
+ each(8,(j,s)=>{
+ let l=[],f=[],side=j%2?1:-1;
+ each(39,k=>{let u=k/38,w=35*sin(PI*u)**.63,x=-d*(u*(123+46*j)+6),y=side*(Math.sqrt(u)*(133+102*s)+60*u+15*sin(8*u+t*9+j)*u);
+ l.push(off(hand,x,y));f.unshift(off(hand,x,y+side*w))});
+ poly(l.concat(f),col,.68);line(l,white,3,.85)
+ });
+ shadow(hand,d,.02*d,1.64,col);
+ each(3,(j,s)=>{let k=(s+t*.69)%1;arc(off(hand,-d*k*311,0),80+212*k,white,4,.21,.95,0,tau,PI/2)});
+ if(i){core(hand,56,gold);each(9,j=>sweep(hand,35+4*j,j+t*9,3.4,3,white,.61,j+t*2))}
+ else{each(14,j=>zap(hand,polar(hand,j*2.4+t,78+64*r(j)),col,j,16,2.8));glint(hand,84,col,t)}
+ });glow(b,139,white,q);wind(b,(t-1.66)%.67,196,.4)
+ }
+ })
+}
+if(slam){
+ let col=colors[win===1?0:1],other=colors[win===1?1:0],age=t-3.72,dive=sat(age/.62),strike=off(finish,win*12,-4),body=pt(mix(strike.x,ground.x,dive),strike.y-370*pan+494*dive*dive);
+ alpha(gate(t,3.46,3.85,.075),()=>{
+ let u=soft((t-3.56)/.16);
+ shadow(off(strike,win*(u-1)*125,(u-1)*111),win,win*1.14,.81,col);
+ shadow(off(strike,-win*38,46),-win,win*1.0,.67,other)
+ });
+ smash(strike,age,91,win*.44,col);
+ alpha(gate(age,0,.66,.055),()=>{
+ each(46,(i,s)=>{let a=pt(960*s,((r(i)-t*2.7)%1+1)%1*920-125);edge(a,off(a,18*win,97+204*r(i+19)),1+3*r(i),i%3?white:col,.65)});
+ let tail=off(body,-win*81,-480*dive);
+ dash(tail,body,col,25);
+ for(let i=2;i>=0;i--)alpha(i?.21:1,()=>shadow(off(body,-win*6*i,-38*i),-win,win*(1.19+.28*sin(13*t)),.54+.36*dive,other));
+ each(3,(j,s)=>wind(off(body,0,-69-j*86),age-s*.59,123,.04))
+ });
+ if(impact>=0){
+ crater(ground,impact);
+ smash(ground,impact,161,-.97,gold);
+ ring(ground,impact,481,white,.22,.91);
+ sparks(ground,impact,251,53,col);
+ alpha(gate(impact,0,.29,.05),()=>glow(ground,298,'#ffea98',.96,.66))
+ }
+}else if(win){
+ let a=lerp(finish,loser,travel),co=colors[win>0?0:1];
+ alpha(gate(dec,.14,.94,.12),()=>{
+ let theta=angle(finish,loser)+(win<0?PI:0);
+ if(steel){rect(0,0,W,H,ink,.82);edge(off(m,-550,112*win),off(m,550,-112*win),12,white);slash(m,-.21*win,(dec-.21)/.8,co,540,1.35)}
+ else{dash(finish,a,co,24);shadow(a,win,theta,.54,co);wind(a,dec-.3,113,theta+1.57)}
+ });
+ smash(loser,impact,135,win*.41,co);sparks(loser,impact,205,40,co)
+}else{wind(finish,hit,340,.4);wind(finish,hit,332,-.4);smash(finish,hit,116,0,white)}
+if(!pure){
+ alpha(1,()=>duo((d,col,i)=>{let a=ends[i];glow(a,92,col,.66);rect(a.x-52,a.y-52,104,104,col);sprite(ids[i]+'_f',a,98);if(win===-d&&impact>0)rect(a.x-49,a.y-49,98,98,white,sat(1-impact/.28))}));
+ if(win&&!area)alpha(gate(impact,slam?.35:0,1.58,.17),()=>word('−'+fmt(damage),off(loser,0,-75-24*ease(impact/.54)),51,'#ff9477'))
+}
+c.restore()
+
+}else{
+if(!pure){
+ each(2,i=>glow(ends[i],315,colors[i],.23));
+}
+c.save();
+let shake=gate(h,0,.23,.06)*6+gate(hit,0,.32,.06)*9;
+c.translate(shake*sin(144*t),shake*cos(121*t));
+each(2,i=>{
+ let d=1-2*i,col=colors[i],a=ends[i],b=off(a,d*51,0),q=soft((t-.96-.14*i)/(.68-.14*i));
+ if(!pure){
+ space(a,0,1,1,()=>{glow(zero,112,col,.59);shape([[-59,-54],[53,-54],[59,54],[-53,54]],col);sprite(ids[i]+'_f',zero,102);if(impact>0&&win===d*-1)rect(-51,-51,102,102,white,.82*sat(1-impact/.32))})
+ }
+ alpha(alive,()=>{
+ each(33,(j,s)=>{let u=(s+t*(.76+.45*r(j)))%1,y=(r(j+50)-.5)*456,x=i?960-u*485:u*485;edge(pt(x-95*d,y+282),pt(x,282+y*.84),1+r(j)*2,col,.16+.28*r(j))});
+ let tip=lerp(b,p,q),w=level*(1+(win===d?.64:-.35)*soft(dec*4)),theta=angle(b,tip);
+ if(!melee){
+ glow(b,126,col);core(b,12+17*q,col);
+ if(v===0){
+ ribbon([b,tip],33*w,col);
+ each(6,(j,s)=>{let u=(s+t*1.38)%1;arc(lerp(b,tip,u),w*(21+16*u),j%2?col:white,2,.32,.9,0,tau,theta+1.57)});
+ zap(b,tip,col,i*13,25,1.6)
+ }
+ if(v===1){
+ let R=48*w+12*q,orb=off(tip,-d*R*.76,0);
+ each(8,(j,s)=>{let u=(s+1.2*t)%1;edge(off(b,0,(s-.5)*119),off(orb,0,26*sin(t*9+j)),6,col,.61);circ(lerp(b,orb,u),white,3)});
+ core(orb,R,col);each(3,j=>arc(orb,R+19+j*9,white,2,.37,.9,t*7,t*7+4,t*3+j))
+ }
+ if(v===2){
+ ribbon([b,tip],16*w,col);
+ each(3,(j,s)=>{let l=[];each(51,(k)=>{let u=k/50;l.push(off(lerp(b,tip,u),0,w*54*sin(PI*u)**.6*sin(u*14-t*11+s*tau)))});ribbon(l,(j+5)*w,col)})
+ }
+ if(v===3){each(5,(j,s)=>zap(off(b,0,(s-.4)*148),tip,col,j+21*i,32,2.4*w));edge(b,tip,23*w,col)}
+ if(v===4)each(12,(j,s)=>{
+ let u=(s+t*1.51)%1,f=x=>off(lerp(b,tip,x),0,137*sin(x*PI)*cos(17*j+i));let l=[];each(12,k=>l.push(f(max(0,u-(11-k)*.024))));ribbon(l,8*w,col);glint(f(u),13,col)
+ });
+ if(v!==1)core(tip,25*w,col)
+ }
+ })
+});
+alpha(lock,()=>{
+ let R=(v===5||v===9?22:v===1?14:v===8?14:39)*level*(win?1:1-soft(dec*2));
+ glow(p,R*4.6,white,.88);glint(p,R*2.35,white,t*.6);circ(p,white,R*.76);
+ each(45,(j,s)=>{let a=j*2.4,u=(s+t*(1.3+r(j)))%1;edge(polar(p,a,18+u*91),polar(p,a,22+u*(94+86*r(j))),r(j)*3.1+.65,melee&&v!==6?gold:j%2?colors[0]:colors[1],1-u)});
+ if(v===0||v===2||v===6){
+ each(9,(i,s)=>{let a=t*1.7+s*tau,L=105*level;zap(polar(p,a,L),polar(p,a+tau/9,L),i%2?ice:colors[i%2],i*41,6,1.4)});
+ ring(p,h%.66,179,ice,.96,.66)
+ }
+ if(v===3||v===8){
+ each(v===8?9:2,(j,s)=>{let a=v===8?s*tau:PI/2+j*PI;zap(p,polar(p,a,v===8?111+52*r(j):183),colors[j%2],j*3,18,2.7)});
+ if(v===3)each(2,j=>arc(p,167,colors[j],6,.28,.9,t*5+j*PI,t*5+j*PI+3,PI/2))
+ }
+ if(v===7)ring(p,h%.43,133,white,1,.43);
+ if(v===9){edge(off(p,-283,85),off(p,283,-85),3,white);slash(p,-.37,(dec-.12)/.6,colors[win<0?1:0],470,1.5)}
+});
+flash(center,h,white,142);
+if(win){
+ flash(loser,impact,colors[win>0?0:1],222);
+ if(melee)slash(loser,win*.71,(impact+.1)/.65,colors[win>0?0:1],195,1.4);
+ if(impact>0&&!pure&&!area)alpha(gate(impact,0,1.58,.17),()=>word('−'+fmt(damage),off(loser,0,-75-24*ease(impact/.54)),51,'#ff9477'))
+}else{
+ alpha(gate(dec,0,.59,.12),()=>each(22,(i,s)=>edge(polar(center,i*2.4,195*(1-soft(dec*2))),center,3,white)));
+ flash(center,hit,ice,125);ring(center,hit,218,colors[0],.79);ring(center,hit,218,colors[1],.36)
+}
+c.restore();
+}
+if(area&&win&&!waiting&&impact>.015){
+ const side=win>0?1:0,xx=side?744:216,col=colors[1-side],u=impact-(melee?.24:0);
+ if(u>0)alpha(sat(u*8),()=>{
+ let origin=melee?pt(xx,345):pt(xx,260);
+ ring(origin,u,380,col,.83,.78,.54);
+ teams()[side].forEach((id,i)=>{
+ let p=pt(xx,166+76*i),d=side?-1:1;
+ if(u<.45)ribbon([origin,off(p,-d*42,5),p],7*(1-u/.45),col);
+ glow(p,61,col,.64);rect(xx-34,p.y-34,68,68,col);sprite(id+'_f',p,62);
+ sparks(p,u,99,14,col);
+ word('−'+fmt(damage),off(p,94*d,0),35,'#ffba8c')
+ })
+ })
+}
+if(!pure){
+if(!waiting){
+ let pulse=gate(t,3.46,3.92,.085);
+ rect(292,1,376,89,ink,.83);
+ each(2,i=>{let x=i?578:382,col=colors[i],n=score(t,i);
+ glow(pt(x,45),87,col,.26+pulse*.64,.65);
+ let length=165*(show?n/Math.max(...totals):Math.min(1,(t-.9)/2.6));
+ if(length>0)rect(i?494:466-length,85,length,4,col);
+ });
+}
+each(2,i=>{
+ let x=i?928:32,align=i?'right':'left',col=colors[i];
+ word(names[ids[i]].toUpperCase(),pt(x,37),Math.min(28,Math.floor(460/names[ids[i]].length)),col,align);
+ word(ROT[i],pt(x,66),17,white,align);
+ let n=waiting?sides[i].base:score(t,i);
+ let bump=waiting?0:gate(t,3.49,3.86,.09);
+ word(String(n),pt(i?578:382,46),Math.min(64+11*bump,260/String(n).length),bump>.7?white:col);
+});word('VS',pt(480,49),27);
+if(!waiting&&show&&!finishAt&&!pure)word(bonus<0?'DESAFIO EMPATADO':names[ids[bonus]]+'   +20 NO DESAFIO',pt(480,109),22,'#d4fc59');
+if(!waiting&&show&&!finishAt&&!pure)each(2,i=>word(gradeText(i),pt(i?834:126,134),21,white));
+if(!waiting&&show&&!pure)each(2,i=>word(sides[i].ki+' Energia  +  '+sides[i].z+' Essência',pt(i?834:126,108),17,colors[i]));
+if(!waiting&&t>.77&&t<(v===5&&win?3.85:4.45)&&(!melee||show))word(show?'REVELAÇÃO':t<1.64?'CONTRA-ATAQUE':'CLASH',pt(480,420),36);
+if(hit>.04)alpha(sat((hit-(v===5&&win?.46:.04))/.13),()=>{
+ rect(0,354,W,186,ink,.88);
+ word(!win?'EMPATE — ULTIMATES ANULADAS':VENC[win>0?0:1],pt(480,392),36,win?colors[win>0?0:1]:white);
+ if(!win)word('0 DE DANO',pt(480,432),24,white);else{const hq=hit-(v===5&&win?.46:.04),z=sat((hq-.35)/.12),pu=1+.35*gate(hq,.35,.75,.08);
+ word(totals.join(' + ')+' = '+(totals[0]+totals[1]),pt(hq>.35?250:480,432),24,'#d4fc59');
+ if(hq>.35)alpha(z,()=>word('−50%',pt(470,432),Math.round(30*pu),'#ff6a4d'));
+ if(hq>.7)alpha(sat((hq-.7)/.12),()=>word(fmt(damage)+' DE DANO '+(type=='normal'?'':type.toUpperCase()+' ')+(area?'POR ALVO':''),pt(712,432),24,'#d4fc59'))}
+})
+}
+if(waiting){
+ if(portrait())word('CLASH',m,82);word('DANO BASE',pt(480,87),16,gold);
+}
+if(false){
+ let z=ease(t/.19)-soft((t-.54)/.21);
+ alpha(z,()=>{
+ rect(0,0,W,H,ink,.71);
+ each(2,i=>{
+ space(pt((i?734:226)+(i?1:-1)*(1-z)*570,270),-.058,1,1,()=>{
+ let l=[[-290,-103],[281,-103],[222,103],[-345,103]];
+ shape(l,ink);c.save();path(l.map(a=>pt(...a)));c.clip();
+ if(art[ids[i]+'_b'])sprite(ids[i]+'_b',zero,595+42*t,224+16*t);else sprite(ids[i]+'_f',zero,264,264);c.restore();stroke(l,colors[i],5);
+ word(names[ids[i]].toUpperCase(),pt(i?153:-152,83),34,white)
+ })
+ });word('VS',m,72);glint(off(m,0,-73),37,C,t)
+ })
+}
+c.restore()
+}
+/* ---------- canvas da camada ---------- */
+function tamanho(){if(!field)return 540;const cw=Math.max(1,field.clientWidth),H=Math.max(300,Math.round(960*field.clientHeight/cw)),s=cw*Math.min(3,window.devicePixelRatio||1)/960,bw=Math.round(960*s),bh=Math.round(H*s);
+ if(field.width!==bw||field.height!==bh){field.width=bw;field.height=bh}gc.setTransform(s,0,0,s,0,0);ESC=s;return H}
+let ESC=1;/* a104: pixels por unidade lógica */
+function liga(cv){field=cv;gc=cv.getContext('2d');
+ cv.addEventListener('pointerdown',e=>{if(!Q)return;e.preventDefault();if(!e.isPrimary)return;const h=onde(e);if(!h)return;const t=performance.now();
+  if(Q.fase=='pronto'){if(t>=Q.ign)comeca();return}tapQ(t,h.id)})}
+function onde(e){const r=field.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*(field.height/ESC)/r.height;return HITS.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)}
+function para(){cancelAnimationFrame(raf);raf=0;Q=null}
+/* ---------- filme: contagem, revelação e animação (6 s) ---------- */
+function filme(cn,fim){cancelAnimationFrame(raf);Q=null;if(field)field.classList.remove('clcheio');v=cn.v;area=cn.area;IDS=cn.ids;names={};cn.ids.forEach((k,i)=>names[k]=cn.nomes[i]);ROT=cn.rot;VENC=cn.venc;bonus=cn.bonus;grades=cn.grades;mode=cn.mode;waiting=false;finishAt=0;TEAMS=cn.times;
+ result={sides:cn.sides,totals:cn.totals,win:cn.win,damage:cn.damage,type:cn.type,range:cn.v>=5?1:0};
+ const t0=performance.now();let feito=0;
+ const tk=n=>{if(!field||!field.isConnected)return;const e=(n-t0)/1000;let t=Math.min(6+ENTRA-.74,e<ENTRA?e:ENTRA+(e-ENTRA)*1.6);/* impacto 1,6x mais rápido (dono, 15/12) */const H=tamanho(),lw=Math.round(960*ESC),lh=Math.round(540*ESC);if(layer.width!==lw||layer.height!==lh){layer.width=lw;layer.height=lh}c.setTransform(ESC,0,0,ESC,0,0);draw(t);const s=Math.min(1,H/540),w=960*s,h=540*s;
+  gc.clearRect(0,0,960,H);gc.drawImage(layer,(960-w)/2,(H-h)/2,w,h);
+  if(t>=6+ENTRA-.74){if(!feito){feito=1;setTimeout(fim,900)}return}raf=requestAnimationFrame(tk)};raf=requestAnimationFrame(tk)}
+/* ---------- desafios ---------- */
+const targets=[.68,.29,.76];let Q=null;const HITS=[];
+function sorteia(){const paths=[[0,5,1,3,2,4],[1,3,2,4,0,5],[2,3,1,5,0,4],[0,4,2,3,1,5],[1,5,0,4,2,3],[2,4,0,5,1,3]];
+ let order=paths[Math.floor(Math.random()*paths.length)].slice();
+ if(Math.random()<.5)order.reverse();if(Math.random()<.5)order=order.map(n=>(n+3)%6);if(Math.random()<.5)order=order.map(n=>n<3?2-n:8-n);
+ return{mode:Math.random()<.5?0:2,order,scatter:Array.from({length:12},()=>Math.random())}}
+function joga(des,nome,cb){cancelAnimationFrame(raf);try{['400 16px ClLuna','700 16px ClLuna','700 29px ClRoy'].forEach(f=>document.fonts.load(f))}catch(e){}Q={fase:'pronto',mode:des.mode,order:des.order,scatter:des.scatter,nome,cb,ign:performance.now()+350,step:0,points:0,penalty:0};
+ const tk=()=>{if(!Q||!field||!field.isConnected)return;const t=performance.now();if(Q.fase=='pronto'&&t>=Q.ign+10000)comeca();if(Q.fase=='joga'&&expiredQ(t))return;showQ(t);raf=requestAnimationFrame(tk)};raf=requestAnimationFrame(tk)}
+function comeca(){const t=performance.now();Object.assign(Q,{fase:'joga',t,step:0,points:0,penalty:0,at:t+850,flash:0,spot:-1})}
+function finishQ(value){const q=Q;Q=null;cancelAnimationFrame(raf);raf=0;if(gc){gc.setTransform(1,0,0,1,0,0);gc.clearRect(0,0,field.width,field.height)}q.cb(Math.round(value))}
+const durationQ=()=>Q.mode?8500:7000;
+function expiredQ(t){if(t-Q.t<durationQ())return false;finishQ(((Q.mode?3:6)-Q.step)*100000+Q.penalty+Q.points*(Q.mode?10:1));return true}
+function qpos(t){return .5-.5*Math.cos(Math.max(0,t-Q.at)*(.0031+Q.step*.00065))}
+function tapQ(t,id){const q=Q;if(!q||q.fase!='joga'||expiredQ(t)||t<q.at)return;q.flash=t+240;q.spot=id;
+ if(!q.mode){q.good=id===q.step;if(!q.good){q.penalty+=500;return}if(++q.step===6)finishQ(t-q.at+q.penalty)}
+ else{q.stop=qpos(t);const error=Math.abs(q.stop-targets[q.step]);q.points+=error*100;q.erro=error*100;q.good=error<=.065;q.at=t+380;if(++q.step===3)finishQ(q.points*10)}}
+function showQ(t){field.classList.toggle('clcheio',Q.fase!='pronto'&&!Q.mode);const H=tamanho(),g=gc,mid=H/2,k=Math.min(2.05,H/530),q=Q,ready=q.fase=='pronto',mode=q.mode,green='#d4fc59',wh='#fff',dark='#071021',blue='#61e4ff',redc='#ff7395',name=mode?'PONTO DE RUPTURA':'RASTRO DE ENERGIA';
+ HITS.length=0;g.save();g.clearRect(0,0,960,H);g.fillStyle='#040918cc';g.fillRect(0,0,960,H);
+ function txt(str,Y,size=24,cc=wh,X=480,w=910){g.font='800 '+size+'px '+FONTE;g.textAlign='center';g.textBaseline='middle';g.lineWidth=Math.max(2,size*.05);g.strokeStyle='#040813';g.strokeText(str,X,Y,w);g.fillStyle=cc;g.fillText(str,X,Y,w)}
+ function box(X,Y,w,h,cc,rr=6){g.fillStyle=cc;g.beginPath();g.roundRect(X,Y,w,h,rr);g.fill()}
+ function ring(X,Y,rr,cc,b=3){g.beginPath();g.arc(X,Y,rr,0,Math.PI*2);g.strokeStyle=cc;g.lineWidth=b;g.stroke()}
+ function hit(id,x,y,w,h){HITS.push({id,x,y,w,h})}
+ const who=q.nome;
+ /* a108: telas do desafio do dono (14/12, tema Eclipse): um cartão de 460×510 no meio, desenhado nessas medidas */
+ const EC={fg:'#fff8e8',dim:'#d0c7bc',ac:'#ffd38b',ink:'#282037',green:'#a0f2d1',edge:'#ffdb9433'};
+ const css=Math.max(1,field.clientWidth)/960,sc=Math.min(Math.min(440,field.clientWidth*.94)/css/460,H*.96/510),ox=(960-460*sc)/2,oy=(H-510*sc)/2;
+ function lab(s,x,y,n=16,c=EC.fg,a='center',bold=true,m=418,font='ClLuna'){g.font=(bold?'700 ':'400 ')+n+'px '+font+',system-ui,sans-serif';g.fillStyle=c;g.textAlign=a;g.textBaseline='middle';g.fillText(String(s),x,y,m)}
+ function ln(x,y,X,Y,c,w=1.5){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+ function circ(x,y,r,c,w=1.6){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);for(let i=0;i<4;i++)g.quadraticCurveTo(x,y,x+r*Math.cos(i*Math.PI/2),y+r*Math.sin(i*Math.PI/2));g.fill()}
+ function rbox(x,y,w,h,c,r=12,b){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill();if(b){g.strokeStyle=b;g.lineWidth=1.3;g.stroke()}}
+ function cartao(f){g.clearRect(0,0,960,H);g.save();g.translate(ox,oy);g.scale(sc,sc);g.lineCap='round';g.lineJoin='round';
+  const gr=g.createLinearGradient(0,0,340,510);gr.addColorStop(0,'#27263d');gr.addColorStop(1,'#121629');
+  g.save();g.beginPath();g.roundRect(0,0,460,510,24);g.fillStyle=gr;g.fill();g.clip();
+  rbox(9,9,442,492,'#0000',19,EC.edge);for(const x of [35,425])for(const y of [34,476])star(x,y,8,EC.ac);for(let i=0;i<4;i++)circ(230,170,115+i*9,'#ffe0a413',1);
+  f();g.restore();rbox(.8,.8,458.4,508.4,'#0000',24,EC.edge);g.restore()}
+ function acao(s,y){const w=368,x=46;rbox(x,y,w,55,EC.ac,17);lab(s,230,y+27,18,EC.ink);ln(x+w-36,y+22,x+w-30,y+28,EC.ink,2);ln(x+w-30,y+28,x+w-36,y+34,EC.ink,2);hit('go',ox+x*sc,oy+y*sc,w*sc,55*sc)}
+ /* faixa: a área verde tem a mesma tolerância do jogo (±6,5%) */
+ function trilho(y,p,alvo){const x=49+362*alvo,u=49+362*p,bw=362*.13;
+  rbox(48,y-9,364,18,'#555675',9);for(let i=1;i<20;i++)ln(49+i*18.1,y-4,49+i*18.1,y+4,EC.dim+'80',1.4);
+  rbox(x-bw/2,y-14,bw,28,'#8df8c0',8);ln(x,y-12,x,y+12,'#1e875c',2);circ(x,y,40,EC.ac+'80',2);circ(x,y,49,EC.ac+'40',1);
+  ln(x-6,y-31,x,y-25,EC.green,3);ln(x,y-25,x+6,y-31,EC.green,3);g.shadowBlur=12;g.shadowColor=EC.ac;rbox(u-4,y-23,8,46,'#fff',4);g.shadowBlur=0}
+ if(ready){
+  const sec=Math.max(0,Math.ceil((q.ign+10000-t)/1000));
+  cartao(()=>{lab('BÔNUS DE VITÓRIA',230,45,13,EC.ac);lab('+20 de poder',230,89,33,EC.ac,'center',true,405,'ClRoy');
+   if(mode){lab('Ponto de ruptura',230,137,18);trilho(211,Math.min(.64,(t%2500)/2300),.64);
+    lab('Toque no instante em que a linha',230,300,18);lab('cruzar o centro da faixa verde.',230,326,18);lab('3 chances. Vence o menor erro médio.',230,369,16,EC.dim,'center',false)}
+   else{lab('Rastro de Energia',230,137,18);const P=[[63,232],[129,194],[196,235],[264,194],[331,235],[397,194]],st=Math.floor(t/550)%6;
+    for(let i=1;i<6;i++)ln(...P[i-1],...P[i],i<=st?EC.ac:'#625875',2);
+    P.forEach(([x,y],i)=>{const lit=i===st;if(lit){circ(x,y,27+5*(t%550)/550,EC.ac+'90');g.shadowColor=EC.ac;g.shadowBlur=13}
+     rbox(x-21,y-21,42,42,lit?EC.ac:'#22253d',21,lit?EC.fg:i<st?EC.ac:'#8bd8ef');g.shadowBlur=0;lab(i<st?'✓':i+1,x,y,20,lit?EC.ink:i<st?EC.ac:'#a4e9ff')});
+    lab('Toque de 1 a 6 em ordem.',230,300,18);lab('Vence quem terminar mais rápido.',230,326,18);lab('Você tem 7 s. Cada erro soma 0,5 s.',230,369,16,EC.dim,'center',false)}
+   acao('Começar agora',396);lab('Início automático em '+sec+' s',230,480,15,EC.dim,'center',false)})
+ }else{
+  let dt=t-q.t-850,flash=t<q.flash,accent=flash?(q.good?green:redc):blue,clock=Math.max(0,durationQ()-t+q.t);
+  box(0,0,960,7*k,'#ffdb9433',0);box(0,0,960*clock/durationQ(),7*k,clock<1700?'#ff8f7a':EC.ac,0);
+  if(!mode){
+   /* a109: arena do Rastro de Energia do dono, em tela cheia e em pixels da tela */
+   const fc=960/Math.max(1,field.clientWidth),w=field.clientWidth,h=field.clientHeight;g.save();g.clearRect(0,0,960,H);g.scale(fc,fc);
+   const bg=g.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,Math.hypot(w,h)*.6);bg.addColorStop(0,'#302d48');bg.addColorStop(1,'#0c0c1d');g.fillStyle=bg;g.fillRect(0,0,w,h);
+   const S=Math.min(w,h),L=Math.max(w,h),R=Math.min(49,S*.08),pad=R*1.78,gold='#ffd38b',azul='#91ddfc';
+   const anel=(x,y,r,col,lw=2)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.stroke()};
+   for(let i=0;i<4;i++)anel(w/2,h/2,S*(.32+i*.085),'#ffd38b0f',1);for(let i=1;i<87;i++){g.fillStyle='#ffd38b55';g.fillRect(w*((i*.617)%1),h*((i*.731)%1),1.6,1.6)}
+   g.fillStyle=gold;g.fillRect(0,0,w*clock/durationQ(),4);
+   const tx=(s,x,y,n,col)=>{g.textAlign='center';g.textBaseline='middle';g.font='700 '+n+'px ClLuna,system-ui,sans-serif';g.fillStyle=col;g.fillText(s,x,y)};
+   tx(dt<0?'PREPARE-SE':'RASTRO DE ENERGIA',w/2,h/2-29,15,gold);tx(q.step+' / 6   •   '+fmt((clock/1000).toFixed(1))+' s',w/2,h/2,21,'#fff8e8');
+   if(flash&&!q.good)tx('+0,5 s',w/2,h/2+31,18,'#ff9ab3');
+   q.order.forEach((slot,i)=>{if(i<q.step)return;const a=slot%3;let jj=a===0?pad:a===1?S*.5:S-pad,kk=a===1?Math.max(pad,L*.5-Math.max(135,L*.29)):pad;if(slot>2)kk=L-kk;
+    const [x,y]=w>h?[kk,jj]:[jj,kk],cur=i===q.step,col=flash&&!q.good&&i===q.spot?'#ff839b':cur?gold:azul;
+    g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.fillStyle=cur?gold:'#151b33';g.fill();anel(x,y,R,col,2.5);if(cur)anel(x,y,R*(1.12+.27*(1-(Math.max(0,dt))%680/680)),gold+'aa');
+    tx(i+1,x,y,R*1.1,cur?'#201833':col);const r2=R*1.23;hit(i,(x-r2)*fc,(y-r2)*fc,r2*2*fc,r2*2*fc)});
+   g.restore()
+  }else{
+   const moving=t>=q.at,p=moving?qpos(t):(q.stop||0),goal=targets[Math.max(0,moving?q.step:q.step-1)];
+   cartao(()=>{lab('PONTO DE RUPTURA',230,63,16,EC.ac);lab(dt<0?'Prepare-se':'Tentativa '+Math.min(3,q.step+1)+' de 3',230,128,29,EC.fg,'center',true,398,'ClRoy');trilho(226,p,goal);
+    if(!moving&&q.step>0)lab((q.good?'Na mosca!':'Fora do centro')+'  •  erro '+fmt(q.erro.toFixed(1))+'%',230,309,18,q.good?EC.green:'#ff8f7a');
+    else lab('Toque em qualquer lugar para parar.',230,309,18);
+    lab(fmt((clock/1000).toFixed(1))+' s restantes',230,371,16,EC.dim)});
+   if(moving)hit(0,0,0,960,H)}
+ }
+ g.restore()}
+/* a109: tela de VS. ROSTO[c] = [centro x, centro y, largura do rosto], frações da arte grande (_h), achadas
+   comparando o rosto do jogo (_f) com a arte. O rosto fica com 150 de altura, sem esticar, e as pontas somem no escuro. */
+const ENTRA=2.74,ROSTO={"a17":[0.475,0.283,0.217],"ab":[0.608,0.175,0.233],"ar":[0.5,0.36,0.417],"armin":[0.564,0.142,0.283],"beast":[0.469,0.215,0.233],"bj":[0.506,0.115,0.15],"black":[0.514,0.129,0.333],"bo":[0.519,0.175,0.233],"cl":[0.5,0.173,0.4],"eren":[0.45,0.256,0.25],"g2":[0.425,0.221,0.267],"gbk":[0.544,0.456,0.35],"gd":[0.5,0.196,0.217],"gg":[0.344,0.331,0.417],"gi":[0.475,0.15,0.233],"gu":[0.506,0.15,0.2],"hange":[0.503,0.163,0.283],"jw":[0.464,0.192,0.267],"kf":[0.494,0.171,0.267],"kir":[0.533,0.3,0.3],"lv":[0.472,0.3,0.233],"mg":[0.458,0.342,0.3],"mik":[0.469,0.131,0.283],"mv":[0.619,0.329,0.267],"nar":[0.475,0.254,0.3],"rd":[0.581,0.131,0.233],"sak":[0.45,0.204,0.217],"sas":[0.517,0.306,0.2],"tr":[0.447,0.15,0.217],"tu":[0.483,0.208,0.267],"za":[0.5,0.25,0.217],"zeke":[0.472,0.294,0.233]},PAIN={};
+function painel(id,d,col){const im=art[id+'_b'];if(!im)return sprite(id+'_f',pt(-d*40,0),190,190);
+ let cv=PAIN[id];if(!cv){const f=ROSTO[id]||[.5,.22,.25],iw=im.naturalWidth,ih=im.naturalHeight,k=Math.min(1.2,150/(f[2]*iw)),w=Math.round(iw*k),h=Math.round(ih*k);
+  cv=PAIN[id]=document.createElement('canvas');const q=2;cv.width=w*q;cv.height=h*q;const x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,w*q,h*q);
+  x.globalCompositeOperation='destination-in';const gr=x.createLinearGradient(0,0,w*q,0);gr.addColorStop(0,'#0000');gr.addColorStop(.16,'#000');gr.addColorStop(.84,'#000');gr.addColorStop(1,'#0000');x.fillStyle=gr;x.fillRect(0,0,w*q,h*q);
+  cv.fx=f[0]*w;cv.fy=f[1]*h;cv.w=w;cv.h=h}
+ /* rosto um pouco para o lado do VS e um pouco acima do meio da faixa */
+ const cx=-d*40,cy=-6;c.drawImage(cv,cx-cv.fx,cy-cv.fy,cv.w,cv.h)}
+function pre(ids){ids.forEach(k=>['_f','_b'].forEach(s=>art[k+s]))}
+return{liga,para,filme,sorteia,joga,pre,_h:()=>HITS,_q:()=>Q}})();
+
+
+/* a99: defensor e espectador entram no Clash pela sala */
+{const _oa=oApply;oApply=function(){const r=_oa.apply(this,arguments);try{clOnDoc(O.d)}catch(e){}return r}}
 
