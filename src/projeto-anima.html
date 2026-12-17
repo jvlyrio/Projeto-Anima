@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-/* a99: Clash */
+</style></head><body>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>/* a99: Clash */
 #clsh{position:fixed;inset:0;z-index:9200;background:#050309c4;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f3e6c8}
 #clshC{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,96vw);height:min(470px,92vh);border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none}
 #clsh .clp{position:relative;z-index:1;width:min(480px,94vw);background:#120c12f2;border:1px solid #e6b65a66;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 40px #000a}
@@ -85,8 +86,7 @@
 /* linhas do investimento crescem com o texto em vez de estourar */
 #clsh .ecrow{height:auto;min-height:66px;padding-top:6px;padding-bottom:6px}
 @media (max-height:520px){#clsh .ecrow{min-height:50px;padding-top:3px;padding-bottom:3px}}
-</style></head><body>
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>/* a111: Aprender jogando em etapas */
+</style><style>/* a111: Aprender jogando em etapas */
 body.ph #coach.bx{top:auto;bottom:6px}
 body:has(#cspot) #tip{z-index:9450}
 #coach.cshk{animation:cshk .35s}@keyframes cshk{25%{transform:translateX(calc(-50% - 7px))}75%{transform:translateX(calc(-50% + 7px))}}
@@ -20692,7 +20692,7 @@ function frLista(ls){if(!ls)return;ls.innerHTML="";
    Um aviso curto por cima da lista de amigos quando algu\u00e9m da lista entra no jogo.
    A primeira leitura depois de abrir s\u00f3 anota quem j\u00e1 estava online, sen\u00e3o o jogador
    levaria uma enxurrada de avisos toda vez que abrisse o jogo. */
-const FRON={};let FRON1=0;
+const FRON={},FRAT={},FRVOLTA=300000;let FRON1=0;
 try{addEventListener("resize",()=>{try{frToastPos()}catch(e){}},{passive:true})}catch(e){}
 /* o painel tem overflow:hidden, entao o aviso mora no body e se encosta nele */
 function frToastPos(){try{
@@ -20723,9 +20723,10 @@ function frAvisaOnline(){try{
  const vivo=x=>{const p=FR.pres[x.id];return !!(p&&p.at&&agora-p.at<FRGAP)};
  const nome=x=>(FR.pres[x.id]&&FR.pres[x.id].n)||x.n||"Jogador";
  const novos=[];
- FR.list.forEach(x=>{const v=vivo(x)?1:0;
-  if(v&&FRON[x.id]===0)novos.push(nome(x));
-  FRON[x.id]=v});
+ FR.list.forEach(x=>{const v=vivo(x)?1:0,at=(FR.pres[x.id]||{}).at||0;
+  /* a129: só avisa se o último sinal anterior dele tinha mais de 5 min */
+  if(v&&FRON[x.id]===0&&!(FRAT[x.id]&&at-FRAT[x.id]<FRVOLTA))novos.push(nome(x));
+  FRON[x.id]=v;if(at)FRAT[x.id]=at});
  if(!FRON1){FRON1=1;return}
  if(!novos.length)return;
  novos.slice(0,3).forEach(n=>frToast("<b>"+escH(n)+"</b> ficou online"));
