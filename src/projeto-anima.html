@@ -21775,7 +21775,7 @@ function draw(ctx,g,t,art={},options={}){
  const X=A,Q=off(A,0,-appear*(107+4*wave)),source=off(Q,11*s,1);
  const life=gate(t,0,I+.82,.38);
  alpha(life,()=>{
- c.fillStyle='#03071791';c.fillRect(0,0,W,H);
+ 
  glow(X,356,'#391d64',.66);glow(off(X,0,110),315,'#13514e',.42,.48)
  });
  alpha(life*fade,()=>{
@@ -22333,7 +22333,7 @@ function draw(ctx,g,t,art={},options={}){
  if(options.introTime!=null){portrait(options.introTime);c.restore();return}
  if(t>=0&&t<duration){
  c.save();c.globalAlpha*=sat((duration-t)/.23);
- alpha(gate(t,0,I+.57,.22)*.33,()=>{c.fillStyle='#060311';c.fillRect(0,0,W,H)});
+ 
  charge();
  if(k==='za3'){absolute();if(!options.fxOnly){c.save();c.globalAlpha=1;cards(true);c.restore()}}else if(k==='hange3')barrage();else if(k==='nar6'||k==='sas6')awaken();else if(k==='ab5')kiRain();
  else if(['black3','mg3','gg3','mv3','beast3','a173'].includes(k))dbBeam();
@@ -24030,14 +24030,15 @@ function ufxCanvas(esc){esc=esc||1;let cv=document.getElementById("ufxC");if(!cv
  const dpr=Math.min(2,devicePixelRatio||1)*esc,w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cv._dpr=dpr;return cv}
 /* modo leve: curto e simples, na mesma ordem (rastro de quem usa até cada alvo e um anel no alvo) */
 function ufxLeveDesenha(c,d,t,cn){const D=.7,k=Math.min(1,t/D),col=(d.colors&&d.colors[0])||"#ffd678",self=d.mode=="self"||d.mode=="team";
- c.save();c.globalAlpha=.35*Math.sin(Math.PI*k);c.fillStyle="#060311";c.fillRect(0,0,cn.Wv,cn.Hv);c.restore();
+ 
  const alvos=self?(d.mode=="team"?[...new Set(cn.team)]:[cn.A]):[...new Set(cn.foes)];
  alvos.forEach(p=>{if(!self&&k<.5){const u=k/.5;c.save();c.strokeStyle=col;c.lineWidth=10;c.globalAlpha=.9;c.lineCap="round";c.beginPath();c.moveTo(cn.A.x,cn.A.y);c.lineTo(cn.A.x+(p.x-cn.A.x)*u,cn.A.y+(p.y-cn.A.y)*u);c.stroke();c.restore()}
   const h=self?k:(k-.45)/.55;if(h>0){c.save();c.globalAlpha=1-h;c.strokeStyle=col;c.lineWidth=8*(1-h)+2;c.beginPath();c.arc(p.x,p.y,30+90*h,0,Math.PI*2);c.stroke();c.fillStyle="#fffef2";c.globalAlpha=.6*(1-h);c.beginPath();c.arc(p.x,p.y,40*(1-h)+6,0,Math.PI*2);c.fill();c.restore()}})}
 function ufxTela(c){if(c.__tela)return;c.__tela=1;const f=c.fillRect;
  c.fillRect=function(x,y,w,h){const st=this.fillStyle;if(typeof st=="string"&&x<=0&&y<=0&&w>=900&&h>=500){
    const n=st[0]=="#"?[1,3,5].map(i=>parseInt(st.substr(i,2),16)):(st.match(/\d+(\.\d+)?/g)||[]).slice(0,3).map(Number);
-   if(n.length==3&&(n[0]+n[1]+n[2])/3>170)return;
+   /* a127: nem clarão nem véu escuro na tela inteira */
+   if(n.length==3)return;
    this.save();this.setTransform(1,0,0,1,0,0);f.call(this,0,0,this.canvas.width,this.canvas.height);this.restore();return}
   return f.call(this,x,y,w,h)}}
 function ufxAnima(cod,a,al,fim){const d=UFXCAT[cod],leve=rvxLeve(),cv=ufxCanvas(),c=cv.getContext("2d"),o=ufxPar(cod,a);let cn=ufxCena(d,a,al);
