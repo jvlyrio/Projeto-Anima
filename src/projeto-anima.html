@@ -5861,6 +5861,27 @@ body:not(.bt) #zfxB,body:not(.bt) #zfxT,body:not(.bt) #zfxF{display:none}
 #zfxB *,#zfxT *,#zfxF *{pointer-events:none}
 .zfxL,.zfxL>*{position:absolute;inset:0}
 .zfxL>canvas.zfxSyC{width:100%;height:100%;display:block}
+/* a171: celular deitado */
+body.ph #vsi .vst{grid-template-rows:1fr;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:8px 10px}
+body.ph #vsi .vhalf.t0,body.ph #vsi .vhalf.t1{align-self:center}
+body.ph #vsi .vhalf.t1 .vhd{order:0}body.ph #vsi .vhalf.t1 .vrow{order:1}
+body.ph #vsi .vsb{margin:0 4px}body.ph #vsi .vsb img{max-height:30vh;width:auto}
+body.ph #vsi .vrow{gap:clamp(6px,1.4vw,14px)}
+body.ph #vsi .vcd{width:var(--vcw,min(12vw,40vh))}
+body.ph #vsi .vcd .mxsl{--mxsz:clamp(16px,calc(var(--vcw,min(12vw,40vh)) * .42),46px);left:-5px}
+body.ph #vsi .vcd .mxsli b{font-size:clamp(9px,calc(var(--mxsz) * .32),15px)}
+body.ph #vsi .vcd b{font-size:clamp(9px,1.25vw,13px)}
+body.ph.bt .u:has(.sk>.w:nth-child(6)){--ic:clamp(22px,min(10vh,4.1vw),44px)}
+body.ph.bt .u:has(.sk>.w:nth-child(8)){--ic:clamp(20px,min(8vh,3.3vw),36px)}
+body.ph.bt .sk.fog .w.fogs{width:var(--ic)!important;height:var(--ic)!important}body.ph.bt .sk.fog .w.pv.fogs{width:calc(var(--ic)*.72)!important;height:calc(var(--ic)*.72)!important}
+body.ph.bt .si{width:20px!important;height:20px!important;font-size:11px!important;border-width:1.5px!important;border-radius:5px!important}
+body.ph.bt .si em{font-size:8px!important;right:-3px!important;bottom:-4px!important;padding:0 2px!important}
+body.ph.bt .qfila{width:auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;margin:4px 0!important;padding:4px 5px!important;font-size:10.5px!important}
+body.ph.bt .qfila *{min-width:0;max-width:100%;box-sizing:border-box}
+body.ph.bt .qfila img{width:22px!important;height:22px!important;flex:none}
+body.ph.bt .qfila .qfdica{display:none!important}
+body.ph.bt .qfila .qfit{padding:2px 4px!important;gap:4px!important;min-height:0!important;margin:2px 0!important}
+body.ph.bt .qfila span,body.ph.bt .qfila b,body.ph.bt .qfila em{white-space:normal;overflow-wrap:break-word;line-height:1.15}
 #zfxB .rvxSpr,#zfxF .rvxSpr{position:absolute}
 /* marcas dentro do retrato: atrás da moldura e do rosto (a borda prateada fica por cima do rosto) */
 .zfxMk{position:absolute;pointer-events:none;z-index:-1}.zfxMk.zfxBd{z-index:2;box-sizing:border-box}.zfxAuS{background-repeat:no-repeat}
