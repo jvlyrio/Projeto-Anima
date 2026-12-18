@@ -72,6 +72,11 @@ def tira_embutidas(s):
         return B64_DIR + "/" + nome
 
     s = re.sub(r"data:([a-z]+/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)", rep, s)
+    # desde 18/12 o arquivo de trabalho já traz as imagens como media/b64/<nome> (a183): contam como usadas
+    for nome in set(re.findall(r"media/b64/([0-9a-f]{16}\.[a-z0-9]+)", s)):
+        if not os.path.isfile(os.path.join(saida, nome)):
+            sys.exit("faltam arquivos em media/b64/: " + nome)
+        usados.add(nome)
 
     # tira do repositório o que esta versão não usa mais
     velhos = 0
