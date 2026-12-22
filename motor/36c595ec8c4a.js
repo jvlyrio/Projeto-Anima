@@ -11876,7 +11876,7 @@ function pveInicio(s,k0){const P=G.pve;if(!P)return;const m=P.mods||{};
 /* conferência no servidor: a jogada do bot tem de ser a que o cérebro dele faria naquele estado */
 function pveConfBot(st,a){try{des(st);Object.assign(G,{bot:1,online:0,mode:"d",rsOff:1,sim:0,bp:0});G.q=[];G.sel=null;pveBotPensa();
   const q=JSON.stringify(oAcQ()),pre=JSON.stringify(oAcPreDe(st));G.q=[];
-  return (q===JSON.stringify(a.q==null?[]:a.q)&&pre===JSON.stringify(a.pre==null?null:a.pre))?"":"jogada do bot diferente"}catch(e){return "erro no bot: "+String(e&&e.message||e).slice(0,60)}}
+  return (q===JSON.stringify((a.q==null?[]:a.q).map(x=>{if(!x||typeof x!="object"||!("cl"in x))return x;const y=Object.assign({},x);delete y.cl;return y}))&&pre===JSON.stringify(a.pre==null?null:a.pre))?"":"jogada do bot diferente"}catch(e){return "erro no bot: "+String(e&&e.message||e).slice(0,60)}}
 /* o que fica para a próxima luta (Torre, Sobrevivência, Boss rush): tirado do estado final refeito no servidor */
 function pveFimEst(){return{u:G.u.filter(x=>x.s===0&&!x.sb).map(x=>({c:x.c,hp:Math.max(0,x.hp|0),mx:x.mx|0,v:x.alive?1:0})),ki:G.ki[0]|0,zk:G.zk[0]|0,tc:G.tc[0]|0,t:G.t|0}}
 /* por personagem (Desafios do mês): eliminações duplas/triplas feitas por ele (mk; tri = só triplas), se ele caiu,
