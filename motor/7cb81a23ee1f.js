@@ -271,7 +271,7 @@ const GL={EXPOSIÇÃO:"Ignora as defesas do inimigo: o dano vai direto à vida."
 const NM={EXP:"Exposição",LIM:"Limitador",INV:"Inalvejável",PROV:"Provocado",ATORD:"Atordoado",REFL:"Reflexo",IMUN:"Imune",INVEST:"Investida",IMORT:"Imortal"},DB=["EXP","PROV","ATORD"];
 const SI={EXP:["🎯",1,"EXPOSIÇÃO"],LIM:["🛑",0,"LIMITADOR"],INV:["✨",0,"INALVEJÁVEL"],PROV:["😠",1,"PROVOCAÇÃO"],ATORD:["💫",1,"ATORDOAMENTO"],REFL:["🔁",0,"REFLEXO"],IMUN:["🛡️",0,"IMUNIDADE"],INVEST:["⚡",0,"INVESTIDA"],IMORT:["♾️",0,"IMORTALIDADE"]};
 const G={t:0,cur:0,ki:[0,0],zk:[0,0],zg:[0,0],q:[],sel:null,u:[],lead:["beast","a17"],rep:[],log:[],win:null,bot:1,tc:[0,0],scr:"b",tm:[[],[]]};
-const has=(u,k)=>u.st.some(x=>x.k==k),rm=(u,k)=>u.st=u.st.filter(x=>x.k!=k),add0=(u,k,t,v)=>{if((DB.includes(k)||k=="MARC")&&u.c=="tu"&&u.rv&&u.rvt===G.t)return;if(u.c=="g2"&&u.rv&&DB.includes(k))return;if(DB.includes(k)&&G.su&&G.su.st.some(y=>y.k=="SCOUT"&&y.v===u))return;if(has(u,"ANTIB")&&BF.includes(k)&&k!="ARM")return;if(DB.includes(k)){if(has(u,"IMUN")&&k!="DILAC"){log(C[u.c].n+" está imune a "+NM[k]);return}/* a DILACERAÇÃO ignora IMUNIDADE */if(G.su&&(G.su.s!=u.s||(G.ctlU===G.su&&G.su!==u))){if(nl(u))return;if(has(u,"ESQ")&&!G.ar&&G.su.c!="tr"&&!G.ie)return;if(u.c=="gg"&&u.hp>(uq(u,"uq_gg_1")?30:50)&&!G.rf&&!np(u)){G.rf=1;const sr=G.su;log(C[u.c].n+" devolveu "+NM[k]);why(sr,"Brilho Irradiante do Gogeta devolveu "+NM[k],IMG.gg_p);pst(u,"dev");add(sr,k,t,v);rvxEv(u,"devolve",{k,para:G.u.indexOf(sr)});G.rf=0;return}}}if(k=="DILAC"){const o=u.st.find(x=>x.k=="DILAC");if(o){o.v=Math.min(DILMAX,(o.v||1)+(v||1));if(G.su&&G.su.s!=u.s)o.by=G.u.indexOf(G.su);mkQ(u,v||1);return}v=Math.min(DILMAX,v||1);t=99}if(k!="ARM"){const fx=u.st.find(x=>x.k==k&&x.nr);if(fx){fx.t=Math.max(fx.t,t);if(DB.includes(k))mkQ(u,1);return}if(k!="CARGA")rm(u,k)}if(!G.sim&&G.su&&k!="ARM"){if(DB.includes(k)&&G.su.s!=u.s)sx(G.su,"deb",1);else if(!DB.includes(k)&&G.su.s==u.s)sx(G.su,"buf",1)}u.st.push({k,t,v,nr:t>=999?1:undefined,f:u.s===G.cur?1:0,z:G.su&&G.su.c=="za"&&G.su.s!=u.s&&DB.includes(k)?G.su.s:undefined});if(DB.includes(k))mkQ(u,k=="DILAC"?(v||1):1);if(DB.includes(k)&&k!="EXP"&&G.su&&G.su.s!=u.s&&G.lead[G.su.s]=="ar"){const e=u.st.find(y=>y.k=="EXP");if(!e||e.t<1)add(u,"EXP",1)}/* Vinculo com Kurama: cada efeito recebido por um inimigo barateia a ultimate do Naruto */if(G.u)G.u.forEach(z=>{if(z.c=="nar"&&z.alive&&z.s!=u.s&&!np(z))z.nz=(z.nz||0)+1});/* Selo Magnetico: anula o buff recebido e castiga o alvo */if(!DB.includes(k)&&!(SI[k]&&SI[k][1])&&!G.jsl&&has(u,"JSELO")){G.jsl=1;try{const q=u.st.map(y=>y.k).lastIndexOf(k);if(q>=0)u.st.splice(q,1);const sl=u.st.find(y=>y.k=="JSELO"),N=(sl&&typeof sl.v=="number")?G.u[sl.v]:G.u.find(z=>z.c=="nar"&&z.s!=u.s);log("Marca do Jiton anulou "+(NM[k]||k)+" em "+C[u.c].n)}catch(e){}finally{G.jsl=0}}};
+const has=(u,k)=>u.st.some(x=>x.k==k),rm=(u,k)=>u.st=u.st.filter(x=>x.k!=k),add0=(u,k,t,v)=>{if(u.sb&&DB.includes(k)&&G.su!==u)return;if((DB.includes(k)||k=="MARC")&&u.c=="tu"&&u.rv&&u.rvt===G.t)return;if(u.c=="g2"&&u.rv&&DB.includes(k))return;if(DB.includes(k)&&G.su&&G.su.st.some(y=>y.k=="SCOUT"&&y.v===u))return;if(has(u,"ANTIB")&&(BF.includes(k)||k=="ESQ")&&k!="ARM")return;if(DB.includes(k)){if(has(u,"IMUN")){log(C[u.c].n+" está imune a "+NM[k]);return}if(G.su&&(G.su.s!=u.s||(G.ctlU===G.su&&G.su!==u))){if(nl(u))return;if(has(u,"ESQ")&&!G.ar&&!trI(G.su)&&!G.ie)return;if(u.c=="gg"&&u.hp>(uq(u,"uq_gg_1")?30:50)&&!G.rf&&!np(u)){G.rf=1;const sr=G.su;log(C[u.c].n+" devolveu "+NM[k]);why(sr,"Brilho Irradiante do Gogeta devolveu "+NM[k],IMG.gg_p);pst(u,"dev");add(sr,k,t,(k=="ITSEL"||k=="IZAN")?sr.lsk:v);rvxEv(u,"devolve",{k,para:G.u.indexOf(sr)});G.rf=0;return}}}if(k=="DILAC"){const o=u.st.find(x=>x.k=="DILAC");if(o){o.v=Math.min(DILMAX,(o.v||1)+(v||1));if(G.su&&G.su.s!=u.s)o.by=G.u.indexOf(G.su);mkQ(u,v||1);return}v=Math.min(DILMAX,v||1);t=99}if(k!="ARM"){const fx=u.st.find(x=>x.k==k&&x.nr);if(fx){fx.t=Math.max(fx.t,t);if(DB.includes(k))mkQ(u,1);return}if(k!="CARGA")rm(u,k)}if(!G.sim&&G.su&&k!="ARM"){if(DB.includes(k)&&G.su.s!=u.s)sx(G.su,"deb",1);else if(!DB.includes(k)&&G.su.s==u.s)sx(G.su,"buf",1)}u.st.push({k,t,v,nr:t>=999?1:undefined,f:u.s===G.cur?1:0,z:G.su&&G.su.c=="za"&&G.su.s!=u.s&&DB.includes(k)?G.su.s:undefined});if(DB.includes(k))mkQ(u,k=="DILAC"?(v||1):1);if(DB.includes(k)&&k!="EXP"&&G.su&&G.su.s!=u.s&&G.lead[G.su.s]=="ar"){const e=u.st.find(y=>y.k=="EXP");if(!e||e.t<1)add(u,"EXP",1)}/* Vinculo com Kurama: cada efeito recebido por um inimigo barateia a ultimate do Naruto */if(G.u)G.u.forEach(z=>{if(z.c=="nar"&&z.alive&&z.s!=u.s&&!np(z))z.nz=(z.nz||0)+1});/* Selo Magnetico: anula o buff recebido e castiga o alvo */if(!DB.includes(k)&&!(SI[k]&&SI[k][1])&&!G.jsl&&has(u,"JSELO")){G.jsl=1;try{const q=u.st.map(y=>y.k).lastIndexOf(k);if(q>=0)u.st.splice(q,1);const sl=u.st.find(y=>y.k=="JSELO"),N=(sl&&typeof sl.v=="number")?G.u[sl.v]:G.u.find(z=>z.c=="nar"&&z.s!=u.s);log("Marca do Jiton anulou "+(NM[k]||k)+" em "+C[u.c].n)}catch(e){}finally{G.jsl=0}}};
 const arm=u=>u.ar+u.st.filter(x=>x.k=="ARM").reduce((a,x)=>a+x.v,0);
 /* ===== REDUCAO DE DANO (%) =====
    A terceira defesa do jogo, ao lado de ARMADURA e BARREIRA. Corta uma
@@ -294,6 +294,8 @@ function redSrc(u){const L=[];if(!u||!u.alive||u.sb)return L;if(u.c=="zeke")L.pu
  {const y=u.st&&u.st.find(z=>z.k=="ERTK");if(y&&y.v)L.push({v:y.v,src:"Tatakae! (Eco Despertado)"})}
  {const y=u.st&&u.st.find(z=>z.k=="TUFR");if(y&&y.v)L.push({v:y.v,src:"Fruto da Árvore do Poder"})}
  {const y=u.st&&u.st.find(z=>z.k=="BJRD");if(y&&y.v)L.push({v:y.v,src:"Truque Sujo"})}
+ if(u.c=="itachi")L.push({v:20,src:"Passiva: Sacrifício"});
+ if(u.c=="madara"&&!np(u)&&u.mdK)L.push({v:mdrRd(u),src:"Passiva: Com ou sem Susano!? ("+u.mdK+" acúmulo"+(u.mdK>1?"s":"")+")"});
  return L}
 /* redDm, nao 'red': ja existem tres variaveis locais chamadas red no arquivo
    (duas de prefers-reduced-motion, uma de reducao de recarga) e elas sombreiam
@@ -376,17 +378,17 @@ function sbLevanta(morto){
 const sbPode=(u,k)=>!(u&&u.sb&&k&&(k.ult||k.zk));
 /* os vivos que contam como gente: fora as sombras */
 const vivos=n=>G.u.filter(x=>x.s==n&&x.alive&&!semCorpo(x));
-const ally=u=>G.u.filter(x=>x.s==u.s&&x.alive&&!semCorpo(x)),foes=u=>(G.ctlU&&G.ctlU===u)?ctlAlv(u):G.u.filter(x=>x.s!=u.s&&x.alive&&!semCorpo(x)&&(u.c=="tr"||!has(x,"INV")));
+const ally=u=>G.u.filter(x=>x.s==u.s&&x.alive&&!semCorpo(x)),foes=u=>mdrFo(u,(G.ctlU&&G.ctlU===u)?ctlAlv(u):G.u.filter(x=>x.s!=u.s&&x.alive&&!semCorpo(x)&&(trI(u)||!has(x,"INV"))));
 const log=m=>{if(G.sim)return;G.log.unshift(G.hv!=null?{m,ic:G.ic,t:G.t,hv:G.hv}:{m,ic:G.ic,t:G.t});G.log.length=Math.min(G.log.length,1000)};
 function zoneEnd(u){/* habilidade de campo acaba quando quem a criou é derrotado */
  const i=G.u.indexOf(u);
  if(u.c=="sayaka"&&u.syZ){u.syZ=0;G.zs[u.s]=0;log("Sala de Concerto! acabou: "+shn(u.c)+" foi derrotada")}
- if(u.c=="zeke"&&G.zeZ&&G.zeZ.u===i){G.zeZ=null;G.zs[u.s]=0;G.u.forEach(x=>{x.st=x.st.filter(y=>!(y.k=="BCURA"&&y.zz))});log("Plano de Eutanásia! acabou: "+shn(u.c)+" foi derrotado")}
- if(u.c=="kf"&&G.kz&&G.kzu===i){G.kz=0;G.zs[u.s]=0;G.kzu=null;log("Aura Incontrolável acabou: "+shn(u.c)+" foi derrotada")}
- if(u.c=="gi"&&G.zd&&G.zd[u.s]&&G.zdu===i){G.zd[u.s]=0;G.zs[u.s]=0;G.zdu=null;
+ if(u.c=="zeke"&&G.zeZ&&(G.zeZ.u===i||u.zeC)){u.zeC=0;G.zs[u.s]=0;{const o=G.u.findIndex(x=>x!==u&&x.alive&&x.zeC);if(o>=0)G.zeZ={s:G.u[o].s,u:o};else{G.zeZ=null;G.u.forEach(x=>{x.st=x.st.filter(y=>!(y.k=="BCURA"&&y.zz))})}}log("Plano de Eutanásia! acabou: "+shn(u.c)+" foi derrotado")}
+ if(u.c=="kf"&&G.kz&&(G.kzu===i||u.kzC)){u.kzC=0;G.zs[u.s]=0;{const o=G.u.findIndex(x=>x!==u&&x.alive&&x.kzC);if(o>=0)G.kzu=o;else{G.kz=0;G.kzu=null}}log("Aura Incontrolável acabou: "+shn(u.c)+" foi derrotada")}
+ if(u.c=="gi"&&G.zd&&G.zd[u.s]&&(G.zdu===i||u.zdC)){u.zdC=0;G.zd[u.s]=0;G.zs[u.s]=0;{const o=G.u.findIndex(x=>x!==u&&x.alive&&x.zdC);G.zdu=o>=0?o:null}
   G.u.filter(x=>x.s==u.s).forEach(x=>{x.st=x.st.filter(y=>!(y.k=="ESQ"&&y.zi))});
   log("A verdadeira luta começa agora acabou: "+shn(u.c)+" foi derrotado")}}
-function die(u,by){if(!u||!u.alive)return 0;/* já derrotado: a derrota não roda duas vezes */if(EVS.on&&!G.sim)EVS.dh=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR")));/* banner DESTRUIDO: golpe com DESTRUICAO, alvo marcado, ou o campo Aincrad (ninguem revive) */u.dstM=(G.dst||(u.st&&u.st.some(y=>y.k=="DESTR")))?1:0;const _bnd=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR"))||(G.cf=="aincrad"&&u&&!fdI(u))||!!G.zeZ);if(u.alive&&has(u,"SANG"))G.u.filter(x=>x.c=="gbk"&&x.alive&&x.s!=u.s&&!np(x)).forEach(x=>{if(!x.kfree){x.kfree=1;pst(x,"lib");log("Kaioken x10!: próxima habilidade de "+C[x.c].n+" não consome HP")}});if(u.c=="homura"&&u.alive&&!np(u)&&hoSalva(u))return 0;if(u.c=="black"&&u.alive&&!np(u)){if(!u.im){u.im=1;u.hp=1;add(u,"IMORT",1);log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(u,"IMORT")?" e imortal":""));return 0}if(has(u,"IMORT")&&!(by&&by.c=="tr")){u.hp=1;return 0}}if((u.c=="g2"||u.c=="tu")&&!u.rv&&u.alive&&(np(u)||semRev(u)))log(shn(u.c)+" não reviveu: "+(semRev(u)||"PARALISIA bloqueou a passiva"));if(u.c=="g2"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>(y.nr&&!DB.includes(y.k)&&!["MARC","SCOUT","TOON"].includes(y.k)));u.br=uq(u,"uq_g2_1")?25:0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});add(u,"IMUN",999);log("Gohan SSJ2 reviveu com o HP completo e ficou imune a debuffs");return 0}if(u.c=="tu"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.dbl=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr);u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log("Turles reviveu com o HP completo");return 0}if(has(u,"REVV")&&!semRev(u)){rm(u,"REVV");u.rv=1;u.rvk="div";u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr&&y.k!="REVV");u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log(shn(u.c)+" reviveu com o HP completo (Pedra Divina do Retorno da Alma)");return 0}if(has(u,"REVV")&&semRev(u))log(shn(u.c)+" não reviveu: "+semRev(u));if(jwFolego(u)){bnMarca(u,by,_bnd);return 0}
+function die(u,by){if(!u||!u.alive)return 0;/* já derrotado: a derrota não roda duas vezes */if(u.c=="minato")mnDestr(u);if(EVS.on&&!G.sim)EVS.dh=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR")));/* banner DESTRUIDO: golpe com DESTRUICAO, alvo marcado, ou o campo Aincrad (ninguem revive) */u.dstM=(G.dst||(u.st&&u.st.some(y=>y.k=="DESTR")))?1:0;const _bnd=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR"))||(G.cf=="aincrad"&&u&&!fdI(u))||!!G.zeZ);if(u.alive&&has(u,"SANG"))G.u.filter(x=>x.c=="gbk"&&x.alive&&x.s!=u.s&&!np(x)).forEach(x=>{if(!x.kfree){x.kfree=1;pst(x,"lib");log("Kaioken x10!: próxima habilidade de "+C[x.c].n+" não consome HP")}});if(u.c=="homura"&&u.alive&&!np(u)&&hoSalva(u))return 0;if(u.c=="black"&&u.alive&&!np(u)){if(!u.im){u.im=1;u.hp=1;add(u,"IMORT",1);log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(u,"IMORT")?" e imortal":""));return 0}if(has(u,"IMORT")){u.hp=1;return 0}}if((u.c=="g2"||u.c=="tu")&&!u.rv&&u.alive&&(np(u)||semRev(u)))log(shn(u.c)+" não reviveu: "+(semRev(u)||"PARALISIA bloqueou a passiva"));if(u.c=="g2"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>(y.nr&&(!DB.includes(y.k)||y.k=="MNSHK")&&!["MARC","SCOUT","TOON"].includes(y.k)));u.br=uq(u,"uq_g2_1")?25:0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});add(u,"IMUN",999);log("Gohan SSJ2 reviveu com o HP completo e ficou imune a debuffs");return 0}if(u.c=="tu"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.dbl=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr);u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log("Turles reviveu com o HP completo");return 0}if(has(u,"REVV")&&!semRev(u)){rm(u,"REVV");u.rv=1;u.rvk="div";u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr&&y.k!="REVV");u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log(shn(u.c)+" reviveu com o HP completo (Pedra Divina do Retorno da Alma)");return 0}if(has(u,"REVV")&&semRev(u))log(shn(u.c)+" não reviveu: "+semRev(u));if(jwFolego(u)){bnMarca(u,by,_bnd);try{mnQueda(u)}catch(e){}return 0}
  u.alive=false;u.hp=0;u.st=[];u.br=0;u.free=0;zoneEnd(u);/* dano fixo contínuo acaba quando o alvo é derrotado: nao passa para outro inimigo */
  G.rep=G.rep.filter(r=>!(r.fx&&r.t===u));[0,1].forEach(s=>{if(G.lead[s]=="black")G.u.filter(x=>x.s==s&&x.alive).forEach(x=>{x.free=1})});
  try{sbLevanta(u)}catch(e){}
@@ -394,6 +396,8 @@ function die(u,by){if(!u||!u.alive)return 0;/* já derrotado: a derrota não rod
  try{knhQueda(u)}catch(e){}
  try{pveAbate(u)}catch(e){}
  try{bnMarca(u,by,_bnd)}catch(e){}
+ try{mdrQueda(u)}catch(e){}
+ try{mnQueda(u)}catch(e){}
  return 1}
 /* Konoha: a queda de um aliado levanta o resto do time */
 function knhQueda(u){if(G.cf!="konoha"||!u||u.sb||u.knhD||fdI(u))return;
@@ -405,7 +409,7 @@ function knhQueda(u){if(G.cf!="konoha"||!u||u.sb||u.knhD||fdI(u))return;
    habilidade (menos a ultimate) no turno seguinte da equipe. Uma vez por
    aliado. Chamado de dentro do die(), antes de ele matar de verdade. */
 function jwFolego(u){
- if(!u||u.sb||u.jwFs)return 0;
+ if(!u||u.sb||u.jwFs||u.jwUsou)return 0;
  if(G.lead[u.s]!=="jw")return 0;
  u.jwFs=1;u.hp=0;u.br=0;u.ar=0;u.st=[];
  log(shn(u.c)+" caiu, mas ainda tem uma jogada antes de sair de campo");
@@ -463,17 +467,17 @@ function pvDmConta(q,tg,v){try{if(!PVDMC||G.sim||!G.pve||!q||!tg||!(v>0))return;
  PVDMC.d[k]=(PVDMC.d[k]||0)+v}catch(e){}}
 function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;if(G.anZero)return{d:0,k:0};
  /* DANO FIXO e exatamente o numero da habilidade: nenhum buff soma, nenhum debuff tira */
- if(sr&&sr.c=="sayaka"&&sr.syOk&&!nb&&(ty=="n"||ty=="c"))ty="d";const fx=(ty==="f");const ini=sr.s!=tg.s||(G.ctlU===sr&&sr!==tg);
+ if(sr&&sr.c=="sayaka"&&sr.syOk&&!nb&&(ty=="n"||ty=="c"))ty="d";const fx=(ty==="f");const ini=sr.s!=tg.s||(G.ctlU===sr&&sr!==tg)||(!!G.mdrRf&&G.mdrRf===sr&&tg===sr);
  /* alvo já derrotado (o golpe continuou depois da queda) ou sem corpo no Fôlego final: nada acontece,
     senão a derrota, o reviver e as recompensas de abate rodavam de novo */
- if(!tg||!tg.alive||tg.jwFs)return{d:0,k:0};
+ if(!tg||!tg.alive||tg.jwFs||tg.sb)return{d:0,k:0};
  if(G.vzU&&!G.sim)try{vozGolpe(sr,tg)}catch(e){}
  if((tg.c=="tu"||tg.c=="g2")&&tg.rv&&tg.rvt===G.t){log(shn(tg.c)+" já reviveu neste turno: dano ignorado");return{d:0,k:0}}
- if(sr.c=="tr"&&!nb&&sr.s!=tg.s&&(has(tg,"ESQ")||has(tg,"INV")||has(tg,"IMORT")||has(tg,"LIM")))pst(sr,"ign");
+ if(trI(sr)&&!nb&&sr.s!=tg.s&&(has(tg,"ESQ")||has(tg,"INV")||has(tg,"LIM")))pst(sr,"ign");
  if(ini&&nl(tg))return{d:0,k:0};
- if(!nb&&ini&&has(tg,"ESQ")&&!G.ar&&!G.dd&&sr.c!="tr"&&!G.ie){log(C[tg.c].n+" esquivou");rvxEv(tg,"esq",{zi:tg.st.some(y=>y.k=="ESQ"&&y.zi)?1:0});G.u.forEach(x=>{if(x.c=="gi"&&x.alive&&!np(x)){x.bn=Math.min(40,x.bn+10);pst(x,"aesq")}});hgEsq(tg,sr);G.u.filter(x=>x.c=="gi"&&x.alive&&x.s==tg.s&&!np(x)).forEach(x=>{if(!sr.alive)return;G.dd=1;const r=hit(x,sr,uq(x,"uq_gi_2")?15:10,"n",1);G.dd=0;why(sr,"Instinto Radiante (Goku Instinto)",IMG.gi_p,-r.d);pst(x,"rad");pst(x,"radd",r.d)});return{d:0,k:0}}
+ if(!nb&&ini&&has(tg,"ESQ")&&!G.ar&&!G.dd&&!trI(sr)&&!G.ie){log(C[tg.c].n+" esquivou");rvxEv(tg,"esq",{zi:tg.st.some(y=>y.k=="ESQ"&&y.zi)?1:0});G.u.forEach(x=>{if(x.c=="gi"&&x.alive&&!np(x)){x.bn=Math.min(40,x.bn+10);pst(x,"aesq")}});hgEsq(tg,sr);G.u.filter(x=>x.c=="gi"&&x.alive&&x.s==tg.s&&!np(x)).forEach(x=>{if(!sr.alive)return;G.dd=1;const r=hit(x,sr,uq(x,"uq_gi_2")?15:10,"n",1);G.dd=0;why(sr,"Instinto Radiante (Goku Instinto)",IMG.gi_p,-r.d);pst(x,"rad");pst(x,"radd",r.d)});return{d:0,k:0}}
  if(G.hgS)G.hgS.add(tg);let d=b+((nb||fx)?0:dm0(sr,G.ar?{tg:"E"}:0).reduce((a,x)=>a+x.v,0))+(!nb&&!fx&&G.kkb&&sr===G.su?G.kkb:0);
- let cr=ty=="c";const ty0=ty;if(!cr&&!nb&&sr.s!=tg.s&&(cpn(sr,"as1")||(cpn(sr,"ca1")&&(sr.cacr||0)>0)))cr=1;/* lider Kirito: chance de critico acumulada */if(!cr&&!nb&&sr.s!=tg.s&&(sr.crc||0)>0&&grnd()*100<sr.crc){cr=1;if(!G.sim)log(C[sr.c].n+" acertou um CRÍTICO ("+sr.crc+"% de chance)")}/* Precisão dos chefes da Torre: 25% de chance de CRÍTICO */if(!cr&&!nb&&sr.s!=tg.s&&pveBm(sr,"pre")&&grnd()*100<25){cr=1;if(!G.sim)log(C[sr.c].n+" acertou um CRÍTICO (Precisão)")}if(cr&&G.u.some(x=>x.s==tg.s&&x.alive&&cpn(x,"ta2"))){cr=0;log(C[tg.c].n+" não recebe CRÍTICO (Eco: Guarda de Ferro)")}const rsT=sr!==tg&&has(tg,"RESIST");/* RESISTENCIA: as defesas nao podem ser ignoradas */if(has(tg,"EXP")&&!rsT)ty="d";if(cr&&!fx)d*=1.5;if(G.pve&&G.pve.mut==="dano20"&&!fx&&sr.s!=tg.s)d*=1.2;if(G.pve&&G.pve.up&&!fx&&sr.s===0&&tg.s===1)d=pveUpDano(sr,tg,d);if(G.pve&&G.pve.bm&&!fx&&sr.s===1&&tg.s===0)d=pveBmDano(sr,d);if(ty0=="f"&&sr.s!=tg.s)d+=ecoV("of5")*cpn(sr,"of5");/* 0.0.9: vale também para efeitos de DANO FIXO */if(!nb&&!fx&&sr.s!=tg.s&&cpn(sr,"ca3")&&tg.hp<=45)d+=5;if(!nb&&!fx&&sr.s!=tg.s&&G.kult&&cpn(sr,"bl3"))d+=(sr.blt||0);if(has(tg,"FRAG")&&!fx)d+=10;d=Math.max(0,Math.floor(d));if(d>0&&!fx&&sr.s!=tg.s&&cpn(tg,"lu3")&&tg.lu3t!==G.t){tg.lu3t=G.t;d=Math.max(0,d-10)}if(d>0&&sr.s!=tg.s&&G.lead[sr.s]=="bj"&&sr.bjt!==G.t&&sr.alive){const n=10,A=Math.max(0,arm(tg)-(tg.aru||0)),B=tg.br;if(A>0||B>0){sr.bjt=G.t;if(B>=A){const x=tkBr(tg,n);if(x)gvBr(sr,x,1)}else{const x=tkArm(tg,n);if(x)gvArm(sr,x,1)}pst(sr,"bjl")}}
+ let cr=ty=="c";const ty0=ty;if(!cr&&!nb&&sr.s!=tg.s&&(cpn(sr,"as1")||(cpn(sr,"ca1")&&(sr.cacr||0)>0))){cr=1;if(!cpn(sr,"as1"))sr.cacU=1}/* lider Kirito: chance de critico acumulada */if(!cr&&!nb&&sr.s!=tg.s&&(sr.crc||0)>0&&grnd()*100<sr.crc){cr=1;if(!G.sim)log(C[sr.c].n+" acertou um CRÍTICO ("+sr.crc+"% de chance)")}/* Precisão dos chefes da Torre: 25% de chance de CRÍTICO */if(!cr&&!nb&&sr.s!=tg.s&&pveBm(sr,"pre")&&grnd()*100<25){cr=1;if(!G.sim)log(C[sr.c].n+" acertou um CRÍTICO (Precisão)")}if(cr&&G.u.some(x=>x.s==tg.s&&x.alive&&cpn(x,"ta2"))){cr=0;log(C[tg.c].n+" não recebe CRÍTICO (Eco: Guarda de Ferro)")}const rsT=sr!==tg&&has(tg,"RESIST");/* RESISTENCIA: as defesas nao podem ser ignoradas */if(has(tg,"EXP")&&!rsT)ty="d";if(cr&&!fx)d*=1.5;if(G.pve&&G.pve.mut==="dano20"&&!fx&&sr.s!=tg.s)d*=1.2;if(G.pve&&G.pve.up&&!fx&&sr.s===0&&tg.s===1)d=pveUpDano(sr,tg,d);if(G.pve&&G.pve.bm&&!fx&&sr.s===1&&tg.s===0)d=pveBmDano(sr,d);if(ty0=="f"&&sr.s!=tg.s&&!G.mnL)d+=ecoV("of5")*cpn(sr,"of5");/* 0.0.9: vale também para efeitos de DANO FIXO */if(!nb&&!fx&&sr.s!=tg.s&&cpn(sr,"ca3")&&tg.hp<=45)d+=5;if(!nb&&!fx&&sr.s!=tg.s&&G.kult&&cpn(sr,"bl3"))d+=(sr.blt||0);if(has(tg,"FRAG")&&!fx)d+=10;d=Math.max(0,Math.floor(d));if(d>0&&!fx&&sr.s!=tg.s&&cpn(tg,"lu3")&&tg.lu3t!==G.t){tg.lu3t=G.t;d=Math.max(0,d-10)}if(d>0&&sr.s!=tg.s&&G.lead[sr.s]=="bj"&&sr.bjt!==G.t&&sr.alive){const n=10,A=Math.max(0,arm(tg)-(tg.aru||0)),B=tg.br;if(A>0||B>0){sr.bjt=G.t;if(B>=A){const x=tkBr(tg,n);if(x)gvBr(sr,x,1)}else{const x=tkArm(tg,n);if(x)gvArm(sr,x,1)}pst(sr,"bjl")}}
  if(typeof CLMED!="undefined"&&CLMED&&sr===CLMED.u&&tg===CLMED.t)CLMED.d+=d;
  /* REDUCAO DE DANO: corta a porcentagem antes de a armadura absorver, so no
     dano que vem do inimigo e nunca em DANO DIRETO ou DANO FIXO. Arredonda para
@@ -481,9 +485,9 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;if(G.anZero)return{d:
  if((rsT||(!fx&&ty!="d"))&&ini&&d>0){const pc=redDm(tg);
   if(pc>0){const corte=Math.floor(d*pc/100);if(corte>0){d-=corte;if(!G.sim)sx(tg,"abs",corte,null)}}}
  let sxa=0;if(rsT||(ty!="f"&&ty!="d"&&(ty!="p"||has(tg,"PARM")))){const av=Math.max(0,arm(tg)-(tg.aru||0)),r=Math.min(d,av);tg.aru=(tg.aru||0)+r;d-=r;sxa+=r}
- const br0=tg.br;if(rsT||(ty!="f"&&ty!="d"&&(ty!="e"||pmUp(tg)))){const a=Math.min(tg.br,d);tg.br-=a;d-=a;sxa+=a}if(EVS.on&&!G.sim&&sr.s!=tg.s&&sxa>0)EVS.adf[tg.s]+=sxa;
- if(has(tg,"LIM")&&!fx&&sr.c!="tr")d=Math.min(d,Math.max(0,25-tg.rec));
- if(!fx)d=capShare(tg,sr,d);if(PVDMC)pvDmConta(pvq||sr,tg,Math.min(d,Math.max(0,tg.hp))+sxa);tg.rec+=d;if(tg.c=="sayaka")tg.syRb=(tg.syRb||0)+d;tg.hp-=d;
+ const br0=tg.br;if(rsT||(ty!="f"&&ty!="d"&&(ty!="e"||pmUp(tg)))){const a=Math.min(tg.br,d);tg.br-=a;if(a>0)brNorm(tg);d-=a;sxa+=a}if(EVS.on&&!G.sim&&sr.s!=tg.s&&sxa>0)EVS.adf[tg.s]+=sxa;
+ if(has(tg,"LIM")&&!fx&&!trI(sr))d=Math.min(d,Math.max(0,25-tg.rec));
+ {const _m=mdrSuAbs(tg,d);sxa+=d-_m;d=_m}if(!fx)d=capShare(tg,sr,d);if(PVDMC)pvDmConta(pvq||sr,tg,Math.min(d,Math.max(0,tg.hp))+sxa);tg.rec+=d;if(tg.c=="sayaka")tg.syRb=(tg.syRb||0)+d;tg.hp-=d;
  /* Karma Desperto: o dano que vem de um inimigo PROVOCADO volta como cura */
  if(d>0&&sr.s!=tg.s&&has(tg,"KDESP")&&has(sr,"PROV")){const gk=heal(tg,(tg.km||0)>=3?d:Math.floor(d/2));if(gk&&!G.sim){pst(tg,"kdesp",gk);log("Karma Desperto: "+C[tg.c].n+" recuperou "+gk+" de HP")}}if(tg.hp>0&&tg.hp<50&&!tg.lu1d&&cpn(tg,"lu1")){tg.lu1d=1;const g1=heal(tg,35);if(g1)log(C[tg.c].n+" recuperou "+g1+" de HP (Eco: Segundo Fôlego)")}if(!G.sim){if(sr.s!=tg.s){sx(sr,"dmg",d);sx(sr,"blk",sxa)}sx(tg,"tk",d,null);sx(tg,"abs",sxa,null)}if(d>0&&sr.s!=tg.s&&sr===G.su)G.ldd=1;let k=0;if(d>0&&G.lead[tg.s]=="gu")tg.ar+=5;
  if(sr.c=="gd"&&!np(sr)&&d>0&&sr.s!=tg.s){const hv=Math.floor(d/2);if(hv>0){pst(sr,"cs",heal(sr,hv));const l=low(sr);if(l)pst(sr,"ca",heal(l,hv))}}
@@ -493,9 +497,9 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;if(G.anZero)return{d:
  if(!nb&&G.su===sr&&sr!==tg&&tg.alive&&tg.hp>0&&(d+sxa)>0&&sr.st.some(y=>y.k=="ZKMAS"))zkMas(sr,tg);
  let exd=0;if(!nb&&sr.s!=tg.s&&tg.alive&&tg.hp>0&&tg.hp<=10&&cpn(sr,"as3")){exd=1;tg.hp=0;log(C[tg.c].n+" foi executado com DESTRUIÇÃO (Eco: Golpe Final)")}
  if(exd)G.dst=1;/* DESTRUIÇÃO é efeito do golpe que mata, não fica marcada no alvo */
- if(tg.hp<=0){if(tg.c=="black"&&!np(tg)&&!tg.im){tg.im=1;tg.hp=1;add(tg,"IMORT",1);rvxEv(tg,"imort");log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(tg,"IMORT")?" e imortal":""))}else if(has(tg,"IMORT")&&sr.c!="tr"){tg.hp=1;rvxEv(tg,"imort")}else if(sakLd(tg)){}else if(capSave(tg))tg.hp=1;else{if(EVS.on&&!G.sim)EVS.fx=(fx||!G.su)?1:0;k=die(tg,sr);EVS.fx=0;if(k)capKill(sr,tg);if(k&&!G.sim&&sr.s!=tg.s){sx(sr,"kill",1);G.lk=[G.u.indexOf(sr),G.su===sr&&G.ski!=null?G.ski:-1]}}}
+ if(tg.hp<=0){if(tg.c=="black"&&!np(tg)&&!tg.im){tg.im=1;tg.hp=1;add(tg,"IMORT",1);rvxEv(tg,"imort");log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(tg,"IMORT")?" e imortal":""))}else if(has(tg,"IMORT")){tg.hp=1;rvxEv(tg,"imort")}else if(sakLd(tg)){}else if(capSave(tg))tg.hp=1;else{if(EVS.on&&!G.sim)EVS.fx=(fx||!G.su)?1:0;k=die(tg,sr);EVS.fx=0;if(k)capKill(sr,tg);if(k&&!G.sim&&sr.s!=tg.s){sx(sr,"kill",1);G.lk=[G.u.indexOf(sr),G.su===sr&&G.ski!=null?G.ski:-1]}}}
  if(exd)G.dst=0;
- log(C[sr.c].n+" → "+C[tg.c].n+": "+d+" de dano"+(cr?" (crítico)":"")+(k?" (derrotado)":""));if(!G.sim)(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(tg),d,cr,m:/Corpo/.test(G.cl||""),n0:RVXN+1},rvxMarca()));rvxDano(tg,d,cr,sxa,br0-tg.br,!nb&&!fx&&G.ar&&G.zd&&G.zd[1-sr.s]&&sr.s!=tg.s);return{d,k,a:sxa}}
+ log(C[sr.c].n+" → "+C[tg.c].n+": "+d+" de dano"+(cr?" (crítico)":"")+(k?" (derrotado)":""));if(!G.sim)(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(tg),d,cr,m:/Corpo/.test(G.cl||""),n0:RVXN+1},rvxMarca()));rvxDano(tg,d,cr,sxa,br0-tg.br,!nb&&!fx&&G.ar&&G.zd&&G.zd[1-sr.s]&&sr.s!=tg.s);if(tg.c=="minato"&&d>0)try{mnDano(tg,d)}catch(e){}return{d,k,a:sxa}}
 const C={}/* os 22 personagens sao definidos logo abaixo em C.<chave>={...} */;
 const GLA={ATORDOADO:"ATORDOAMENTO",ATORDOADA:"ATORDOAMENTO",ATORDOADOS:"ATORDOAMENTO",ATORDOADAS:"ATORDOAMENTO",ATORDOA:"ATORDOAMENTO",PROVOCADO:"PROVOCAÇÃO",PROVOCADA:"PROVOCAÇÃO",PROVOCADOS:"PROVOCAÇÃO",PROVOCADAS:"PROVOCAÇÃO",PARALISADO:"PARALISIA",PARALISADOS:"PARALISIA",EXPOSTO:"EXPOSIÇÃO",EXPOSTOS:"EXPOSIÇÃO",IMUNE:"IMUNIDADE",IMUNES:"IMUNIDADE","INVULNERÁVEL":"INALVEJÁVEL","INVULNERÁVEIS":"INALVEJÁVEL","INALVEJAVEL":"INALVEJÁVEL","INALVEJÁVEIS":"INALVEJÁVEL","INALVEJAVEIS":"INALVEJÁVEL",IMORTAL:"IMORTALIDADE",ESQUIVAR:"ESQUIVA",ESQUIVOU:"ESQUIVA",ACELERADO:"ACELERAÇÃO","FRÁGIL":"FRAGILIDADE",SANGRANDO:"SANGRAMENTO",SANGRAMENTOS:"SANGRAMENTO",ANULADO:"ANULADOR",REVIVE:"REVIVER",REVIVEM:"REVIVER",REVIVEU:"REVIVER",REVIVIDO:"REVIVER"};
 GL._RB="Tira buffs do alvo: só 1 ou todos, como diz o texto. Barreira e armadura não são buffs e não saem.";GL._QB="Zera a barreira ou a armadura do alvo.";GL._CS="Tira os debuffs do alvo e usa cada um para aumentar o dano.";
@@ -541,7 +545,7 @@ function skIcons(t,own){if(!t)return t;const R=skrx(),OM=skOwnMap(own);return br
 function pvCada(u,k,L,nota){L=(L||[]).filter(o=>o&&o.t&&o.t.alive);if(!L.length)return"";const ic=IMG[u.c+"_"+C[u.c].sk.indexOf(k)];
  return"<i class='skpvh'>"+(ic?"<img src='"+ic+"' alt=''> ":"")+"Dano em cada inimigo:</i>"+L.map(o=>"<div class='skpv'><img class='skpf' src='"+IMG[o.t.c+(o.t.fm?"_f2":"_f")]+"' alt=''><span><em>"+shn(o.t.c)+(o.info?" · "+o.info:"")+"</em><b class='neg'>"+Math.max(0,Math.floor(o.d))+" de dano</b></span></div>").join("")+"<i class='skpvn'>"+(nota||"Antes de defesas do alvo (armadura, barreira, redução de dano).")+"</i>"}
 function hpLostPv(u,k,base,bon){let L=[];try{L=tgts(u,k)}catch(e){}if(!L||!L.length)L=foes(u);L=L.filter(t=>t&&t.alive);if(!L.length)return"";
- return"<i class='skpvh'><img src='"+IMG[u.c+"_"+C[u.c].sk.indexOf(k)]+"' alt=''> Dano em cada inimigo:</i>"+L.map(t=>{const lost=Math.max(0,t.mx-Math.max(0,t.hp)),st=Math.floor(lost/20),d=Math.max(0,base+10*st+(bon||0));return"<div class='skpv'><img class='skpf' src='"+IMG[t.c+(t.fm?"_f2":"_f")]+"' alt=''><span><em>"+shn(t.c)+" · perdeu "+lost+" HP"+(st?" (+"+(10*st)+")":"")+"</em><b class='neg'>"+d+" de dano</b></span></div>"}).join("")+"<i class='skpvn'>Antes de defesas do alvo (armadura, barreira, redução de dano).</i>"}
+ return"<i class='skpvh'><img src='"+IMG[u.c+"_"+C[u.c].sk.indexOf(k)]+"' alt=''> Dano em cada inimigo:</i>"+L.map(t=>{const lost=Math.max(0,t.mx-Math.max(0,t.hp)),st=Math.floor(lost/10),d=Math.max(0,base+5*st+(bon||0));return"<div class='skpv'><img class='skpf' src='"+IMG[t.c+(t.fm?"_f2":"_f")]+"' alt=''><span><em>"+shn(t.c)+" · perdeu "+lost+" HP"+(st?" (+"+(5*st)+")":"")+"</em><b class='neg'>"+d+" de dano</b></span></div>"}).join("")+"<i class='skpvn'>Antes de defesas do alvo (armadura, barreira, redução de dano).</i>"}
 function skPreview(u,k){if(!u||!u.alive||!/acúmul|acumul/i.test(k.t))return"";const i=C[u.c].sk.indexOf(k);if(i<0)return"";
  const cap=()=>G.u.map(x=>({hp:Math.max(0,x.hp),alive:x.alive,st:x.st.filter(y=>y.k!="ARM").map(y=>({k:y.k,t:y.t,v:typeof y.v=="number"?y.v:null}))}));
  const S=snap(),Q=G.q,sv={sim:G.sim,bp:G.bp,rn:G.rn,fx:G.fx,cur:G.cur},A=cap(),res=[];let ok=1;
@@ -578,7 +582,7 @@ function dmTxt(kt,s,fb,fmt){if(!s&&!fb)return kt;
  .replace(/ e (\d+) em todos os outros/g,(a,n)=>s?" e "+fmt(n,s)+" em todos os outros":a)}
 /* todo o dano da habilidade é FIXO: os modificadores de dano não valem para ela */
 const soFixo=t=>{const L=[...String(t).matchAll(DMRX)];return L.length>0&&L.every(x=>dfxAt(t,x.index,x[0].length))};
-const sTip=(k,u,nopv)=>{const kt=kTxt(k,u);const m=u&&temDano(kt)&&!soFixo(kt)?dm0(u,tgu(k,u)=="E"||k.tg=="2"?k:0).concat(k.dm?k.dm(u):[]).concat(u.mmL&&G.lead&&G.lead[u.s]=="mami"?[{v:20,src:"Líder: Mami Tomoe (turno anterior sem habilidade)"}]:[]).filter(x=>x.v):[],s=m.reduce((a,x)=>a+x.v,0),cl=x=>x>0?"#7ff2a8":"#ff8a80",sg=x=>(x>0?"+":"")+String(x).replace(".",","),fb=dfxB(u),t=dmTxt(kt,s,fb,(n,tt)=>"<b style='color:"+cl(tt)+"' title='"+n+" "+sg(tt)+"'>"+Math.max(0,+n+tt)+"</b>");const cdf=costD(u,k);const _i=(u&&C[u.c])?C[u.c].sk.indexOf(k):-1;const _up=(u&&_i>=0&&typeof upSk=="function"&&upSk(u,_i))?uqTag(u,_i,u.c):"";const _red=(u?((u.cp?(capUlt(k)?cpn(u,"ut3"):cpn(u,"ut1")):0)+cdUp(u,k)):0);let _rc=k.cd?Math.max(1,k.cd-_red):0;if(k.cdx&&u)_rc=k.cdx(u,_rc);const _rt=k.cd>=99?"Uso único":(_rc!=k.cd?"Recarga <s style='opacity:.6'>"+k.cd+"</s> <b style='color:#7ff2a8'>"+_rc+"</b>":"Recarga "+k.cd);return"<b>"+k.n+(_up?"<em class='tipapr'>Aprimorada</em>":"")+"</b><small>"+(k.ho?(k.hc?"<b style='color:#ff8a80'>−"+k.hc+" HP</b>"+(u&&u.kfree?" (grátis agora)":""):"Sem custo"):(cdf?"<s style='opacity:.6'>"+cdf.b+"</s> <b style='color:"+(cdf.e<cdf.b?"#7ff2a8":"#ff8a80")+"'>"+cdf.e+"</b> "+(k.zk?"Essência":"Energia"):(k.zk?k.zk+" Essência":(k.ki||0)+" Energia"))+(k.hc?" · <b style='color:#ff8a80'>−"+k.hc+" HP</b>"+(u&&u.kfree?" (grátis agora)":""):""))+" · "+_rt+" · "+k.cl+"</small>"+(cfBloq(u,k)?"<i class='tipblq'>Templo de Carthenon: neste campo as ultimates ficam bloqueadas.</i>":"")+"<p>"+skIcons(t,(u&&u.c)||skOwner(k))+"</p>"+_up+(()=>{const dv=u&&u.alive&&k.dpv&&!nopv?k.dpv(u,s):"";return(nopv||/Dano em cada inimigo/.test(dv)?"":skPreview(u,k))+dv})()+(m.length?"<i>Modificadores de dano:</i>"+m.map(x=>"<i><b style='color:"+cl(x.v)+"'>"+sg(x.v)+"</b> "+x.src+"</i>").join(""):"")+(u&&!nopv?skAcu(u,k):"")+gl(kt)};
+const sTip=(k,u,nopv)=>{const kt=kTxt(k,u);const m=u&&temDano(kt)&&!soFixo(kt)?dm0(u,tgu(k,u)=="E"||k.tg=="2"?k:0).concat(k.dm?k.dm(u):[]).concat(u.mmL&&G.lead&&G.lead[u.s]=="mami"?[{v:20,src:"Líder: Mami Tomoe (turno anterior sem habilidade)"}]:[]).filter(x=>x.v):[],s=m.reduce((a,x)=>a+x.v,0),cl=x=>x>0?"#7ff2a8":"#ff8a80",sg=x=>(x>0?"+":"")+String(x).replace(".",","),fb=dfxB(u),t=dmTxt(kt,s,fb,(n,tt)=>"<b style='color:"+cl(tt)+"' title='"+n+" "+sg(tt)+"'>"+Math.max(0,+n+tt)+"</b>");const cdf=costD(u,k);const _i=(u&&C[u.c])?C[u.c].sk.indexOf(k):-1;const _up=(u&&_i>=0&&typeof upSk=="function"&&upSk(u,_i))?uqTag(u,_i,u.c):"";const _red=(u?((u.cp?(capUlt(k)?cpn(u,"ut3"):cpn(u,"ut1")):0)+cdUp(u,k)):0);let _rc=k.cd?Math.max(1,k.cd-_red):0;if(k.cdx&&u)_rc=k.cdx(u,_rc);const _rt=k.cd>=99?"Uso único":(_rc!=k.cd?"Recarga <s style='opacity:.6'>"+k.cd+"</s> <b style='color:#7ff2a8'>"+_rc+"</b>":"Recarga "+k.cd);return"<b>"+k.n+(_up?"<em class='tipapr'>Aprimorada</em>":"")+"</b><small>"+(k.ho?(k.hc?"<b style='color:#ff8a80'>−"+k.hc+" HP</b>"+(u&&u.kfree?" (grátis agora)":""):"Sem custo"):(cdf?"<s style='opacity:.6'>"+cdf.b+"</s> <b style='color:"+(cdf.e<cdf.b?"#7ff2a8":"#ff8a80")+"'>"+cdf.e+"</b> "+(k.zk?"Essência":"Energia"):(k.zk?k.zk+" Essência":k.z0?"0 Essência":(k.ki||0)+" Energia"))+(k.hc?" · <b style='color:#ff8a80'>−"+k.hc+" HP</b>"+(u&&u.kfree?" (grátis agora)":""):""))+" · "+_rt+" · "+k.cl+"</small>"+(cfBloq(u,k)?"<i class='tipblq'>Templo de Carthenon: neste campo as ultimates ficam bloqueadas.</i>":"")+"<p>"+skIcons(t,(u&&u.c)||skOwner(k))+"</p>"+_up+(()=>{const dv=u&&u.alive&&k.dpv&&!nopv?k.dpv(u,s):"";return(nopv||/Dano em cada inimigo/.test(dv)?"":skPreview(u,k))+dv})()+(m.length?"<i>Modificadores de dano:</i>"+m.map(x=>"<i><b style='color:"+cl(x.v)+"'>"+sg(x.v)+"</b> "+x.src+"</i>").join(""):"")+(u&&!nopv?skAcu(u,k):"")+gl(kt)};
 const pTip=(n,t,l)=>"<b>"+n+"</b><small>"+l+"</small><p>"+skIcons(t,txOwner(t))+"</p>"+gl(t);
 const tip=$("#tip");let hold=0,shown=0;
 function att(e,fn,ck){let px=0,py=0;
@@ -586,26 +590,26 @@ function att(e,fn,ck){let px=0,py=0;
  try{e.style.webkitTouchCallout="none";e.style.webkitUserSelect="none";e.style.userSelect="none"}catch(x){}
 e.onpointerdown=ev=>{shown=0;px=ev.clientX;py=ev.clientY;clearTimeout(hold);hold=setTimeout(()=>{shown=1;const th=fn();if(th==null)return;tip.innerHTML=th;tip.style.display="block";const r=tip.getBoundingClientRect();const cd=tip.querySelector(".cd,.ltip");tip.style.left=Math.max(6,cd?(innerWidth-r.width)/2:Math.min(ev.clientX,innerWidth-r.width-6))+"px";tip.style.top=Math.max(6,cd?(innerHeight-r.height)/2:ev.clientY-r.height-14)+"px"},220)};
  const off=()=>{clearTimeout(hold);if(!HVLK)tip.style.display="none"};e.onpointerup=off;e.onpointerleave=off;e.onpointercancel=()=>{off();shown=1;setTimeout(()=>{shown=0},350)};e.onpointermove=ev=>{if(!shown&&Math.hypot(ev.clientX-px,ev.clientY-py)>10)clearTimeout(hold)};e.oncontextmenu=v=>v.preventDefault();e.onclick=v=>{v.stopPropagation();if(!shown&&ck)ck()}}
-const KIMAX=6,zgMax=s=>G.lead[s]=="gg"?9:7;/* máximo de Essência gerada na partida *//* limite de Energia armazenada por time */
+const KIMAX=6,zgMax=s=>G.lead[1-s]=="itachi"?5:G.lead[s]=="gg"?9:7;/* máximo de Essência gerada na partida *//* limite de Energia armazenada por time */
 function begin(){if(!G.sim&&G.t==0){G.sth=[[0,stHp(0),stHp(1)]];G.lk=null}G.ski=null;const SB0=G.sim?null:G.u.map(x=>[x.br,arm(x)]);try{return begin0()}finally{if(SB0)G.u.forEach((x,j)=>{if(!SB0[j])return;/* unidade nascida durante o turno (sombra): nao havia antes */const db=x.br-SB0[j][0],da=arm(x)-SB0[j][1];if(db>0)sx(x,"bar",db,-1);if(da>0)sx(x,"arm",da,-1)})}}
 function begin0(){const s=G.cur,me=G.u.filter(x=>x.s==s&&x.alive&&!semCorpo(x));G.t++;G.tc[s]++;G.u.forEach(x=>{if(x.c=="eren"&&x.fm==1&&!has(x,"TITA"))erVolta(x)});{const k0=G.ki[s];G.ki[s]=Math.min(KIMAX,G.ki[s]+(G.t==1?2:me.filter(x=>!has(x,"BKI")).length)+lvKi(s));if(G.pve)pveInicio(s,k0)}{const L=G.lead[s]=="gg",g=Math.min(L?2:1,zgMax(s)-G.zg[s]);if(g>0){G.zk[s]+=g;G.zg[s]+=g}}
  /* Muralha Maria: no inicio do turno de cada equipe, so os personagens dela
     perdem HP maximo, e ninguem fica com menos de 50 de HP maximo. Se o HP
     maximo subir, o personagem volta a perder ate chegar nos 50. */
- if(G.cf=="maria"){let c=0;G.u.forEach(x=>{if(x.s!=s||!x.alive||x.sb||fdI(x))return;if(x.c=="sak")return;/* Byakugou: a Sakura nao pode ter o HP maximo reduzido */
+ if(G.cf=="maria"){let c=0;G.u.forEach(x=>{if(x.s!=s||!x.alive||x.sb||fdI(x))return;if(x.c=="sak"&&!np(x))return;/* Byakugou: a Sakura nao pode ter o HP maximo reduzido */
   const piso=MRMAX;if(x.mx<=piso)return;
   const cai=Math.min(MRPASSO,x.mx-piso);x.mrP=(x.mrP||0)+cai;x.mx=Math.max(1,x.mx-cai);x.hp=Math.min(x.hp,x.mx);c++});
   if(c)log("Muralha Maria: todos perderam "+MRPASSO+" de HP máximo")}
  G.u.forEach(x=>{x.rec=0;x.aru=0});capTurn(me,s);G.su=null;G.ar=0;if(G.lead[s]=="a17")me.forEach(x=>heal(x,15));
  if(G.lead[s]=="za"){const nd=G.u.filter(x=>x.s!=s&&x.alive).reduce((a,x)=>a+x.st.filter(y=>deb(y)).length,0);
   if(nd){me.forEach(x=>heal(x,5*nd*1));log("Líder Zamasu Fundido: "+(5*nd*1)+" de HP para a equipe ("+nd+" debuff(s) no time inimigo)")}}if(me.some(x=>x.c=="gu"&&!np(x))){const GU=me.find(x=>x.c=="gu"&&!np(x));pst(GU,"tur");me.forEach(a=>{a.st=a.st.filter(y=>!(y.k=="ARM"&&y.g));a.st.push({k:"ARM",t:2,v:15,g:1});pst(GU,"arm",15);})}
- G.u.forEach(x=>{if(!G.kz)return;x.br=0;if(!has(x,"PARM")){x.ar=0;x.st=x.st.filter(y=>y.k!="ARM")}});
+ G.u.forEach(x=>{if(!G.kz)return;x.br=x.itBr?Math.min(x.br,20):0;if(!has(x,"PARM")){x.ar=0;x.st=x.st.filter(y=>y.k!="ARM"||y.it)}});
  if(G.lead[1-s]=="tr"){const o=G.u.find(y=>y.s!=s&&y.alive);me.forEach(x=>{PVDMQ="L"+(1-s);hit(o||x,x,10,"f",1)})}
  /* DILACERAÇÃO: DILDANO de DANO FIXO por acúmulo no início do turno do time do alvo */
  me.forEach(x=>{const y=x.st.find(z=>z.k=="DILAC");if(!y||!x.alive)return;const n=Math.max(1,Math.min(DILMAX,y.v||1)),q=G.u[y.by],o=q&&q.s!=x.s?q:(G.u.find(z=>z.s!=s&&z.alive)||x);
   const b=dilBon(x,y);PVDMQ=(q&&q.s!=x.s?q:null)||G.u.find(z=>z.s!=x.s&&z.c=="mik"&&!z.sb)||null;const r=hit(o,x,(DILDANO+b)*n,"f",1);y.tn=(y.tn||0)+1;log(C[x.c].n+" sofreu "+((r&&r.d)||0)+" de DANO FIXO da DILACERAÇÃO ("+n+" acúmulo"+(n>1?"s":"")+(b?", +"+b+" por acúmulo da passiva Eu sou extremamente forte":"")+")")});
- clBegin(me);try{hoInicio(s)}catch(e){}
- me.forEach(x=>{if(!hoPar(x))x.cd=x.cd.map(c=>Math.max(0,c-1));if(x.c=="za"&&!np(x)){const lw=x.hp<=50;pst(x,"cura",heal(x,lw?40:15));if(lw)pst(x,"forte")}{const tn=x.st.find(y=>y.k=="TOON");if(tn){if(!tn.v.alive)x.st=x.st.filter(y=>y!==tn);else{const nb=x.st.filter(isb).length;tn.c=nb>=1?0:(tn.c||0)+1;if(tn.c>=3&&x.alive){if(die(x,tn.v))log(C[x.c].n+" foi executado pela Toon Force");else log(C[x.c].n+" resistiu à execução da Toon Force")}}}}if(has(x,"SANG")&&x.c!="sak"){const h0=x.hp;x.mx=Math.max(1,x.mx-10);x.hp=Math.min(x.hp,x.mx);if(PVDMC&&h0>x.hp)pvDmConta(PVDMC.sg.get(x)||G.u.find(z=>z.s!=x.s&&["gbk","za","g2","tr"].includes(z.c)&&!z.sb),x,h0-x.hp)}if(has(x,"REGEN")){const rg=x.st.find(y=>y.k=="REGEN");heal(x,(rg&&rg.v)||20)}if(x.c=="sak"){if(G.tc[s]>1&&!x.byu0){pst(x,"rest");heal(x,25);x.byk=Math.min(uq(x,"uq_sak_1")?5:4,(x.byk||0)+1)}x.byu0=0}if(x.c=="beast"&&!np(x)&&!x.st.some(y=>DB.includes(y.k))){x.bn+=10;pst(x,"tur")}if(x.c=="a17"&&!np(x))ally(x).forEach(a=>{const v=Math.floor(a.br/3);if(v>0){a.br-=v;pst(x,"cura",heal(a,v))}});if(has(x,"AURA"))G.ki[s]=Math.min(KIMAX,G.ki[s]+1);if(has(x,"DREN")&&G.ki[s]>0){G.ki[s]--;G.ki[1-s]=Math.min(KIMAX,G.ki[1-s]+1);log("Drenagem de Energia: "+C[x.c].n+" perdeu 1 de Energia para o time inimigo")}});
+ clBegin(me);try{hoInicio(s)}catch(e){}try{k3Inicio(s)}catch(e){}
+ me.forEach(x=>{if(!hoPar(x))x.cd=x.cd.map(c=>Math.max(0,c-1));if(x.c=="za"&&!np(x)){const lw=x.hp<=50;pst(x,"cura",heal(x,lw?40:15));if(lw)pst(x,"forte")}{const tn=x.st.find(y=>y.k=="TOON");if(tn){if(!tn.v.alive)x.st=x.st.filter(y=>y!==tn);else{const nb=x.st.filter(isb).length;tn.c=nb>=1?0:(tn.c||0)+1;if(tn.c>=3&&x.alive){if(die(x,tn.v))log(C[x.c].n+" foi executado pela Toon Force");else log(C[x.c].n+" resistiu à execução da Toon Force")}}}}if(has(x,"SANG")&&(x.c!="sak"||np(x))){const h0=x.hp;x.mx=Math.max(1,x.mx-10);x.hp=Math.min(x.hp,x.mx);if(PVDMC&&h0>x.hp)pvDmConta(PVDMC.sg.get(x)||G.u.find(z=>z.s!=x.s&&["gbk","za","g2","tr"].includes(z.c)&&!z.sb),x,h0-x.hp)}if(has(x,"REGEN")){const rg=x.st.find(y=>y.k=="REGEN");heal(x,(rg&&rg.v)||20)}if(x.c=="sak"){if(G.tc[s]>1&&!x.byu0&&!np(x)){pst(x,"rest");heal(x,25);x.byk=Math.min(uq(x,"uq_sak_1")?5:4,(x.byk||0)+1)}x.byu0=0}if(x.c=="beast"&&!np(x)&&!x.st.some(y=>DB.includes(y.k))){x.bn+=10;pst(x,"tur")}if(x.c=="a17"&&!np(x))ally(x).forEach(a=>{const v=Math.floor(a.br/3);if(v>0){a.br-=v;pst(x,"cura",heal(a,v))}});if(has(x,"AURA"))G.ki[s]=Math.min(KIMAX,G.ki[s]+1);if(has(x,"DREN")&&G.ki[s]>0){G.ki[s]--;G.ki[1-s]=Math.min(KIMAX,G.ki[1-s]+1);log("Drenagem de Energia: "+C[x.c].n+" perdeu 1 de Energia para o time inimigo");try{pnDren(x)}catch(e){}}});
  /* ===== turno das sombras =====
     Elas nao rodam as passivas de turno do morto, so as habilidades dele: uma
     sombra da Sakura nao pode ficar se curando sem ter HP. Aqui so anda a
@@ -619,17 +623,17 @@ function begin0(){const s=G.cur,me=G.u.filter(x=>x.s==s&&x.alive&&!semCorpo(x));
   x.cd=x.cd.map(c=>Math.max(0,c-1));
   if(--x.sbt<=0){x.alive=false;x.st=[];log("A sombra de "+shn(x.c)+" se desfez")}});
  /* a sombra nao e gente: um time so com sombra ja perdeu */
- const dd=n=>!vivos(n).length;if(dd(0)||dd(1)){G.win=dd(0)?1:0;G.q=[];G.sel=null;render();return}render();botPlay()}
+ const dd=n=>!vivos(n).length;if(dd(0)||dd(1)){G.win=dd(0)&&dd(1)?2:dd(0)?1:0;G.q=[];G.sel=null;render();return}render();botPlay()}
 function spent(){return G.q.reduce((a,x)=>{const k=C[x.u.c].sk[x.i];return[a[0]+ck(x.u,k,x),a[1]+cz(x.u,k,x)]},[0,0])}
 /* a fila inteira, na ordem em que está, cabe na Energia e na Essência do lado s */
 function qPaga(s){const p=spent();return p[0]<=G.ki[s]&&p[1]<=G.zk[s]}
-function ok(u,i){const k=C[u.c].sk[i],s=u.s;if(k.hc&&!u.sb&&!u.kfree&&u.hp<=hcOf(u,k))return 0;if(G.win!=null||k.pv||s!=G.cur||(G.bot&&s==1&&!G.bp)||(G.online&&G.me>=0&&s!==G.me)||!u.alive||u.cd[i]>0||has(u,"ATORD")||G.q.some(a=>a.u==u&&a.i==i)||G.q.filter(a=>a.u==u).length>=(has(u,"ACEL")||rbDupla(u)?2:1)||(k.rq&&!k.rq(u))||!sbPode(u,k)||((u.jwFs&&(k.ult||k.zk))||cfBloq(u,k))/* nem a sombra, nem quem esta em folego final, nem no Templo de Carthenon */||(k.zn&&G.zs[s])||(!skVis(u,k))||(k.sw&&u.al.hp<=0)||(k.iv&&G.u.some(z=>z.c=="sas"&&z.s!=s&&z.alive&&!np(z)))||(has(u,"PAVOR")&&pavDano(k))||(has(u,"RESTR")&&!pavDano(k))||(k.tg!="S"&&k.tg!="A"&&!tgts(u,k).length))return 0;const p=spent();return ck(u,k)<=G.ki[s]-p[0]&&cz(u,k)<=G.zk[s]-p[1]}
+function ok(u,i){const k=C[u.c].sk[i],s=u.s;if(k.hc&&!u.sb&&!u.kfree&&u.hp<=hcOf(u,k))return 0;if(G.win!=null||k.pv||s!=G.cur||(G.bot&&s==1&&!G.bp)||(G.online&&G.me>=0&&s!==G.me)||!u.alive||u.cd[i]>0||has(u,"ATORD")||G.q.some(a=>a.u==u&&a.i==i)||G.q.filter(a=>a.u==u).length>=(has(u,"ACEL")||rbDupla(u)?2:1)+mnLivre(u)||(k.rq&&!k.rq(u))||k3Bloq(u,i)||!sbPode(u,k)||((u.jwFs&&(k.ult||k.zk))||cfBloq(u,k))/* nem a sombra, nem quem esta em folego final, nem no Templo de Carthenon */||(k.zn&&(G.zs[s]||G.q.some(a=>a.u&&a.u.s===s&&!(a.u===u&&a.i===i)&&C[a.u.c].sk[a.i]&&C[a.u.c].sk[a.i].zn)))||(!skVis(u,k))||(k.sw&&u.al.hp<=0)||(k.iv&&G.u.some(z=>z.c=="sas"&&z.s!=s&&z.alive&&!np(z)))||(has(u,"PAVOR")&&pavDano(k))||(has(u,"RESTR")&&!pavDano(k))||(k.tg!="S"&&k.tg!="A"&&!tgts(u,k).length))return 0;const p=spent();return ck(u,k)<=G.ki[s]-p[0]&&cz(u,k)<=G.zk[s]-p[1]}
 function tgu(k,u){return (u&&u.cln&&u.c=="nar"&&k&&k.tg=="e")?"E":(k&&k.tg)}/* Clones das Sombras: alvo unico vira todos os inimigos */
-function tgts(u,k){if(k.tgf)return k.tgf(u);if(k.tg=="A")return ally(u);if(k.tg=="X")return ally(u).concat(tgts(u,Object.assign({},k,{tg:"e"})));if(has(u,"CTRL"))return ctlAlv(u);let f=(k.ii||(k.iiq&&uq(u,k.iiq)))?G.u.filter(x=>x.s!=u.s&&x.alive):foes(u);const p=u.st.find(x=>x.k=="PROV");if(p&&p.v.alive&&f.includes(p.v))f=[p.v];return f}
+function tgts(u,k){if(k.tgf)return k.tgf(u);if(k.tg=="A")return ally(u);if(k.tg=="X")return ally(u).concat(tgts(u,Object.assign({},k,{tg:"e"})));if(has(u,"CTRL"))return ctlAlv(u);let f=(k.ii||(k.iiq&&uq(u,k.iiq)))?G.u.filter(x=>x.s!=u.s&&x.alive&&!semCorpo(x)):foes(u);const p=u.st.find(x=>x.k=="PROV");if(p&&p.v.alive&&f.includes(p.v))f=[p.v];return f}
 function qpush(a){if(a.o==null)a.o=++G.qo;G.q.push(a);G.q.sort((x,y)=>(x.o||0)-(y.o||0))}
 const nrm=s=>String(s).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9 ]/g,"").trim();
 function reqIdx(c,i){const k=C[c].sk[i];if(!k||!k.rq)return -1;const m=/“([^”]+)”/.exec(k.t);if(!m)return -1;const w=nrm(m[1]);return C[c].sk.findIndex((s,j)=>j!==i&&nrm(s.n)===w)}
-function pick(u,i){if(G.online&&G.me<0)return;if(falTrava())return;G.qo=G.qo||0;const qi=G.q.findIndex(a=>a.u==u&&a.i==i);if(qi>=0&&!(G.bot&&u.s==1)){G.q.splice(qi,1);render();return}if(!ok(u,i)){const k0=C[u.c].sk[i];if(k0&&k0.rq&&!k0.rq(u)&&u.s===G.cur){const j=reqIdx(u.c,i);if(j>=0&&!G.q.some(a=>a.u==u&&a.i==j)&&ok(u,j)){G.rqf={u:G.u.indexOf(u),i:j,t:Date.now()};return pick(u,j)}}return}const k=C[u.c].sk[i];if((k.tg=="S"||tgu(k,u)=="E")&&G.bot&&u.s==1){qpush({u,i});if(G.sel&&G.sel.u==u)G.sel=null}else G.sel=G.sel&&G.sel.u==u&&G.sel.i==i?null:Object.assign({u,i,o:++G.qo},k.vz?{z:1}:{});render()}
+function pick(u,i){if(G.online&&G.me<0)return;if(falTrava())return;G.qo=G.qo||0;const qi=G.q.findIndex(a=>a.u==u&&a.i==i);if(qi>=0&&!(G.bot&&u.s==1)){G.q.splice(qi,1);qSaneia();render();return}if(!ok(u,i)){const k0=C[u.c].sk[i];if(k0&&k0.rq&&!k0.rq(u)&&u.s===G.cur){const j=reqIdx(u.c,i);if(j>=0&&!G.q.some(a=>a.u==u&&a.i==j)&&ok(u,j)){G.rqf={u:G.u.indexOf(u),i:j,t:Date.now()};return pick(u,j)}}return}const k=C[u.c].sk[i];if((k.tg=="S"||tgu(k,u)=="E")&&G.bot&&u.s==1){qpush({u,i});if(G.sel&&G.sel.u==u)G.sel=null}else G.sel=G.sel&&G.sel.u==u&&G.sel.i==i?null:Object.assign({u,i,o:++G.qo},k.vz?{z:1}:{});render()}
 const LK={tr:"Trunks do Futuro SSJ (Z)",rd:"Raditz",ar:"Arale (C)",kf:"Kefla SSJ2",za:"Zamasu Fundido",gg:"Gogeta Blue",mg:"Mini Goku SSJ4 (D)",tu:"Turles",gd:"Goku SSJ Deus (S)",gi:"Goku Instinto Superior Completo (S)"},ROS=["beast","gu","a17","black","mv"].concat(Object.keys(LK));
 GL.PURIFICAR="Remove a quantidade de debuffs indicada na habilidade (por exemplo, PURIFICA 2 debuffs). Se forem mais debuffs que o número, saem os que mais atrapalham. Debuffs que não podem ser removidos ficam.";GL.PERFURANTE="Dano que ignora a armadura.";GL.ENERGIZADO="Dano que ignora a BARREIRA, mas continua sendo reduzido pela ARMADURA.";GL.DIRETO="Dano que ignora a REDUÇÃO DE DANO, a ARMADURA e a BARREIRA e vai direto para a vida.";GL["CRÍTICO"]="Dano multiplicado por 1,5. Alguns Ecos e personagens dão chance de CRÍTICO; a Guarda de Ferro impede que o time receba um.";GL.FIXO="Dano que atinge diretamente a vida do alvo, ignorando redução de dano, barreira e armadura, e só é parado se o alvo atingido ou quem causou a habilidade for derrotado.";
 
@@ -642,14 +646,14 @@ function grnd(){if((!G.online&&!G.rsOff)||G.sim||G.bp)return Math.random();
  let t=(h+0x6D2B79F5)>>>0;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
 function run(){const s=G.cur;G.rn=1;G.ctlU=null;G.kkU=0;G.u.forEach(x=>x.nx=0);G.q.forEach(a0=>{rvxPasso({k:"custo"});/* os alvos mortos saem so desta execucao: a jogada da fila fica como foi escolhida (as simulacoes do bot nao a alteram) */const a=a0.ts?Object.assign({},a0,{ts:a0.ts.filter(x=>x.alive)}):a0;const u=a.u;if(!u.alive||has(u,"ATORD"))return;const k=C[u.c].sk[a.i];let t=a.t;G.ctlU=has(u,"CTRL")?u:null;if(t&&t.c=="bj"&&t.s!=u.s&&tgu(k,u)=="e"&&!np(t)&&t.bjp!=null){const g=G.u[t.bjp];if(g&&g.alive&&g.s==t.s&&g!==t){log("Morra por mim!: "+C[g.c].n+" recebeu a habilidade no lugar de Boujack");t=g}}
   if(t&&(t.s!=s||G.ctlU===u)&&!t.alive){const f=foes(u);if(!f.length)return;t=f[0]}
-  G.su=u;G.nul=[];G.cp=[];G.dst=0;G.nvpd=0;G.ar=tgu(k,u)=="E"||k.tg=="2";if(u.c=="mg"&&!np(u)&&(u.nx||0)>=1&&!k.zk){pst(u,"seg");pst(u,"eco",Math.max(0,(k.ki||0)+(has(u,"SOBR")?1:0)-(G.lead[u.s]=="mg"?1:0)+fk(u)))}{let _k=ck(u,k,a),_z=cz(u,k,a);if(cpn(u,"ut5")&&!G.sim&&grnd()<.4){if(_k||_z)log(C[u.c].n+" não gastou recursos (Eco: Sorte do Guerreiro)");_k=0;_z=0}G.ki[s]-=_k;G.zk[s]-=_z;try{hoGasta(s,_z,u,a)}catch(e){}G.ski=a.i;sx(u,"use",1);sx(u,"kis",_k);sx(u,"zks",_z);}if(u.free&&(u.nx||0)==0)u.free=0;if(u.sed&&(u.nx||0)==0)u.sed=0;u.nx=(u.nx||0)+1;if(u.c=="sak")u.byu0=1;u.cd[a.i]=k.cd?Math.max(2,k.cd+1-(G.lead[u.s]=="hange"&&k.cd<50?1:0)-(u.cp?(capUlt(k)?cpn(u,"ut3"):cpn(u,"ut1")):0)-cdUp(u,k)):0;if(G.pve&&G.pve.mut==="recarga"&&k.cd&&k.cd<99)u.cd[a.i]++;if(k.par!=null)u.cd[k.par]=u.cd[a.i];if(u.cd[a.i]>1&&u.cd[a.i]<99&&hoLT(u)){u.cd[a.i]=2*(u.cd[a.i]-1)+1;if(k.par!=null)u.cd[k.par]=u.cd[a.i]}
+  G.su=u;G.nul=[];G.cp=[];G.dst=0;G.nvpd=0;G.ar=tgu(k,u)=="E"||k.tg=="2";if(u.c=="mg"&&!np(u)&&(u.nx||0)>=1&&!k.zk){pst(u,"seg");pst(u,"eco",Math.max(0,(k.ki||0)+(has(u,"SOBR")?1:0)-(G.lead[u.s]=="mg"?1:0)+fk(u)))}{let _k=ck(u,k,a),_z=cz(u,k,a);if(cpn(u,"ut5")&&!G.sim&&grnd()<.4){if(_k||_z)log(C[u.c].n+" não gastou recursos (Eco: Sorte do Guerreiro)");_k=0;_z=0}_k=Math.min(_k,Math.max(0,G.ki[s]));_z=Math.min(_z,Math.max(0,G.zk[s]));G.ki[s]-=_k;G.zk[s]-=_z;try{hoGasta(s,_z,u,a)}catch(e){}G.ski=a.i;sx(u,"use",1);sx(u,"kis",_k);sx(u,"zks",_z);}if(u.free&&(u.nx||0)==0)u.free=0;if(u.sed&&(u.nx||0)==0)u.sed=0;u.nx=(u.nx||0)+1;if(u.c=="sak")u.byu0=1;u.cd[a.i]=k.cd?Math.max(2,k.cd+1-(G.lead[u.s]=="hange"&&k.cd<50?1:0)-(u.cp?(capUlt(k)?cpn(u,"ut3"):cpn(u,"ut1")):0)-cdUp(u,k)):0;if(G.pve&&G.pve.mut==="recarga"&&k.cd&&k.cd<99)u.cd[a.i]++;if(k.par!=null)u.cd[k.par]=u.cd[a.i];if(u.cd[a.i]>1&&u.cd[a.i]<99&&hoLT(u)){u.cd[a.i]=2*(u.cd[a.i]-1)+1;if(k.par!=null)u.cd[k.par]=u.cd[a.i]}
   if(has(u,"INVEST")){const it=tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]).filter(x=>x.alive):t&&t.s!=s?[t]:[];if(it.length){rm(u,"INVEST");G.su=u;G.ar=tgu(k,u)=="E"||k.tg=="2";it.forEach(x=>add(x,"ATORD",1))}}
   if(k.hc&&!u.sb){const hcv=hcOf(u,k);if(u.kfree){u.kfree=0;log("Kaioken x10!: "+C[u.c].n+" não consumiu HP");pst(u,"free")}else if(hcv>0){u.hp=Math.max(1,u.hp-hcv);pst(u,"hpc",hcv)}}
   G.kkb=0;if(G.lead[u.s]=="gbk"&&!G.kkU&&(a.kk||(G.kkc&&G.kkc[kkKey(u,a.i)]))&&kkDmg(k)&&u.hp>20){G.kkU=1;u.hp-=20;G.kkb=20;log("Kaioken do líder: "+C[u.c].n+" consumiu 20 de HP para +"+G.kkb+" de dano")}
-  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;rvxPasso({k:"acao",u:G.u.indexOf(u),sk:k,t:t&&t.s!=u.s?G.u.indexOf(t):null});log(C[u.c].n+" usa "+k.n);if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&(x.s!=u.s||(G.ctlU===u&&x!==u)));const PR=u.c=="tr"?[]:T0.filter(x=>((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;if(G.ctlU===u&&!G.sim&&(k.tg=="e"||k.tg=="E"||k.tg=="2"))try{rvxEv(u,"ctAge",{alv:(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):[t]).filter(x=>x&&x.alive).map(x=>G.u.indexOf(x))})}catch(e){}G.vzU=u;const _arB=arAntes(u);try{if(a.cl&&a.cl.ok&&a.cl.d.alive)clAplica(u,a,t);else if(!rbBlinda(u,k,a))k.fn(u,a.ts||t,a)}finally{try{arDepois(u,_arB)}catch(e){}G.vzU=null;try{vozSolta()}catch(e){}}G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x));try{anDepois(u,k,tg)}catch(e){}try{rbDepois(u,k,tg)}catch(e){}try{mdDepois(u,k)}catch(e){}try{mmDepois(u)}catch(e){}}G.ic=null;G.su=null;G.ctlU=null;});G.ctlU=null;G.rn=0}
+  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;rvxPasso({k:"acao",u:G.u.indexOf(u),sk:k,t:t&&t.s!=u.s?G.u.indexOf(t):null});log(C[u.c].n+" usa "+k.n);try{k3Usa(u,k,a)}catch(e){}if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&(x.s!=u.s||(G.ctlU===u&&x!==u)));G.mdrQ=[];const PR=T0.filter(x=>(!k.nan&&((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x))||mdrAntes(u,k,a,x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;if(G.ctlU===u&&!G.sim&&(k.tg=="e"||k.tg=="E"||k.tg=="2"))try{rvxEv(u,"ctAge",{alv:(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):[t]).filter(x=>x&&x.alive).map(x=>G.u.indexOf(x))})}catch(e){}G.vzU=u;const _arB=arAntes(u);try{if(a.cl&&a.cl.ok&&a.cl.d)clAplica(u,a,t);else if(!rbBlinda(u,k,a)){const _q=G.mdrQ&&G.mdrQ.length;if(_q)G.mdrRf=u;try{k.fn(u,_q?mdrTroca(u,a.ts||t):a.ts||t,_q&&a.ts?Object.assign({},a,{ts:mdrTroca(u,a.ts)}):a)}finally{G.mdrRf=null;G.mdrQ=[]}}}finally{try{arDepois(u,_arB)}catch(e){}G.vzU=null;try{vozSolta()}catch(e){}}G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x));try{anDepois(u,k,tg)}catch(e){}try{rbDepois(u,k,tg)}catch(e){}try{mdDepois(u,k)}catch(e){}try{mdrTengai()}catch(e){}try{mmDepois(u)}catch(e){}}G.ic=null;G.su=null;G.ctlU=null;});G.ctlU=null;G.rn=0}
 function fireReps(s){/* a anulacao do Cooler (uma armadura por acao) nao herda a marca da ultima acao nem das simulacoes do bot */G.nvpd=0;G.rep=G.rep.filter(r=>{if(r.u.s!=s||r.w==null)return true;if(r.fx&&!r.t.alive)return false;/* o dano fixo acaba com o alvo */
-  if(r.u.alive&&r.t.alive&&(!has(r.t,"INV")||r.u.c=="tr")){G.ic=IMG[r.u.c+"_"+(r.i||0)];G.cl="A Distância";G.su=r.u;G.ski=r.i||0;G.nul=[];G.cp=[];G.ar=0;if(r.kr&&r.t.nxp===0)r.kg=(r.kg||0)+15;/* o dano acumula a cada turno parado */{const _rh=hit(r.u,r.t,(r.v||15)+(r.kg||0)+(r.arm?arBn(r.u):0)+(r.zkp?zkBn(r.u,r.t):0),r.ty||"e");if(r.dr&&r.u.c=="sak")sakDr(r.u,_rh.d)}G.ic=null;G.su=null;G.ski=null}
-  return r.fx?r.u.alive:--r.n>0});}
+  if(r.u.alive&&r.t.alive&&(!has(r.t,"INV")||trI(r.u))){G.ic=IMG[r.u.c+"_"+(r.i||0)];G.cl="A Distância";G.su=r.u;G.ski=r.i||0;G.nul=[];G.cp=[];G.cpsk={};G.ar=0;if(r.kr&&r.t.nxp===0)r.kg=(r.kg||0)+15;/* o dano acumula a cada turno parado */{const _rh=hit(r.u,r.t,(r.v||15)+(r.kg||0)+(r.arm?arBn(r.u):0)+(r.zkp?zkBn(r.u,r.t):0),r.ty||"e");if(r.dr&&r.u.c=="sak")sakDr(r.u,_rh.d)}G.ic=null;G.su=null;G.ski=null}
+  return r.fx?r.u.alive:--r.n>0});try{mdrTengai()}catch(e){}}
 const EMPT=15;   /* turnos sem ninguém perder vida que encerram a partida */
 const TLIM=50;   /* teto de turnos: defesas permanentes seguram a partida para sempre
                     se um pingo de dano reaparecer antes dos 15 turnos de EMPT */
@@ -657,9 +661,9 @@ const TLIM=50;   /* teto de turnos: defesas permanentes seguram a partida para s
 const hpLado=n=>G.u.filter(x=>x.s==n&&x.alive).reduce((a,x)=>a+Math.max(0,x.hp),0);
 const empate=()=>G.win===2;
 function endTurn(){if(G.scr!="p"||G.win!=null||RFZ)return;if(clAntes())return;/* a99: Clash antes de a fila rodar */const s=G.cur;const hp0=G.u.map(x=>x.hp);rvxRe({k:"livre"});run();G.u.forEach(x=>{if(x.c=="mg"&&x.s==s)x.mgl=Math.max(0,(x.nx||0)-1)});G.ski=null;rvxPasso({k:"rep"});fireReps(s);rvxPasso({k:"livre"});stPush();G.rep.forEach(r=>{if(r.w==null)r.w=G.t});
- G.u.filter(x=>x.s==s).forEach(x=>{x.nxp=x.nx||0});try{mmFim(s)}catch(e){}sasIkaz(s);
- rvxPasso({k:"exp"});G.u.filter(x=>x.s==s).forEach(x=>{x.st.forEach(y=>{if(y.f)y.f=0;else if(!(hoPar(x)&&deb(y)))y.t--});hgExpira(x);brExp(x);x.st=x.st.filter(y=>y.t>0)});try{hoFim(s)}catch(e){}try{syFim(s)}catch(e){}rvxPasso({k:"livre"});
- const dead=n=>!G.u.some(x=>x.s==n&&x.alive);if(dead(0)||dead(1)){G.win=dead(0)?1:0;G.q=[];G.sel=null;render();return}
+ G.u.filter(x=>x.s==s).forEach(x=>{x.nxp=x.nx||0});try{mmFim(s)}catch(e){}try{k3Fim(s)}catch(e){}sasIkaz(s);
+ rvxPasso({k:"exp"});G.u.filter(x=>x.s==s).forEach(x=>{x.st.forEach(y=>{if(y.f)y.f=0;else if(!(hoPar(x)&&deb(y)))y.t--});hgExpira(x);brExp(x);x.st=x.st.filter(y=>y.t>0)});try{hoFim(s)}catch(e){}try{syFim(s)}catch(e){}try{mdrTengai()}catch(e){}rvxPasso({k:"livre"});
+ const dead=n=>!G.u.some(x=>x.s==n&&x.alive);if(dead(0)||dead(1)){G.win=dead(0)&&dead(1)?2:dead(0)?1:0;G.q=[];G.sel=null;render();return}
  /* defesas permanentes podem travar a partida: ninguém morre e ninguém desiste.
     Se ninguém perder vida por EMPT turnos, decide quem tem mais vida somada. */
  if(G.u.some((x,i)=>x.hp<hp0[i]))G.tDano=G.t;
@@ -673,19 +677,19 @@ function endTurn(){if(G.scr!="p"||G.win!=null||RFZ)return;if(clAntes())return;/*
   G.win=a>b?0:b>a?1:2;G.porTempo=1;
   log("Limite de "+TLIM+" turnos: decidido pela vida restante ("+a+" x "+b+")");
   G.q=[];G.sel=null;render();return}
- G.cur=1-s;G.q=[];G.sel=null;G.kkc={};rvxPasso({k:"inicio"});begin();rvxPasso(null);if(!G.sim&&!RVXREM&&RVXQ.length)setTimeout(()=>{try{rvxTocar()}catch(e){}},0)}
-function newGame(){pannOff();G.clZ=[];G.veh=[];G.vcv=[];G.vch=[];G.vah=[];try{bnNova()}catch(e){}/* a Energia extra do lider Levi vale so para a partida em que foi ganha */G.lvki=[0,0];G.zeZ=null;G.zkLT=["",""];G.ctlU=null;G._ctk=null;G._ctr=null;G._ctAnim=0;G._wan=null;G._prk=null;G._prf=0;G._prkG=null;setTimeout(()=>{try{prgComeca()}catch(e){}},0);G.dsnap=G.dsnapN||null;G.dsnapN=null;G.tutp=G._tutn?1:0;G._tutn=0;const T=G.tm;try{lbSalvaTime()}catch(e){}try{if(!G.sim)voxPre(T)}catch(e){}try{VPS.forEach(([c,v])=>{if(T&&T.some(t=>t.slice(1).includes(c)))vPre(v)});ULTV.forEach(V=>{if(T&&T.some(t=>t.slice(1).includes(V.c)))vPre(V.src)})}catch(e){}RFZ=0;G.g2m=0;G.g2v=0;G.g2seen={};G.erSeen={};SBV=[0,0];Object.assign(G,{rs:0,t:0,ki:[0,0],zk:[0,0],zg:[0,0],tc:[0,0],sbcd:[0,0],q:[],sel:null,u:[],rep:[],log:[],win:null,bp:0,sim:0,nul:[],ar:0,dd:0,su:null,kz:0,zs:[0,0],zd:[0,0],dr:[0,0],lead:G.ann?["none","none"]:[T[0][0],T[1][0]],ldisp:[T[0][0],T[1][0]],scr:"p",cf:G.fd=="x"?"x":G.fd&&G.fd!="r"?G.fd:FDS[Math.floor(Math.random()*FDS.length)].k});
+ G.cur=1-s;G.q=[];G.sel=null;G.kkc={};rvxPasso({k:"inicio"});begin();if(G.u.some((x,i)=>x.hp<hp0[i]))G.tDano=G.t;rvxPasso(null);if(!G.sim&&!RVXREM&&RVXQ.length)setTimeout(()=>{try{rvxTocar()}catch(e){}},0)}
+function newGame(){pannOff();G.tDano=null;G.kkc={};G.zdu=null;G.kzu=null;G.clZ=[];G.veh=[];G.vcv=[];G.vch=[];G.vah=[];try{bnNova()}catch(e){}/* a Energia extra do lider Levi vale so para a partida em que foi ganha */G.lvki=[0,0];G.zeZ=null;G.zkLT=["",""];G.ctlU=null;G._ctk=null;G._ctr=null;G._ctAnim=0;G._wan=null;G._prk=null;G._prf=0;G._prkG=null;setTimeout(()=>{try{prgComeca()}catch(e){}},0);G.dsnap=G.dsnapN||null;G.dsnapN=null;G.tutp=G._tutn?1:0;G._tutn=0;const T=G.tm;try{lbSalvaTime()}catch(e){}try{if(!G.sim)voxPre(T)}catch(e){}try{VPS.forEach(([c,v])=>{if(T&&T.some(t=>t.slice(1).includes(c)))vPre(v)});ULTV.forEach(V=>{if(T&&T.some(t=>t.slice(1).includes(V.c)))vPre(V.src)})}catch(e){}try{if(!G.sim)ColecaoFX.prepara(Object.keys(UFXCAT).filter(k=>T&&T.some(t=>t.slice(1).includes(UFXCAT[k].key))))}catch(e){}RFZ=0;G.g2m=0;G.g2v=0;G.g2seen={};G.erSeen={};SBV=[0,0];Object.assign(G,{rs:0,t:0,ki:[0,0],zk:[0,0],zg:[0,0],tc:[0,0],sbcd:[0,0],q:[],sel:null,u:[],rep:[],log:[],win:null,bp:0,sim:0,nul:[],ar:0,dd:0,su:null,kz:0,zs:[0,0],zd:[0,0],dr:[0,0],lead:G.ann?["none","none"]:[T[0][0],T[1][0]],ldisp:[T[0][0],T[1][0]],scr:"p",cf:G.fd=="x"?"x":G.fd&&G.fd!="r"?G.fd:FDS[Math.floor(Math.random()*FDS.length)].k});
  T.forEach((t,s)=>t.slice(1).forEach(c=>G.u.push({s,c,hp:100,mx:100,ar:0,br:0,st:[],cd:C[c].sk.map(()=>0),bn:0,rec:0,alive:true,im:0,rv:0,dbl:0,rvt:0,nx:0,fm:0,gk:0,gz:0,ept:0,al:{hp:100,mx:100}})));
  /* G.ann diz que os dois times tiraram o mesmo lider e as habilidades de lider
     se anulam. Nao tem nada a ver com eco: a flag estava desligando a build
     inteira dos dois times nessas partidas. So o tutorial joga sem eco. */
- G.cap=G.tutp?[null,null]:((G.online&&G.capO)?G.capO:[capLoad(),G.mode=="t"?capLoad():(G.bot?ecoBot():null)]);capApply();G.u.forEach(x=>{x.mrP=0;if(x.c=="sak"){x.byk=uq(x,"uq_sak_1")?4:3;x.bya=0;x.byu0=0}if(x.c=="sas")x.cd[6]=3;x.sld=0;if(x.c=="tr"&&uq(x,"uq_tr_2")){add0(x,"HER",999);const y=x.st.find(z=>z.k=="HER");if(y)y.nr=1;x.cd[0]=99;x.herP=1}if(x.c=="tr"&&uq(x,"uq_tr_1")){}});
+ G.cap=G.tutp?[null,null]:((G.online&&G.capO)?G.capO:[capLoad(),G.mode=="t"?capLoad():(G.bot?ecoBot():null)]);if(G.pve&&!G.pve.ecos&&!G.online&&G.cap[0])G.cap=[null,G.cap[1]];capApply();G.u.forEach(x=>{x.mrP=0;if(x.c=="sak"){x.byk=uq(x,"uq_sak_1")?4:3;x.bya=0;x.byu0=0}if(x.c=="sas")x.cd[6]=3;x.sld=0;if(x.c=="tr"&&uq(x,"uq_tr_2")){add0(x,"HER",999);const y=x.st.find(z=>z.k=="HER");if(y)y.nr=1;x.cd[0]=99;x.herP=1}if(x.c=="tr"&&uq(x,"uq_tr_1")){}});
  G.u.filter(x=>x.c=="gu").forEach(g=>G.u.filter(x=>x.s==g.s).forEach(x=>x.st.push({k:"ARM",t:2,v:15,g:1})));[0,1].forEach(s=>{if(G.lead[s]=="gd")G.u.filter(x=>x.s==s).forEach(x=>x.st.push({k:"IMUN",t:2}))});G.u.forEach(x=>{if(x.c=="mami")x.mq=2});[0,1].forEach(s=>{if(G.lead[s]=="homura")G.u.filter(x=>x.s!=s).forEach(x=>{x.cd=x.cd.map(c=>c+2)})});[0,1].forEach(s=>{if(G.lead[s]=="rb")G.u.filter(x=>x.s!=s).forEach(x=>{if(!x.st.some(y=>y.k=="IMUN"))x.st.push({k:"PAVOR",t:2})})});[0,1].forEach(s=>{if(G.lead[s]=="kf")G.u.filter(x=>x.s!=s).forEach(x=>{if(!x.st.some(y=>y.k=="IMUN"))x.st.push({k:"SOBR",t:2})})});
  G.u.filter(x=>x.c=="gi").forEach(x=>{add(x,"ESQ",999);const r=x.st.find(y=>y.k=="ESQ");if(r)r.nr=1});
  G.u.filter(x=>x.c=="zeke").forEach(x=>{x.ar+=10;x.br+=15});
  [0,1].forEach(s=>{if(G.lead[s]=="gi")G.u.filter(x=>x.s==s).forEach(x=>{x.mx+=35;x.hp+=35})});[0,1].forEach(s=>{if(G.lead[s]=="mv")G.u.filter(x=>x.s!=s).forEach(x=>{const v=20+10*Math.floor(Math.max(0,x.mx-100)/10);if(PVDMC)pvDmConta("L"+s,x,Math.min(v,Math.max(0,x.hp)));x.hp-=v})});
- G.u.filter(x=>x.c=="jw").forEach(jwCapStart);
- if(G.pve)pveAplica();G.u.forEach(x=>x.mx0=x.mx);G.cur=G.tutp?0:(G.curF===0||G.curF===1)?G.curF:Math.random()<.5?0:1;/* treino guiado: o jogador sempre começa; online, o sorteio vem do servidor (G.curF) */PLAST=null;ANI.clear();G.annB=1;begin()}
+ G.u.filter(x=>x.c=="jw").forEach(jwCapStart);try{k3Start()}catch(e){}
+ if(G.pve)pveAplica();G.u.forEach(x=>{x.mx0=x.mx;x.st.forEach(y=>{if(y.f)y.f=0})});/* a198: sem o G.cur da partida anterior */G.cur=G.tutp?0:(G.curF===0||G.curF===1)?G.curF:Math.random()<.5?0:1;/* treino guiado: o jogador sempre começa; online, o sorteio vem do servidor (G.curF) */PLAST=null;ANI.clear();G.annB=1;begin()}
 function snap(){return JSON.stringify({t:G.t,c:G.cur,ki:G.ki,zk:G.zk,n:G.u.length,sbcd:(G.sbcd||[0,0]).slice(),f:{kz:G.kz,zs:G.zs,zd:G.zd,dr:G.dr,zg:G.zg,kkU:G.kkU||0,dst:G.dst||0,lvki:(G.lvki||[0,0]).slice(),cpsv:(G.cpsv||[0,0]).slice(),kzu:(G.kzu==null?null:G.kzu),zeZ:G.zeZ||null,zkLT:(G.zkLT||["",""]).slice(),zdu:(G.zdu==null?null:G.zdu)},u:G.u.map(x=>({...x,cd:x.cd.slice(),st:x.st.map(y=>({...y,v:typeof y.v=="object"?G.u.indexOf(y.v):y.v}))})),r:G.rep.map(r=>({...r,u:G.u.indexOf(r.u),t:G.u.indexOf(r.t)}))})}
 function rs(S){const d=JSON.parse(S);G.t=d.t;G.cur=d.c;G.ki=d.ki;G.zk=d.zk;Object.assign(G,d.f);d.u.forEach((x,i)=>{const o=G.u[i];for(const k in o)if(!(k in x))delete o[k];/* remove campos criados durante a simulação do bot (ex.: free do líder Black) */Object.assign(o,x);G.u[i].st.forEach(y=>{if(y.k=="PROV"||y.k=="SCOUT"||y.k=="TOON")y.v=G.u[y.v]})});G.rep=d.r.map(r=>({...r,u:G.u[r.u],t:G.u[r.t]}));
  /* uma morte durante a simulacao pode ter levantado uma sombra: sem isto ela
@@ -693,11 +697,11 @@ function rs(S){const d=JSON.parse(S);G.t=d.t;G.cur=d.c;G.ki=d.ki;G.zk=d.zk;Objec
  if(d.n!=null&&G.u.length>d.n)G.u.length=d.n;
  if(d.sbcd)G.sbcd=d.sbcd.slice()}
 const SV={REVV:34,TROC:16,JSELO:-8,CDAN:6,INV:30,IMORT:28,ESQ:14,REFL:14,IMUN:12,AURA:10,RAIVA:10,ACEL:18,LIM:8,INVEST:10,ANUL:10,HER:12,DESC:8,ATORD:-34,PARAL:-22,EXP:-14,SOBR:-12,BKI:-14,BCURA:-6,ANTIB:-8,FRAG:-10,DREN:-10,EXAU:-10,SANG:-8,PROV:-8,DESTR:-6,MARC:-6,SCOUT:-4,TOON:-12,CAOS:-6};
-const EVK={a:75,m:1.15,s:1.6,k:2,z:4};
-function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)));if(!al[1-s])return 1e6;if(!al[s])return -1e6;
+const RBPESO=45,EVK={a:75,m:1.15,s:1.6,k:2,z:4};
+function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)));if(!al[0]&&!al[1])return 0;if(!al[1-s])return 1e6;if(!al[s])return -1e6;
  let v=EVK.z*(G.zk[s]-G.zk[1-s])+EVK.k*.75*(G.ki[s]-G.ki[1-s]);{/* limite de Energia: Energia que vai transbordar no próximo turno vale menos */const ov=t=>Math.max(0,G.ki[t]+G.u.filter(x=>x.s==t&&x.alive&&!semCorpo(x)).length-KIMAX);v-=EVK.k*.45*(ov(s)-ov(1-s))}
  G.u.forEach(x=>{if(!x.alive||semCorpo(x))return;/* sombra nao tem vida para pesar */const m=x.s==s?1:-EVK.m;let w=x.hp+.8*x.br+1.2*arm(x)+EVK.a;
-  if(x.c=="tu"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="black"&&!x.im)w+=22;
+  if(x.c=="tu"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="black"&&!x.im)w+=22;if(x.c=="madara"&&x.mdSu>0)w+=x.mdSu*.9;if(x.c=="pain")w+=(x.pnC||0)*5;if(x.c=="rb"&&x.rbUlt)w+=RBPESO;if(x.c=="minato")w+=Math.min(6,x.mnC||0)*2+(x.mnSf?4:0);if(x.c=="kyoko")w+=(x.kyP||0)*8+(x.kyAc||0)*.2;
   if(x.hp<=30)w-=(30-x.hp)*.4;
   if(x.mx<100)w-=(100-x.mx)*.3;/* HP maximo perdido deixa o personagem mais fragil: o bot valoriza devolver */
   if(x.crc)w+=Math.min(100,x.crc)*.25;/* chance de CRITICO acumulada vale como poder de dano */
@@ -708,10 +712,10 @@ function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)))
   if(x.c=="tu"&&!x.rv){const B=G.u.find(b=>b.c=="beast"&&b.alive&&b.s!=x.s);if(B&&B.cd[3]<=1&&G.zk[B.s]>=cz(B,C.beast.sk[3]))w-=has(x,"EXP")?45:15}
   v+=m*w});return v}
 function opts(u){const r=[];C[u.c].sk.forEach((k,i)=>{if(!ok(u,i))return;if(k.tg=="S"||tgu(k,u)=="E")r.push({u,i});else if(k.tg=="2"){const f=tgts(u,k);if(f.length<2)r.push({u,i,ts:f});else f.forEach((a,x)=>f.slice(x+1).forEach(b=>r.push({u,i,ts:[a,b]})))}else if(k.vz){const m=u.free?(k.vzm||4):Math.min(k.vzm||4,G.zk[u.s]-spent()[1]);tgts(u,k).forEach(t=>{for(let z=1;z<=m;z++)r.push({u,i,t,z})})}else tgts(u,k).forEach(t=>{r.push({u,i,t});if(k.mqo&&mmQ(u)>=1)r.push({u,i,t,z:1})})});if(G.lead[u.s]=="gbk"&&u.hp>45)r.slice().forEach(a=>{if(kkDmg(C[u.c].sk[a.i]))r.push(Object.assign({},a,{kk:1}))});return r}
-function adv(){G.t++;const s=G.cur,n=1-s;G.u.filter(x=>x.s==s).forEach(x=>{x.nxp=x.nx||0});try{mmFim(s)}catch(e){}G.u.filter(x=>x.s==s).forEach(x=>{x.st.forEach(y=>{if(y.f)y.f=0;else if(!(hoPar(x)&&deb(y)))y.t--});hgExpira(x);brExp(x);x.st=x.st.filter(y=>y.t>0)});try{hoFim(s)}catch(e){}try{syFim(s)}catch(e){}G.cur=n;const m=G.u.filter(x=>x.s==n&&x.alive);G.ki[n]=Math.min(KIMAX,G.ki[n]+m.length);if(G.zg[n]<zgMax(n))G.zk[n]++;/* o limite segue o do jogo (7, ou 9 com o lider Gogeta) */G.u.forEach(x=>{x.rec=0;x.aru=0});m.forEach(x=>{if(!hoPar(x))x.cd=x.cd.map(c=>Math.max(0,c-1))});try{hoInicio(n)}catch(e){}}
-function greedy(s){G.cur=s;G.q=[];G.u.filter(x=>x.s==s&&x.alive).flatMap(x=>has(x,"ACEL")?[x,x]:[x]).forEach(u=>{let b=null,S=snap();run();let bv=ev(s);rs(S);
+function adv(){G.t++;const s=G.cur,n=1-s;G.u.filter(x=>x.s==s).forEach(x=>{x.nxp=x.nx||0});try{mmFim(s)}catch(e){}try{k3Fim(s)}catch(e){}G.u.filter(x=>x.s==s).forEach(x=>{x.st.forEach(y=>{if(y.f)y.f=0;else if(!(hoPar(x)&&deb(y)))y.t--});hgExpira(x);brExp(x);x.st=x.st.filter(y=>y.t>0)});try{hoFim(s)}catch(e){}try{syFim(s)}catch(e){}try{mdrTengai()}catch(e){}G.cur=n;const m=G.u.filter(x=>x.s==n&&x.alive);G.ki[n]=Math.min(KIMAX,G.ki[n]+m.length);if(G.zg[n]<zgMax(n))G.zk[n]++;/* o limite segue o do jogo (7, ou 9 com o lider Gogeta) */G.u.forEach(x=>{x.rec=0;x.aru=0});m.forEach(x=>{if(!hoPar(x))x.cd=x.cd.map(c=>Math.max(0,c-1))});try{hoInicio(n)}catch(e){}}
+function greedy(s){G.cur=s;G.q=[];G.u.filter(x=>x.s==s&&x.alive).flatMap(mnVez).forEach(u=>{let b=null,S=snap();run();let bv=ev(s);rs(S);
   opts(u).forEach(a=>{const S2=snap();G.q.push(a);run();const v=ev(s);rs(S2);G.q.pop();if(v>bv){bv=v;b=a}});if(b)G.q.push(b)});return G.q.slice()}
-function best1(P,lim){G.cur=P;G.q=[];const us=G.u.filter(x=>x.s==P&&x.alive).flatMap(x=>has(x,"ACEL")?[x,x]:[x]),L=[];let n=0;
+function best1(P,lim){G.cur=P;G.q=[];const us=G.u.filter(x=>x.s==P&&x.alive).flatMap(mnVez),L=[];let n=0;
  const dfs=k=>{if(n>lim)return;if(k==us.length){n++;const q=G.q.slice(),S=snap();run();L.push({q,v:ev(P)});rs(S);return}dfs(k+1);opts(us[k]).forEach(a=>{G.q.push(a);dfs(k+1);G.q.pop()})};
  dfs(0);L.sort((a,b)=>b.v-a.v);return L}
 function perms(a){if(a.length<2)return[a];const r=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>r.push([x].concat(p))));return r}
@@ -720,15 +724,15 @@ function perms(a){if(a.length<2)return[a];const r=[];a.forEach((x,i)=>perms(a.sl
 const BLVN=["Iniciante","Fácil","Médio","Difícil","Extremo"],BLVC=["#3b8cff","#2fbf5a","#f5c518","#ff8a1f","#ff3b3b"],BLVD=["Para quem está começando: joga sem pensar muito.","Erra bastante, mas já usa boas jogadas.","Escolhe bem cada personagem, com alguns erros.","Pensa no time inteiro antes de agir.","Calcula tudo e prevê a sua resposta."];
 function blvGet(){try{const v=localStorage.getItem("za_blv");return v==null?3:Math.max(0,Math.min(4,+v))}catch(e){return 3}}
 function blvSet(v){try{localStorage.setItem("za_blv",String(v))}catch(e){}document.querySelectorAll("select[data-blv]").forEach(s=>{s.value=String(v);s.style.color=BLVC[v];s.style.borderColor=BLVC[v]})}
-function blv(){if(G.pve&&Number.isInteger(G.pve.blv))return G.pve.blv;if(G.rkBlv!=null)return +G.rkBlv;/* fila ranqueada: o bot acompanha o rank */
+function blv(){if(G.tutp&&G.scr=="p")return 0;if(G.pve&&Number.isInteger(G.pve.blv))return G.pve.blv;if(G.rkBlv!=null)return +G.rkBlv;/* fila ranqueada: o bot acompanha o rank */
  if(G.online&&typeof O!="undefined"&&O.d&&O.d.blv!=null)return +O.d.blv;if(G.mode=="o"&&typeof O!="undefined"&&O.d&&O.d.blv!=null)return +O.d.blv;return blvGet()}
 function blvSel(onch){const s=mk("select","blvs");s.dataset.blv=1;s.setAttribute("aria-label","Nível do bot");BLVN.forEach((n,i)=>{const o=mk("option","",n);o.value=String(i);s.append(o)});BLVN.forEach((n,i)=>{s.options[i].style.color=BLVC[i];s.options[i].style.fontWeight="800"});const paint=()=>{s.style.color=BLVC[+s.value];s.style.borderColor=BLVC[+s.value]};s.value=String(blvGet());paint();s.onchange=()=>{blvSet(+s.value);paint();if(onch)onch(+s.value)};
  ["pointerdown","click"].forEach(ev=>s.addEventListener(ev,e=>e.stopPropagation()));return s}
 /* o bot nunca entrega uma fila que não consegue pagar: se a ordem escolhida custar mais do que tem,
    procura outra ordem dos mesmos golpes que caiba; se nenhuma couber, tira golpes do fim */
-function qAjusta(P){if(qPaga(P))return;const q0=G.q.slice();if(q0.length<=4)for(const q of perms(q0)){G.q=q;if(qPaga(P)){G.q.forEach((a,k)=>a.o=k+1);return}}
+function qAjusta(P){if(qPaga(P))return;const q0=G.q.slice();if(q0.length<=4)for(const q of perms(q0)){G.q=q;if(qPaga(P)&&!qSaneia(1)){G.q.forEach((a,k)=>a.o=k+1);return}}
  let q=q0.slice();while(q.length){q.pop();G.q=q;if(qPaga(P))return}G.q=[]}
-function botPlan(P,lv){const r=botPlan0(P,lv);try{qAjusta(P==null?G.cur:P)}catch(e){}return r}
+function botPlan(P,lv){const r=botPlan0(P,lv);const b0=G.bp;G.bp=1;try{qAjusta(P==null?G.cur:P);qSaneia()}catch(e){}finally{G.bp=b0}return r}
 function botPlan0(P,lv){lv=lv==null?blv():lv;if(lv>=4)return plan(P);
  const sv={bp:G.bp,sim:G.sim};G.bp=1;
  try{if(lv>=3){G.sim=1;const L=best1(P,1500);G.q=(L[0]||{q:[]}).q.slice();return}
@@ -737,7 +741,7 @@ function botPlan0(P,lv){lv=lv==null?blv():lv;if(lv>=4)return plan(P);
   us.forEach(u=>{if(Math.random()<.55)return;const o=opts(u).filter(a=>!C[u.c].sk[a.i].zk);if(o.length)G.q.push(o[Math.floor(Math.random()*o.length)])})}
  finally{G.bp=sv.bp;G.sim=sv.sim;G.cur=P}}
 function plan(P){P=P==null?1:P;G.bp=1;G.sim=1;const t0=Date.now();let L=best1(P,6000);
- const C2=[];L.slice(0,4).forEach(x=>{if(x.q.length>1&&x.q.length<=4)perms(x.q).slice(1).forEach(q=>{G.cur=P;G.q=q.slice();if(!qPaga(P))return;const S=snap();G.cur=P;G.q=q.slice();run();C2.push({q,v:ev(P)});rs(S)})});
+ const C2=[];L.slice(0,4).forEach(x=>{if(x.q.length>1&&x.q.length<=4)perms(x.q).slice(1).forEach(q=>{G.cur=P;G.q=q.slice();if(!qPaga(P)||qSaneia(1))return;const S=snap();G.cur=P;G.q=q.slice();run();C2.push({q,v:ev(P)});rs(S)})});
  L=L.concat(C2).sort((a,b)=>b.v-a.v);let best=L[0]||{q:[]},bv=-1e9;
  L.slice(0,12).forEach(x=>{const S=snap();G.cur=P;G.q=x.q.slice();run();adv();G.q=greedy(1-P);run();const v1=ev(P);let v=v1;if(Math.abs(v1)<5e5){adv();G.q=greedy(P);run();v=.5*v1+.5*ev(P)}rs(S);if(v>bv){bv=v;best=x}});
  G.q=best.q.slice();G.bp=0;G.sim=0;G.cur=P}
@@ -760,7 +764,7 @@ function eInfo(u){let o=document.getElementById("einfo");if(o&&o.dataset.i==G.u.
  o.innerHTML="<div class='eih'><img src='"+IMG[u.c+(u.fm?"_f2":"_f")]+"' alt=''><div><b>"+ch.n+"</b><small>"+clsFmt(ch.cl)+"</small></div></div>";const x=mk("button","eix","✕");x.setAttribute("aria-label","Fechar");x.onclick=()=>o.remove();o.append(x);
  const row=mk("div","eir"),det=mk("div","eid"),it=(img,nm,sub,tipf)=>{const e=mk("button","eis","<img src='"+img+"' alt=''><b>"+nm+"</b><small>"+sub+"</small>");e.onclick=()=>{[...row.children].forEach(x=>x.classList.toggle("on",x===e));det.innerHTML=tipf();det.hidden=false;det.scrollIntoView({block:"nearest"})};row.append(e)};det.hidden=true;
  it(IMG[u.c+"_p"],"Passiva",ch.ps.n,()=>pTip(ch.ps.n,ch.ps.t,"Passiva"));
- ch.sk.forEach((k,i)=>{if(!skVis(u,k))return;it(IMG[u.c+"_"+i],k.n,k.ho?(k.hc?"−"+k.hc+" HP":"Sem custo"):k.zk?k.zk+" Essência":k.kz||k.vz?"Essência variável":(k.ki||0)+" Energia",()=>sTip(k,u,1))});
+ ch.sk.forEach((k,i)=>{if(!skVis(u,k))return;it(IMG[u.c+"_"+i],k.n,k.ho?(k.hc?"−"+k.hc+" HP":"Sem custo"):k.zk?k.zk+" Essência":k.z0?"0 Essência":k.kz||k.vz?"Essência variável":(k.ki||0)+" Energia",()=>sTip(k,u,1))});
  o.append(row,det,mk("p","eino","Toque numa habilidade para ler o que ela faz. Recargas e uso das habilidades do inimigo ficam ocultos."));document.body.append(o)}
 function winAnn(){if(G.win==null||G.sim||G.scr!="p"){return}const key=(G.gid||"")+":"+G.u.length+":"+G.t+":"+G.win;if(G._wan===key)return;G._wan=key;try{fimPrepara(key)}catch(e){}try{rtTira()}catch(e){}capReward();try{cmFim()}catch(e){}try{rkFimPartida()}catch(e){}try{csFimPartida()}catch(e){}try{if(!G.pve)ctFim();else prgFimPartida(0)}catch(e){}const v=fogView(),me=G.online?(G.me>=0?G.me:null):G.bot?0:null;
  if(empate())PANN.win=["Empate!","Ninguém conseguiu tirar vida do outro: os times terminaram com a mesma vida.","pw"];else if(me==null)PANN.win=[pn(G.win)+" Venceu!","Fim da batalha.","pw"];else if(G.win===me)PANN.win=["Você Venceu!","Parabéns, a vitória é sua!","pwin"];else PANN.win=["Você Perdeu!","Não foi dessa vez. Tente de novo!","plose"];
@@ -1061,8 +1065,8 @@ const CQTIT={"cq:primeiro_sangue":"Primeiro Sangue","cq:colecionador":"Coleciona
  "cq:no_limite":"No Limite","cq:relampago":"Relâmpago","cq:sem_poeira":"Sem Poeira","cq:imbativel":"Imbatível"};
 /* títulos dos Desafios (nomes provisórios) e como libera cada um */
 const PVTIT={"pve:torre10":["Alpinista de Ânima","Torre de Ânima: vencer o andar 5"],"pve:torre25":["Desbravador da Torre","Torre de Ânima: vencer o andar 10"],
- "pve:torre50":["Senhor da Torre","Torre de Ânima: vencer o andar 15"],"pve:sobre10":["Resistente","Sobrevivência: 10 bots"],"pve:sobre25":["Inquebrável","Sobrevivência: 25 bots"],
- "pve:sobre50":["Sobrevivente Lendário","Sobrevivência: 50 bots"],"pve:boss":["Caçador de Chefes","Boss rush: vencer os 5 chefes"],
+ "pve:torre50":["Senhor da Torre","Torre de Ânima: vencer o andar 15"],"pve:sobre10":["Resistente","Sobrevivência: 10 adversários"],"pve:sobre25":["Inquebrável","Sobrevivência: 25 adversários"],
+ "pve:sobre50":["Sobrevivente Lendário","Sobrevivência: 50 adversários"],"pve:boss":["Caçador de Chefes","Boss rush: vencer os 5 chefes"],
  "pve:mut1":["Mestre do Mutador","Vencer um Mutador da semana"],
  "pve:dia7":["Disciplinado","Desafio do dia: 7 dias seguidos"],"pve:dia30":["Incansável","Desafio do dia: 30 dias seguidos"]};
 const CQTITREQ={"cq:aniquilador":"Conquista Eliminação Tripla (nível 1)","cq:lenda":"Conquista Lenda"};
@@ -1539,7 +1543,7 @@ function zStep(u,k,a,queued){const z=a.z||1,mx=zMax(u,k,a,queued),e=mk("div","zs
    nao tiver versao dublada, toca o japones, mesmo com a dublagem brasileira
    escolhida. DUBBR liga um ao outro: a chave e o video japones. */
 const SUBV={pt:"media/b639ede07c9c13e32c55743bef9bb989.mp4"};
-const DUBBR={ /* Sayaka, OKTAVIA e entradas das Puella Magi (o mesmo arquivo nas duas línguas) */ "media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4":"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4":"media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4":"media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4":"media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4":"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4":"media/2f92d4780426fd870592de1704b609fe.mp4", /* Homura — ultimate (o mesmo arquivo nas duas línguas) */ "media/ade8dbede74fcf156304e5b1fb00306f.mp4":"media/ade8dbede74fcf156304e5b1fb00306f.mp4", /* Annie — ultimate */ "media/57c7add0a737a2092c399d4d078dc8ef.mp4":"media/c131837c997200ad4a15808a39cb9553.mp4", /* Reiner e Bertholdt — ultimate */ "media/0f558cfa975f7962d88ff5ecd1541804.mp4":"media/7ef168629d2f52bffd7323668a423e8c.mp4", /* Mami — ultimate (o mesmo arquivo nas duas línguas) */ "media/c680a4708a7ad066c12cbe1d5dd78f30.mp4":"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4", /* Android 17 — ultimate */ "media/b2a383786d76d7192de782428db23d71.mp4":"media/b7192eb4942d91289a6c0debc01e672c.mp4", /* Android 17 + 18 — ultimate */ "media/43350b4ef6fdac7719e4394bbbf98afc.mp4":"media/f143e0f5a8c230a96b716611dc52617c.mp4", /* Arale — ultimate */ "media/53d62431a0990f623b83b011d9790296.mp4":"media/02f7cf2915b4deae92e0598236a4552f.mp4", /* Gohan Ultimate — ultimate */ "media/e41eb6d91717839abf7b7f0e6dc1afda.mp4":"media/7db49f7bc92b3dbfdffe03ff0896ccdb.mp4", /* Gogeta SSJ Blue — ultimate */ "media/b87ee093f236e989d9627b2284d00fe7.mp4":"media/c14f0107af179d182824cfc84c4963c5.mp4", /* Gohan Ultimate — entrada */ "media/f049f74faa29bde82facce77760c61f7.mp4":"media/3a474747494f81553740ab497b84faac.mp4", /* Boujack — ultimate */ "media/343a38516a2742f7f3a2dccacdb5b097.mp4":"media/ae675b6c9e522b46eb83219e8f7ec702.mp4", /* Gohan SSJ2 — ultimate */ "media/ea854d82f22d03599b3e82e9c611ae3b.mp4":"media/251b861929e2a42daafc546e55c92a9c.mp4", /* Raditz — ultimate */ "media/99fde8593f8a693210f9c6714c98c5dc.mp4":"media/4f99eca3671bf0c1ff24d1bc0012c06f.mp4", /* Gohan Beast — ultimate */ "media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4":"media/7a1c039f966105ebe68c962840257fd7.mp4", /* Gohan SSJ2 — revive da passiva */ "media/b639ede07c9c13e32c55743bef9bb989.mp4":"media/9c5ae1e582cd6e110722160d7b61e021.mp4",
+const DUBBR={ /* Madara, Tengai Shinsei, Minato e Kyoko (a Kyoko usa o mesmo arquivo nas duas línguas) */ "media/9fb70ce164058a3871624c2de3ade759.mp4":"media/02f560ab0f7b3596990343a834135694.mp4","media/bbfde7c6bcebd11c6d21d6bbebb10caa.mp4":"media/2effecc449e4cf585a9e247f712693f8.mp4","media/077ab9919284df867a2b92135ad9dcf2.mp4":"media/94e65e803a84675604b58d4461ce7347.mp4","media/4bd66c814f6b2958fcb7aa16d88321e6.mp4":"media/4bd66c814f6b2958fcb7aa16d88321e6.mp4", /* Sayaka, OKTAVIA e entradas das Puella Magi (o mesmo arquivo nas duas línguas) */ "media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4":"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4":"media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4":"media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4":"media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4":"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4":"media/2f92d4780426fd870592de1704b609fe.mp4", /* Homura — ultimate (o mesmo arquivo nas duas línguas) */ "media/ade8dbede74fcf156304e5b1fb00306f.mp4":"media/ade8dbede74fcf156304e5b1fb00306f.mp4", /* Annie — ultimate */ "media/57c7add0a737a2092c399d4d078dc8ef.mp4":"media/c131837c997200ad4a15808a39cb9553.mp4", /* Reiner e Bertholdt — ultimate */ "media/0f558cfa975f7962d88ff5ecd1541804.mp4":"media/7ef168629d2f52bffd7323668a423e8c.mp4", /* Mami — ultimate (o mesmo arquivo nas duas línguas) */ "media/c680a4708a7ad066c12cbe1d5dd78f30.mp4":"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4", /* Android 17 — ultimate */ "media/b2a383786d76d7192de782428db23d71.mp4":"media/b7192eb4942d91289a6c0debc01e672c.mp4", /* Android 17 + 18 — ultimate */ "media/43350b4ef6fdac7719e4394bbbf98afc.mp4":"media/f143e0f5a8c230a96b716611dc52617c.mp4", /* Arale — ultimate */ "media/53d62431a0990f623b83b011d9790296.mp4":"media/02f7cf2915b4deae92e0598236a4552f.mp4", /* Gohan Ultimate — ultimate */ "media/e41eb6d91717839abf7b7f0e6dc1afda.mp4":"media/7db49f7bc92b3dbfdffe03ff0896ccdb.mp4", /* Gogeta SSJ Blue — ultimate */ "media/b87ee093f236e989d9627b2284d00fe7.mp4":"media/c14f0107af179d182824cfc84c4963c5.mp4", /* Gohan Ultimate — entrada */ "media/f049f74faa29bde82facce77760c61f7.mp4":"media/3a474747494f81553740ab497b84faac.mp4", /* Boujack — ultimate */ "media/343a38516a2742f7f3a2dccacdb5b097.mp4":"media/ae675b6c9e522b46eb83219e8f7ec702.mp4", /* Gohan SSJ2 — ultimate */ "media/ea854d82f22d03599b3e82e9c611ae3b.mp4":"media/251b861929e2a42daafc546e55c92a9c.mp4", /* Raditz — ultimate */ "media/99fde8593f8a693210f9c6714c98c5dc.mp4":"media/4f99eca3671bf0c1ff24d1bc0012c06f.mp4", /* Gohan Beast — ultimate */ "media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4":"media/7a1c039f966105ebe68c962840257fd7.mp4", /* Gohan SSJ2 — revive da passiva */ "media/b639ede07c9c13e32c55743bef9bb989.mp4":"media/9c5ae1e582cd6e110722160d7b61e021.mp4",
  /* Levi — introdução  */ "media/0a8b604f3a519b9d1456ed94c059629c.mp4":"media/e74a5b325450dede40ec808fe82f0005.mp4",
  /* Levi — ultimate    */ "media/aa421bebf3d9d2b796dd57911c0f0189.mp4":"media/28f5549b02702f1203730136dc3669c1.mp4",
  /* Boruto — introdução*/ "media/c42252a88032db386274a308f92a7f16.mp4":"media/5da2ebb7340fe16bd2d076882751035b.mp4",
@@ -1566,7 +1570,7 @@ const DUBBR={ /* Sayaka, OKTAVIA e entradas das Puella Magi (o mesmo arquivo nas
  /* Goku Instinto Superior — ultimate: só existe dublada */ "media/6f929c275b8d874f8b566471b4b46830.mp4":"media/6f929c275b8d874f8b566471b4b46830.mp4",
  "media/412f921cd29d09bbfdd9c65501a283dd.mp4":"media/412f921cd29d09bbfdd9c65501a283dd.mp4","media/58c837609d950a6c2ec9bbd4e75a2704.mp4":"media/58c837609d950a6c2ec9bbd4e75a2704.mp4","media/dae9862fe28619fb3c684afe935b2a52.mp4":"media/dae9862fe28619fb3c684afe935b2a52.mp4"};
 /* vídeos que só existem dublados: contam como dublagem brasileira; quem escolheu japonês vê o dublado */
-const DUBSO=new Set(["media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4","media/ade8dbede74fcf156304e5b1fb00306f.mp4","media/c680a4708a7ad066c12cbe1d5dd78f30.mp4","media/6f929c275b8d874f8b566471b4b46830.mp4","media/412f921cd29d09bbfdd9c65501a283dd.mp4","media/58c837609d950a6c2ec9bbd4e75a2704.mp4","media/dae9862fe28619fb3c684afe935b2a52.mp4"]);
+const DUBSO=new Set(["media/4bd66c814f6b2958fcb7aa16d88321e6.mp4","media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4","media/ade8dbede74fcf156304e5b1fb00306f.mp4","media/c680a4708a7ad066c12cbe1d5dd78f30.mp4","media/6f929c275b8d874f8b566471b4b46830.mp4","media/412f921cd29d09bbfdd9c65501a283dd.mp4","media/58c837609d950a6c2ec9bbd4e75a2704.mp4","media/dae9862fe28619fb3c684afe935b2a52.mp4"]);
 /* za_dub: "br", "ja" ou "pc" (personalizada). Na personalizada cada personagem tem a sua em za_dubc. */
 function dubGet(){try{const v=localStorage.getItem("za_dub");return v==="ja"?"ja":v==="pc"?"pc":"br"}catch(e){return"br"}}
 function dubCGet(){try{return JSON.parse(localStorage.getItem("za_dubc")||"{}")||{}}catch(e){return{}}}
@@ -1612,7 +1616,7 @@ function dubPick(){const box=mk("div","dbwrap"),w=mk("div","subpk dbpk");
   b.type="button";b.dataset.v=v;b.onclick=e=>{e.preventDefault();dubSet(v)};w.append(b)});
  box.append(w,dubCustom());
  return box}
-const ZAV={zekeps:"media/24f33039a22975d16ecf3811f4846086.mp4",zekezona:"media/20de2d57dd591823c56d0cfecfa3fc73.mp4",zekeult:"media/fcd37377ca5c66ce6e6d792272502d01.mp4",arminult:"media/d4c75eb998abf83a2381a90df40637e3.mp4",hangeps:"media/47f06177915b010fbf6cd588a5412305.mp4",hangeult:"media/6080bf1107d531f344e049f780bb0427.mp4",giult:"media/6f929c275b8d874f8b566471b4b46830.mp4",kfps:"media/412f921cd29d09bbfdd9c65501a283dd.mp4",kfcampo:"media/58c837609d950a6c2ec9bbd4e75a2704.mp4",kfult:"media/dae9862fe28619fb3c684afe935b2a52.mp4",mikps:"media/38aa715eca088c56c6a6fd9aea53b9bd.mp4",mikult:"media/15f70f3950eaeff74aa5754e331069ac.mp4",erult:"media/1a931dc5147d99d7443ef347dd37ccb1.mp4",erups:"media/3ca723c085bb26880a4123109c4f1788.mp4",ervolta:"media/4169bd75dc3dc942a6958bab8a866b4f.mp4",jwps:"media/d7685d6ec4b325eaf961e28e3d5c9526.mp4",jwult:"media/5b625ad6db133912e7f7645dfa5cbdc3.mp4",tuv:"media/372bf85252c50ce970c3e8de12df6465.mp4",lvps:"media/0a8b604f3a519b9d1456ed94c059629c.mp4",lvult:"media/aa421bebf3d9d2b796dd57911c0f0189.mp4",boups:"media/c42252a88032db386274a308f92a7f16.mp4",boult:"media/f4c62a6494314d76ef24bd9f88891b85.mp4",ps:"media/5c883791508c3d9442b032be1d96d709.mp4",ult:"media/d1202f407a9b2843cd1dd1c110662671.mp4",beast:"media/34a3f36af5c7e77db47c6049e282a904.mp4",bult:"media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4",bjult:"media/343a38516a2742f7f3a2dccacdb5b097.mp4",g2ult:"media/ea854d82f22d03599b3e82e9c611ae3b.mp4",a17ult:"media/b2a383786d76d7192de782428db23d71.mp4",abult:"media/43350b4ef6fdac7719e4394bbbf98afc.mp4",arult:"media/53d62431a0990f623b83b011d9790296.mp4",guult:"media/e41eb6d91717839abf7b7f0e6dc1afda.mp4",ggult:"media/b87ee093f236e989d9627b2284d00fe7.mp4",guint:"media/f049f74faa29bde82facce77760c61f7.mp4",annieult:"media/57c7add0a737a2092c399d4d078dc8ef.mp4",rbult:"media/0f558cfa975f7962d88ff5ecd1541804.mp4",mdrev:"media/d8272a325693db632f66e58d99a18864.mp4",mdbuf:"media/ad6d872e903024107ef959e9e3cecf79.mp4",mamiult:"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4",homurault:"media/ade8dbede74fcf156304e5b1fb00306f.mp4",sayult:"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4",sayokt:"media/e9d24c58503e24c890c187a3f76af7c6.mp4",sayps:"media/029bdeb35202a9405c003e21a174fe17.mp4",homuraps:"media/91b3596d29a2508495090664363bc08f.mp4",mdps:"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4",mamips:"media/2f92d4780426fd870592de1704b609fe.mp4",rdult:"media/99fde8593f8a693210f9c6714c98c5dc.mp4",mvps:"media/9d0b535d0713e1a16ef1e68d26f1668a.mp4",mvult:"media/af0246c64979c43a16501a4e9bfb474f.mp4",gdps:"media/e5702d769d4f7fb89fdd5ec549c72794.mp4",mgps:"media/0d3d80ffa4c75411675152fdcab9b3c1.mp4",mgult:"media/88e0980ef176f18cdfae3d412745871c.mp4",trps:"media/a291e6474de812aaca3fec2dd2c147d8.mp4",trult:"media/ed49863e9b78965b0b57010dce0b540f.mp4",sasult:"media/b1fd44c0be98b0ff74772b6807e6aba6.mp4",narult:"media/21c3dcbb90be95fd4a3a9a524ced5a32.mp4",clps:"media/7f4ffad3a8ebd907b5ae3f8ad9cc0340.mp4",clult:"media/11010bc51df86e44e227b28231f46055.mp4",gbkps:"media/fa567be3a2c372c007cdc28642678e74.mp4",gbkult:"media/63d993c04a5a3b4c2dfd527684ec78b0.mp4",gdult:"media/8cda131e26807eeeaf9d43a7b1933f8e.mp4",kirult:"media/30da2f55e9ecfe8c229a468b6d6f1267.mp4",sakult:"media/b0b5095fabcc17f3492f32e7aea9d5a1.mp4",tuult:"media/b31dcb764eca81a4876e61714057ad57.mp4",blackult:"media/6cea91f6a2fd54d56165b58f1a51c062.mp4"};const VPRE={};
+const ZAV={zekeps:"media/24f33039a22975d16ecf3811f4846086.mp4",zekezona:"media/20de2d57dd591823c56d0cfecfa3fc73.mp4",zekeult:"media/fcd37377ca5c66ce6e6d792272502d01.mp4",arminult:"media/d4c75eb998abf83a2381a90df40637e3.mp4",hangeps:"media/47f06177915b010fbf6cd588a5412305.mp4",hangeult:"media/6080bf1107d531f344e049f780bb0427.mp4",giult:"media/6f929c275b8d874f8b566471b4b46830.mp4",kfps:"media/412f921cd29d09bbfdd9c65501a283dd.mp4",kfcampo:"media/58c837609d950a6c2ec9bbd4e75a2704.mp4",kfult:"media/dae9862fe28619fb3c684afe935b2a52.mp4",mikps:"media/38aa715eca088c56c6a6fd9aea53b9bd.mp4",mikult:"media/15f70f3950eaeff74aa5754e331069ac.mp4",erult:"media/1a931dc5147d99d7443ef347dd37ccb1.mp4",erups:"media/3ca723c085bb26880a4123109c4f1788.mp4",ervolta:"media/4169bd75dc3dc942a6958bab8a866b4f.mp4",jwps:"media/d7685d6ec4b325eaf961e28e3d5c9526.mp4",jwult:"media/5b625ad6db133912e7f7645dfa5cbdc3.mp4",tuv:"media/372bf85252c50ce970c3e8de12df6465.mp4",lvps:"media/0a8b604f3a519b9d1456ed94c059629c.mp4",lvult:"media/aa421bebf3d9d2b796dd57911c0f0189.mp4",boups:"media/c42252a88032db386274a308f92a7f16.mp4",boult:"media/f4c62a6494314d76ef24bd9f88891b85.mp4",ps:"media/5c883791508c3d9442b032be1d96d709.mp4",ult:"media/d1202f407a9b2843cd1dd1c110662671.mp4",beast:"media/34a3f36af5c7e77db47c6049e282a904.mp4",bult:"media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4",bjult:"media/343a38516a2742f7f3a2dccacdb5b097.mp4",g2ult:"media/ea854d82f22d03599b3e82e9c611ae3b.mp4",a17ult:"media/b2a383786d76d7192de782428db23d71.mp4",abult:"media/43350b4ef6fdac7719e4394bbbf98afc.mp4",arult:"media/53d62431a0990f623b83b011d9790296.mp4",guult:"media/e41eb6d91717839abf7b7f0e6dc1afda.mp4",ggult:"media/b87ee093f236e989d9627b2284d00fe7.mp4",guint:"media/f049f74faa29bde82facce77760c61f7.mp4",annieult:"media/57c7add0a737a2092c399d4d078dc8ef.mp4",rbult:"media/0f558cfa975f7962d88ff5ecd1541804.mp4",mdrev:"media/d8272a325693db632f66e58d99a18864.mp4",mdbuf:"media/ad6d872e903024107ef959e9e3cecf79.mp4",mamiult:"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4",homurault:"media/ade8dbede74fcf156304e5b1fb00306f.mp4",sayult:"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4",sayokt:"media/e9d24c58503e24c890c187a3f76af7c6.mp4",sayps:"media/029bdeb35202a9405c003e21a174fe17.mp4",homuraps:"media/91b3596d29a2508495090664363bc08f.mp4",mdps:"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4",mamips:"media/2f92d4780426fd870592de1704b609fe.mp4",mdult:"media/9fb70ce164058a3871624c2de3ade759.mp4",mdten:"media/bbfde7c6bcebd11c6d21d6bbebb10caa.mp4",mnult:"media/077ab9919284df867a2b92135ad9dcf2.mp4",kyult:"media/4bd66c814f6b2958fcb7aa16d88321e6.mp4",rdult:"media/99fde8593f8a693210f9c6714c98c5dc.mp4",mvps:"media/9d0b535d0713e1a16ef1e68d26f1668a.mp4",mvult:"media/af0246c64979c43a16501a4e9bfb474f.mp4",gdps:"media/e5702d769d4f7fb89fdd5ec549c72794.mp4",mgps:"media/0d3d80ffa4c75411675152fdcab9b3c1.mp4",mgult:"media/88e0980ef176f18cdfae3d412745871c.mp4",trps:"media/a291e6474de812aaca3fec2dd2c147d8.mp4",trult:"media/ed49863e9b78965b0b57010dce0b540f.mp4",sasult:"media/b1fd44c0be98b0ff74772b6807e6aba6.mp4",narult:"media/21c3dcbb90be95fd4a3a9a524ced5a32.mp4",clps:"media/7f4ffad3a8ebd907b5ae3f8ad9cc0340.mp4",clult:"media/11010bc51df86e44e227b28231f46055.mp4",gbkps:"media/fa567be3a2c372c007cdc28642678e74.mp4",gbkult:"media/63d993c04a5a3b4c2dfd527684ec78b0.mp4",gdult:"media/8cda131e26807eeeaf9d43a7b1933f8e.mp4",kirult:"media/30da2f55e9ecfe8c229a468b6d6f1267.mp4",sakult:"media/b0b5095fabcc17f3492f32e7aea9d5a1.mp4",tuult:"media/b31dcb764eca81a4876e61714057ad57.mp4",blackult:"media/6cea91f6a2fd54d56165b58f1a51c062.mp4"};const VPRE={};
 /* Pre-carga dos videos em FILA, um de cada vez. Antes todos os videos da partida
    (aberturas e ultimates dos 6 personagens) baixavam juntos, disputando a
    conexao com as falas do narrador e com o video que estava tocando: no
@@ -1644,7 +1648,7 @@ function vidPlay(src,capHtml,cb){if(typeof UFXS!="undefined"&&(UFXS.on||(UFXS.vi
  sk.onclick=()=>{G.vskd=1;fin()};v.onended=fin;v.onerror=fin;let started=0;v.onplaying=()=>{started=1;vspdApply(v);vdayMark(src0)};setTimeout(()=>{if(!done&&!started&&v.currentTime==0)fin()},5000);setTimeout(fin,30000);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}
 var RFZ=0;/* desenho da batalha congelado enquanto toca o vídeo de uma ultimate (Zamasu, Gohan Beast): dano, barras, números e log só aparecem quando o vídeo termina */
 function zaCheck(){if(G.sim||G.scr!="p")return;ULTV.forEach(V=>{if(G.u.some(u=>u.c==V.c))vPre(V.src)})}
-/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"sayaka",re:/Sayaka Miki.* usa Concerto da Bruxa/,src:ZAV.sayult,n:"Concerto da Bruxa!"},{c:"sayaka",id:"sayokt",cod:"sayT",re:/^Gema da Alma: .* virou OKTAVIA/,src:ZAV.sayokt,n:"OKTAVIA",sub:"Gema da Alma: 3 acúmulos de DESESPERO"},{c:"homura",re:/Homura Akemi.* usa Linha do Tempo Final/,src:ZAV.homurault,n:"Linha do Tempo Final!"},{c:"annie",re:/Annie Leonhart.* usa Grito da Titã Fêmea/,src:ZAV.annieult,n:"Grito da Titã Fêmea!"},{c:"rb",re:/Reiner Braun e Bertholdt Hoover.* usa Explosão da Transformação/,src:ZAV.rbult,n:"Explosão da Transformação!"},{c:"madoka",id:"mdrev",cod:"mdR",re:/^Lei dos Ciclos!: .* voltou à batalha/,src:ZAV.mdrev,n:"Lei dos Ciclos!",sub:"revive um aliado"},{c:"madoka",id:"mdbuf",cod:"mdD",re:/^Lei dos Ciclos!: Madoka despertou/,src:ZAV.mdbuf,n:"Lei dos Ciclos!"},{c:"mami",re:/Mami Tomoe.* usa Tiro Finale/,src:ZAV.mamiult,n:"Tiro Finale!"},{c:"a17",re:/Android 17 \(S\).* usa Canhão de Energia/,src:ZAV.a17ult,n:"Canhão de Energia!"},{c:"ab",re:/Android 17 \+ Android 18.* usa Violência Extrema/,src:ZAV.abult,n:"Violência Extrema!"},{c:"ar",re:/Arale.* usa Toon Force/,src:ZAV.arult,n:"Toon Force"},{c:"gu",re:/Gohan Ultimate.* usa Sem Truques/,src:ZAV.guult,n:"Sem Truques!"},{c:"gg",re:/Gogeta SSJ Blue.* usa Ultimate Kameha-meha/,src:ZAV.ggult,n:"Ultimate Kameha-meha!!!"},{c:"bj",re:/Boujack.* usa Explosão Galáctica/,src:ZAV.bjult,n:"Explosão Galáctica!!"},{c:"g2",re:/Gohan SSJ2.* usa Golpe Explosivo/,src:ZAV.g2ult,n:"Golpe Explosivo!"},{c:"rd",re:/Raditz.* usa Retribuição Dupla/,src:ZAV.rdult,n:"Retribuição Dupla!"},{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
+/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"madara",re:/Madara Uchiha.* usa Susano: Forma Completa/,src:ZAV.mdult,n:"Susano: Forma Completa!"},{c:"madara",id:"mdten",re:/^TENGAI SHINSEI: Madara/,src:ZAV.mdten,n:"Tengai Shinsei",sub:"derruba um meteoro em todos os inimigos"},{c:"minato",re:/Minato Namikaze.* usa Hiraishin: Rasengan Relâmpago/,src:ZAV.mnult,n:"Hiraishin: Rasengan Relâmpago!"},{c:"kyoko",re:/Kyoko Sakura.* usa Hora de Pagar/,src:ZAV.kyult,n:"Hora de Pagar!"},{c:"sayaka",re:/Sayaka Miki.* usa Concerto da Bruxa/,src:ZAV.sayult,n:"Concerto da Bruxa!"},{c:"sayaka",id:"sayokt",cod:"sayT",re:/^Gema da Alma: .* virou OKTAVIA/,src:ZAV.sayokt,n:"OKTAVIA",sub:"Gema da Alma: 3 acúmulos de DESESPERO"},{c:"homura",re:/Homura Akemi.* usa Linha do Tempo Final/,src:ZAV.homurault,n:"Linha do Tempo Final!"},{c:"annie",re:/Annie Leonhart.* usa Grito da Titã Fêmea/,src:ZAV.annieult,n:"Grito da Titã Fêmea!"},{c:"rb",re:/Reiner Braun e Bertholdt Hoover.* usa Explosão da Transformação/,src:ZAV.rbult,n:"Explosão da Transformação!"},{c:"madoka",id:"mdrev",cod:"mdR",re:/^Lei dos Ciclos!: .* voltou à batalha/,src:ZAV.mdrev,n:"Lei dos Ciclos!",sub:"revive um aliado"},{c:"madoka",id:"mdbuf",cod:"mdD",re:/^Lei dos Ciclos!: Madoka despertou/,src:ZAV.mdbuf,n:"Lei dos Ciclos!"},{c:"mami",re:/Mami Tomoe.* usa Tiro Finale/,src:ZAV.mamiult,n:"Tiro Finale!"},{c:"a17",re:/Android 17 \(S\).* usa Canhão de Energia/,src:ZAV.a17ult,n:"Canhão de Energia!"},{c:"ab",re:/Android 17 \+ Android 18.* usa Violência Extrema/,src:ZAV.abult,n:"Violência Extrema!"},{c:"ar",re:/Arale.* usa Toon Force/,src:ZAV.arult,n:"Toon Force"},{c:"gu",re:/Gohan Ultimate.* usa Sem Truques/,src:ZAV.guult,n:"Sem Truques!"},{c:"gg",re:/Gogeta SSJ Blue.* usa Ultimate Kameha-meha/,src:ZAV.ggult,n:"Ultimate Kameha-meha!!!"},{c:"bj",re:/Boujack.* usa Explosão Galáctica/,src:ZAV.bjult,n:"Explosão Galáctica!!"},{c:"g2",re:/Gohan SSJ2.* usa Golpe Explosivo/,src:ZAV.g2ult,n:"Golpe Explosivo!"},{c:"rd",re:/Raditz.* usa Retribuição Dupla/,src:ZAV.rdult,n:"Retribuição Dupla!"},{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
 /* videos de entrada e de passiva de cada personagem (as ultimates ficam no ULTV) */
 const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["tu",ZAV.tuv],["eren",ZAV.erups],["eren",ZAV.ervolta],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["mami",ZAV.mamips],["madoka",ZAV.mdps],["homura",ZAV.homuraps],["sayaka",ZAV.sayps],["gu",ZAV.guint]];
 /* Hange: com um Levi vivo no time dela, o diálogo vem antes do vídeo da ultimate e o adeus dele 2 s depois do vídeo.
@@ -1804,8 +1808,8 @@ function sbSom(){if(G.sim||G.scr!="p")return;const k=G.gid||"x";G.sbSeen=G.sbSee
  if(G.sbSeen[k]==null)G.sbSeen[k]=G.t>1?n:0;
  if(n>G.sbSeen[k]){G.sbSeen[k]=n;try{let si=-1;G.u.forEach((x,j)=>{if(x.sb&&x.alive)si=j});if(si>=0){ERG.gid=G.gid;ERG.esc.add(si);ergMarca()}}catch(e){}rvxCena(()=>{sfx("ergase");try{ergDispara()}catch(e){}},rvxLeve()?900:2400)}else if(n<G.sbSeen[k])G.sbSeen[k]=n}/* Eren: video quando vira o Titã de Ataque e quando volta à forma humana (segue a troca de u.fm) */
 function erCheck(){if(G.sim||G.scr!="p")return;G.erSeen=G.erSeen||{};G.u.forEach((u,i)=>{if(u.c!="eren")return;const key=(G.gid||"")+":"+i,ant=G.erSeen[key],f=u.fm?1:0;G.erSeen[key]=f;if(ant==null||ant===f||!u.alive)return;
- const src=f?ZAV.erups:ZAV.ervolta;if(vidSkip(src))return;const cap=f?"<b>"+C.eren.ps.n+"</b><span>"+shn("eren")+" vira o Titã de Ataque</span>":"<b>Fim da Forma Titã</b><span>"+shn("eren")+" volta à forma humana</span>";
- const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return;if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(src,cap)};go()})}
+ const src=f?ZAV.erups:ZAV.ervolta;if(vidSkip(src))return ulEren(i,f,G.gid);const cap=f?"<b>"+C.eren.ps.n+"</b><span>"+shn("eren")+" vira o Titã de Ataque</span>":"<b>Fim da Forma Titã</b><span>"+shn("eren")+" volta à forma humana</span>";
+ const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return;if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(src,cap,()=>ulEren(i,f,gid))};go()})}
 function rvCheck(){if(G.sim||G.scr!="p")return;G.rvseen=G.rvseen||{};G.u.forEach((u,i)=>{const k=u.rvk=="div"?"divrv":RVANN[u.c];if(!k||!u.rv||!u.alive)return;const key=(G.gid||"")+":"+i+":"+u.rvt;if(G.rvseen[key])return;G.rvseen[key]=1;if(G.t-u.rvt>1)return;if(k=="turv"&&typeof ufxOk=="function"&&ufxOk()){ufxSeguraHP(i);const sol=()=>ufxSoltaHP(i);if(vidSkip(ZAV.tuv)){ufxRevive("tu",i,()=>{sol();phaseAnn(k,1)});return}const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return sol();if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(ZAV.tuv,"<b>O fruto do poder garantirá minha vitória!</b><span>"+shn("tu")+" revive com o HP completo</span>",()=>ufxRevive("tu",i,sol))};go();return}
  if(k=="turv"&&!vidSkip(ZAV.tuv)){const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return;if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(ZAV.tuv,"<b>O fruto do poder garantirá minha vitória!</b><span>"+shn("tu")+" revive com o HP completo</span>")};go();return}phaseAnn(k,1)});try{sbSom()}catch(e){}}function g2Check(){if(G.sim||G.scr!="p")return;if(G.u.some(u=>u.c=="g2"))g2Pre();G.g2seen=G.g2seen||{};G.u.forEach((u,i)=>{if(u.c!="g2"||!u.rv||!u.alive)return;const key=(G.gid||"")+":"+i+":"+u.rvt;if(G.g2seen[key])return;G.g2seen[key]=1;if(G.t-u.rvt>1)return;g2Play(i)})}
 function g2Play(i){const old=document.getElementById("g2v");if(old)old.remove();if(vidSkip("g2")){const fz=()=>{G.g2m=1;phaseAnn("g2rv",1);const M=MUSA&&MUSA.g2;if(M){try{M.currentTime=0}catch(e){}}};if(typeof ufxOk=="function"&&ufxOk()){ufxSeguraHP(i);ufxRevive("g2",i,()=>{ufxSoltaHP(i);fz()});return}fz();return}const a=ANI.get(i+":h");if(a){a.cur=0;a.hold=1;const el=document.querySelector('#b .bar[data-k="'+i+':h"]');if(el){el.querySelector("i").style.width="0%";el.querySelector("span").innerHTML="<b class='brl'>"+a.n+" </b>0/"+a.mx;el.classList.add("z")}}G.g2v=1;G.holdT=Math.max(G.holdT||0,Date.now()+19000);
@@ -1842,7 +1846,7 @@ function botWait(){if(G.rkm&&G.rkm.bot&&G.t>0)return Math.max(900,Math.round(RKT
    de fora da gravacao, e a conferencia recusava a partida. */
 function botBj(){G.u.filter(x=>x.c=="bj"&&x.s==1&&x.alive).forEach(b=>{const o=G.u.filter(x=>x.s==1&&x.alive&&x!==b).sort((p,q)=>q.hp-p.hp)[0];b.bjp=o&&b.hp<=60&&o.hp>b.hp+20?G.u.indexOf(o):null})}
 function botPlay(){const go=()=>G.bot&&G.cur==1&&G.win==null&&G.scr=="p"&&!G.inOn&&!G.g2v;if(!go())return;const hw=(G.holdT||0)-Date.now();if(hw>0){clearTimeout(G._bpw);G._bpw=setTimeout(botPlay,hw+200);return}if(G._bpp)return;G._bpp=1;const bw=botWait();if(bw>5000)rkPensa(1);setTimeout(()=>{G._bpp=0;rkPensa(0);if(!go())return;if((G.holdT||0)>Date.now())return botPlay();if(G.pve)pveBotPensa();else{botBj();botPlan(1)}render();setTimeout(()=>{if(go())endTurn()},1100)},bw)}
-function dm0(u,k){const r=[];if(u.cp){const cv=ecoV("of1")*cpn(u,"of1")+ecoV("of2")*cpn(u,"of2")*(u.cpt||0)+5*cpn(u,"as2")-5*cpn(u,"as1")+(cpn(u,"lu2")&&u.hp*2<=u.mx?5:0);if(cv)r.push({v:Math.round(cv*10)/10,src:"Ecos equipados"})}if(has(u,"EXAU"))r.push({v:-15,src:"Exaustão"});if(u.cln&&u.c=="nar"){const v=uq(u,"uq_nar_1")?0:10;if(v)r.push({v:-v,src:"Clones das Sombras"})}if(u.lb)r.push({v:u.lb,src:"Líder: Gohan SSJ2 (acumulado, máx. "+25+")"});if(G.cf=="konoha"&&!fdI(u)){const n=knhN(u.s);if(n)r.push({v:KNHDANO*n,src:"Campo: Konoha ("+n+" aliado"+(n>1?"s":"")+" derrotado"+(n>1?"s":"")+")"})}if(G.lead[u.s]=="beast")r.push({v:10,src:"Líder: Gohan Beast"});if(G.lead[u.s]=="eren"&&u.alive&&u.hp*2<=u.mx)r.push({v:15,src:"Líder: Eren Yeager (metade do HP ou menos)"});if(G.lead[1-u.s]=="tu")r.push({v:-10,src:"Líder inimigo: Turles"});if(u.bn&&!np(u))r.push({v:u.bn,src:"Passiva: "+C[u.c].ps.n+" (acumulado)"});if(u.jwB)r.push({v:u.jwB,src:"Invocar - Igris (Jin Woo)"});if(has(u,"RAIVA"))r.push({v:10,src:"Raiva"});
+function dm0(u,k){const r=[];if(u.cp){const cv=ecoV("of1")*cpn(u,"of1")+ecoV("of2")*cpn(u,"of2")*(u.cpt||0)+5*cpn(u,"as2")-5*cpn(u,"as1")+(cpn(u,"lu2")&&u.hp*2<=u.mx?5:0);if(cv)r.push({v:Math.round(cv*10)/10,src:"Ecos equipados"})}if(has(u,"EXAU"))r.push({v:-15,src:"Exaustão"});if(u.cln&&u.c=="nar"){const v=uq(u,"uq_nar_1")?0:10;if(v)r.push({v:-v,src:"Clones das Sombras"})}if(u.lb)r.push({v:u.lb,src:"Líder: Gohan SSJ2 (acumulado, máx. "+20+")"});if(G.cf=="konoha"&&!fdI(u)){const n=knhN(u.s);if(n)r.push({v:KNHDANO*n,src:"Campo: Konoha ("+n+" aliado"+(n>1?"s":"")+" derrotado"+(n>1?"s":"")+")"})}if(G.lead[u.s]=="beast")r.push({v:10,src:"Líder: Gohan Beast"});if(G.lead[u.s]=="eren"&&u.alive&&u.hp*2<=u.mx)r.push({v:15,src:"Líder: Eren Yeager (metade do HP ou menos)"});if(G.lead[1-u.s]=="tu")r.push({v:-10,src:"Líder inimigo: Turles"});if(u.bn&&!np(u))r.push({v:u.bn,src:"Passiva: "+C[u.c].ps.n+" (acumulado)"});if(u.jwB)r.push({v:u.jwB,src:"Invocar - Igris (Jin Woo)"});if(u.c=="madara"&&!np(u)&&u.mdK)r.push({v:10*u.mdK,src:"Passiva: Com ou sem Susano!? ("+u.mdK+" aliado"+(u.mdK>1?"s":"")+" derrotado"+(u.mdK>1?"s":"")+")"});if(has(u,"RAIVA"))r.push({v:10,src:"Raiva"});
  if(u.c=="black"&&!np(u)){const v=10*Math.floor((u.mx-u.hp)/30);if(v)r.push({v,src:"Passiva: Apogeu da Beleza. ("+(u.mx-u.hp)+" de HP perdido)"})}
  if(u.c=="mv"&&!np(u)){const t=G.tc[u.s];if(t<=5)r.push({v:5,src:"Passiva: O poder do SSJ3! (restam "+(6-t)+" turno(s))"});else r.push({v:-Math.min(10,(uq(u,"uq_mv_1")?5:10)*(t-5)),src:"Passiva: O poder do SSJ3! ("+(t-5)+"º turno perdendo força, limite -10)"})}
  if(u.c=="hange"&&!np(u)&&(u.hgb||0)>0)r.push({v:u.hgb,src:"Passiva: Curiosidade (máx. +"+HGMAX+")"});if(u.c=="lv"&&!np(u)&&(u.lvk||0))r.push({v:5*(u.lvk||0),src:"Passiva: Não subestime a humanidade. ("+u.lvk+" abate"+(u.lvk>1?"s":"")+")"});
@@ -1868,6 +1872,11 @@ function pstat(u){const L=[],a=(t)=>L.push(t);switch(u.c){
  case"tr":a("Proteções inimigas ignoradas: <b>"+pg(u,"ign")+"</b>");break;
  case"eren":a("Forma: <b>"+(u.fm?"Titã":"Humana")+"</b>");a("Vezes que foi alvo de habilidades inimigas: <b>"+Math.min(3,u.erh||0)+"</b> de 3");a("Titã de Ataque: <b>"+(u.fm?"ativo":u.ttU?"já usado":"ainda não ativado")+"</b>");break;
  case"rb":a("Identidade do Reiner: <b>"+(u.rbG?"GUERREIRO":"SOLDADO")+"</b>"+(u.rbUlt?" · TROCA sem custo":""));a("Habilidades anuladas pela Blindagem!: <b>"+pg(u,"bl")+"</b> · ARMADURA ganha: <b>"+pg(u,"bla")+"</b>");break;
+ case"minato":a("Kunais consumidas: <b>"+(u.mnC||0)+"</b> · Essência gerada: <b>"+pg(u,"ess")+"</b>"+(u.mnSf?" · Shiki Fūjin!: <b>"+pg(u,"shk")+"</b> de dano e <b>"+pg(u,"shd")+"</b> debuff(s) copiados, <b>"+pg(u,"shc")+"</b> de HP recuperado":""));break;
+ case"pain":a("CHAKRA ABSORVIDO ganho: <b>"+pg(u,"chk")+"</b> · gasto: <b>"+pg(u,"chkg")+"</b> · Energia roubada no Bansho Ten'in!: <b>"+pg(u,"rb")+"</b>");break;
+ case"itachi":a("Habilidades seladas: <b>"+pg(u,"sel")+"</b> · HP máximo ganho no Espelho de Yata!: <b>+"+pg(u,"yat")+"</b> · dano antecipado pelo Tsukuyomi!: <b>"+pg(u,"tsu")+"</b> · HP perdido no Sacrifício: <b>"+pg(u,"sac")+"</b>");break;
+ case"kyoko":a("DANO FIXO da HEMORRAGIA: <b>"+pg(u,"hemo")+"</b> · Essência gerada: <b>"+pg(u,"kz")+"</b>");break;
+ case"madara":a("Acúmulos (aliados derrotados): <b>"+(u.mdK||0)+"</b>"+(pg(u,"refl")?" · habilidades devolvidas: <b>"+pg(u,"refl")+"</b>":"")+(pg(u,"ldn")?" · anuladas pelo líder: <b>"+pg(u,"ldn")+"</b>":"")+" · SUSANO: <b>"+(u.mdSu>0?u.mdSu+" de HP":u.mdSuU?"destruído":"não invocado")+"</b>"+(pg(u,"suabs")?" (segurou "+pg(u,"suabs")+" de dano)":""));break;
  case"sayaka":a("DESESPERO: <b>"+(u.syD||0)+"/3</b>"+(pg(u,"hpmx")?" · HP máximo ganho: <b>+"+pg(u,"hpmx")+"</b>":"")+(u.syOk?" · forma <b>OKTAVIA</b>":"")+(pg(u,"igc")?" · HP recuperado pelo Ignorar a Dor!: <b>"+pg(u,"igc")+"</b>":"")+(pg(u,"conv")?" · cura convertida em dano: <b>"+pg(u,"conv")+"</b>":""));break;
  case"homura":a("HP guardado: <b>"+(u.hoG||0)+"</b>"+(u.hoCd>0?" · Escudo do Tempo volta em <b>"+u.hoCd+"</b> turno(s)":"")+" · usos: <b>"+pg(u,"esc")+"</b>"+(pg(u,"escc")?" · HP recuperado: <b>"+pg(u,"escc")+"</b>":""));break;
  case"mami":a("MOSQUETES: <b>"+mmQ(u)+"</b> de "+mmMax(u)+" · gastos na batalha: <b>"+(u.mqT||0)+"</b> · Tiro Finale!: <b>"+20*(u.mqT||0)+"</b> de DANO");break;
@@ -1891,13 +1900,13 @@ const JWINV={Igris:"+5 de DANO em todas as habilidades dos aliados, pelo resto d
  Beru:"+25 de HP máximo em todos os aliados, pelo resto da batalha. Liberou “COMANDO - BERU”.",
  Bellion:"Tirou os buffs do time inimigo e bloqueou a Energia deles. Liberou “COMANDO - BELLION”."};
 const jwInvTip=n=>"<b>"+n+"</b><small>Invocação ativa · Jin Woo</small><p>"+(JWINV[n]||"")+" Soma +10 de DANO na “MUTILAÇÃO”.</p>";
-function pbadge(u){if(u.c=="sayaka"){const n=u.syD||0;return{c:u.syOk?"up":"",t:u.syOk?"OKTAVIA":n+"/3",h:"DESESPERO: "+n+" de 3 (+"+5*n+" de DANO)"+(u.syOk?". Forma OKTAVIA: não recupera HP e causa DANO DIRETO.":"")}}if(u.c=="homura"){const g=u.hoG||0;return{c:u.hoCd>0?"":g>=40?"up":"",t:"+"+g,h:""}}if(u.c=="mami"){const n=mmQ(u),mx=mmMax(u);return{c:n>=mx?"up":"",t:n+"/"+mx,h:"MOSQUETES: "+n+" de "+mx+". Gastos na batalha: "+(u.mqT||0)+" (o Tiro Finale! causa +20 de DANO por MOSQUETE gasto)."}}if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
+function pbadge(u){if(u.c=="minato"){const n=u.mnC||0;return n?{c:"up",t:"+"+mnBon(n),h:"Kunais consumidas: "+n+" (+"+mnBon(n)+" de DANO no Hiraishin: Rasengan Relâmpago!)"}:null}if(u.c=="pain"){const n=u.pnC||0;return{c:n?"up":"",t:n+"/"+pnMax(u),h:"CHAKRA ABSORVIDO: "+n+" de "+pnMax(u)}}if(u.c=="kyoko"){const a=u.kyAc||0,p=u.kyP||0;if(!a&&!p)return null;return{c:p?"up":"",t:p?"+"+p+" Ess.":a+"/20",h:"Nada se desperdiça: "+a+"/20 de DANO FIXO da HEMORRAGIA"+(p?" · +"+p+" de Essência no início do próximo turno":"")}}if(u.c=="madara"){const n=u.mdK||0,su=u.mdSu||0;if(!n&&!su)return null;return{c:su?"up":"",t:su?"Su "+su:"+"+10*n,h:(su?"SUSANO: "+su+" de HP. ":"")+"Com ou sem Susano!?: "+n+" aliado(s) derrotado(s) (+"+10*n+" de DANO e "+mdrRd(u)+"% de REDUÇÃO DE DANO)"}}if(u.c=="sayaka"){const n=u.syD||0;return{c:u.syOk?"up":"",t:u.syOk?"OKTAVIA":n+"/3",h:"DESESPERO: "+n+" de 3 (+"+5*n+" de DANO)"+(u.syOk?". Forma OKTAVIA: não recupera HP e causa DANO DIRETO.":"")}}if(u.c=="homura"){const g=u.hoG||0;return{c:u.hoCd>0?"":g>=40?"up":"",t:"+"+g,h:""}}if(u.c=="mami"){const n=mmQ(u),mx=mmMax(u);return{c:n>=mx?"up":"",t:n+"/"+mx,h:"MOSQUETES: "+n+" de "+mx+". Gastos na batalha: "+(u.mqT||0)+" (o Tiro Finale! causa +20 de DANO por MOSQUETE gasto)."}}if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
   if(u.fm&&ti)return{c:"up",t:"Titã "+ti.t,h:"TITÃ DE ATAQUE ativo: as habilidades são as da Forma Titã por mais "+ti.t+" turno(s)."};
   if(u.ttU)return{c:"",t:"Titã ✓",h:"TITÃ DE ATAQUE já foi usado nesta batalha."};
   const n=Math.min(3,u.erh||0);return{c:"",t:n+"/3",h:"Titã de Ataque: foi alvo de habilidades inimigas "+n+" de 3 vezes. Na 3ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
   return{c:cd?"":"up",t:"Sombra "+(cd?cd:"✓"),
    h:(cd?"Monarca das Sombras em recarga: faltam "+cd+" turno"+(cd>1?"s":"")+" da sua equipe para o próximo inimigo derrotado se levantar como sombra.":"Monarca das Sombras pronto: o próximo inimigo derrotado se levanta como sombra por "+SBT+" turnos.")+(I.length?" Invocações de pé: "+I.map(x=>x[1]).join(", ")+".":" Nenhuma invocação em campo.")}}
- if(u.c=="bo")return (u.km||0)?{c:"up",t:"\u0ca0"+u.km,h:"Karma: "+u.km+" de "+BOKM+" acúmulos · +"+(5*u.km)+"% de REDUÇÃO DE DANO para o time"}:null;if(u.c=="cl")return u.ar?{c:"up",t:"🛡"+u.ar,h:"Eu sou o imperador do universo!: "+u.ar+" de ARMADURA permanente acumulada. Ao chegar a 30, é dividida entre os aliados no início do turno."}:null;if(u.c=="bj"){const g=u.bjp!=null?G.u[u.bjp]:null;return g&&g.alive?{c:"up",t:"Escudo",h:"Morra por mim!: "+C[g.c].n+" recebe as habilidades inimigas de alvo único no lugar de Boujack."}:null}if(u.c=="g2")return u.gx?{c:"up",t:"▲+"+u.gx,h:"Golpe Explosivo! causa +"+u.gx+" de dano (acumulado por Chega!, Ataque do dragão! e Kamehameha!)."+(u.rv?" Já reviveu: imune a debuffs.":"")}:null;if(u.c=="rb")return u.fm?null:{c:u.rbG?"up":"",t:u.rbG?"Guerreiro":"Soldado",h:u.rbG?"GUERREIRO: as habilidades do Reiner usam o efeito de Guerreiro. Alterna a cada habilidade.":"SOLDADO: as habilidades do Reiner usam o efeito de Soldado. Alterna a cada habilidade."};if(u.c=="sas")return{c:u.fm?"up":"",t:u.fm?"Susano":"Rinnegan",h:u.fm?"Susano Perfeito ativo: as habilidades do Susano estão em campo.":"Rinnegan: as habilidades INVISÍVEIS do time inimigo ficam desabilitadas."};if(u.c=="kir"){const esp=u.swc||0;return{c:u.dw?"up":"",t:(u.fm?"Dark Repulser":"Elucidator")+((u.crc||0)?" ·"+u.crc+"%":""),h:"Empunhadura Dupla: cada troca de espada dá +20% de chance de CRÍTICO (agora "+(u.crc||0)+"%)."+(esp?" "+esp+" espada(s) usada(s): Starburst Stream está com +"+(10*esp)+" de DANO.":"")}}if(u.c=="nar"){const z=Math.max(1,C.nar.sk[6].zk-(u.nz||0));return{c:(u.cln||u.fm)?"up":"",t:(u.fm?"Kurama":"Kurama "+z)+(u.cln?" ⟐":"")+(u.sage?" ✦":""),h:(u.fm?"Modo Kurama ativo: o kit trocou pelas habilidades da raposa.":"Vínculo com Kurama: “KURAMAAAAA!!!” custa "+z+" de Essência agora.")+(u.cln?" Clones das Sombras ligado: "+(uq(u,"uq_nar_1")?"":"−5 de DANO e ")+"todas as habilidades atingem todos os inimigos.":"")+(u.sage?" Modo Sábio: −1 de Energia em todas as habilidades e cada uma recupera 50% do DANO causado.":"")}}if(u.c=="sak"){const n=sakSt(u);return{c:u.bya?"up":"",t:"Byakugou "+n+(u.bya?" ✦":""),h:"Byakugou: "+n+" de 4 acúmulos."+(u.bya?" Ligado: a próxima habilidade gasta 1 acúmulo e fica mais forte.":" Desligado: toque em Byakugou em cima da habilidade escolhida para ligar.")}}if(u.c=="gbk")return u.kfree?{c:"up",t:"Grátis",h:"Kaioken x10!: a próxima habilidade não consome HP (um inimigo com Sangramento foi derrotado)."}:null;if(u.c=="beast")return u.bn?{c:"up",t:"▲+"+u.bn,h:"+"+u.bn+" de dano em todas as habilidades, acumulado pela passiva (+10 a cada início de turno sem debuffs)."}:null;if(u.c=="ab"){const n=u.gk+u.gz;return{c:"up",t:"Energia "+u.gk+" · Z "+u.gz,h:"Já gerou "+u.gk+" de Energia e "+u.gz+" de Essência pela Energia Ilimitada. A Violência Extrema ganha +"+Math.min(30,15*n)+" de dano por isso (máx. +30)."}}if(u.c=="mv"){const t=G.tc[u.s];return t<=4?{c:"up",t:"▲"+(5-t),h:"Bônus de +5 de dano ativo. Restam "+(5-t)+" turno(s) antes de começar a perder dano."}:{c:"dn",t:"▼"+Math.min(20,10*(t-4)),h:"Perdendo "+Math.min(20,10*(t-4))+" de dano em todas as habilidades (-10 a mais a cada turno aliado, até o limite de -20)."}}if(u.c=="black"){const v=10*Math.floor((u.mx-u.hp)/30);if(v)return{c:"up",t:"▲+"+v,h:"+"+v+" de dano por "+(u.mx-u.hp)+" de HP perdido."}}if(u.bn)return{c:u.bn>0?"up":"dn",t:(u.bn>0?"▲+":"▼")+u.bn,h:(u.bn>0?"+":"")+u.bn+" de dano em todas as habilidades, acumulado pela passiva."};return null}
+ if(u.c=="bo")return (u.km||0)?{c:"up",t:"\u0ca0"+u.km,h:"Karma: "+u.km+" de "+BOKM+" acúmulos · +"+(5*u.km)+"% de REDUÇÃO DE DANO para o time"}:null;if(u.c=="cl")return u.ar?{c:"up",t:"🛡"+u.ar,h:"Eu sou o imperador do universo!: "+u.ar+" de ARMADURA permanente acumulada. Ao chegar a 30, é dividida entre os aliados no início do turno."}:null;if(u.c=="bj"){const g=u.bjp!=null?G.u[u.bjp]:null;return g&&g.alive?{c:"up",t:"Escudo",h:"Morra por mim!: "+C[g.c].n+" recebe as habilidades inimigas de alvo único no lugar de Boujack."}:null}if(u.c=="g2")return u.gx?{c:"up",t:"▲+"+u.gx,h:"Golpe Explosivo! causa +"+u.gx+" de dano (acumulado por Chega!, Ataque do dragão! e Kamehameha!)."+(u.rv?" Já reviveu: imune a debuffs.":"")}:null;if(u.c=="rb")return u.fm?null:{c:u.rbG?"up":"",t:u.rbG?"Guerreiro":"Soldado",h:u.rbG?"GUERREIRO: as habilidades do Reiner usam o efeito de Guerreiro. Alterna a cada habilidade.":"SOLDADO: as habilidades do Reiner usam o efeito de Soldado. Alterna a cada habilidade."};if(u.c=="sas")return{c:u.fm?"up":"",t:u.fm?"Susano":"Rinnegan",h:u.fm?"Susano Perfeito ativo: as habilidades do Susano estão em campo.":"Rinnegan: as habilidades INVISÍVEIS do time inimigo ficam desabilitadas."};if(u.c=="kir"){const esp=u.swc||0;return{c:u.dw?"up":"",t:(u.fm?"Dark Repulser":"Elucidator")+((u.crc||0)?" ·"+u.crc+"%":""),h:"Empunhadura Dupla: cada troca de espada dá +25% de chance de CRÍTICO (agora "+(u.crc||0)+"%)."+(esp?" "+esp+" espada(s) usada(s): Starburst Stream está com +"+(15*esp)+" de DANO.":"")}}if(u.c=="nar"){const z=Math.max(1,C.nar.sk[6].zk-(u.nz||0));return{c:(u.cln||u.fm)?"up":"",t:(u.fm?"Kurama":"Kurama "+z)+(u.cln?" ⟐":"")+(u.sage?" ✦":""),h:(u.fm?"Modo Kurama ativo: o kit trocou pelas habilidades da raposa.":"Vínculo com Kurama: “KURAMAAAAA!!!” custa "+z+" de Essência agora.")+(u.cln?" Clones das Sombras ligado: "+(uq(u,"uq_nar_1")?"":"−10 de DANO e ")+"todas as habilidades atingem todos os inimigos.":"")+(u.sage?" Modo Sábio: −1 de Energia em todas as habilidades e cada uma recupera 50% do DANO causado.":"")}}if(u.c=="sak"){const n=sakSt(u);return{c:u.bya?"up":"",t:"Byakugou "+n+(u.bya?" ✦":""),h:"Byakugou: "+n+" de "+(uq(u,"uq_sak_1")?5:4)+" acúmulos."+(u.bya?" Ligado: a próxima habilidade gasta 1 acúmulo e fica mais forte.":" Desligado: toque em Byakugou em cima da habilidade escolhida para ligar.")}}if(u.c=="gbk")return u.kfree?{c:"up",t:"Grátis",h:"Kaioken x10!: a próxima habilidade não consome HP (um inimigo com Sangramento foi derrotado)."}:null;if(u.c=="beast")return u.bn?{c:"up",t:"▲+"+u.bn,h:"+"+u.bn+" de dano em todas as habilidades, acumulado pela passiva (+10 a cada início de turno sem debuffs)."}:null;if(u.c=="ab"){const n=u.gk+u.gz;return{c:"up",t:"Energia "+u.gk+" · Ess. "+u.gz,h:"Já gerou "+u.gk+" de Energia e "+u.gz+" de Essência pela Energia Ilimitada. A Violência Extrema ganha +"+Math.min(uq(u,"uq_ab_2")?45:30,15*n)+" de dano por isso (máx. +"+(uq(u,"uq_ab_2")?45:30)+")."}}if(u.c=="mv"){const t=G.tc[u.s];const pm=uq(u,"uq_mv_1")?5:10,pd=Math.min(10,pm*(t-5));return t<=5?{c:"up",t:"▲"+(6-t),h:"Bônus de +5 de dano ativo. Restam "+(6-t)+" turno(s) antes de começar a perder dano."}:{c:"dn",t:"▼"+pd,h:"Perdendo "+pd+" de dano em todas as habilidades (-"+pm+" a mais a cada turno aliado, até o limite de -10)."}}if(u.c=="black"){const v=10*Math.floor((u.mx-u.hp)/30);if(v)return{c:"up",t:"▲+"+v,h:"+"+v+" de dano por "+(u.mx-u.hp)+" de HP perdido."}}if(u.bn)return{c:u.bn>0?"up":"dn",t:(u.bn>0?"▲+":"▼")+u.bn,h:(u.bn>0?"+":"")+u.bn+" de dano em todas as habilidades, acumulado pela passiva."};return null}
 const BF=["LIM","INV","REFL","IMUN","INVEST","RAIVA","ANUL","ARM","AURA","IMORT","HER"],np=u=>has(u,"PARAL"),pr=(u,a)=>G.rn?(u.nx||0):a?G.q.slice(0,G.q.indexOf(a)).filter(b=>b.u==u).length:G.q.filter(b=>b.u==u).length,ck=(u,k,a)=>{if((u.free&&pr(u,a)==0)||(u.c=="mg"&&!np(u)&&pr(u,a)>=1))return 0;if(u.jwFs&&!(k.ult||k.zk))return 0;/* lider Jin Woo: a jogada do aliado derrotado sai sem custo */if(!(k.ki||0))return 0;/* habilidade sem custo de Energia nunca passa a custar por campo, efeito ou debuff */if(k.kiv&&!k.kiv(u))return 0;
  const b=(k.kiv?k.kiv(u):(k.ki||0))+(has(u,"SOBR")&&!k.zk?1:0),r=(G.lead[u.s]=="mg"?1:0)+(u.sed&&pr(u,a)==0?1:0)+kiUp(u,k)+(u.sage?1:0)+(u.trk?1:0);return fkC(b?Math.max(1,b-r):0,k.zk?0:fk(u))},cz=(u,k,a)=>{if(u.free&&pr(u,a)==0)return 0;if(u.jwFs&&!(k.ult||k.zk))return 0;if(k.vz)return (a&&a.z)||1;const pu=u.cp&&capUlt(k)?cpn(u,"ut4"):0;if(k.kz){const v=k.kz(u,a);if(!v)return 0;/* sem custo de Essencia continua sem custo */return fkC(Math.max(1,v-pu),fk(u))}if(!k.zk)return 0;return fkC(Math.max(1,k.zk-(k.zr?k.zr(u):0)-pu),fk(u))};
 DB.push("BCURA","FRAG","ANTIB","SOBR","DESTR","JSELO");
@@ -1905,16 +1914,17 @@ Object.assign(NM,{JSELO:"Marcado pelo Jiton"});Object.assign(SI,{JSELO:["🧲",1
 Object.assign(NM,{DESC:"Descontrole"});Object.assign(NM,{EXAU:"Exaustão",DREN:"Drenagem de Energia",CDAN:"Compartilhamento de Dano"});IMG.st_CDAN="media/b64/4e12e08bcb252e67.webp";Object.assign(SI,{CDAN:["🔗",0,"COMPARTILHAMENTO DE DANO"]});GL["COMPARTILHAMENTO DE DANO"]="Você puxa 25% do dano que cada aliado receberia. Quando você é o alvo, nada é compartilhado.";Object.assign(SI,{EXAU:["😮‍💨",1,"EXAUSTÃO"],DREN:["🌀",1,"DRENAGEM DE ENERGIA"]});Object.assign(GL,{"EXAUSTÃO":"−15 de dano em todas as habilidades do alvo.","DRENAGEM DE ENERGIA":"Rouba 1 de Energia do time inimigo e transfere para o seu."});Object.assign(SI,{DESC:["🌀",0,"DESCONTROLE"]});Object.assign(GL,{DESCONTROLE:"Todas as habilidades causam DANO CRÍTICO."});Object.assign(NM,{BCURA:"Bloqueio de cura",FRAG:"Fragilidade",ANTIB:"Anti-buff",SOBR:"Sobrecarga",AURA:"Aura",HER:"Herança",RAIVA:"Raiva",ANUL:"Anulador",ESQ:"Esquiva",MARC:"Marcado",DESTR:"Destruição"});
 Object.assign(SI,{BCURA:["🚫",1,"BLOQUEIO DE CURA"],FRAG:["💔",1,"FRAGILIDADE"],ANTIB:["⛔",1,"ANTI-BUFF"],SOBR:["⏫",1,"SOBRECARGA"],AURA:["🔆",0,"AURA"],HER:["🗡️",0,"HERANÇA"],RAIVA:["🔥",0,"RAIVA"],ANUL:["🔰",0,"ANULADOR"],ESQ:["💨",0,"ESQUIVA"],MARC:["📍",1,"SEQUÊNCIA DE SOCOS CONCENTRADOS!"],DESTR:["☠️",1,"DESTRUIÇÃO"]});
 Object.assign(GL,{"BLOQUEIO DE CURA":"Impede cura recebida ou regeneração.",FRAGILIDADE:"+10 de dano recebido de todas as fontes.","ANTI-BUFF":"O alvo fica incapacitado de receber buffs.",SOBRECARGA:"Aumenta em 1 o custo de Energia das habilidades.",AURA:"Gera 1 de Energia extra no início do próximo turno aliado.",HERANÇA:"Enquanto ativa, potencializa as habilidades do Trunks.",RAIVA:"+10 de dano em todas as habilidades.",ANULADOR:"Anula o dano e o efeito da próxima habilidade. (Não pode ser acumulado)",ESQUIVA:"Evita dano e debuffs de habilidades de alvo único. Habilidades em área afetam normalmente.","SEQUÊNCIA DE SOCOS CONCENTRADOS!":"Marca o alvo: a Kamehameha Poder Total causa mais dano nele.",CRÍTICO:"Causa 50% a mais de dano. Habilidades de DANO CRÍTICO sempre acertam como crítico.",PURIFICA:"Remove a quantidade de debuffs indicada na habilidade (por exemplo, PURIFICA 2 debuffs). Se forem mais debuffs que o número, saem os que mais atrapalham. Debuffs que não podem ser removidos ficam."});
-function heal(x,n){if(x&&x.jwFs)return 0;/* sem corpo (Fôlego final): não recebe cura */if(has(x,"BCURA")||!x.alive){if(x.alive&&n>0)rvxEv(x,"curaBloq",{zk:G.zeZ&&x.st.some(y=>y.k=="BCURA"&&y.zz)?1:0});return 0}const S=G.su;if(G.lead&&G.lead[1-x.s]=="nar")n=n/2;/* Lider Naruto: cura inimiga pela metade */n=Math.max(0,Math.floor(n));if(syCura(x,n))return 0;const h0=x.hp;x.hp=Math.min(x.mx,x.hp+n);const g=x.hp-h0;if(g>0&&x.c=="sayaka")syAcu(x);if(g>0){x.hld=1;if(x.hlTt!==G.t){x.hlTt=G.t;x.hlN=(x.hlN||0)+1}}if(g>0&&!G.sim){(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(x),h:g,n0:RVXN+1},rvxMarca()));rvxEv(x,"cura",{n:g});const hl=G.su&&G.su.s==x.s?G.su:x;sx(hl,"heal",g);sx(x,"hrec",g,null)}return g}
+function heal(x,n){if(x&&x.jwFs)return 0;/* sem corpo (Fôlego final): não recebe cura */if(has(x,"BCURA")||!x.alive){if(x.alive&&n>0)rvxEv(x,"curaBloq",{zk:G.zeZ&&x.st.some(y=>y.k=="BCURA"&&y.zz)?1:0});return 0}const S=G.su;if(G.lead&&G.lead[1-x.s]=="nar")n=n/2;if(x.c=="itachi")n=n/2;/* Sacrifício *//* Lider Naruto: cura inimiga pela metade */n=Math.max(0,Math.floor(n));if(syCura(x,n))return 0;const h0=x.hp;x.hp=Math.min(x.mx,x.hp+n);const g=x.hp-h0;if(g>0)try{mnCura(x,g)}catch(e){}if(g>0&&x.c=="sayaka")syAcu(x);if(g>0){x.hld=1;if(x.hlTt!==G.t){x.hlTt=G.t;x.hlN=(x.hlN||0)+1}}if(g>0&&!G.sim){(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(x),h:g,n0:RVXN+1},rvxMarca()));rvxEv(x,"cura",{n:g});const hl=G.su&&G.su.s==x.s?G.su:x;sx(hl,"heal",g);sx(x,"hrec",g,null)}return g}
 function pst(u,k,v){if(!u||G.sim)return;u.pst=u.pst||{};u.pst[k]=(u.pst[k]||0)+(v==null?1:v)}const pg=(u,k)=>(u.pst&&u.pst[k])||0;
 function low(u){return ally(u).filter(x=>x!=u).sort((a,b)=>a.hp-b.hp)[0]}
-function nl(tg){if(G.su&&G.su.c=="tr"&&G.su.s!=tg.s&&has(tg,"ANUL"))pst(G.su,"ign");if(!G.su||G.su.s==tg.s||G.su.c=="tr"||G.nan)return 0;if(G.nul.includes(tg))return 1;if(has(tg,"NVP")&&!G.bp){G.nul.push(tg);nvpHit(tg);return 1}if(has(tg,"TROC")&&!G.bp){G.nul.push(tg);trocHit(tg);return 1}if(has(tg,"ANUL")){rm(tg,"ANUL");G.nul.push(tg);log(C[tg.c].n+" anulou a habilidade");return 1}return 0}
+const trI=u=>u.c=="tr"&&!np(u);/* Trunks: a passiva dele, desligada na PARALISIA */
+function nl(tg){if(!G.su||G.su.s==tg.s||G.nan)return 0;if(G.nul.includes(tg))return 1;if(has(tg,"NVP")&&!G.bp){G.nul.push(tg);nvpHit(tg);return 1}if(has(tg,"TROC")&&!G.bp){G.nul.push(tg);trocHit(tg);return 1}if(has(tg,"ANUL")){const y=tg.st.find(z=>z.k=="ANUL"),I=y&&y.yt!=null?G.u[y.yt]:null;rm(tg,"ANUL");G.nul.push(tg);log(C[tg.c].n+" anulou a habilidade");/* Espelho de Yata! do Itachi */if(I&&I.alive){const n=uq(I,"uq_itachi_3")?20:10;I.mx+=n;pst(I,"yat",n);log("Espelho de Yata!: HP máximo de "+shn(I.c)+" +"+n+" ("+I.mx+")")}return 1}return 0}
 
 
 
 
 
-DB.push("PARAL");BF.push("ACEL");
+DB.push("PARAL");BF.push("ACEL");["DREN","EXAU"].forEach(k=>{if(!DB.includes(k))DB.push(k)});
 Object.assign(NM,{PARAL:"Paralisia",ACEL:"Aceleração",RAJ:"Rajada Divina"});
 Object.assign(SI,{PARAL:["🧊",1,"PARALISIA"],ACEL:["⏩",0,"ACELERAÇÃO"],RAJ:["🌠",1,"RAJADA DIVINA"]});
 Object.assign(GL,{PARALISIA:"Bloqueia todas as habilidades passivas do alvo.",ACELERAÇÃO:"Pode utilizar 2 habilidades no mesmo turno.","RAJADA DIVINA":"Marca que se acumula sem limite nos inimigos e é consumida pelas outras habilidades do Gogeta Blue."});
@@ -1925,7 +1935,7 @@ DB.push("SANG");
 Object.assign(NM,{CAOS:"Caos Brilhante",SCOUT:"Marcado (Scouter)",SANG:"Sangramento"});
 Object.assign(SI,{CAOS:["✴️",1,"CAOS BRILHANTE"],SCOUT:["📡",1,"MARCA ANTI-DEBUFF"],SANG:["🩸",1,"SANGRAMENTO"]});
 Object.assign(GL,{"CAOS BRILHANTE":"Se o marcado causar dano, ele sofre 10 de dano.","MARCA ANTI-DEBUFF":"Impede que o personagem marcado aplique debuffs no alvo em que o marcou.",SANGRAMENTO:"Reduz o HP máximo do alvo em 10 permanentemente."});
-const deb=y=>SI[y.k]&&SI[y.k][1]&&y.k!="FNOVA";
+const deb=y=>SI[y.k]&&SI[y.k][1]&&y.k!="FNOVA"&&y.k!="MNKU";
 
 
 Object.assign(NM,{TOON:"Marcado (Toon Force)"});
@@ -1966,7 +1976,7 @@ C.gbk={n:"Goku SSJ Blue Kaioken (S)",cl:"Assassino / Lutador",ld:"Uma vez por tu
 {n:"Esse é o meu limite!",ki:0,ho:1,cd:2,hc:20,cl:"Corpo a Corpo, Debuff",tg:"e",t:"Causa 30 de DANO PERFURANTE em um inimigo. Aplica SANGRAMENTO por 2 turnos. Consome 20 de HP.",fn:(u,t)=>{hit(u,t,30,"p");add(t,"SANG",2)}},
 {n:"Kaioken x20!!",ki:0,ho:1,cd:4,hc:25,cl:"Buff",tg:"S",t:"Concede a si mesmo RAIVA por 2 turnos. Se algum inimigo estiver sendo afetado por SANGRAMENTO ganha INALVEJÁVEL por 2 turnos. Consome 25 de HP.",fn:u=>{add(u,"RAIVA",2);const sg=G.u.some(x=>x.s!=u.s&&x.alive&&has(x,"SANG"));if(sg)add(u,"INV",2);else if(uq(u,"uq_gbk_2"))add(u,"INV",1)}},
 {n:"10x Kaioken God Kamehameha",ki:0,ho:1,cd:2,hc:35,cl:"A Distância",tg:"e",t:"Causa 25 de DANO PERFURANTE em um inimigo. Consome todos os SANGRAMENTOS aplicados no alvo, fazendo com que eles ativem. O dano dessa habilidade aumenta em +5 para cada 10 de HP máximo que o alvo tenha perdido desde o início da batalha.",
- fn:(u,t)=>{let sgN=0;const s=t.st.find(y=>y.k=="SANG");if(s){const n=Math.max(1,Math.min(s.t,20));sgN=n;if(t.c!="sak"){t.mx=Math.max(1,t.mx-10*n);t.hp=Math.min(t.hp,t.mx)}t.st=t.st.filter(y=>y!==s);log("Sangramento de "+C[t.c].n+" ativado: -"+10*n+" de HP máximo")}const lost=Math.max(0,(t.mx0||100)-t.mx);hit(u,t,25+5*Math.floor(lost/10),"p")}},
+ fn:(u,t)=>{let sgN=0;const s=t.st.find(y=>y.k=="SANG");if(s){const n=Math.max(1,Math.min(s.t,20));sgN=n;if(t.c!="sak"||np(t)){t.mx=Math.max(1,t.mx-10*n);t.hp=Math.min(t.hp,t.mx)}t.st=t.st.filter(y=>y!==s);log("Sangramento de "+C[t.c].n+" ativado: -"+10*n+" de HP máximo")}const lost=Math.max(0,(t.mx0||100)-t.mx);hit(u,t,25+5*Math.floor(lost/10),"p")}},
 {n:"Eu ainda não terminei!",ki:0,cd:99,ult:1,ho:1,cl:"Buff",tg:"S",t:"Aumenta em +50 o próprio HP máximo. Se não possuir nenhum debuff, recupera 70 de HP.",fn:u=>{u.mx+=50;if(!u.st.some(y=>DB.includes(y.k)))heal(u,70)}}]};
 ROS.push("gbk");
 C.g2={n:"Gohan SSJ2 (Z)",cl:"Carregador / Blaster",ld:"Sempre que um aliado causar dano com uma habilidade, aumenta permanentemente em +10 o dano de todas as habilidades desse aliado. (Máximo de +20)",ps:{n:"Eu prometi que salvaria a Terra!",t:"Depois de ser derrotado em batalha REVIVE com o HP completo e fica imune a debuffs pelo resto da batalha. (Não pode ser removido)"},sk:[
@@ -2002,11 +2012,14 @@ function clAfter(u,k){u.st.forEach(y=>{if(y.k=="FNOVA")y.v=(y.v||5)+2});if(u.c==
 function clBegin(me){me.forEach(x=>{if(x.c!="cl"||!x.alive||np(x)||x.ar<30)return;const o=me.filter(a=>a!==x&&a.alive);if(!o.length)return;const tot=x.ar,each=Math.floor(tot/o.length);x.ar=0;o.forEach(a=>a.ar+=each);pst(x,"shr",tot);log("Eu sou o imperador do universo!: "+C[x.c].n+" dividiu "+tot+" de ARMADURA entre os aliados")});
  me.forEach(x=>{const y=x.st.find(z=>z.k=="FNOVA");if(!y||!x.alive)return;const src=G.u[y.src]||x,r=hit(src,x,y.v,"f",1);log("Final Nova: "+C[x.c].n+" recebeu "+r.d+" de DANO FIXO")})}
 function pur(u,n){const L=u.st.filter(y=>DB.includes(y.k)&&!y.nr).sort((a,b)=>(SV[a.k]||0)-(SV[b.k]||0)).slice(0,n);if(L.length)u.st=u.st.filter(y=>!L.includes(y));return L.length}
-function tkArm(u,n){if(has(u,"PARM")){log("Saiyajin imundo: a ARMADURA de "+C[u.c].n+" não pode ser roubada");return 0}let r=0;u.st.filter(y=>y.k=="ARM").sort((a,b)=>b.v-a.v).forEach(y=>{const x=Math.min(y.v,n-r);y.v-=x;r+=x});u.st=u.st.filter(y=>!(y.k=="ARM"&&y.v<=0));if(r<n){const x=Math.min(u.ar,n-r);u.ar-=x;r+=x}return r}
-function tkBr(u,n){if(pmUp(u)){log("Saiyajin imundo: a BARREIRA de "+C[u.c].n+" não pode ser roubada");return 0}const x=Math.max(0,Math.min(u.br,n));u.br-=x;return x}
-function gvArm(u,v,t){u.st.push({k:"ARM",t,v,f:u.s===G.cur?1:0})}
-function gvBr(u,v,t){u.br+=v;u.st.push({k:"BRS",t,v,f:u.s===G.cur?1:0})}
-function brExp(x){x.st.forEach(y=>{if(y.k=="BRS"&&y.t<=0)x.br=Math.max(0,x.br-y.v)})}
+function tkArm(u,n){if(has(u,"PARM")){log("Saiyajin imundo: a ARMADURA de "+C[u.c].n+" não pode ser roubada");return 0}let r=0;u.st.filter(y=>y.k=="ARM"&&!y.it).sort((a,b)=>b.v-a.v).forEach(y=>{const x=Math.min(y.v,n-r);y.v-=x;r+=x});u.st=u.st.filter(y=>!(y.k=="ARM"&&y.v<=0));if(r<n){const x=Math.min(u.ar,n-r);u.ar-=x;r+=x}return r}
+function tkBr(u,n){if(pmUp(u)){log("Saiyajin imundo: a BARREIRA de "+C[u.c].n+" não pode ser roubada");return 0}const x=Math.max(0,Math.min(u.br,n));u.br-=x;brNorm(u);return x}
+function gvArm(u,v,t){t=kyLdT(u,"ARM",t);u.st.push({k:"ARM",t,v,f:u.s===G.cur?1:0})}
+function gvBr(u,v,t){t=kyLdT(u,"BRS",t);brNorm(u);u.br+=v;u.st.push({k:"BRS",t,v,f:u.s===G.cur?1:0})}
+/* a202: a BARREIRA gasta sai primeiro das marcas que vencem antes; assim a marca nunca cobra mais do que ainda existe */
+function brNorm(x){let S=0;x.st.forEach(y=>{if(y.k=="BRS"&&y.v>0)S+=y.v});let e=S-Math.max(0,x.br||0);if(e<=0)return;
+ x.st.filter(y=>y.k=="BRS"&&y.v>0).sort((a,b)=>a.t-b.t).forEach(y=>{if(e<=0)return;const r=Math.min(y.v,e);y.v-=r;e-=r})}
+function brExp(x){brNorm(x);x.st.forEach(y=>{if(y.k=="BRS"&&y.t<=0)x.br=Math.max(0,x.br-y.v)})}
 function bjPick(u){const old=document.getElementById("bjov");if(old)old.remove();const ov=mk("div","");ov.id="bjov";const bx=mk("div","bjbx");bx.append(mk("b","","Morra por mim!"),mk("p","","Escolha o aliado que recebe as habilidades inimigas de alvo único no lugar de Boujack."));const L=mk("div","bjl");
  const pick=i=>{u.bjp=i;ov.remove();render()};
  G.u.filter(x=>x.s==u.s&&x.alive&&x!==u).forEach(x=>{const b=mk("button","bjo"+(u.bjp===G.u.indexOf(x)?" on":""),"<img src='"+IMG[x.c+(x.fm?"_f2":"_f")]+"' alt=''><span>"+shn(x.c)+"</span><small>HP "+x.hp+"/"+x.mx+"</small>");b.onclick=()=>pick(G.u.indexOf(x));L.append(b)});
@@ -2049,7 +2062,7 @@ C.mg={n:"Mini Goku SSJ4 (D)",cl:"Blaster / Carregador",ld:"Reduz em 1 de Energia
 {n:"Kamehameha Ardente!!",ki:2,cd:1,cl:"A Distância, Debuff",tg:"E",t:"Causa 25 de DANO em todos os inimigos. Se essa habilidade for a segunda usada no mesmo turno, causa +25 de DANO em todos os inimigos.",fn:u=>foes(u).forEach(t=>hit(u,t,u.nx>=2?45:25))},
 {n:"Kaaa...Meee...Haaa...Meee...",zk:3,kz:(u,a)=>Math.max(1,3-2*mgE(u,a)),cd:5,cl:"A Distância",tg:"E",t:"Causa 5 de DANO em todos os inimigos. Para cada habilidade extra que usar no mesmo turno ou no turno anterior o dano dessa habilidade aumenta em +35 e o custo de Essência é reduzido em 2.",dm:u=>{const a=G.q&&G.q.find(b=>b.u==u&&((C[u.c].sk[b.i]||{}).zk)),e=mgE(u,a,1);return e?[{v:(uq(u,"uq_mg_3")?45:35)*e,src:"Habilidades extras (mesmo turno ou turno anterior)"}]:[]},fn:(u,t,a)=>{const e=mgE(u,a,1),pv=uq(u,"uq_mg_3")?45:35;foes(u).forEach(x=>hit(u,x,5+pv*e))}}]};
 C.gg={n:"Gogeta SSJ Blue (S)",cl:"Blaster / Debuffer",ld:"Aumenta a quantidade de Essência adquirida pela equipe aliada em +1 por turno. O limite de Essência da equipe aumenta de 7 para 9 na partida.",ps:{n:"Brilho Irradiante",t:"Sempre que estiver com o HP atual superior a 50 e for atingido por qualquer habilidade que aplique debuff, devolve o debuff ao alvo que usou a habilidade."},sk:[
-{n:"Rajada Divina!",ki:2,cd:0,ii:1,cl:"A Distância, Debuff",tg:"e",t:"Causa 25 de DANO em um inimigo e 15 em todos os outros, deixando todos marcados com “RAJADA DIVINA”. Essa habilidade pode ser acumulada sem limite nos inimigos. IGNORA INALVEJÁVEL.",fn:(u,t)=>{G.ar=1;G.u.filter(x=>x.s!=u.s&&x.alive).forEach(x=>{hit(u,x,x==t?25:15);rj(x)})}},
+{n:"Rajada Divina!",ki:2,cd:0,ii:1,cl:"A Distância, Debuff",tg:"e",t:"Causa 25 de DANO em um inimigo e 15 em todos os outros, deixando todos marcados com “RAJADA DIVINA”. Essa habilidade pode ser acumulada sem limite nos inimigos. IGNORA INALVEJÁVEL.",fn:(u,t)=>{G.ar=1;(has(u,"CTRL")?ctlAlv(u):G.u.filter(x=>x.s!=u.s&&x.alive&&!semCorpo(x))).forEach(x=>{hit(u,x,x==t?25:15);rj(x)})}},
 {n:"Purificação de Poeira Estelar!",ki:1,cd:3,cl:"A Distância",tg:"E",t:"Causa +25 de DANO em todos os inimigos para cada acúmulo de “RAJADA DIVINA” que os alvos tenham. Os acúmulos são removidos dos alvos após o uso dessa habilidade.",fn:u=>foes(u).forEach(x=>{const s=x.st.find(y=>y.k=="RAJ");if(s){hit(u,x,25*s.v);if(uq(u,"uq_gg_2")&&s.v>1)s.v=1;else rm(x,"RAJ")}})},
 {n:"Explosão Meteórica!",ki:0,cd:5,cl:"Corpo a Corpo",tg:"E",t:"Causa ATORDOAMENTO por 1 turno em todos os inimigos que tiverem acúmulos de “RAJADA DIVINA”. A cada 2 acúmulos o ATORDOAMENTO aumenta em 1 turno.",fn:u=>foes(u).forEach(x=>{const s=x.st.find(y=>y.k=="RAJ");if(s)add(x,"ATORD",1+Math.floor(s.v/2))})},
 {n:"Ultimate Kameha-meha!!!",zk:1,vz:1,vzm:6,cd:3,cl:"A Distância",tg:"e",t:"Causa +20 de DANO em um inimigo para cada 1 de Essência gasta nessa habilidade (Máximo 6 de Essência). Caso o inimigo seja derrotado por essa habilidade restaura metade da Essência gasta.",fn:(u,t,a)=>{const z=a&&a.z||1,r=hit(u,t,20*z);if(r.k)G.zk[u.s]+=uq(u,"uq_gg_3")?z:Math.floor(z/2)}}]};
@@ -2062,7 +2075,7 @@ C.kf={n:"Kefla SSJ2 (S)",cl:"Debuffer / Suporte",ld:"No início da batalha causa
 {n:"Orbes de Energia",ki:1,cd:2,cl:"Debuff, A Distância",tg:"2",t:"Causa 25 de DANO em dois inimigos. Aplica ANTI-BUFF por 1 turno.",fn:(u,ts)=>ts.forEach(t=>{hit(u,t,25);add(t,"ANTIB",1)})},
 {n:"Dispersão Energética!",ki:0,cd:0,cl:"A Distância",tg:"e",t:"Causa 20 de DANO em um inimigo. Remove 1 buff do alvo.",fn:(u,t)=>{hit(u,t,20);const b=t.st.find(bf);if(b){t.st=t.st.filter(y=>y!==b);if(uq(u,"uq_kf_1")&&u.kfhT!==G.t){u.kfhT=G.t;heal(u,10)}}}},
 {n:"Impacto Veloz!",ki:2,cd:3,cl:"Debuff, Corpo a Corpo",tg:"e",t:"Causa 35 de DANO em um inimigo. Aplica FRAGILIDADE por 2 turnos.",fn:(u,t)=>{hit(u,t,35);add(t,"FRAG",uq(u,"uq_kf_2")?3:2)}},
-{n:"Aura Incontrolável",zk:3,cd:99,zn:1,cl:"Zona, Debuff",tg:"S",t:"A cada início de turno, toda a ARMADURA e toda a BARREIRA são removidas de todos os personagens no campo de batalha. O efeito acaba se este personagem for derrotado.",fn:u=>{G.kz=1;G.zs[u.s]=1;G.kzu=G.u.indexOf(u)}},
+{n:"Aura Incontrolável",zk:3,cd:99,zn:1,cl:"Zona, Debuff",tg:"S",t:"A cada início de turno, toda a ARMADURA e toda a BARREIRA são removidas de todos os personagens no campo de batalha. O efeito acaba se este personagem for derrotado.",fn:u=>{G.kz=1;G.zs[u.s]=1;G.kzu=G.u.indexOf(u);u.kzC=1}},
 {n:"Você Não Conseguirá Desviar Nessa Distância!!",zk:1,cd:4,rq:()=>G.kz,cl:"Debuff, A Distância",tg:"E",t:"Essa habilidade só pode ser usada se “Aura Incontrolável” estiver ativa na batalha. Causa 30 de DANO em todos os inimigos. Aplica ATORDOAMENTO por 2 turnos.",fn:u=>foes(u).forEach(t=>{hit(u,t,uq(u,"uq_kf_3")?40:30);add(t,"ATORD",2)})}]};
 C.gd={n:"Goku SSJ Deus (S)",cl:"Suporte / Blaster",ld:"Concede IMUNIDADE por 2 turnos a todos os aliados no início da batalha.",ps:{n:"Nasce o SSJ Deus",t:"O DANO causado por suas habilidades cura a si mesmo e o aliado com menor HP atual."},sk:[
 {n:"Kamehameha Poder Total!",ki:1,cd:1,cl:"A Distância, Buff",tg:"e",t:"Causa 20 de DANO em um inimigo. PURIFICA todos os debuffs antes de conceder IMUNIDADE por 1 turno ao aliado que foi curado por essa habilidade.",fn:(u,t)=>{const it=uq(u,"uq_gd_1")?2:1;hit(u,t,20);[u,low(u)].forEach(x=>{if(!x)return;x.st=x.st.filter(y=>!DB.includes(y.k)||y.nr);add(x,"IMUN",it)})}},
@@ -2076,7 +2089,7 @@ C.gi={n:"Goku Instinto Superior Completo (S)",cl:"Tanque / Assassino",ld:"Conced
 {n:"Instinto Perfeito",ki:1,cd:1,cl:"Corpo a Corpo, Debuff",tg:"e",t:"Causa 15 de DANO em um inimigo. Aplica PROVOCAÇÃO em um inimigo por 1 turno.",fn:(u,t)=>{hit(u,t,15);add(t,"PROV",1,u);if(uq(u,"uq_gi_1"))add(u,"ARM",1,15)}},
 {n:"Instinto Radiante",pv:1,cd:0,cl:"Passiva",tg:"S",t:"Sempre que algum aliado ESQUIVAR de uma habilidade, o inimigo que a usou sofre 5 de DANO.",fn:()=>0},
 {n:"Não encoste nos meus amigos!",ki:3,cd:3,cl:"Buff",tg:"S",t:"Concede INALVEJÁVEL a todos os aliados por 1 turno. (Exceto a si mesmo)",fn:u=>ally(u).forEach(x=>{if(x!=u)add(x,"INV",1)})},
-{n:"A verdadeira luta começa agora",zk:5,cd:99,zn:1,cl:"Zona, Debuff, Buff",tg:"S",t:"Concede ESQUIVA a todos os aliados (exceto a si mesmo). (Não pode ser removido) Habilidades inimigas que atingem dois ou mais personagens causam 20 de DANO a mais. O efeito acaba se este personagem for derrotado.",fn:u=>{G.zs[u.s]=1;G.zd[u.s]=1;G.zdu=G.u.indexOf(u);ally(u).forEach(x=>{if(x!=u){add(x,"ESQ",999);const y=x.st.find(z=>z.k=="ESQ");if(y)y.zi=1}})}},
+{n:"A verdadeira luta começa agora",zk:5,cd:99,zn:1,cl:"Zona, Debuff, Buff",tg:"S",t:"Concede ESQUIVA a todos os aliados (exceto a si mesmo). (Não pode ser removido) Habilidades inimigas que atingem dois ou mais personagens causam 20 de DANO a mais. O efeito acaba se este personagem for derrotado.",fn:u=>{G.zs[u.s]=1;G.zd[u.s]=1;G.zdu=G.u.indexOf(u);u.zdC=1;ally(u).forEach(x=>{if(x!=u){add(x,"ESQ",999);const y=x.st.find(z=>z.k=="ESQ");if(y)y.zi=1}})}},
 {n:"Jamais irei te perdoar!",zk:4,cd:5,cl:"Buff",tg:"e",t:"Causa 10 de DANO FIXO em um inimigo no fim de cada turno seu até o alvo ser derrotado. Concede a si mesmo INALVEJÁVEL por 2 turnos.",fn:(u,t)=>{hit(u,t,10,"f");add(u,"INV",2);G.rep.push({u,t,n:1,v:10,ty:"f",i:4,fx:1})}}]};
 C.rd={n:"Raditz (Z)",cl:"Carregador / Blaster",ld:"Habilidades que tenham dois ou mais inimigos como alvo causam +15 de dano.",ps:{n:"Caos Brilhante!",t:"Sempre que causar dano, deixa o inimigo marcado com “Caos Brilhante!” por 1 turno. Caso o inimigo cause dano enquanto estiver marcado, ele sofre 10 de DANO."},sk:[
 {n:"Scouter",ki:0,cd:5,cl:"Debuff",tg:"e",t:"Marca um inimigo por 3 turnos. Não sofre debuffs do alvo marcado.",fn:(u,t)=>{add(t,"SCOUT",uq(u,"uq_rd_2")?5:3,u);if(uq(u,"uq_rd_1"))u.br+=20}},
@@ -2244,7 +2257,7 @@ function openOrder(){if(G.win!=null)return;closeOrder();if(G.tutp)setTimeout(coa
   const bt=mk("div","qobt"),ok=mk("button","qok","OK"),pv=mk("button","qcn qpv","<img src='"+IMG.ui_baba+"' alt='Prever turno'>"),cn=mk("button","qcn","Cancelar");ok.onclick=()=>{closeOrder();endTurn()};pv.onclick=showPredict;pv.disabled=!G.q.length;cn.onclick=closeOrder;bt.append(ok,pv,cn);box.append(bt)};
  const mv=(a,b)=>{if(b<0||b>=G.q.length||a===b){draw();return}const ant=G.q.slice(),x=G.q.splice(a,1)[0];G.q.splice(b,0,x);
   /* nessa ordem a fila custaria mais do que o time tem (ex.: o golpe grátis do Mini Goku SSJ4 mudou de lugar): volta como estava */
-  if(!qPaga(G.cur)){G.q=ant;draw();box.append(mk("p","qoe qoav","Nessa ordem falta Energia ou Essência para todas as habilidades."));return}
+  if(!qPaga(G.cur)||qSaneia(1)){G.q=ant;draw();box.append(mk("p","qoe qoav","Nessa ordem falta Energia ou Essência para todas as habilidades, ou uma delas ainda não pode ser usada."));return}
   G.q.forEach((q,k)=>q.o=k+1);G.qo=G.q.length;render();draw()};
  ov.onclick=e=>{if(e.target===ov)closeOrder()};draw()}
 
@@ -2342,7 +2355,13 @@ function skAcu(u,k){try{const L=[],a=t=>L.push("<i class='skpvn'>"+t+"</i>"),tx=
  if(u.c=="sayaka"&&k.n!="Sala de Concerto!"){if(u.syOk)a("Forma <b>OKTAVIA</b>: "+(k.n=="Ignorar a Dor!"?"não recupera HP":"causa <b>DANO DIRETO</b>"+(k.n=="Corte de Sabre!"?" e não recupera HP":"")));else a("DESESPERO: <b>"+(u.syD||0)+"/3</b>"+(u.syD?" (+"+5*u.syD+" de DANO, já somado)":""));
   if(k.n=="Chuva de Espadas!"&&pg(u,"hpmx"))a("HP máximo ganho na batalha: <b>+"+pg(u,"hpmx")+"</b>");
   if(k.n=="Ignorar a Dor!"&&u.syIg)a("Ativo: no fim do turno inimigo recupera <b>"+Math.floor(((u.syRa||0)+(u.syRb||0))/2)+"</b> de HP até agora (metade de "+((u.syRa||0)+(u.syRb||0))+" de dano recebido)")}
+ if(u.c=="itachi"&&k.n=="Espelho de Yata!"&&pg(u,"yat"))a("HP máximo ganho na batalha: <b>+"+pg(u,"yat")+"</b>");
  if(u.c=="sayaka"&&k.n=="Sala de Concerto!"&&u.syZ)a("Ativa: toda cura vira dano")
+ if(u.c=="minato"){if(k.n=="Corte da Kunai!"&&u.cd[0]>0)a("Kunai de Três Pontas! volta em <b>"+u.cd[0]+"</b> turno(s)");if(k.zk)a("Kunais consumidas na batalha: <b>"+(u.mnC||0)+"</b>");if(!k.zk&&!k.ult&&mnLivre(u)&&G.q.length)a("Passiva: esta é a habilidade extra do turno")}
+ if(u.c=="pain"&&/CHAKRA ABSORVIDO/.test(tx)&&!k.zk)a("CHAKRA ABSORVIDO agora: <b>"+(u.pnC||0)+"/"+pnMax(u)+"</b>"+(u.pnC?(k.n=="Chibaku Tensei!"?" (todos serão gastos)":" (1 será gasto)"):""));
+ if(u.c=="madara"){if(u.mdSu>0&&(k.fm===1||k.zk||k.pv))a("SUSANO: <b>"+u.mdSu+"/"+(u.mdSuMx||u.mdSu)+"</b> de HP");else if(k.zk&&u.mdSuU)a("SUSANO já usado nesta batalha");
+  if(u.mdK&&dano)a("Com ou sem Susano!?: <b>"+u.mdK+"</b> aliado(s) derrotado(s) (+"+10*u.mdK+" de DANO, já somado)");
+  if((k.n=="Uchiha Gaeshi!"&&has(u,"MDGA"))||(k.n=="Isō: Susano!"&&has(u,"MDIS")))a("Ativo neste turno")}
  return L.join("")}catch(e){return""}}
 /* selos de passiva que faltavam */
 {const _pb=pbadge;pbadge=function(u){const r=_pb.apply(this,arguments);if(r)return r;try{
@@ -2353,7 +2372,7 @@ function skAcu(u,k){try{const L=[],a=t=>L.push("<i class='skpvn'>"+t+"</i>"),tx=
  if(u.c=="tu"&&u.dbl)return{c:"up",t:"x2",h:""}}catch(e){}return null}}
 function skTip(x,u){
  if(x.k=="HOPT")return"<b>Parar o Tempo!</b><small>Habilidade de Homura · "+x.t+" turno(s)</small><p>As recargas das habilidades não diminuem e os debuffs não perdem duração.</p>";
- if(x.k=="HOLT")return"<b>Linha do Tempo Final!</b><small>Habilidade de Homura · "+x.t+" turno(s)</small><p>Toda habilidade usada entra em recarga com o dobro do tempo normal.</p>";const s=SKI[x.k],ow=s[1],nm=s[2]=="p"?C[ow].ps.n:C[ow].sk[s[2]].n,by=x.v&&typeof x.v=="object"?x.v:null,t=x.k=="RAJ"?x.v+" acúmulo(s)":x.t>=99?"permanente":x.t+" turno(s)";
+ if(x.k=="HOLT")return"<b>Linha do Tempo Final!</b><small>Habilidade de Homura · "+x.t+" turno(s)</small><p>Toda habilidade usada entra em recarga com o dobro do tempo normal.</p>";const s=SKI[x.k],ow=s[1],nm=s[2]=="p"?C[ow].ps.n:C[ow].sk[s[2]].n,by=x.v&&typeof x.v=="object"?x.v:null,t=x.k=="MNKU"?x.v+(x.v>1?" kunais":" kunai"):x.k=="RAJ"?x.v+" acúmulo(s)":x.t>=99?"permanente":x.t+" turno(s)";
  const ex={SCOUT:"Marcado pelo Scouter"+(by?" de "+shn(by.c):"")+": não consegue aplicar debuffs em quem o marcou.",MARC:"Marcado pela Sequência de Socos Concentrados.",RAJ:"Acúmulos de Rajada Divina: aumentam o dano da Purificação de Poeira Estelar e a duração da Explosão Meteórica.",TOON:"Marcado pela Toon Force"+(by?" de "+shn(by.c):"")+": se ficar 3 turnos sem nenhum buff, é executado."+(x&&x.k=="TOON"?" Turnos seguidos sem buff até agora: <b>"+Math.min(3,x.c||0)+" de 3</b>.":""),CAOS:"Se causar dano enquanto estiver marcado, toma 10 de dano.",HER:"Herança ativa: libera as habilidades Ataque Ardente e Explosão Impactante.",TRD:"O custo da Troca está reduzido em 1 de Essência.",FNOVA:"Recebe "+x.v+" de DANO FIXO no início de cada turno do seu time, pelo resto da batalha. Aumenta +2 sempre que usar uma habilidade.",NVP:"Habilidades inimigas usadas neste personagem são anuladas, e quem usou recebe 25 de dano. Invisível para o inimigo.",PARM:"A ARMADURA não pode ser removida, roubada nem ignorada por DANO PERFURANTE.",REGEN:"Recupera "+((x.v)||20)+" de HP no início de cada turno do time dele, enquanto durar."}[x.k]||GL[(SI[x.k]||[])[2]]||"";/* sem texto proprio, usa o verbete do efeito: toda marca explica o que faz */
  return"<b>"+nm+"</b><small>Habilidade de "+shn(ow)+" · "+t+(x.nr?" · não pode ser removido":"")+"</small><p>"+ex+"</p>"}
 function fxShow(){const L=G.fx;G.fx=[];if(!L||!L.length||!document.body.classList.contains("bt"))return;if(G.scr=="p"){RVXFX.push(...L);return}const dmg=L.filter(f=>!f.h&&f.d>0),TOP=dmg.length?dmg.slice().sort((a,b)=>(b.cr?1e4:0)+b.d-((a.cr?1e4:0)+a.d))[0]:L.filter(f=>f.h).sort((a,b)=>b.h-a.h)[0];const cards=[...document.querySelectorAll("#b .u")];
@@ -2514,9 +2533,10 @@ function vidRows(p){
 
 
  return p}
+window.GFX="ultra";try{const v=localStorage.getItem("za_fx");if(v==="leve"||v==="medio")window.GFX=v}catch(e){}
+const GFXN={leve:"Menos animações e mais FPS.",medio:"Todas as animações de efeito.",ultra:"Animações em WebGPU, com mais partículas e detalhes, e campos que mudam de clima e se quebram na partida. Pede uma placa de vídeo boa; se o aparelho não aguentar, usa as do Médio."};
 function grfRows(p){
-  const pf=mk("label","sndsk"),pc=mk("input");pc.type="checkbox";pc.checked=!!window.LITE;pc.dataset.pf=1;pc.onchange=()=>fxLeve(pc.checked);
- pf.append(pc,mk("span","","Modo desempenho (menos animações, mais FPS)"));p.append(pf);
+  p.append(mk("div","cfgsub","Gráfico"),gfxRow());
  const zf=mk("label","sndsk"),zc=mk("input");zc.type="checkbox";zc.checked=ZFXON;zc.dataset.zf=1;zc.onchange=()=>zfxLiga(zc.checked);zf.append(zc,mk("span","","Efeitos de Zona"));
  p.append(zf,mk("p","cfgnote","Mostra a mudança do campo quando uma habilidade de Zona está ativa."));const uf=mk("label","sndsk"),uc=mk("input");uc.type="checkbox";uc.checked=UFXON;uc.dataset.uf=1;uc.onchange=()=>ufxLiga(uc.checked);uf.append(uc,mk("span","","Efeitos de Ultimate"));p.append(uf,mk("p","cfgnote","Depois do vídeo, mostra o quadro de quem usa e a animação da ultimate antes do efeito aparecer na partida."));
  p.append(mk("div","cfgsub","Menu principal"));mmRows(p);
@@ -2821,7 +2841,7 @@ const CFGT=[
  ["cta","Conta","O seu nick e a conta onde o progresso fica guardado"],
  ["som","Som","Volume geral, vozes, música, efeitos e a dublagem dos vídeos"],
  ["vid","Vídeo","O visual do jogo, quando os vídeos tocam e a velocidade deles"],
- ["img","Imagem","Fundo do menu, tamanho e transparência do menu e modo desempenho"],
+ ["img","Imagem","Gráfico, efeitos e aparência do menu"],
  ["fon","Tamanho da letra","Deixe o texto do jogo maior ou menor"],
  ["cur","Cursor","A setinha do mouse dentro do jogo"],
  ["par","Partida","O nível do bot quando você joga contra o computador"],
@@ -2881,10 +2901,10 @@ function sndUI(){if(document.getElementById("sndb"))return;const b=mk("button","
  sndRows(p);
  /* efeitos: dá para tirar daqui também, no meio da partida */
  p.append(mk("b","sndfx","Efeitos visuais"));
- {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=!!window.LITE;c.dataset.pf=1;c.onchange=()=>fxLeve(c.checked);l.append(c,mk("span","","Modo desempenho (menos animações, mais FPS)"));p.append(l)}
+ p.append(mk("div","gfxt","Gráfico"),gfxRow());
  {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=(()=>{try{return localStorage.getItem("za_zfx")!=="0"}catch(e){return true}})();c.dataset.zf=1;c.onchange=()=>zfxLiga(c.checked);l.append(c,mk("span","","Efeitos de Zona"));p.append(l)}  {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=UFXON;c.dataset.uf=1;c.onchange=()=>ufxLiga(c.checked);l.append(c,mk("span","","Efeitos de Ultimate"));p.append(l)}
  /* ao abrir o painel, as opções mostram o estado atual */
- b.addEventListener("click",()=>{try{p.querySelector("input[data-pf]").checked=!!window.LITE;p.querySelector("input[data-zf]").checked=ZFXON;p.querySelector("input[data-uf]").checked=UFXON}catch(e){}try{const o=p.querySelector(".dbcus");if(o)o.replaceWith(dubCustom())}catch(e){}});
+ b.addEventListener("click",()=>{try{p.querySelector("input[data-zf]").checked=ZFXON;p.querySelector("input[data-uf]").checked=UFXON}catch(e){}try{const o=p.querySelector(".dbcus");if(o)o.replaceWith(dubCustom())}catch(e){}});
  {const m=mk("button","sndt sndmais","⚙ Mais configurações");m.type="button";
   m.onclick=e=>{e.stopPropagation();p.hidden=true;b.setAttribute("aria-expanded","false");mmOpts()};
   p.append(m)}
@@ -3313,11 +3333,21 @@ function rvxSpr(def,x,y,w,o){o=o||{};const src=IMG[def.k];if(!src||document.hidd
 
 /* ---------- os efeitos da prévia ---------- */
 function rvxIcoVoa(i,src,de,ate,o){/* ícone que voa (estoura no retrato e desce para a fileira) */const e=rvxIco(src);rvxAn(e,o.kf(de,ate),{duration:rvxLeve()?450:950,easing:o.ease||"ease-in-out"}).onfinish=()=>{e.remove();if(o.fim)o.fim()}}
-function rvxBuff(e,muitos){const i=e.i,p=rvxPr(i),src=rvxSrc(e.k);if(!p||!src)return;if(muitos)return rvxPulsa(rvxIcone(i,e.k),1.4);
- rvxChuva(i,"rvxSeta","#4dff8a",5,-1);rvxVarre(i,"#4dff8a",-1);rvxAnel(p.cx,p.cy,"#4dff8a");const t=rvxVaga(i,e.k)||p,y=p.cy-p.h*.08;
+/* a188: animação do arquivo do dono num canvas por cima dos retratos; várias no mesmo retrato: só a primeira escurece a caixa */
+const CXS={L:[],raf:0};
+function cxStatus(i,k){try{if(G.sim||rvxLeve()||!ColecaoFX.temStatus(k)||!rvxPr(i))return false}catch(e){return false}
+ CXS.L.push({i,k,t0:performance.now(),gid:G.gid});if(!CXS.raf)CXS.raf=requestAnimationFrame(cxStPasso);return true}
+function cxStPasso(now){let cv=document.getElementById("cxStC");if(!cv){cv=document.createElement("canvas");cv.id="cxStC";cv.setAttribute("aria-hidden","true");document.body.append(cv)}
+ const dp=Math.min(2,devicePixelRatio||1),w=Math.round(innerWidth*dp),h=Math.round(innerHeight*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);
+ CXS.L=CXS.L.filter(e=>e.gid===G.gid&&G.scr=="p"&&now-e.t0<2450);const usados=new Set();
+ CXS.L.forEach(e=>{const p=rvxPr(e.i);if(!p)return;c.setTransform(dp,0,0,dp,0,0);try{ColecaoFX.status(c,e.k,Math.max(0,(now-e.t0)/1000),p,usados.has(e.i)?0:1)}catch(x){}usados.add(e.i)});
+ if(CXS.L.length)CXS.raf=requestAnimationFrame(cxStPasso);else{CXS.raf=0;cv.remove()}}
+function rvxBuff(e,muitos){const i=e.i,p=rvxPr(i),src=rvxSrc(e.k);if(!p||!src)return;const cx=cxStatus(i,e.k);if(muitos)return rvxPulsa(rvxIcone(i,e.k),1.4);
+ if(!cx){rvxChuva(i,"rvxSeta","#4dff8a",5,-1);rvxVarre(i,"#4dff8a",-1);rvxAnel(p.cx,p.cy,"#4dff8a")}const t=rvxVaga(i,e.k)||p,y=p.cy-p.h*.08;
  rvxIcoVoa(i,src,p,t,{kf:()=>[{transform:rvxT(p.cx,y,0),opacity:0},{transform:rvxT(p.cx,y,1.3),opacity:1,offset:.16},{transform:rvxT(p.cx,y,1),offset:.28},{transform:rvxT(p.cx,y,1),offset:.6},{transform:rvxT(t.cx,t.cy,t.w/44)}],fim:()=>rvxPulsa(rvxIcone(i,e.k),1.4)})}
-function rvxDebuff(e,muitos){const i=e.i,p=rvxPr(i),src=rvxSrc(e.k);if(!p||!src)return;if(muitos)return rvxPulsa(rvxIcone(i,e.k),1.4);
- rvxChuva(i,"rvxSeta","#ff4a3c",5,1);rvxTinge(i,"#ff2a1c",420,.5);rvxReage(i,e.tonto?"tonto":"firme");const t=rvxVaga(i,e.k)||p,y=p.cy-p.h*.08;
+function rvxDebuff(e,muitos){const i=e.i,p=rvxPr(i),src=rvxSrc(e.k);if(!p||!src)return;const cx=cxStatus(i,e.k);if(muitos)return rvxPulsa(rvxIcone(i,e.k),1.4);
+ if(!cx){rvxChuva(i,"rvxSeta","#ff4a3c",5,1);rvxTinge(i,"#ff2a1c",420,.5)}rvxReage(i,e.tonto?"tonto":"firme");const t=rvxVaga(i,e.k)||p,y=p.cy-p.h*.08;
  rvxIcoVoa(i,src,p,t,{ease:"ease-in",kf:()=>[{transform:rvxT(p.cx,y-p.h*.7,2.2,-25),opacity:0},{transform:rvxT(p.cx,y,1,0),opacity:1,offset:.18},{transform:rvxT(p.cx,y,1.15,0),offset:.24},{transform:rvxT(p.cx,y,1),offset:.3},{transform:rvxT(p.cx,y,1),offset:.62},{transform:rvxT(t.cx,t.cy,t.w/44)}],fim:()=>rvxPulsa(rvxIcone(i,e.k),1.4)})}
 function rvxOnde(e){/* de onde sai um ícone que já não está na fileira: o lugar anotado ou a ponta da fileira */const r=e.r?{x:e.r.x,y:e.r.y,w:e.r.w,h:e.r.h,cx:e.r.x+e.r.w/2,cy:e.r.y+e.r.h/2}:rvxVaga(e.i,e.k);return r}
 function rvxRemB(e){const i=e.i,p=rvxPr(i),src=rvxSrc(e.k),r=rvxOnde(e);if(!p||!src||!r)return;const y=p.y+p.h*.78;rvxChuva(i,"rvxSeta","#9aa0ab",4,1);
@@ -4198,6 +4228,36 @@ function syZLoop(){const z=ZFX.at.sy,cv=z&&z.L[0].querySelector("canvas");if(!cv
    const x=cv.getContext("2d"),k=Math.max(w/960,h/540);x.setTransform(k,0,0,k,(w-960*k)/2,(h-540*k)/2);try{SyZona.draw(x,((now-t0)/1000)%5)}catch(e){}}
   if(rvxLeve()){if(SYZ.cv===cv)SYZ.cv=null;return}/* modo leve: fica o quadro parado */
   requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* a187: cenário novo das Zonas (ColecaoFX.zona), um canvas por Zona; a abertura do arquivo só toca quando a Zona abre na hora */
+const CXZV={kf:"#6b1212",zk:"#020a2a",gi:"#0a1638",sy:"#2a0410"};
+["kf","zk","gi","sy"].forEach(k=>{if(ZFXN[k])ZFXN[k].m=()=>{setTimeout(()=>cxZLoop(k),40);return['<canvas class="zfxSyC"></canvas>','','<div class="zfxVin" style="--c:'+CXZV[k]+'"></div>']}});
+/* O cenário roda num Worker (OffscreenCanvas), fora da linha principal: a Zona do Zeke custa mais de 60 ms por quadro no PC.
+   Sem Worker (navegador antigo ou bloqueado): desenha na página, só quando o desenho é barato; se for caro, fica um quadro parado. */
+const CXZW={w:null,ok:null,img:{}};
+function cxZW(){if(CXZW.ok===false)return null;if(CXZW.w)return CXZW.w;
+ try{if(typeof OffscreenCanvas=="undefined"||typeof Worker=="undefined"||!HTMLCanvasElement.prototype.transferControlToOffscreen)throw 0;
+  const src="const CXMOLDES={8:"+ColecaoFX.fonte(8)+",10:"+ColecaoFX.fonte(10)+"};let CXTINT=1;const M={},C={};"+
+   "function inst(g){if(!M[g]){M[g]=CXMOLDES[g]();Object.keys(M[g].urls).forEach(k=>{M[g].art[k]=new OffscreenCanvas(1,1)})}return M[g]}"+
+   "onmessage=e=>{const d=e.data;try{if(d.cv)C[d.id]={cv:d.cv,x:d.cv.getContext('2d'),st:null};if(d.img){inst(d.img.g).art[d.img.k]=d.img.b}if(d.st&&C[d.id])C[d.id].st=d.st;if(d.fim)delete C[d.id]}catch(x){}};"+
+   "function laco(){const n=Date.now();for(const id in C){const c=C[id],s=c.st;if(!s||(s.parado&&c.feito===s))continue;c.feito=s;try{if(c.cv.width!==s.w||c.cv.height!==s.h){c.cv.width=s.w;c.cv.height=s.h}const x=c.x;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,s.w,s.h);x.setTransform(s.q,0,0,s.q,s.ox,s.oy);x.lineCap='round';x.lineJoin='round';inst(s.g).frame((n-s.t0)/1000,s.n,0,true,x,s.OV)}catch(x){}}setTimeout(laco,33)}laco();";
+  const w=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));w.onerror=()=>{CXZW.ok=false;CXZW.w=null;/* os canvas que já foram para o Worker não desenham mais na página: troca por canvas novos */
+   (CXZW.vivos||[]).forEach(v=>{try{if(v.cv.isConnected){const n=document.createElement("canvas");n.className=v.cv.className;v.cv.replaceWith(n);setTimeout(()=>cxZLoop(v.k),0)}}catch(x){}});CXZW.vivos=[]};CXZW.w=w;CXZW.ok=true;return w}catch(e){CXZW.ok=false;return null}}
+/* imagens do cenário para o Worker, assim que carregam */
+function cxZWImg(w,g){ColecaoFX.motor(g);const m=ColecaoFX.motor(g);ColecaoFX.uso(g).forEach(k=>{const id=g+k,im=m.art[k];if(CXZW.img[id]||!(im instanceof HTMLImageElement)||!im.complete||!im.naturalWidth)return;CXZW.img[id]=1;
+ createImageBitmap(im).then(b=>w.postMessage({img:{g,k,b}},[b])).catch(()=>{CXZW.img[id]=0})})}
+let CXZN=0;
+function cxZLoop(k){const z=ZFX.at[k],cv=z&&z.L[0].querySelector("canvas");if(!cv||cv.__cx)return;cv.__cx=1;
+ const t0=Date.now()-(z.L[0].dataset.s?2400:0),id=++CXZN,dono=z.i;let w=cxZW(),x=null,gasto=8,last=-1e9,ultSt=0;
+ if(w){try{const off=cv.transferControlToOffscreen();w.postMessage({id,cv:off},[off]);(CXZW.vivos=(CXZW.vivos||[]).filter(v=>v.cv.isConnected)).push({k,cv})}catch(e){w=null}}
+ if(!w)x=cv.getContext("2d");
+ const conta=()=>{const dp=Math.min(1.5,devicePixelRatio||1)*.7,W=Math.max(1,Math.round(innerWidth*dp)),H=Math.max(1,Math.round(innerHeight*dp)),q=Math.max(W/960,H/540),ox=(W-960*q)/2,oy=(H-540*q)/2;
+  const zo=ColecaoFX.zonaOV(k,p=>({x:(p.x*dp-ox)/q,y:(p.y*dp-oy)/q}),dono);return zo&&{w:W,h:H,q,ox,oy,g:zo.g,n:zo.n,OV:zo.OV,t0}};
+ const step=now=>{if(!cv.isConnected||(w&&!CXZW.w)){if(w&&CXZW.w)w.postMessage({id,fim:1});return}
+  if(w){if(now-ultSt>400){ultSt=now;const st=conta();if(st){st.parado=rvxLeve()&&now-t0>2600?1:0;cxZWImg(w,st.g);w.postMessage({id,st})}}}
+  else if(now-last>=Math.max(33,gasto*6)&&!(gasto>40&&last>0)){last=now;const a0=performance.now(),st=conta();if(st){if(cv.width!==st.w||cv.height!==st.h){cv.width=st.w;cv.height=st.h}
+   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,st.w,st.h);x.setTransform(st.q,0,0,st.q,st.ox,st.oy);x.lineCap="round";x.lineJoin="round";try{ColecaoFX.motor(st.g).frame((Date.now()-t0)/1000,st.n,0,true,x,st.OV)}catch(e){}}
+   gasto=gasto*.6+(performance.now()-a0)*.4}
+  if(rvxLeve()&&!w&&last>0)return;requestAnimationFrame(step)};requestAnimationFrame(step)}
 /* o ícone oficial do BLOQUEIO DE CURA cai em cada personagem, na ordem em que a onda chega */
 function zkIcone(i){const p=zfxPr(i),src=rvxSrc("BCURA");if(!p||!src)return;const t=p.w*.62,e=rvxNo("zkIc","left:"+(p.cx-t/2)+"px;top:"+(p.cy-t/2)+"px;width:"+t+"px;height:"+t+"px;--q:"+p.w*.75+"px;background-image:url("+src+")");setTimeout(()=>e.remove(),1300);rvxTinge(i,"#b3161a",550,.7)}
 function zkMarca(L,espera){const z=ZFX.at.zk,lv=rvxLeve();L.forEach(i=>{const p=zfxPr(i),d=z&&!lv&&p?Math.hypot(p.cx-z.O.cx,p.cy-z.O.cy)/innerWidth*750:0;setTimeout(()=>zkIcone(i),(espera||0)+d)})}
@@ -4286,7 +4346,7 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
    /* segurar o clique na barra de defesa mostra de onde vem cada lado, igual
       aos modificadores de dano */
    k.querySelectorAll(".bar.df,.bar.r").forEach(bd=>att(bd,()=>defTip(u),tc));
-   const cs=mk("div","ch");u.st.concat(hoVis(u)).filter(x=>x.k!="ARM"&&x.k!="BRS"&&!(x.iv!=null&&fogHid(x.iv))).forEach(x=>{const d=SI[x.k]||["",1,""],sk=SKI[x.k],src=sk?IMG[sk[0]]:IMG["st_"+x.k];if(sk){const e=mk("div","si sk2"+(d[1]?" d":""),"<img src='"+src+"' alt=''><em>"+(x.k=="RAJ"||x.k=="FNOVA"?x.v:x.t>=99||x.k=="TOON"?"∞":x.t)+"</em>"+(x.k=="TOON"?"<i class='tnc' title='Turnos sem buff'>"+Math.min(3,x.c||0)+"/3</i>":""));e.dataset.k=x.k;att(e,()=>skTip(x,u),tc);cs.append(e);return}const e=mk("div","si"+(d[1]?" d":"")+(src?" im":""),(src?"<img src='"+src+"' alt=''>":d[0])+"<em>"+(x.k=="RAJ"||x.k=="DILAC"?x.v:x.t>=99?"∞":x.t)+"</em>");att(e,()=>"<b>"+NM[x.k]+"</b><small>"+(d[1]?"Debuff":"Buff")+" · "+(x.t>=99?"permanente":x.t+" turno(s)")+(x.nr?" · não pode ser removido":"")+(x.k=="RAJ"||x.k=="DILAC"?" · "+x.v+" acúmulo(s)":"")+(x.k=="DILAC"?" · "+(DILDANO+dilBon(u,x))+" de DANO FIXO por acúmulo"+(dilBon(u,x)?" (+"+dilBon(u,x)+" da passiva da Mikasa)":""):"")+"</small><p>"+GL[d[2]]+"</p>",tc);e.dataset.k=x.k;cs.append(e)});
+   const cs=mk("div","ch");u.st.concat(hoVis(u)).filter(x=>x.k!="ARM"&&x.k!="BRS"&&!(x.iv!=null&&fogHid(x.iv))).forEach(x=>{const d=SI[x.k]||["",1,""],sk=SKI[x.k],src=sk?IMG[sk[0]]:IMG["st_"+x.k];if(sk){const e=mk("div","si sk2"+(d[1]?" d":""),"<img src='"+src+"' alt=''><em>"+(x.k=="RAJ"||x.k=="FNOVA"||x.k=="MNKU"?x.v:x.t>=99||x.k=="TOON"?"∞":x.t)+"</em>"+(x.k=="TOON"?"<i class='tnc' title='Turnos sem buff'>"+Math.min(3,x.c||0)+"/3</i>":""));e.dataset.k=x.k;att(e,()=>skTip(x,u),tc);cs.append(e);return}const e=mk("div","si"+(d[1]?" d":"")+(src?" im":""),(src?"<img src='"+src+"' alt=''>":d[0])+"<em>"+(x.k=="RAJ"||x.k=="DILAC"?x.v:x.t>=99?"∞":x.t)+"</em>");att(e,()=>"<b>"+NM[x.k]+"</b><small>"+(d[1]?"Debuff":"Buff")+" · "+(x.t>=99?"permanente":x.t+" turno(s)")+(x.nr?" · não pode ser removido":"")+(x.k=="RAJ"||x.k=="DILAC"?" · "+x.v+" acúmulo(s)":"")+(x.k=="DILAC"?" · "+(DILDANO+dilBon(u,x))+" de DANO FIXO por acúmulo"+(dilBon(u,x)?" (+"+dilBon(u,x)+" da passiva da Mikasa)":""):"")+"</small><p>"+GL[d[2]]+"</p>",tc);e.dataset.k=x.k;cs.append(e)});
    G.u.forEach(o=>o.st.forEach(y=>{if(y.k=="SCOUT"&&y.v===u&&o.alive){const e=mk("div","si sk2","<img src='"+IMG.rd_0+"' alt=''><em>"+y.t+"</em>");att(e,()=>"<b>Scouter</b><small>Habilidade de Raditz · "+y.t+" turno(s)</small><p>Marcando <b>"+shn(o.c)+"</b>: Raditz não sofre debuffs desse inimigo enquanto a marca durar.</p>",tc);cs.append(e)}}));
    G.rep.filter(r=>r.t===u&&u.alive).forEach(r=>{const k=C[r.u.c].sk[r.i||0],e=mk("div","si sk2 d","<img src='"+IMG[r.u.c+"_"+(r.i||0)]+"' alt=''><em>"+(r.fx?"∞":r.n)+"</em>");
     att(e,()=>"<b>"+k.n+"</b><small>Habilidade de "+shn(r.u.c)+" · "+(r.fx?"até o alvo ou "+shn(r.u.c)+" cair":r.n+" vez(es) restante(s)")+"</small>"+(r.kg?"<p class='skgw'>▲ O dano já aumentou <b>+"+r.kg+"</b>: de "+(r.v||15)+" para <b>"+((r.v||15)+r.kg)+"</b>.</p>":"")+"<p>Causa <b>"+((r.v||15)+(r.kg||0))+"</b> de "+({e:"dano energizado",p:"dano perfurante",d:"dano direto",f:"dano fixo",n:"dano"}[r.ty||"e"])+" no fim de cada turno de "+shn(r.u.c)+".</p>",tc);cs.append(e)});
@@ -4296,7 +4356,7 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
    if(u.c=="tu"&&u.alive&&(!u.rv||u.rvt===G.t)){const e=mk("div","si rv im","<img src='"+IMG.st_REVV+"' alt=''><em>∞</em>");att(e,()=>"<b>Reviver</b><small>"+(u.rv?"Ativo até o fim deste turno":"Buff · permanente")+"</small><p>"+(u.rv?"Já reviveu: ignora o dano e os debuffs restantes deste turno. ":"")+"Ao ser derrotado, volta limpo à batalha com metade do HP máximo (uma vez), sem sofrer dano nem debuffs pelo resto do mesmo turno. Os efeitos do Fruto da Árvore do Poder passam a valer o dobro.</p>",tc);cs.append(e)}if(u.c=="g2"&&u.alive&&(!u.rv||u.rvt===G.t)){const e=mk("div","si rv im","<img src='"+IMG.st_REVV+"' alt=''><em>∞</em>");att(e,()=>"<b>Reviver</b><small>"+(u.rv?"Ativo até o fim deste turno":"Buff · permanente · não pode ser removido")+"</small><p>"+(u.rv?"Já reviveu: ignora o dano restante deste turno. ":"")+"Ao ser derrotado, volta à batalha com o HP completo (uma vez) e fica imune a debuffs pelo resto da batalha.</p>",tc);cs.append(e)}{const n=cs.children.length;if(n>4)cs.classList.add(n>5?"lots":"many");const bz=k.querySelector(".bars");if(bz&&document.body.classList.contains("bt")&&innerWidth>=900&&!document.body.classList.contains("ph")&&!document.body.classList.contains("php"))bz.prepend(cs);else k.append(cs)}
    const sk=mk("div","sk"+(HID?" fog":"")),pwr=mk("div","w pv"),pw=mk("img","ic p"),pb=HID?null:pbadge(u);pw.src=IMG[u.c+(u.c=="eren"&&u.fm&&IMG.eren_p2?"_p2":"_p")];pwr.append(pw);if(pb)pwr.append(mk("span","pb "+pb.c,pb.t));att(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(!HID)hovTip(pwr,()=>pTip(ch.ps.n,ch.ps.t,"Passiva")+pstat(u));if(u.c=="bj"&&u.alive&&!HID&&u.s==G.cur&&!(G.bot&&u.s==1)&&(!G.online||G.me===u.s)&&G.win==null&&!falTrava()){pwr.classList.add("bjc");pwr.onclick=ev=>{ev.stopPropagation();bjPick(u)}}sk.append(pwr);
    if(HID&&fogRes(u.s)){sk.innerHTML="";const nb=ch.sk.filter(kk=>kk.fm==null||kk.fm===fmV).length;sk.append(mk("div","w pv fogs"));for(let n=0;n<nb;n++)sk.append(mk("div","w fogs"));sk.onclick=()=>eInfo(u);sk.title="Ver habilidades";}
-   else skOrd(ch,dpF?Object.assign(Object.create(u),{fm:fmV}):u).forEach(i=>{const kk=ch.sk[i];const _wu=(typeof upSk=="function"&&upSk(u,i));const w=mk("div","w"+(_wu?" wup":"")+(kk.pv?" pv":"")+(kk.zn?" zn":"")+(G.rqf&&G.rqf.u===G.u.indexOf(u)&&G.rqf.i===i&&Date.now()-G.rqf.t<1500?" rqf":""));w.dataset.i=i;w.dataset.c=u.c,qd=G.q.some(a=>a.u==u&&a.i==i),im=mk("img","ic"+(qd?" q on":ok(u,i)&&!falTrava()?" on":" off"));im.src=IMG[u.c+"_"+i];w.append(im);if(kk.dv&&u.alive&&!fogHid(u.s)){const dvn=kk.dv(u);w.append(mk("span","skdv",dvn+" <small>dano</small>"));w.title=""}if(_wu)w.append(mk("span","wupm","<img src='"+(IMG.ui_eco||"")+"' alt='Eco Despertado'>"));if(qd)w.append(mk("span","qn",String(G.q.findIndex(a=>a.u==u&&a.i==i)+1)));if(u.cd[i]>0)w.append(mk("em","",u.cd[i]>=50?"✖":u.cd[i]));if(cfBloq(u,kk))w.append(mk("span","blqf","<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9.3' fill='#0007' stroke='#ff3b30' stroke-width='2.8'/><path d='M5.6 5.6l12.8 12.8' stroke='#ff3b30' stroke-width='2.8' stroke-linecap='round'/></svg>"));if(kk.vz){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.find(a=>a.u==u&&a.i==i);if(sl||qa)w.append(zStep(u,kk,sl?G.sel:qa,!!qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&G.bot&&u.s==1&&G.q.some(a=>a.u==u&&a.i==i&&a.kk))w.append(mk("span","kkt on","Kaioken ✓"));if(u.c=="sak"&&i<3&&u.alive&&sakSt(u)>=1&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(G.bot&&u.s==1){if(qa)w.append(mk("span","kkt by on","Byakugou ✓"))}else if(sl||qa)w.append(byTog(u))}if(kk.mqo&&mmQ(u)>=1&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i?G.sel:null,qa=G.q.find(a=>a.u==u&&a.i==i);if(G.bot&&u.s==1){if(qa&&qa.z===1)w.append(mk("span","kkt mq on","Mosquete ✓"))}else if(sl||qa)w.append(mqTog(u,sl||qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&!(G.bot&&u.s==1)&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(sl||qa)w.append(kkTog(u,i))}att(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""),()=>pick(u,i));hovTip(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""));sk.append(w)});
+   else skOrd(ch,dpF?Object.assign(Object.create(u),{fm:fmV}):u).forEach(i=>{const kk=ch.sk[i];const _wu=(typeof upSk=="function"&&upSk(u,i));const w=mk("div","w"+(_wu?" wup":"")+(kk.pv?" pv":"")+(kk.zn?" zn":"")+(G.rqf&&G.rqf.u===G.u.indexOf(u)&&G.rqf.i===i&&Date.now()-G.rqf.t<1500?" rqf":""));w.dataset.i=i;w.dataset.c=u.c,qd=G.q.some(a=>a.u==u&&a.i==i),im=mk("img","ic"+(qd?" q on":ok(u,i)&&!falTrava()?" on":" off"));im.src=IMG[u.c+"_"+i];w.append(im);if(kk.dv&&u.alive&&!fogHid(u.s)){const dvn=kk.dv(u);w.append(mk("span","skdv",dvn+" <small>dano</small>"));w.title=""}if(_wu)w.append(mk("span","wupm","<img src='"+(IMG.ui_eco||"")+"' alt='Eco Despertado'>"));if(qd)w.append(mk("span","qn",String(G.q.findIndex(a=>a.u==u&&a.i==i)+1)));if(u.cd[i]>0)w.append(mk("em","",u.cd[i]>=50?"✖":u.cd[i]));if(cfBloq(u,kk))w.append(mk("span","blqf","<svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9.3' fill='#0007' stroke='#ff3b30' stroke-width='2.8'/><path d='M5.6 5.6l12.8 12.8' stroke='#ff3b30' stroke-width='2.8' stroke-linecap='round'/></svg>"));if(kk.vz){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.find(a=>a.u==u&&a.i==i);if(sl||qa)w.append(zStep(u,kk,sl?G.sel:qa,!!qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&G.bot&&u.s==1&&G.q.some(a=>a.u==u&&a.i==i&&a.kk))w.append(mk("span","kkt on","Kaioken ✓"));if(u.c=="sak"&&i<3&&u.alive&&!np(u)&&sakSt(u)>=1&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(G.bot&&u.s==1){if(qa)w.append(mk("span","kkt by on","Byakugou ✓"))}else if(sl||qa)w.append(byTog(u))}if(kk.mqo&&mmQ(u)>=1&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i?G.sel:null,qa=G.q.find(a=>a.u==u&&a.i==i);if(G.bot&&u.s==1){if(qa&&qa.z===1)w.append(mk("span","kkt mq on","Mosquete ✓"))}else if(sl||qa)w.append(mqTog(u,sl||qa))}if(G.lead[u.s]=="gbk"&&kkDmg(kk)&&!(G.bot&&u.s==1)&&!fogHid(u.s)){const sl=G.sel&&G.sel.u==u&&G.sel.i==i,qa=G.q.some(a=>a.u==u&&a.i==i);if(sl||qa)w.append(kkTog(u,i))}att(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""),()=>pick(u,i));hovTip(w,()=>sTip(kk,u)+(kk.pv?pstat(u):""));sk.append(w)});
    if(sbU)k.append(sbTira(u0,sbU,u));
    k.append(sk);us.append(k)});row.append(us);b.append(row)});
  const bar=$("#bar");bar.innerHTML="";const p=spent();
@@ -4311,7 +4371,7 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
     G.q.forEach(a=>{if(!a.u||!C[a.u.c])return;
      const it=mk("button","qfit","<img src='"+(IMG[a.u.c+"_f"]||"")+"' alt=''><b>"+escH(C[a.u.c].n)+"</b><em>"+escH((C[a.u.c].sk[a.i]||{}).n||"")+"</em>");
      it.title="Clique para cancelar";it.onclick=()=>pick(a.u,a.i);fl.append(it)});
-    fl.append(mk("small","qfdica","Clique na ação para cancelar."));bar.append(fl)};d.disabled=!(G.q.length||G.sel);d.onclick=()=>{if(G.sel)G.sel=null;else G.q.splice(G.q.reduce((m,a,j)=>(a.o||0)>(G.q[m].o||0)?j:m,0),1);render()};e.onclick=openOrder;const pv=mk("button","g pvb","<img src='"+IMG.ui_baba+"' alt='Prever turno'>");pv.title="Prever turno";pv.setAttribute("aria-label","Prever turno");pv.disabled=!G.q.length;pv.onclick=showPredict;bar.append(e,pv,d)}
+    fl.append(mk("small","qfdica","Clique na ação para cancelar."));bar.append(fl)};d.disabled=!(G.q.length||G.sel);d.onclick=()=>{if(G.sel)G.sel=null;else{G.q.splice(G.q.reduce((m,a,j)=>(a.o||0)>(G.q[m].o||0)?j:m,0),1);qSaneia()}render()};e.onclick=openOrder;const pv=mk("button","g pvb","<img src='"+IMG.ui_baba+"' alt='Prever turno'>");pv.title="Prever turno";pv.setAttribute("aria-label","Prever turno");pv.disabled=!G.q.length;pv.onclick=showPredict;bar.append(e,pv,d)}
   if(G.sel&&ch2(G.sel).vz&&!G.sel.z){const fr=G.zk[G.cur]-p[1];for(let n=1;n<=Math.min(ch2(G.sel).vzm||4,fr);n++){const bt=mk("button","g","Gastar "+n+" Essência");bt.onclick=()=>{G.sel.z=n;render()};bar.append(bt)}}else if(G.sel)bar.append(mk("span","",(tgu(ch2(G.sel),G.sel.u)=="E"?(has(G.sel.u,"CTRL")?"CONTROLE: clique em qualquer aliado (atinge todos os aliados)":"Clique em qualquer inimigo (atinge todos)"):ch2(G.sel).tg=="S"?"Clique em "+sLab(G.sel.u,ch2(G.sel)).toLowerCase().replace("em si mesmo","si mesmo")+" para confirmar":(has(G.sel.u,"CTRL")&&ch2(G.sel).tg!="A"?"CONTROLE: escolha o aliado que será atingido":"Escolha o alvo"))+" (contorno vermelho)"));
 }
  if(G.online){if(O.sending)bar.append(mk("span","osend","Enviando jogada…"));if(O.err)bar.append(mk("span","oerr2",O.err));if(O.retry&&!O.sending){const rb=mk("button","","Reenviar jogada");rb.onclick=oResend;bar.append(rb)}
@@ -4327,9 +4387,8 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
   else if(!rkEmJogo()&&!G.pve){const bb=botBox();bb.classList.add("opt");bar.append(bb)}}
  {const tb=mk("button","tgl",BCOL?"▾ Mais opções":"▴ Menos opções");tb.setAttribute("aria-expanded",String(!BCOL));tb.onclick=()=>{BCOL=!BCOL;try{localStorage.setItem("za_bcol",BCOL?"1":"0")}catch(e){}render()};bar.append(tb);bar.classList.toggle("col",BCOL)}
  hovRe();resTrack();fxShow();try{rvxTocar()}catch(e){}try{bmbSync()}catch(e){}try{ctSync()}catch(e){}try{vozSync()}catch(e){}try{zfxSync()}catch(e){}try{if(ERG.esc.size||ERG.n.length){if(ergVale())ergMarca();else ergLimpa()}}catch(e){}g2Check();rvCheck();erCheck();zaCheck();coach();try{bnCheck()}catch(e){}winAnn();if(G.win!=null&&G._endAt&&Date.now()>=G._endAt)endScreen();if(G.annB&&!G.sim){G.annB=0;const _meu=(typeof G.me=="number"&&G.me>=0)?G.me:0,_dele=c=>G.u.some(u=>u.c==c&&u.s==_meu)?0:1,
-  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["mami",ZAV.mamips],["madoka",ZAV.mdps],["homura",ZAV.homuraps],["sayaka",ZAV.sayps],["gu",ZAV.guint]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
-const DRV={cl:7,gbk:7,gi:9,gd:8,a17:8,gu:8,ab:8,black:7,beast:7,tr:7,kf:7,za:7,gg:7,mg:7,ar:6,rd:6,tu:6,mv:6},
-LRV={cl:5,gbk:6,beast:8,gi:8,a17:8,gd:7,gg:7,mg:7,tu:7,gu:6,mv:6,rd:6,kf:6,za:6,ar:6,tr:5,black:3,ab:3};
+  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["mami",ZAV.mamips],["madoka",ZAV.mdps],["homura",ZAV.homuraps],["sayaka",ZAV.sayps],["gu",ZAV.guint]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(G.tutp&&G.vskd?VS.length:i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
+
 const CLS=["Blaster","Lutador","Suporte","Assassino","Carregador","Debuffer","Tanque"],cls=k=>C[k].cl.split("/").map(x=>x.trim());
 /* cada classe tem o seu icone; o nome vira a chave da imagem */
 const CLSK={Blaster:"blaster",Lutador:"lutador",Suporte:"suporte",Assassino:"assassino",Carregador:"carregador",Debuffer:"debuffer",Tanque:"tanque"};
@@ -4361,7 +4420,7 @@ function clSel(ph){const w=mk("div","fxsel fxp chcs clp"),bt=mk("button","fxbt c
   const on=p.querySelector(".clit.on");if(on)on.scrollIntoView({block:"nearest"});
   setTimeout(()=>document.addEventListener("pointerdown",out,true),0)};
  return w}
-const nz=(m,k)=>(m[k]||5)+Math.random()*[60,7,2.5,1.2,.4][typeof blv=="function"?blv():3],shn=k=>C[k].n.replace(/\s*\([^)]*\)\s*$/,"");
+const shn=k=>C[k].n.replace(/\s*\([^)]*\)\s*$/,"");
 const PHS=[["fvote","Votação"],["field","Campo"],["pre","Pré-líderes"],["lead","Líder"],["ban","Bans"],["pick","Picks"],["fban","Ban final"],["done","Batalha"]];
 let D=null,DT=null;
 function escH(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
@@ -4380,7 +4439,7 @@ function pn(s){
     dele em vez de "Jogador 1". No treino nao, porque la o jogador controla os
     dois lados e os dois continuam "Jogador 1" e "Jogador 2". */
  if(s==0&&G.bot)try{return escH(String(oNick()).slice(0,24))}catch(e){}
- return G.bot&&s==1&&!G.online?"Bot":"Jogador "+(s+1)}
+ return G.bot&&s==1&&!G.online?(G.pve?"Adversário":"Bot"):"Jogador "+(s+1)}
 /* este assento e o deste aparelho? na sala vem do assento, no draft do O.seat,
    e na partida local e sempre o 0 */
 function ehEu(s){try{
@@ -4393,7 +4452,7 @@ const dn=s=>pn(s),isBot=s=>D&&D.on?s!==O.seat:!!G.bot&&s==1,need=()=>D.ph=="pre"
 function fvPick(fv,sr){const w=FDS.map(f=>1+2*((fv[0]||[]).includes(f.k)+(fv[1]||[]).includes(f.k))),T=w.reduce((a,b)=>a+b,0);let r=(sr==null?Math.random():sr)*T;for(let i=0;i<FDS.length;i++){r-=w[i];if(r<0)return FDS[i].k}return FDS[FDS.length-1].k}
 function fvChance(fv,k){const w=f=>1+2*((fv[0]||[]).includes(f)+(fv[1]||[]).includes(f)),T=FDS.reduce((a,f)=>a+w(f.k),0);return Math.round(100*w(k)/T)}
 /* ===== Cérebro do draft (bots Difícil e Extremo) ===== */
-const DSTAT={"w":{"a17":0.03,"ab":-0.05,"annie":0.029,"ar":0.017,"armin":-0.004,"beast":0.004,"bj":-0.063,"black":0.047,"bo":-0.043,"cl":-0.013,"eren":0.017,"g2":0.082,"gbk":-0.02,"gd":-0.029,"gg":0.14,"gi":0.033,"gu":-0.02,"hange":0.0,"homura":0.007,"jw":0.099,"kf":-0.009,"kir":-0.008,"lv":-0.024,"madoka":-0.001,"mami":-0.06,"mg":0.115,"mik":0.033,"mv":-0.121,"nar":-0.041,"rb":-0.125,"rd":-0.011,"sak":0.043,"sas":-0.045,"sayaka":-0.018,"tr":-0.103,"tu":-0.006,"za":0.053,"zeke":0.045},"lw":{"a17":-0.035,"ab":-0.105,"annie":0.03,"ar":-0.148,"armin":-0.091,"beast":0.027,"bj":-0.034,"black":0.036,"bo":-0.127,"cl":-0.113,"eren":-0.079,"g2":0.054,"gbk":-0.018,"gd":-0.019,"gg":-0.042,"gi":0.074,"gu":0.043,"hange":-0.082,"homura":0.066,"jw":0.031,"kf":0.0,"kir":-0.055,"lv":-0.052,"madoka":-0.086,"mami":-0.009,"mg":-0.006,"mik":-0.115,"mv":0.003,"nar":-0.07,"rb":0.055,"rd":0.019,"sak":0.216,"sas":-0.127,"sayaka":0.12,"tr":0.083,"tu":0.102,"za":-0.097,"zeke":-0.11},"f":{"aincrad":{"gbk":-0.017,"mv":0.026,"madoka":-0.021,"sak":-0.01,"sas":-0.009,"gu":-0.024,"zeke":-0.026,"gg":-0.013,"ar":0.049,"rd":0.038,"gi":0.02,"bo":-0.014,"bj":-0.055,"nar":0.009,"mik":-0.0,"hange":0.026,"tr":0.013,"lv":0.035,"eren":0.013,"jw":0.064,"gd":-0.031,"black":0.004,"kf":0.032,"za":0.006,"a17":-0.011,"armin":0.004,"annie":0.005,"g2":-0.11,"beast":0.015,"ab":-0.023,"cl":0.013,"mg":0.007,"rb":-0.004,"kir":0.025,"mami":0.025,"tu":-0.031,"homura":0.005,"sayaka":0.036},"maria":{"mami":0.002,"mv":0.027,"hange":0.012,"black":-0.057,"gu":-0.027,"gbk":0.021,"bo":0.027,"bj":0.061,"sak":0.034,"madoka":0.005,"mg":-0.01,"beast":-0.007,"zeke":-0.06,"g2":0.028,"annie":-0.03,"gd":-0.002,"cl":0.025,"za":-0.007,"tu":0.001,"rd":-0.034,"gi":-0.008,"lv":-0.0,"nar":-0.006,"armin":-0.014,"sas":0.022,"rb":0.017,"eren":0.045,"gg":-0.034,"jw":0.053,"kir":-0.018,"mik":-0.006,"ab":-0.008,"a17":-0.006,"kf":-0.022,"ar":0.003,"tr":-0.003,"homura":0.001,"sayaka":-0.01},"konoha":{"madoka":0.037,"g2":0.045,"bj":0.014,"gg":-0.002,"nar":0.023,"kf":0.0,"mv":-0.016,"mg":-0.015,"tr":-0.023,"annie":0.031,"zeke":0.016,"gu":-0.004,"armin":-0.015,"kir":0.017,"tu":0.035,"sas":-0.037,"lv":0.016,"gi":0.04,"hange":0.005,"cl":0.015,"sak":-0.025,"ar":-0.028,"gd":0.018,"black":0.019,"jw":0.005,"ab":-0.008,"mik":-0.023,"a17":0.005,"bo":-0.013,"rd":-0.029,"eren":-0.013,"za":0.005,"beast":0.029,"rb":-0.092,"gbk":-0.047,"mami":0.015,"sayaka":-0.039,"homura":0.016},"cell":{"gu":0.012,"gg":0.001,"a17":-0.026,"zeke":-0.01,"jw":0.015,"tu":0.02,"tr":0.009,"mik":0.018,"kir":0.037,"nar":-0.059,"beast":0.024,"madoka":0.002,"black":0.053,"kf":0.04,"gi":0.028,"hange":-0.001,"armin":0.028,"za":-0.022,"lv":-0.034,"gbk":-0.097,"eren":-0.009,"rb":0.014,"sak":0.002,"cl":-0.059,"bj":-0.003,"mg":-0.003,"bo":-0.019,"ab":-0.05,"g2":0.04,"gd":-0.008,"mv":0.035,"annie":-0.003,"ar":0.034,"rd":-0.001,"mami":-0.032,"sas":0.016,"homura":-0.003,"sayaka":0.013},"makai":{"kf":-0.084,"zeke":0.059,"gbk":0.11,"ar":-0.094,"sak":-0.019,"mami":0.0,"gu":0.055,"beast":-0.022,"lv":-0.005,"za":-0.018,"cl":-0.007,"annie":-0.014,"nar":-0.001,"sas":0.048,"mg":0.059,"jw":-0.089,"hange":-0.071,"ab":0.11,"bj":-0.01,"kir":0.012,"tr":-0.025,"tu":-0.035,"gg":0.078,"mv":-0.006,"a17":-0.01,"gi":-0.095,"bo":-0.019,"madoka":0.057,"rb":-0.015,"armin":-0.01,"gd":-0.04,"black":0.01,"eren":-0.052,"g2":0.077,"rd":0.034,"mik":0.013,"homura":-0.032,"sayaka":-0.012},"carth":{"tr":0.043,"gu":-0.016,"gbk":-0.005,"cl":-0.014,"ab":-0.064,"a17":0.054,"za":0.026,"madoka":-0.11,"tu":0.033,"bo":0.01,"black":-0.003,"ar":0.034,"armin":-0.004,"beast":-0.045,"jw":-0.01,"gd":0.062,"kf":0.063,"lv":-0.035,"mik":0.008,"mami":0.014,"rb":0.088,"gg":-0.009,"sak":0.016,"rd":-0.002,"zeke":0.015,"hange":0.034,"gi":-0.01,"annie":0.009,"eren":0.017,"nar":0.014,"mv":-0.062,"mg":-0.042,"kir":-0.043,"g2":0.002,"sas":-0.06,"bj":-0.036,"homura":-0.005,"sayaka":0.006}},"vs":{"gbk":{"sak":0.016,"sas":-0.033,"gu":0.002,"mami":-0.023,"mv":0.007,"hange":0.03,"ar":-0.019,"beast":0.018,"lv":0.001,"g2":0.029,"annie":-0.048,"gd":-0.016,"cl":0.034,"ab":-0.049,"a17":0.029,"kir":0.019,"jw":0.0,"nar":0.021,"za":0.031,"tu":-0.033,"gg":-0.063,"black":-0.012,"rb":0.017,"tr":-0.018,"mik":0.041,"gi":-0.098,"kf":0.027,"eren":-0.06,"bo":-0.056,"mg":0.023,"zeke":0.012,"armin":0.014,"rd":0.052,"madoka":-0.014,"bj":0.023,"homura":-0.046,"sayaka":0.013},"mv":{"sak":-0.001,"sas":0.03,"gu":-0.082,"black":-0.066,"gbk":-0.007,"cl":-0.031,"zeke":-0.001,"za":0.047,"mg":-0.003,"tr":0.004,"annie":-0.025,"bo":-0.044,"beast":-0.004,"gg":0.062,"tu":0.027,"gd":0.018,"a17":0.033,"kf":0.062,"armin":0.087,"bj":-0.047,"nar":0.049,"ab":-0.062,"jw":-0.002,"kir":0.036,"g2":-0.039,"mik":0.041,"rd":0.049,"rb":-0.028,"gi":0.009,"madoka":0.003,"lv":0.033,"hange":0.011,"ar":-0.008,"mami":-0.007,"eren":-0.021,"homura":-0.051,"sayaka":-0.045},"madoka":{"sak":0.055,"sas":-0.047,"gu":0.013,"gg":-0.015,"nar":-0.051,"kf":0.012,"hange":-0.023,"bo":-0.005,"bj":0.013,"kir":-0.004,"black":-0.058,"cl":0.052,"beast":-0.002,"za":-0.081,"lv":0.016,"gi":0.08,"jw":-0.024,"gd":-0.015,"armin":-0.001,"eren":0.052,"tu":-0.003,"mik":-0.022,"ab":0.051,"rb":-0.04,"tr":0.041,"annie":0.045,"mv":-0.003,"mami":-0.025,"g2":0.018,"a17":-0.028,"mg":-0.079,"gbk":0.014,"zeke":-0.024,"rd":0.024,"ar":-0.073,"homura":0.02,"sayaka":-0.022},"sak":{"gbk":-0.016,"mv":0.001,"madoka":-0.055,"zeke":-0.03,"gg":0.005,"ar":0.085,"kf":-0.046,"hange":0.062,"bo":0.004,"bj":0.044,"nar":-0.001,"sas":-0.071,"mg":-0.084,"armin":0.01,"annie":-0.067,"black":0.002,"gi":0.063,"rb":0.036,"jw":-0.018,"ab":0.043,"tr":-0.009,"tu":0.049,"cl":-0.045,"gd":-0.014,"lv":-0.041,"mik":0.104,"rd":0.036,"a17":-0.046,"eren":-0.046,"kir":-0.029,"g2":0.042,"gu":-0.017,"mami":0.03,"za":0.104,"beast":-0.048,"homura":-0.015,"sayaka":-0.043},"sas":{"gbk":0.033,"mv":-0.03,"madoka":0.047,"sak":0.071,"kf":-0.052,"annie":-0.0,"bo":0.033,"gu":0.043,"ar":-0.049,"black":-0.038,"rd":-0.004,"cl":0.104,"rb":0.009,"jw":0.004,"g2":-0.005,"zeke":-0.002,"lv":-0.079,"hange":0.035,"tr":-0.002,"bj":0.058,"gd":0.02,"mik":-0.093,"gi":-0.104,"mami":-0.067,"za":-0.007,"beast":-0.043,"armin":-0.062,"eren":0.038,"gg":-0.004,"nar":-0.027,"tu":-0.012,"a17":0.032,"kir":0.002,"mg":0.041,"ab":-0.018,"sayaka":0.05,"homura":0.022},"gu":{"gbk":-0.002,"mv":0.082,"madoka":-0.013,"mami":0.026,"hange":0.084,"zeke":0.031,"jw":-0.028,"tu":-0.02,"za":-0.05,"cl":-0.038,"tr":0.039,"mik":-0.019,"kir":-0.029,"bj":-0.073,"nar":0.061,"sas":-0.043,"ab":0.057,"a17":-0.052,"bo":-0.004,"kf":0.084,"gd":0.038,"armin":0.025,"beast":-0.015,"g2":-0.086,"annie":0.006,"gi":0.001,"black":0.022,"rb":-0.035,"eren":-0.015,"rd":-0.011,"gg":0.06,"sak":0.017,"mg":0.003,"ar":-0.063,"lv":-0.019,"homura":-0.01,"sayaka":0.018},"mami":{"black":-0.065,"gu":-0.026,"gbk":0.023,"kf":-0.026,"zeke":-0.01,"rd":0.009,"cl":0.041,"gi":0.084,"mg":-0.046,"nar":-0.009,"armin":0.034,"g2":0.036,"tu":-0.02,"tr":0.014,"ab":-0.067,"sas":0.067,"bo":-0.009,"gd":-0.011,"kir":0.001,"rb":0.032,"jw":0.038,"ar":-0.016,"a17":0.066,"madoka":0.025,"lv":-0.037,"hange":-0.016,"annie":-0.02,"bj":-0.008,"za":0.061,"sak":-0.03,"gg":-0.0,"beast":0.045,"eren":0.048,"mik":-0.084,"mv":0.007,"homura":0.063,"sayaka":-0.048},"hange":{"black":0.047,"gu":-0.084,"gbk":-0.03,"sak":-0.062,"madoka":0.023,"mg":-0.013,"lv":0.078,"eren":0.054,"gi":0.104,"nar":0.069,"tu":-0.104,"armin":-0.081,"ab":0.01,"bj":0.01,"za":-0.058,"a17":-0.054,"sas":-0.035,"tr":0.021,"zeke":0.104,"beast":0.065,"mik":0.012,"ar":-0.087,"rb":0.024,"jw":0.009,"kir":-0.002,"annie":0.015,"mami":0.016,"rd":0.016,"kf":-0.001,"mv":-0.011,"gg":-0.082,"bo":0.025,"gd":0.002,"cl":-0.001,"g2":0.029,"homura":0.042,"sayaka":-0.001},"black":{"mami":0.065,"mv":0.066,"hange":-0.047,"beast":0.019,"madoka":0.058,"mik":0.002,"ar":0.001,"jw":0.029,"rd":0.038,"bj":0.007,"sas":0.038,"za":-0.085,"tu":0.01,"sak":-0.002,"a17":0.006,"kf":0.035,"g2":0.017,"gd":0.038,"tr":0.018,"cl":-0.039,"gbk":0.012,"ab":-0.026,"zeke":0.024,"annie":-0.027,"eren":-0.01,"mg":0.034,"nar":0.008,"gu":-0.022,"gi":-0.073,"gg":0.02,"rb":-0.052,"armin":-0.008,"bo":-0.032,"kir":-0.031,"lv":0.035,"sayaka":0.045,"homura":-0.016},"g2":{"gg":0.087,"nar":0.014,"kf":0.104,"beast":0.007,"gbk":-0.029,"zeke":-0.019,"rd":-0.005,"cl":0.027,"gi":0.018,"mg":-0.015,"tr":-0.037,"annie":0.011,"za":-0.068,"black":-0.017,"bj":0.028,"sas":0.005,"lv":-0.052,"a17":0.005,"mami":-0.036,"rb":-0.004,"gu":0.086,"kir":-0.081,"armin":0.012,"mik":0.016,"ab":-0.001,"mv":0.039,"eren":-0.037,"gd":0.023,"bo":0.085,"ar":0.036,"sak":-0.042,"tu":-0.008,"madoka":-0.018,"jw":0.018,"hange":-0.029,"sayaka":-0.029,"homura":-0.06},"bj":{"gg":0.042,"nar":-0.005,"kf":-0.017,"sak":-0.044,"madoka":-0.013,"mg":0.003,"bo":0.005,"gu":0.073,"ar":0.009,"black":-0.007,"rd":-0.024,"jw":-0.049,"hange":-0.01,"tr":-0.039,"annie":-0.004,"cl":0.058,"zeke":0.019,"za":0.005,"g2":-0.028,"lv":-0.039,"mik":-0.054,"armin":0.035,"tu":-0.001,"sas":-0.058,"gi":-0.053,"mv":0.047,"a17":0.021,"eren":0.025,"kir":-0.017,"rb":0.019,"gbk":-0.023,"gd":0.006,"mami":0.008,"beast":-0.077,"ab":0.042,"homura":0.018,"sayaka":-0.048},"gg":{"madoka":0.015,"g2":-0.087,"bj":-0.042,"rd":-0.052,"gi":0.104,"sak":-0.005,"zeke":0.004,"jw":0.029,"tu":0.038,"tr":-0.013,"mik":0.051,"kir":-0.036,"annie":0.017,"bo":0.012,"ab":0.016,"gbk":0.063,"mv":-0.062,"a17":0.022,"lv":-0.042,"cl":0.004,"ar":0.104,"eren":-0.018,"kf":0.018,"za":0.007,"nar":0.006,"beast":-0.027,"black":-0.02,"gu":-0.06,"mami":0.0,"armin":0.015,"sas":0.004,"hange":0.082,"mg":-0.032,"gd":0.002,"rb":-0.049,"homura":0.051,"sayaka":-0.036},"nar":{"madoka":0.051,"g2":-0.014,"bj":0.005,"tr":0.005,"mik":-0.039,"kir":0.073,"sak":0.001,"kf":-0.016,"annie":0.026,"bo":0.047,"gu":-0.061,"ar":-0.021,"a17":0.017,"gi":0.079,"hange":-0.069,"ab":-0.045,"lv":-0.031,"tu":-0.0,"mami":0.009,"gbk":-0.021,"rb":-0.037,"zeke":-0.064,"cl":-0.065,"rd":-0.043,"mv":-0.049,"eren":0.037,"beast":0.017,"armin":0.012,"black":-0.008,"gg":-0.006,"za":0.01,"jw":0.022,"mg":-0.016,"sas":0.027,"gd":0.01,"sayaka":0.003,"homura":0.023},"kf":{"madoka":-0.012,"g2":-0.104,"bj":0.017,"ar":-0.044,"sak":0.046,"mami":0.026,"nar":0.016,"sas":0.052,"mg":0.015,"beast":0.061,"mik":0.042,"za":0.104,"gu":-0.084,"armin":-0.026,"annie":-0.004,"black":-0.035,"lv":0.052,"rb":0.01,"gi":0.036,"tu":0.001,"mv":-0.062,"a17":-0.008,"gbk":-0.027,"gd":0.051,"bo":-0.021,"eren":0.009,"gg":-0.018,"kir":-0.008,"jw":-0.039,"cl":0.056,"ab":-0.046,"zeke":0.02,"hange":0.001,"rd":0.009,"tr":-0.032,"homura":0.017,"sayaka":0.058},"zeke":{"rd":0.006,"gi":-0.092,"sak":0.03,"gu":-0.031,"gg":-0.004,"a17":0.037,"ar":-0.016,"mami":0.01,"g2":0.019,"annie":0.002,"gd":0.005,"tu":0.077,"mv":0.001,"armin":0.01,"kir":0.022,"bj":-0.019,"sas":0.002,"nar":0.064,"cl":0.014,"hange":-0.104,"eren":-0.007,"beast":-0.071,"black":-0.024,"bo":0.029,"za":0.024,"tr":0.033,"gbk":-0.012,"rb":-0.07,"ab":-0.05,"mg":0.023,"mik":0.031,"kf":-0.02,"madoka":0.024,"jw":0.035,"lv":-0.028,"homura":0.021,"sayaka":0.002},"ar":{"rd":-0.045,"gi":-0.049,"sak":-0.085,"kf":0.044,"zeke":0.016,"gbk":0.019,"bj":-0.009,"nar":0.021,"sas":0.049,"gd":-0.085,"black":-0.001,"mik":-0.021,"armin":-0.081,"beast":0.036,"jw":-0.0,"za":-0.055,"mg":0.104,"rb":-0.012,"eren":0.002,"ab":0.033,"gg":-0.104,"hange":0.087,"lv":0.018,"bo":0.027,"g2":-0.036,"mami":0.016,"mv":0.008,"annie":0.0,"tu":-0.067,"a17":-0.049,"gu":0.063,"madoka":0.073,"cl":0.052,"kir":-0.015,"tr":-0.042,"homura":-0.028,"sayaka":0.017},"rd":{"zeke":-0.006,"gg":0.052,"ar":0.045,"gd":0.032,"black":-0.038,"mik":0.045,"bj":0.024,"sas":0.004,"g2":0.005,"mami":-0.009,"lv":-0.001,"nar":0.043,"mg":-0.041,"rb":-0.011,"eren":-0.051,"ab":-0.01,"tu":0.029,"gi":0.035,"sak":-0.036,"beast":0.053,"kir":-0.026,"armin":0.036,"bo":0.014,"tr":0.02,"mv":-0.049,"za":-0.02,"cl":0.022,"gbk":-0.052,"gu":0.011,"jw":0.049,"hange":-0.016,"madoka":-0.024,"kf":-0.009,"annie":0.013,"a17":-0.005,"homura":-0.049,"sayaka":-0.063},"gi":{"zeke":0.092,"gg":-0.104,"ar":0.049,"mik":-0.076,"hange":-0.104,"tr":-0.083,"g2":-0.018,"mami":-0.084,"lv":0.104,"nar":-0.079,"tu":-0.053,"armin":0.104,"sak":-0.063,"cl":-0.093,"annie":0.104,"bo":0.074,"ab":-0.048,"madoka":-0.08,"kf":-0.036,"bj":0.053,"gd":-0.014,"beast":0.104,"a17":-0.003,"gbk":0.098,"za":-0.052,"gu":-0.001,"kir":-0.104,"rd":-0.035,"sas":0.104,"eren":-0.009,"mg":-0.01,"jw":-0.05,"black":0.073,"rb":-0.046,"mv":-0.009,"homura":-0.031,"sayaka":0.046},"a17":{"zeke":-0.037,"jw":0.01,"tu":-0.0,"tr":0.006,"gu":0.052,"gbk":-0.029,"nar":-0.017,"armin":0.024,"annie":0.013,"black":-0.006,"eren":0.028,"kir":-0.021,"hange":0.054,"gg":-0.022,"g2":-0.005,"ab":0.077,"bo":0.031,"mg":-0.002,"mv":-0.033,"gd":-0.012,"kf":0.008,"mik":-0.041,"gi":0.003,"bj":-0.021,"sak":0.046,"rb":0.041,"cl":-0.028,"za":0.025,"mami":-0.066,"lv":-0.055,"beast":-0.018,"madoka":0.028,"ar":0.049,"rd":0.005,"sas":-0.032,"homura":-0.02,"sayaka":-0.025},"jw":{"gu":0.028,"gg":-0.029,"a17":-0.01,"gd":0.034,"black":-0.029,"mik":0.034,"ab":-0.05,"lv":0.025,"bj":0.049,"ar":0.0,"tu":-0.017,"gbk":-0.0,"tr":0.006,"annie":0.037,"sas":-0.004,"sak":0.018,"cl":0.02,"madoka":0.024,"armin":0.014,"rb":0.075,"mg":0.016,"beast":0.038,"za":0.013,"mv":0.002,"eren":-0.01,"gi":0.05,"hange":-0.009,"mami":-0.038,"bo":-0.016,"kf":0.039,"rd":-0.049,"kir":0.006,"zeke":-0.035,"nar":-0.022,"g2":-0.018,"homura":0.007,"sayaka":-0.019},"tu":{"gu":0.02,"gg":-0.038,"a17":0.0,"cl":-0.043,"zeke":-0.077,"za":0.033,"bo":-0.017,"black":-0.01,"gi":0.053,"hange":0.104,"mg":0.012,"nar":0.0,"armin":-0.014,"beast":-0.029,"jw":0.017,"eren":0.026,"ab":0.004,"annie":0.015,"gbk":0.033,"sak":-0.049,"mv":-0.027,"rb":0.01,"kir":0.001,"bj":0.001,"kf":-0.001,"mami":0.02,"rd":-0.029,"gd":-0.075,"madoka":0.003,"g2":0.008,"tr":0.078,"mik":0.067,"lv":-0.005,"ar":0.067,"sas":0.012,"homura":0.004,"sayaka":-0.047},"beast":{"za":0.018,"gbk":-0.018,"cl":0.028,"g2":-0.007,"annie":-0.044,"gd":0.033,"kir":0.012,"black":-0.019,"kf":-0.061,"gu":0.015,"ar":-0.036,"tu":0.029,"tr":0.017,"mv":0.004,"madoka":0.002,"ab":0.006,"bo":-0.052,"mik":-0.044,"gi":-0.104,"zeke":0.071,"jw":-0.038,"hange":-0.065,"rd":-0.053,"nar":-0.017,"lv":-0.018,"armin":0.096,"rb":0.021,"sas":0.043,"gg":0.027,"mg":0.023,"eren":0.042,"a17":0.018,"bj":0.077,"mami":-0.045,"sak":0.048,"homura":0.041,"sayaka":-0.023},"lv":{"za":0.007,"gbk":-0.001,"cl":0.026,"mik":-0.008,"hange":-0.078,"tr":-0.038,"rd":0.001,"gi":-0.104,"nar":0.031,"jw":-0.025,"madoka":-0.016,"kf":-0.052,"eren":-0.02,"kir":-0.005,"bj":0.039,"sas":0.079,"g2":0.052,"ab":0.019,"bo":-0.062,"gg":0.042,"gd":0.018,"mg":-0.024,"rb":-0.02,"sak":0.041,"beast":0.018,"ar":-0.018,"armin":0.014,"annie":-0.064,"mv":-0.033,"a17":0.055,"mami":0.037,"black":-0.035,"zeke":0.028,"tu":0.005,"gu":0.019,"homura":0.006,"sayaka":-0.013},"za":{"gu":0.05,"beast":-0.018,"lv":-0.007,"tu":-0.033,"mv":-0.047,"gd":-0.033,"bo":0.044,"kf":-0.104,"black":0.085,"cl":0.038,"gbk":-0.031,"madoka":0.081,"bj":-0.005,"ar":0.055,"g2":0.068,"eren":0.048,"kir":-0.065,"hange":0.058,"annie":0.029,"mik":0.032,"gi":0.052,"tr":-0.042,"jw":-0.013,"ab":-0.001,"mg":-0.086,"sas":0.007,"armin":-0.063,"a17":-0.025,"rb":0.055,"gg":-0.007,"zeke":-0.024,"rd":0.02,"nar":-0.01,"mami":-0.061,"sak":-0.104,"sayaka":0.009,"homura":-0.017},"cl":{"gu":0.038,"beast":-0.028,"lv":-0.026,"tu":0.043,"mv":0.031,"gd":0.054,"tr":0.016,"gbk":-0.034,"za":-0.038,"madoka":-0.052,"g2":-0.027,"mami":-0.041,"sas":-0.104,"bo":0.047,"bj":-0.058,"gi":0.093,"rb":-0.013,"jw":-0.02,"armin":-0.036,"sak":0.045,"nar":0.065,"black":0.039,"zeke":-0.014,"gg":-0.004,"ab":0.077,"kir":-0.06,"mik":-0.051,"a17":0.028,"eren":0.04,"annie":0.013,"mg":-0.025,"rd":-0.022,"kf":-0.056,"hange":0.001,"ar":-0.052,"homura":0.009,"sayaka":-0.008},"tr":{"nar":-0.005,"gu":-0.039,"gg":0.013,"lv":0.038,"eren":0.005,"gi":0.083,"cl":-0.016,"ab":0.078,"a17":-0.006,"mv":-0.004,"g2":0.037,"bj":0.039,"kir":-0.025,"beast":-0.017,"jw":-0.006,"sak":0.009,"sas":0.002,"black":-0.018,"hange":-0.021,"mami":-0.014,"rb":0.038,"gbk":0.018,"za":0.042,"rd":-0.02,"madoka":-0.041,"mik":-0.008,"annie":-0.011,"zeke":-0.033,"armin":-0.003,"bo":-0.016,"tu":-0.078,"gd":0.027,"mg":0.014,"kf":0.032,"ar":0.042,"homura":-0.018,"sayaka":-0.04},"mik":{"nar":0.039,"gu":0.019,"gg":-0.051,"lv":0.008,"eren":0.05,"gi":0.076,"kir":-0.014,"black":-0.002,"kf":-0.042,"ar":0.021,"jw":-0.034,"rd":-0.045,"bo":0.052,"gd":-0.056,"bj":0.054,"mg":-0.043,"rb":0.019,"za":-0.032,"ab":-0.054,"beast":0.044,"a17":0.041,"gbk":-0.041,"sak":-0.104,"g2":-0.016,"mv":-0.041,"cl":0.051,"sas":0.093,"hange":-0.012,"madoka":0.022,"armin":0.044,"tr":0.008,"annie":-0.001,"zeke":-0.031,"tu":-0.067,"mami":0.084,"sayaka":-0.045,"homura":0.081},"kir":{"nar":-0.073,"gu":0.029,"gg":0.036,"beast":-0.012,"madoka":0.004,"mik":0.014,"mg":-0.02,"zeke":-0.022,"gbk":-0.019,"tr":0.025,"annie":-0.045,"lv":0.005,"za":0.065,"a17":0.021,"bo":-0.079,"armin":0.013,"tu":-0.001,"gd":0.032,"g2":0.081,"gi":0.104,"ab":-0.055,"cl":0.06,"mv":-0.036,"sak":0.029,"rd":0.026,"mami":-0.001,"rb":0.029,"hange":0.002,"kf":0.008,"bj":0.017,"black":0.031,"jw":-0.006,"eren":-0.039,"ar":0.015,"sas":-0.002,"homura":-0.02,"sayaka":0.022},"bo":{"sak":-0.004,"madoka":0.005,"mg":-0.026,"bj":-0.005,"nar":-0.047,"sas":-0.033,"za":-0.044,"mik":-0.052,"gu":0.004,"tu":0.017,"cl":-0.047,"mv":0.044,"gi":-0.074,"eren":0.011,"gg":-0.012,"ab":0.006,"annie":-0.039,"beast":0.052,"lv":0.062,"a17":-0.031,"kir":0.079,"rb":-0.013,"kf":0.021,"mami":0.009,"zeke":-0.029,"rd":-0.014,"g2":-0.085,"jw":0.016,"gbk":0.056,"ar":-0.027,"black":0.032,"tr":0.016,"armin":-0.035,"hange":-0.025,"gd":0.044,"homura":-0.003,"sayaka":0.04},"mg":{"hange":0.013,"bo":0.026,"bj":-0.003,"sak":0.084,"kf":-0.015,"annie":-0.052,"tu":-0.012,"mami":0.046,"mv":0.003,"g2":0.015,"armin":-0.042,"kir":0.02,"mik":0.043,"jw":-0.016,"gd":0.03,"a17":0.002,"rd":0.041,"ar":-0.104,"lv":0.024,"za":0.086,"black":-0.034,"gi":0.01,"eren":-0.016,"rb":-0.054,"gbk":-0.023,"ab":-0.041,"cl":0.025,"beast":-0.023,"zeke":-0.023,"madoka":0.079,"tr":-0.014,"gu":-0.003,"nar":0.016,"gg":0.032,"sas":-0.041,"homura":0.054,"sayaka":0.032},"annie":{"beast":0.044,"gbk":0.048,"zeke":-0.002,"nar":-0.026,"sas":0.0,"mg":0.052,"armin":-0.045,"mv":0.025,"g2":-0.011,"bj":0.004,"sak":0.067,"a17":-0.013,"kf":0.004,"kir":0.045,"jw":-0.037,"gi":-0.104,"eren":-0.054,"gg":-0.017,"tu":-0.015,"bo":0.039,"za":-0.029,"rb":0.016,"gu":-0.006,"gd":-0.03,"black":0.027,"ab":0.037,"cl":-0.013,"tr":0.011,"madoka":-0.045,"mik":0.001,"lv":0.064,"hange":-0.015,"mami":0.02,"ar":-0.0,"rd":-0.013,"homura":0.002,"sayaka":0.025},"gd":{"beast":-0.033,"gbk":0.016,"zeke":-0.005,"ar":0.085,"jw":-0.034,"rd":-0.032,"cl":-0.054,"za":0.033,"mik":0.056,"gu":-0.038,"black":-0.038,"mg":-0.03,"mv":-0.018,"sak":0.014,"sas":-0.02,"gi":0.014,"a17":0.012,"lv":-0.018,"kir":-0.032,"ab":0.03,"annie":0.03,"madoka":0.015,"kf":-0.051,"tu":0.075,"g2":-0.023,"mami":0.011,"tr":-0.027,"bj":-0.006,"hange":-0.002,"bo":-0.044,"gg":-0.002,"nar":-0.01,"armin":0.019,"rb":0.041,"eren":0.018,"homura":0.01,"sayaka":0.003},"eren":{"mik":-0.05,"hange":-0.054,"tr":-0.005,"annie":0.054,"bo":-0.011,"tu":-0.026,"lv":0.02,"za":-0.048,"a17":-0.028,"zeke":0.007,"rd":0.051,"ar":-0.002,"sak":0.046,"gg":0.018,"madoka":-0.052,"nar":-0.037,"bj":-0.025,"black":0.01,"armin":0.041,"g2":0.037,"gi":0.009,"cl":-0.04,"jw":0.01,"ab":0.02,"kf":-0.009,"rb":0.014,"gbk":0.06,"mg":0.016,"beast":-0.042,"gu":0.015,"sas":-0.038,"kir":0.039,"mami":-0.048,"mv":0.021,"gd":-0.018,"homura":-0.023,"sayaka":0.066},"ab":{"tr":-0.078,"gu":-0.057,"gbk":0.049,"nar":0.045,"jw":0.05,"hange":-0.01,"tu":-0.004,"sak":-0.043,"gg":-0.016,"gi":0.048,"bo":-0.006,"beast":-0.006,"lv":-0.019,"a17":-0.077,"mik":0.054,"gd":-0.03,"cl":-0.077,"rd":0.01,"black":0.026,"mv":0.062,"rb":-0.052,"za":0.001,"kir":0.055,"g2":0.001,"ar":-0.033,"mami":0.067,"annie":-0.037,"armin":-0.051,"eren":-0.02,"madoka":-0.051,"mg":0.041,"zeke":0.05,"kf":0.046,"bj":-0.042,"sas":0.018,"homura":0.0,"sayaka":0.045},"armin":{"a17":-0.024,"gi":-0.104,"hange":0.081,"tu":0.014,"mami":-0.034,"annie":0.045,"gu":-0.025,"ar":0.081,"mg":0.042,"zeke":-0.01,"sak":-0.01,"kf":0.026,"jw":-0.014,"cl":0.036,"bj":-0.035,"rb":0.025,"kir":-0.013,"mv":-0.087,"madoka":0.001,"g2":-0.012,"nar":-0.012,"rd":-0.036,"ab":0.051,"eren":-0.041,"lv":-0.014,"za":0.063,"beast":-0.096,"mik":-0.044,"black":0.008,"gbk":-0.014,"tr":0.003,"sas":0.062,"bo":0.035,"gg":-0.015,"gd":-0.019,"homura":0.006,"sayaka":0.004},"rb":{"sak":-0.036,"nar":0.037,"cl":0.013,"sas":-0.009,"jw":-0.075,"kf":-0.01,"mik":-0.019,"armin":-0.025,"tu":-0.01,"annie":-0.016,"g2":0.004,"rd":0.011,"ar":0.012,"lv":0.02,"gbk":-0.017,"tr":-0.038,"bo":0.013,"ab":0.052,"a17":-0.041,"za":-0.055,"eren":-0.014,"hange":-0.024,"beast":-0.021,"mami":-0.032,"gu":0.035,"mv":0.028,"gi":0.046,"mg":0.054,"madoka":0.04,"kir":-0.029,"black":0.052,"zeke":0.07,"bj":-0.019,"gg":0.049,"gd":-0.041,"homura":0.022,"sayaka":0.037},"homura":{"beast":-0.041,"sayaka":0.008,"mv":0.051,"zeke":-0.021,"kf":-0.017,"madoka":-0.02,"g2":0.06,"a17":0.02,"gi":0.031,"gg":-0.051,"jw":-0.007,"rd":0.049,"nar":-0.023,"mg":-0.054,"cl":-0.009,"gu":0.01,"rb":-0.022,"lv":-0.006,"hange":-0.042,"tu":-0.004,"ab":-0.0,"mami":-0.063,"armin":-0.006,"annie":-0.002,"eren":0.023,"bo":0.003,"sak":0.015,"bj":-0.018,"ar":0.028,"tr":0.018,"za":0.017,"mik":-0.081,"gd":-0.01,"sas":-0.022,"gbk":0.046,"kir":0.02,"black":0.016},"sayaka":{"homura":-0.008,"g2":0.029,"nar":-0.003,"madoka":0.022,"za":-0.009,"lv":0.013,"mik":0.045,"sas":-0.05,"tu":0.047,"ar":-0.017,"black":-0.045,"armin":-0.004,"gi":-0.046,"mv":0.045,"eren":-0.066,"mami":0.048,"rb":-0.037,"ab":-0.045,"bo":-0.04,"bj":0.048,"hange":0.001,"rd":0.063,"a17":0.025,"kir":-0.022,"gbk":-0.013,"sak":0.043,"tr":0.04,"gd":-0.003,"gg":0.036,"zeke":-0.002,"jw":0.019,"cl":0.008,"kf":-0.058,"mg":-0.032,"annie":-0.025,"gu":-0.018,"beast":0.023}},"syn":{"gbk":{"mv":0.044,"madoka":0.034,"black":0.06,"gu":-0.101,"kf":-0.036,"zeke":-0.035,"za":0.035,"cl":-0.032,"beast":0.029,"tr":0.059,"annie":-0.039,"ab":-0.027,"tu":0.023,"a17":-0.048,"gd":0.056,"mg":-0.073,"lv":0.083,"eren":-0.039,"rb":-0.052,"jw":0.057,"armin":-0.029,"kir":0.005,"mik":-0.02,"sak":-0.006,"mami":0.012,"bo":-0.002,"gi":0.009,"ar":-0.028,"nar":-0.04,"hange":0.07,"g2":0.061,"rd":0.014,"sas":-0.065,"gg":0.009,"bj":-0.02,"homura":-0.072,"sayaka":-0.002},"mv":{"gbk":0.044,"madoka":-0.044,"mami":-0.045,"hange":-0.034,"tu":-0.033,"gd":-0.036,"g2":0.031,"bj":-0.039,"cl":-0.015,"sak":-0.054,"a17":-0.017,"black":0.015,"mg":0.049,"ar":0.02,"rd":-0.045,"annie":0.03,"beast":-0.051,"gu":-0.02,"mik":-0.034,"kir":0.013,"kf":0.035,"rb":0.03,"jw":0.05,"tr":0.017,"gi":-0.026,"bo":0.05,"armin":-0.027,"eren":-0.032,"za":0.009,"gg":-0.022,"zeke":0.052,"sas":0.036,"lv":-0.019,"ab":0.09,"nar":0.027,"sayaka":0.008,"homura":0.001},"madoka":{"gbk":0.034,"mv":-0.044,"g2":-0.016,"bj":-0.022,"sak":-0.052,"mg":0.031,"beast":0.038,"mik":-0.001,"za":0.009,"tu":-0.113,"cl":-0.028,"kf":0.009,"ab":-0.01,"annie":-0.062,"nar":0.033,"rd":0.103,"mami":0.036,"gi":0.008,"armin":0.019,"hange":-0.04,"black":0.027,"eren":-0.06,"lv":-0.024,"jw":0.016,"kir":0.025,"a17":-0.089,"bo":-0.042,"gu":-0.108,"gg":0.046,"sas":0.029,"gd":-0.006,"tr":-0.022,"rb":-0.007,"zeke":0.056,"ar":0.067,"homura":0.005,"sayaka":0.056},"sak":{"sas":0.014,"gu":0.009,"rd":0.044,"gi":0.033,"ar":0.016,"mami":-0.011,"madoka":-0.052,"mg":-0.006,"kf":0.092,"annie":-0.046,"a17":-0.051,"nar":-0.007,"cl":0.034,"tu":-0.104,"gg":-0.011,"mv":-0.054,"armin":0.042,"rb":-0.041,"gd":-0.024,"za":0.021,"bj":0.04,"g2":-0.045,"eren":0.006,"kir":-0.015,"ab":-0.017,"hange":-0.034,"mik":0.055,"lv":0.03,"gbk":-0.006,"tr":0.047,"jw":0.06,"bo":0.003,"black":0.006,"zeke":-0.036,"beast":0.053,"sayaka":-0.058,"homura":-0.002},"sas":{"sak":0.014,"gu":0.113,"nar":-0.012,"mg":0.01,"bj":-0.054,"ar":-0.041,"bo":-0.0,"beast":-0.042,"cl":-0.046,"lv":-0.021,"gi":-0.022,"black":-0.028,"kf":0.024,"hange":0.017,"kir":0.005,"armin":0.013,"rb":0.044,"tr":-0.067,"zeke":0.057,"eren":-0.003,"tu":0.03,"za":-0.026,"jw":0.041,"rd":0.031,"madoka":0.029,"mv":0.036,"annie":-0.002,"mik":-0.05,"gg":-0.012,"mami":-0.011,"gbk":-0.065,"ab":0.014,"gd":0.011,"g2":-0.042,"a17":0.003,"homura":-0.001,"sayaka":-0.044},"gu":{"sak":0.009,"sas":0.113,"black":-0.037,"gbk":-0.101,"gg":0.044,"a17":-0.113,"beast":0.057,"lv":0.049,"nar":0.032,"bo":-0.062,"ar":-0.021,"tr":-0.013,"za":-0.01,"mik":0.065,"tu":0.027,"mg":-0.003,"zeke":0.023,"mami":0.075,"rb":-0.086,"gd":0.061,"armin":0.025,"mv":-0.02,"kir":0.04,"hange":0.068,"g2":0.071,"ab":-0.008,"gi":0.017,"jw":0.05,"eren":-0.047,"annie":-0.024,"rd":-0.012,"madoka":-0.108,"kf":0.021,"bj":-0.022,"cl":-0.061,"sayaka":-0.022,"homura":-0.067},"mami":{"mv":-0.045,"hange":-0.023,"ar":-0.034,"sak":-0.011,"g2":-0.008,"lv":-0.072,"tu":0.022,"annie":-0.08,"rb":0.103,"gu":0.075,"black":0.004,"rd":-0.048,"kf":0.008,"za":-0.007,"madoka":0.036,"mik":-0.056,"beast":-0.032,"bo":0.04,"bj":0.05,"gbk":0.012,"eren":0.02,"a17":0.055,"zeke":0.046,"nar":0.006,"cl":0.104,"gi":0.037,"gg":-0.058,"gd":-0.02,"ab":0.013,"mg":0.004,"sas":-0.011,"kir":-0.031,"tr":0.029,"jw":-0.01,"armin":0.044,"homura":-0.034,"sayaka":-0.012},"hange":{"mami":-0.023,"mv":-0.034,"bo":0.007,"bj":-0.005,"mik":0.058,"tr":0.057,"a17":0.106,"gi":0.017,"nar":-0.017,"jw":-0.056,"eren":-0.001,"kir":0.008,"kf":0.002,"cl":-0.057,"g2":-0.01,"gu":0.068,"rd":-0.019,"lv":0.035,"ar":-0.035,"sas":0.017,"sak":-0.034,"za":-0.061,"rb":0.029,"ab":-0.045,"madoka":-0.04,"black":-0.043,"tu":0.01,"gd":-0.011,"gbk":0.07,"zeke":0.019,"armin":-0.019,"annie":-0.043,"mg":-0.019,"beast":0.01,"gg":0.059,"homura":0.016,"sayaka":0.023},"black":{"gu":-0.037,"gbk":0.06,"kir":-0.045,"kf":-0.017,"gd":-0.011,"mik":0.016,"rd":-0.003,"bo":-0.007,"cl":-0.002,"armin":-0.041,"annie":0.072,"zeke":-0.018,"za":0.011,"mg":-0.044,"mv":0.015,"sas":-0.028,"gi":0.034,"bj":0.014,"nar":0.031,"mami":0.004,"rb":-0.021,"beast":-0.026,"jw":0.026,"madoka":0.027,"eren":-0.05,"gg":-0.079,"lv":-0.038,"ab":0.113,"hange":-0.043,"ar":0.106,"g2":-0.002,"sak":0.006,"a17":-0.01,"tu":0.033,"tr":0.054,"homura":0.018,"sayaka":-0.012},"g2":{"madoka":-0.016,"bj":0.046,"annie":-0.042,"gd":-0.008,"mami":-0.008,"lv":-0.02,"mv":0.031,"ar":0.053,"zeke":0.025,"ab":0.027,"bo":0.031,"nar":-0.03,"cl":0.012,"a17":-0.001,"hange":-0.01,"gu":0.071,"sak":-0.045,"za":0.014,"mik":0.014,"armin":0.002,"gi":-0.06,"rd":0.022,"beast":-0.035,"tr":-0.027,"rb":-0.018,"mg":-0.02,"black":-0.002,"gbk":0.061,"tu":0.022,"gg":-0.021,"jw":0.033,"eren":-0.001,"kir":0.004,"sas":-0.042,"kf":0.019,"homura":0.024,"sayaka":-0.045},"bj":{"madoka":-0.022,"g2":0.046,"hange":-0.005,"bo":-0.043,"nar":0.02,"sas":-0.054,"ar":-0.053,"ab":0.055,"lv":0.018,"mv":-0.039,"gi":-0.056,"rb":-0.072,"mg":0.028,"cl":-0.025,"kf":0.029,"tr":0.056,"gd":0.057,"black":0.014,"kir":-0.014,"sak":0.04,"za":-0.054,"annie":0.031,"eren":-0.047,"beast":-0.012,"armin":0.002,"mami":0.05,"a17":0.044,"gg":-0.031,"zeke":-0.005,"tu":0.019,"jw":-0.043,"gu":-0.022,"rd":-0.032,"mik":0.061,"gbk":-0.02,"homura":-0.059,"sayaka":-0.02},"gg":{"nar":-0.055,"kf":0.021,"zeke":0.059,"ar":0.003,"gu":0.044,"a17":0.05,"gi":-0.02,"eren":0.109,"tu":0.027,"sak":-0.011,"tr":0.036,"kir":0.002,"za":0.012,"ab":-0.014,"rd":-0.037,"rb":0.032,"mik":-0.037,"annie":-0.015,"armin":0.019,"cl":-0.024,"black":-0.079,"mg":-0.009,"gd":0.018,"jw":-0.039,"madoka":0.046,"bj":-0.031,"mv":-0.022,"lv":-0.043,"bo":0.032,"mami":-0.058,"sas":-0.012,"beast":0.012,"g2":-0.021,"gbk":0.009,"hange":0.059,"homura":0.071,"sayaka":-0.005},"nar":{"gg":-0.055,"kf":-0.034,"gu":0.032,"sas":-0.012,"mg":0.014,"bj":0.02,"tu":-0.002,"armin":-0.016,"jw":-0.003,"hange":-0.017,"za":-0.002,"lv":-0.045,"sak":-0.007,"cl":0.024,"g2":-0.03,"black":0.031,"madoka":0.033,"rd":-0.055,"bo":0.044,"gi":0.088,"gd":-0.057,"zeke":-0.028,"tr":-0.007,"rb":-0.001,"kir":0.018,"beast":0.027,"eren":0.065,"mami":0.006,"mik":-0.071,"gbk":-0.04,"ab":-0.026,"ar":-0.015,"a17":0.044,"mv":0.027,"annie":0.011,"homura":-0.037,"sayaka":-0.042},"kf":{"gg":0.021,"nar":-0.034,"zeke":-0.026,"gbk":-0.036,"sak":0.092,"annie":0.033,"kir":0.068,"black":-0.017,"rd":0.018,"bo":0.018,"gd":-0.007,"a17":0.079,"madoka":0.009,"jw":0.033,"cl":0.002,"hange":0.002,"bj":0.029,"armin":-0.093,"mv":0.035,"sas":0.024,"eren":0.034,"mami":0.008,"ab":0.001,"ar":-0.014,"za":0.004,"rb":-0.027,"mik":-0.089,"gi":0.004,"tu":-0.034,"gu":0.021,"tr":-0.008,"mg":-0.016,"beast":-0.028,"lv":0.02,"g2":0.019,"sayaka":-0.014,"homura":-0.003},"zeke":{"gg":0.059,"ar":0.059,"jw":-0.034,"tu":0.013,"kf":-0.026,"gbk":-0.035,"beast":-0.01,"cl":-0.03,"za":0.007,"mg":-0.086,"gu":0.023,"black":-0.018,"g2":0.025,"lv":-0.039,"tr":0.0,"ab":0.003,"annie":0.043,"nar":-0.028,"rb":0.107,"sas":0.057,"rd":0.01,"eren":0.01,"mik":-0.032,"gi":-0.009,"kir":-0.05,"bj":-0.005,"mami":0.046,"mv":0.052,"gd":-0.067,"bo":-0.056,"hange":0.019,"a17":0.041,"armin":0.013,"madoka":0.056,"sak":-0.036,"homura":-0.04,"sayaka":-0.063},"ar":{"zeke":0.059,"gg":0.003,"sak":0.016,"mami":-0.034,"bo":-0.062,"gu":-0.021,"jw":-0.002,"rd":0.001,"bj":-0.053,"sas":-0.041,"tu":0.055,"g2":0.053,"mv":0.02,"lv":-0.036,"hange":-0.035,"eren":-0.002,"kir":-0.053,"mik":0.019,"gi":0.005,"mg":0.046,"armin":-0.033,"ab":0.01,"kf":-0.014,"za":-0.022,"tr":0.039,"rb":0.012,"gbk":-0.028,"black":0.106,"beast":-0.014,"cl":-0.013,"nar":-0.015,"annie":0.028,"a17":0.088,"gd":-0.035,"madoka":0.067,"homura":-0.06,"sayaka":-0.083},"rd":{"gi":0.047,"sak":0.044,"ar":0.001,"jw":0.01,"black":-0.003,"kf":0.018,"cl":0.005,"mv":-0.045,"lv":-0.072,"hange":-0.019,"mami":-0.048,"annie":-0.066,"gg":-0.037,"madoka":0.103,"nar":-0.055,"g2":0.022,"beast":0.0,"za":-0.016,"rb":0.008,"bo":0.039,"eren":0.041,"mg":-0.015,"tr":0.004,"gu":-0.012,"zeke":0.01,"armin":-0.026,"sas":0.031,"kir":0.026,"mik":-0.029,"tu":0.028,"gd":0.02,"gbk":0.014,"bj":-0.032,"ab":0.033,"a17":0.039,"sayaka":-0.021,"homura":0.0},"gi":{"rd":0.047,"sak":0.033,"lv":0.009,"eren":-0.003,"cl":0.011,"a17":-0.036,"hange":0.017,"bj":-0.056,"rb":-0.043,"gg":-0.02,"jw":-0.049,"bo":-0.016,"sas":-0.022,"black":0.034,"kir":-0.045,"tr":-0.082,"mik":0.039,"ab":0.001,"tu":0.034,"ar":0.005,"armin":-0.012,"g2":-0.06,"gd":-0.011,"nar":0.088,"madoka":0.008,"gu":0.017,"mv":-0.026,"za":-0.048,"mg":0.042,"kf":0.004,"annie":-0.05,"gbk":0.009,"zeke":-0.009,"beast":0.005,"mami":0.037,"homura":0.007,"sayaka":0.026},"a17":{"gu":-0.113,"gg":0.05,"cl":-0.113,"ab":-0.1,"gi":-0.036,"hange":0.106,"sak":-0.051,"kf":0.079,"lv":0.05,"za":0.052,"mv":-0.017,"beast":0.037,"rb":-0.066,"kir":0.003,"gd":-0.02,"mik":0.039,"gbk":-0.048,"g2":-0.001,"jw":0.007,"mg":0.02,"armin":0.045,"madoka":-0.089,"bj":0.044,"mami":0.055,"tr":-0.064,"bo":0.002,"tu":-0.029,"zeke":0.041,"black":-0.01,"eren":0.003,"nar":0.044,"ar":0.088,"annie":-0.029,"sas":0.003,"rd":0.039,"homura":0.016,"sayaka":0.056},"jw":{"zeke":-0.034,"tu":-0.078,"ar":-0.002,"rd":0.01,"nar":-0.003,"hange":-0.056,"armin":-0.073,"beast":-0.01,"kir":-0.007,"rb":-0.042,"bo":0.075,"gi":-0.049,"cl":0.012,"kf":0.033,"mik":-0.026,"gd":0.078,"ab":-0.034,"a17":0.007,"lv":0.001,"mv":0.05,"za":0.004,"gu":0.05,"gbk":0.057,"black":0.026,"madoka":0.016,"tr":0.001,"gg":-0.039,"eren":-0.047,"sas":0.041,"bj":-0.043,"sak":0.06,"g2":0.033,"mami":-0.01,"mg":0.064,"annie":0.049,"homura":-0.008,"sayaka":0.073},"tu":{"zeke":0.013,"jw":-0.078,"mv":-0.033,"gd":-0.082,"za":0.042,"madoka":-0.113,"nar":-0.002,"armin":0.033,"mami":0.022,"annie":-0.007,"gu":0.027,"ar":0.055,"kir":0.026,"bo":-0.071,"sak":-0.104,"gg":0.027,"tr":0.063,"lv":0.049,"mik":0.053,"gbk":0.023,"ab":-0.008,"gi":0.034,"eren":0.02,"mg":0.088,"rb":-0.042,"kf":-0.034,"sas":0.03,"hange":0.01,"cl":-0.007,"bj":0.019,"rd":0.028,"a17":-0.029,"beast":0.009,"black":0.033,"g2":0.022,"homura":0.053,"sayaka":0.06},"beast":{"gu":0.057,"lv":-0.057,"gbk":0.029,"zeke":-0.01,"madoka":0.038,"mik":-0.036,"armin":-0.028,"jw":-0.01,"kir":0.101,"sas":-0.042,"bo":-0.009,"a17":0.037,"black":-0.026,"mv":-0.051,"rb":0.062,"za":-0.052,"ab":0.005,"eren":-0.009,"rd":0.0,"g2":-0.035,"mami":-0.032,"bj":-0.012,"tr":-0.053,"cl":0.026,"annie":0.021,"nar":0.027,"gi":0.005,"gd":0.003,"ar":-0.014,"tu":0.009,"mg":-0.034,"gg":0.012,"kf":-0.028,"sak":0.053,"hange":0.01,"sayaka":0.025,"homura":0.071},"lv":{"gu":0.049,"beast":-0.057,"eren":0.044,"gi":0.009,"g2":-0.02,"mami":-0.072,"ab":-0.023,"bj":0.018,"nar":-0.045,"za":-0.019,"a17":0.05,"zeke":-0.039,"sas":-0.021,"tu":0.049,"annie":0.044,"mik":-0.043,"tr":-0.047,"rd":-0.072,"ar":-0.036,"kir":0.026,"hange":0.035,"cl":0.072,"jw":0.001,"gbk":0.083,"gd":-0.041,"sak":0.03,"madoka":-0.024,"black":-0.038,"armin":0.002,"rb":0.035,"gg":-0.043,"kf":0.02,"mv":-0.019,"mg":-0.047,"bo":0.035,"homura":-0.009,"sayaka":-0.058},"za":{"gbk":0.035,"cl":-0.019,"zeke":0.007,"mik":-0.076,"gu":-0.01,"madoka":0.009,"tu":0.042,"nar":-0.002,"lv":-0.019,"black":0.011,"a17":0.052,"gg":0.012,"kir":-0.019,"sak":0.021,"bj":-0.054,"beast":-0.052,"rb":0.113,"armin":-0.056,"g2":0.014,"eren":0.014,"mami":-0.007,"mg":-0.014,"jw":0.004,"ar":-0.022,"kf":0.004,"hange":-0.061,"rd":-0.016,"gi":-0.048,"annie":0.056,"sas":-0.026,"mv":0.009,"tr":0.022,"gd":-0.011,"bo":0.028,"ab":-0.011,"homura":0.022,"sayaka":-0.032},"cl":{"za":-0.019,"gbk":-0.032,"zeke":-0.03,"ab":0.062,"a17":-0.113,"bo":0.027,"black":-0.002,"rd":0.005,"gi":0.011,"mv":-0.015,"madoka":-0.028,"sak":0.034,"nar":0.024,"sas":-0.046,"jw":0.012,"kf":0.002,"hange":-0.057,"bj":-0.025,"g2":0.012,"eren":0.0,"rb":-0.079,"lv":0.072,"mg":-0.029,"tr":-0.003,"gg":-0.024,"beast":0.026,"tu":-0.007,"mami":0.104,"ar":-0.013,"gd":0.017,"mik":0.05,"gu":-0.061,"annie":-0.025,"kir":-0.038,"armin":-0.056,"homura":0.09,"sayaka":0.022},"tr":{"mik":0.007,"kir":-0.005,"hange":0.057,"gu":-0.013,"gbk":0.059,"mg":-0.047,"annie":-0.022,"gg":0.036,"tu":0.063,"bj":0.056,"gd":-0.05,"lv":-0.047,"zeke":0.0,"gi":-0.082,"mv":0.017,"rb":0.044,"nar":-0.007,"sas":-0.067,"cl":-0.003,"beast":-0.053,"rd":0.004,"ab":-0.009,"eren":0.036,"g2":-0.027,"ar":0.039,"jw":0.001,"kf":-0.008,"za":0.022,"armin":-0.019,"a17":-0.064,"bo":0.01,"sak":0.047,"mami":0.029,"madoka":-0.022,"black":0.054,"homura":0.022,"sayaka":0.004},"mik":{"tr":0.007,"kir":-0.015,"hange":0.058,"beast":-0.036,"madoka":-0.001,"gd":-0.047,"black":0.016,"za":-0.076,"gu":0.065,"armin":-0.045,"jw":-0.026,"annie":0.017,"bo":0.022,"a17":0.039,"lv":-0.043,"tu":0.053,"gi":0.039,"mv":-0.034,"mg":-0.022,"ab":0.058,"g2":0.014,"ar":0.019,"rb":0.057,"gg":-0.037,"mami":-0.056,"sak":0.055,"kf":-0.089,"gbk":-0.02,"eren":0.06,"zeke":-0.032,"nar":-0.071,"rd":-0.029,"sas":-0.05,"cl":0.05,"bj":0.061,"homura":0.05,"sayaka":0.019},"kir":{"tr":-0.005,"mik":-0.015,"black":-0.045,"kf":0.068,"armin":0.027,"tu":0.026,"beast":0.101,"jw":-0.007,"eren":0.03,"hange":0.008,"gg":0.002,"za":-0.019,"rb":0.027,"a17":0.003,"gi":-0.045,"ab":-0.04,"bj":-0.014,"gu":0.04,"lv":0.026,"mv":0.013,"annie":0.064,"sak":-0.015,"ar":-0.053,"sas":0.005,"bo":0.009,"gbk":0.005,"nar":0.018,"mg":-0.015,"madoka":0.025,"zeke":-0.05,"gd":0.007,"rd":0.026,"mami":-0.031,"cl":-0.038,"g2":0.004,"homura":0.054,"sayaka":0.049},"bo":{"hange":0.007,"bj":-0.043,"gu":-0.062,"ar":-0.062,"kf":0.018,"gd":0.037,"black":-0.007,"cl":0.027,"sas":-0.0,"beast":-0.009,"annie":0.008,"tu":-0.071,"rb":-0.038,"jw":0.075,"gi":-0.016,"g2":0.031,"ab":-0.033,"mik":0.022,"armin":-0.031,"nar":0.044,"kir":0.009,"eren":-0.072,"mami":0.04,"rd":0.039,"mv":0.05,"gbk":-0.002,"madoka":-0.042,"a17":0.002,"tr":0.01,"gg":0.032,"zeke":-0.056,"sak":0.003,"za":0.028,"mg":0.015,"lv":0.035,"homura":-0.112,"sayaka":-0.037},"mg":{"sak":-0.006,"madoka":0.031,"nar":0.014,"sas":0.01,"armin":0.062,"tr":-0.047,"annie":-0.014,"zeke":-0.086,"gu":-0.003,"bj":0.028,"rb":0.051,"black":-0.044,"mv":0.049,"eren":-0.017,"mik":-0.022,"ab":-0.003,"gbk":-0.073,"gd":0.046,"a17":0.02,"tu":0.088,"ar":0.046,"za":-0.014,"gi":0.042,"cl":-0.029,"gg":-0.009,"rd":-0.015,"kir":-0.015,"g2":-0.02,"beast":-0.034,"mami":0.004,"kf":-0.016,"jw":0.064,"hange":-0.019,"lv":-0.047,"bo":0.015,"homura":0.019,"sayaka":-0.023},"annie":{"g2":-0.042,"gd":-0.039,"sak":-0.046,"kf":0.033,"tu":-0.007,"mami":-0.08,"mg":-0.014,"tr":-0.022,"armin":0.055,"black":0.072,"gbk":-0.039,"bo":0.008,"ab":0.036,"madoka":-0.062,"mik":0.017,"lv":0.044,"mv":0.03,"zeke":0.043,"rd":-0.066,"kir":0.064,"bj":0.031,"eren":0.022,"gg":-0.015,"gu":-0.024,"za":0.056,"beast":0.021,"gi":-0.05,"sas":-0.002,"rb":-0.053,"cl":-0.025,"hange":-0.043,"ar":0.028,"a17":-0.029,"nar":0.011,"jw":0.049,"homura":-0.02,"sayaka":0.034},"gd":{"g2":-0.008,"annie":-0.039,"black":-0.011,"mik":-0.047,"tu":-0.082,"mv":-0.036,"bo":0.037,"kf":-0.007,"a17":-0.02,"sak":-0.024,"armin":0.058,"tr":-0.05,"bj":0.057,"jw":0.078,"gu":0.061,"gbk":0.056,"mg":0.046,"gi":-0.011,"nar":-0.057,"rb":0.043,"gg":0.018,"lv":-0.041,"kir":0.007,"zeke":-0.067,"za":-0.011,"beast":0.003,"hange":-0.011,"madoka":-0.006,"mami":-0.02,"ab":0.031,"rd":0.02,"cl":0.017,"sas":0.011,"ar":-0.035,"eren":0.024,"homura":0.007,"sayaka":0.014},"eren":{"lv":0.044,"gi":-0.003,"gg":0.109,"kir":0.03,"hange":-0.001,"cl":0.0,"mg":-0.017,"rb":-0.042,"sak":0.006,"ar":-0.002,"beast":-0.009,"armin":0.033,"tu":0.02,"bj":-0.047,"kf":0.034,"za":0.014,"gbk":-0.039,"bo":-0.072,"annie":0.022,"rd":0.041,"gu":-0.047,"madoka":-0.06,"black":-0.05,"zeke":0.01,"mik":0.06,"tr":0.036,"sas":-0.003,"mami":0.02,"mv":-0.032,"nar":0.065,"jw":-0.047,"a17":0.003,"g2":-0.001,"ab":-0.017,"gd":0.024,"homura":-0.113,"sayaka":0.023},"ab":{"cl":0.062,"a17":-0.1,"lv":-0.023,"bj":0.055,"annie":0.036,"gbk":-0.027,"madoka":-0.01,"g2":0.027,"bo":-0.033,"jw":-0.034,"kir":-0.04,"gg":-0.014,"tu":-0.008,"zeke":0.003,"gi":0.001,"mik":0.058,"mg":-0.003,"beast":0.005,"sak":-0.017,"gu":-0.008,"kf":0.001,"ar":0.01,"rb":-0.055,"hange":-0.045,"tr":-0.009,"black":0.113,"armin":-0.067,"nar":-0.026,"gd":0.031,"mami":0.013,"sas":0.014,"eren":-0.017,"mv":0.09,"za":-0.011,"rd":0.033,"homura":-0.017,"sayaka":-0.008},"armin":{"nar":-0.016,"tu":0.033,"mg":0.062,"beast":-0.028,"jw":-0.073,"kir":0.027,"annie":0.055,"black":-0.041,"rb":0.042,"sak":0.042,"mik":-0.045,"kf":-0.093,"gd":0.058,"gu":0.025,"za":-0.056,"eren":0.033,"bo":-0.031,"g2":0.002,"gi":-0.012,"ar":-0.033,"sas":0.013,"a17":0.045,"madoka":0.019,"gbk":-0.029,"bj":0.002,"gg":0.019,"rd":-0.026,"mv":-0.027,"lv":0.002,"tr":-0.019,"ab":-0.067,"hange":-0.019,"zeke":0.013,"cl":-0.056,"mami":0.044,"homura":-0.019,"sayaka":0.034},"rb":{"bj":-0.072,"gi":-0.043,"bo":-0.038,"jw":-0.042,"armin":0.042,"sak":-0.041,"mg":0.051,"a17":-0.066,"kir":0.027,"mami":0.103,"gu":-0.086,"eren":-0.042,"black":-0.021,"beast":0.062,"za":0.113,"mv":0.03,"cl":-0.079,"mik":0.057,"gg":0.032,"zeke":0.107,"gbk":-0.052,"kf":-0.027,"sas":0.044,"hange":0.029,"ab":-0.055,"rd":0.008,"tr":0.044,"gd":0.043,"nar":-0.001,"tu":-0.042,"g2":-0.018,"lv":0.035,"ar":0.012,"annie":-0.053,"madoka":-0.007,"homura":0.02,"sayaka":0.027},"homura":{"g2":0.024,"nar":-0.037,"armin":-0.019,"bj":-0.059,"gbk":-0.072,"gg":0.071,"bo":-0.112,"rb":0.02,"zeke":-0.04,"za":0.022,"tr":0.022,"gi":0.007,"madoka":0.005,"cl":0.09,"kir":0.054,"rd":0.0,"lv":-0.009,"mik":0.05,"gd":0.007,"ar":-0.06,"mv":0.001,"black":0.018,"tu":0.053,"sas":-0.001,"sayaka":0.02,"beast":0.071,"hange":0.016,"eren":-0.113,"mg":0.019,"a17":0.016,"annie":-0.02,"jw":-0.008,"gu":-0.067,"mami":-0.034,"kf":-0.003,"ab":-0.017,"sak":-0.002},"sayaka":{"beast":0.025,"mv":0.008,"rd":-0.021,"kf":-0.014,"armin":0.034,"bo":-0.037,"nar":-0.042,"gu":-0.022,"homura":0.02,"black":-0.012,"gd":0.014,"sak":-0.058,"tr":0.004,"kir":0.049,"mg":-0.023,"sas":-0.044,"gg":-0.005,"a17":0.056,"ar":-0.083,"tu":0.06,"hange":0.023,"rb":0.027,"jw":0.073,"g2":-0.045,"zeke":-0.063,"gbk":-0.002,"ab":-0.008,"mik":0.019,"annie":0.034,"bj":-0.02,"lv":-0.058,"madoka":0.056,"cl":0.022,"eren":0.023,"gi":0.026,"za":-0.032,"mami":-0.012}},"lf":{"cell":{"rd":0.046,"gd":-0.048,"tu":0.028,"mami":0.082,"mv":0.001,"kf":-0.003,"zeke":-0.026,"sak":-0.053,"mik":-0.022,"sas":0.017,"gbk":-0.039,"cl":-0.132,"nar":0.003,"madoka":-0.042,"g2":0.002,"annie":0.043,"gg":0.008,"armin":-0.052,"gu":0.038,"beast":0.012,"tr":0.021,"ab":0.006,"eren":0.037,"za":-0.045,"a17":-0.007,"hange":0.093,"bj":-0.033,"gi":0.041,"jw":-0.037,"ar":-0.012,"kir":0.047,"rb":0.028,"black":-0.086,"mg":-0.025,"lv":-0.027,"bo":-0.022,"homura":0.077,"sayaka":-0.041},"carth":{"tr":-0.002,"rd":-0.063,"gu":-0.085,"sak":0.014,"mami":-0.016,"zeke":-0.028,"gd":0.033,"sas":0.022,"hange":-0.056,"ar":0.054,"mg":-0.048,"za":0.041,"bo":0.054,"annie":-0.036,"bj":0.016,"beast":-0.049,"black":0.026,"cl":0.092,"eren":0.007,"kir":-0.043,"madoka":0.071,"ab":0.075,"a17":0.079,"jw":-0.003,"mv":-0.043,"lv":-0.029,"g2":0.01,"kf":0.015,"rb":-0.001,"tu":0.054,"nar":-0.04,"gg":0.01,"gi":-0.042,"armin":0.01,"gbk":0.025,"mik":-0.042,"homura":0.009,"sayaka":-0.001},"makai":{"gi":0.036,"gu":0.059,"tu":0.053,"rd":0.052,"a17":0.011,"g2":0.051,"jw":0.046,"mik":-0.04,"beast":-0.027,"ar":-0.014,"gbk":0.019,"kir":0.06,"sas":0.025,"gg":0.009,"armin":-0.026,"za":-0.008,"lv":0.019,"tr":0.036,"nar":0.011,"gd":0.038,"mg":0.036,"cl":0.145,"zeke":0.045,"hange":0.013,"kf":0.007,"mv":0.035,"bo":0.026,"sak":-0.003,"bj":0.041,"annie":-0.105,"madoka":-0.036,"black":0.069,"rb":-0.047,"eren":0.001,"ab":-0.034,"mami":0.014,"homura":-0.15,"sayaka":0.026},"maria":{"eren":0.009,"rb":0.029,"gi":0.05,"tu":-0.026,"kf":0.047,"mami":0.01,"black":0.015,"tr":0.052,"ar":-0.045,"lv":-0.049,"g2":0.022,"zeke":0.051,"mv":0.039,"kir":0.025,"annie":0.02,"beast":0.055,"za":-0.088,"sak":0.064,"rd":-0.002,"jw":0.012,"gd":-0.015,"armin":-0.001,"gu":0.039,"mg":-0.045,"nar":-0.04,"ab":0.033,"gg":0.017,"bo":-0.061,"bj":-0.022,"a17":-0.037,"cl":0.032,"sas":0.014,"hange":-0.017,"mik":-0.006,"gbk":0.018,"madoka":-0.033,"homura":0.003,"sayaka":-0.083},"konoha":{"madoka":0.027,"gi":0.033,"ar":0.016,"zeke":-0.063,"bo":-0.018,"armin":0.044,"tu":-0.024,"cl":-0.097,"ab":-0.04,"kf":-0.063,"gd":0.003,"gg":-0.036,"jw":-0.098,"tr":0.019,"gu":-0.013,"rb":0.009,"mg":0.063,"mv":0.018,"beast":0.038,"mik":-0.009,"kir":-0.001,"sak":0.029,"g2":-0.029,"hange":0.012,"rd":-0.016,"bj":0.045,"za":0.053,"nar":0.014,"black":-0.073,"a17":-0.004,"annie":0.034,"mami":-0.018,"lv":-0.033,"gbk":0.01,"sas":-0.06,"eren":-0.068,"homura":0.014,"sayaka":0.055},"aincrad":{"mik":0.039,"rb":0.043,"ar":-0.039,"mv":-0.026,"kf":0.023,"beast":0.031,"armin":0.011,"gu":-0.041,"gd":0.004,"za":0.013,"ab":-0.056,"tu":-0.037,"hange":-0.022,"gi":-0.06,"bj":-0.017,"zeke":-0.037,"sak":0.027,"tr":-0.072,"sas":-0.015,"jw":0.066,"black":0.024,"rd":0.026,"madoka":-0.005,"mg":0.055,"nar":0.034,"bo":-0.055,"eren":0.014,"kir":-0.025,"g2":-0.025,"cl":-0.018,"gg":-0.016,"gbk":0.017,"lv":0.108,"a17":-0.03,"annie":0.005,"mami":0.0,"homura":0.033,"sayaka":-0.025}},"ls":{"rd":{"madoka":0.031,"gi":-0.007,"gbk":0.067,"mg":0.059,"eren":-0.083,"jw":0.054,"mami":-0.026,"bj":0.032,"tr":-0.052,"mik":0.093,"hange":0.047,"ab":-0.053,"g2":0.019,"mv":-0.033,"rb":-0.007,"za":0.001,"nar":0.058,"lv":-0.038,"bo":0.027,"a17":-0.031,"cl":0.018,"sas":0.008,"black":-0.035,"annie":0.018,"ar":-0.021,"zeke":0.003,"gd":-0.027,"kir":-0.013,"armin":-0.014,"tu":0.007,"gu":-0.001,"gg":0.033,"beast":-0.004,"kf":0.051,"sak":0.059,"sayaka":-0.028,"homura":-0.04},"gd":{"gu":0.02,"a17":-0.038,"bj":0.006,"mg":-0.04,"ar":-0.021,"kir":0.01,"madoka":-0.008,"hange":0.04,"beast":0.005,"armin":-0.006,"lv":0.005,"annie":-0.022,"za":-0.06,"gi":0.024,"tr":0.049,"mik":-0.006,"sas":-0.003,"mami":0.066,"sak":0.069,"mv":-0.003,"rd":-0.0,"g2":0.035,"nar":-0.035,"zeke":0.032,"gg":-0.059,"eren":0.036,"rb":0.025,"jw":-0.038,"kf":-0.041,"bo":-0.028,"cl":0.038,"black":-0.02,"gbk":0.043,"tu":0.012,"ab":-0.005,"sayaka":0.013,"homura":-0.052},"tr":{"a17":-0.02,"ar":0.056,"kf":-0.032,"armin":0.001,"rd":0.025,"bj":0.007,"mg":-0.007,"tu":0.024,"eren":0.039,"cl":0.026,"gd":0.022,"rb":0.044,"zeke":0.017,"sas":0.038,"annie":-0.017,"mik":-0.041,"jw":0.028,"nar":0.036,"gi":-0.002,"lv":-0.05,"mv":0.016,"beast":-0.013,"bo":0.045,"ab":0.005,"kir":0.002,"mami":0.045,"hange":-0.034,"gbk":0.045,"g2":-0.058,"sak":-0.044,"madoka":-0.021,"gg":0.031,"gu":0.048,"za":-0.03,"black":0.003,"sayaka":-0.049,"homura":-0.013},"gi":{"lv":0.011,"bo":0.009,"jw":-0.008,"za":0.054,"bj":0.015,"kir":0.017,"nar":-0.01,"tr":0.005,"eren":0.021,"mg":-0.017,"sak":0.046,"ar":-0.024,"mik":-0.022,"tu":-0.006,"zeke":0.011,"rd":0.012,"hange":-0.036,"annie":-0.035,"rb":-0.049,"madoka":-0.001,"beast":0.052,"mami":0.053,"ab":0.025,"gbk":0.007,"gu":0.056,"g2":0.001,"gg":-0.028,"armin":-0.009,"mv":0.034,"gd":-0.021,"black":0.053,"cl":0.04,"a17":0.029,"sas":-0.005,"kf":-0.004,"sayaka":0.022,"homura":-0.021},"gu":{"beast":-0.012,"hange":-0.089,"gbk":-0.023,"mik":-0.043,"armin":0.037,"lv":-0.009,"sas":-0.046,"kf":0.047,"zeke":0.026,"gi":-0.064,"bo":0.074,"mv":0.07,"bj":0.008,"tr":0.009,"rd":0.051,"black":-0.006,"sak":0.02,"gd":0.017,"g2":0.054,"eren":0.027,"nar":-0.022,"kir":0.009,"annie":-0.014,"mg":-0.007,"tu":0.014,"cl":-0.01,"a17":-0.052,"madoka":-0.049,"mami":0.01,"za":0.005,"gg":0.064,"ar":-0.036,"rb":-0.051,"jw":0.005,"ab":-0.057,"sayaka":-0.005,"homura":-0.007},"eren":{"bj":0.031,"gu":0.038,"gg":-0.015,"gbk":0.015,"za":0.022,"mami":-0.002,"mg":0.044,"zeke":0.037,"sas":-0.025,"mik":-0.023,"black":-0.011,"ar":0.043,"mv":-0.029,"rb":-0.009,"sak":-0.018,"beast":-0.053,"g2":-0.019,"gd":-0.029,"lv":-0.042,"jw":0.011,"kf":0.009,"bo":0.003,"armin":-0.013,"tr":0.023,"cl":-0.003,"annie":-0.026,"gi":-0.05,"tu":0.012,"rd":0.004,"hange":0.037,"madoka":-0.031,"nar":0.027,"ab":0.022,"kir":0.021,"a17":0.008,"sayaka":-0.014,"homura":0.014},"rb":{"mami":-0.019,"gd":-0.016,"armin":0.02,"nar":0.059,"tr":0.051,"gg":0.005,"lv":-0.033,"gu":-0.04,"gi":-0.036,"ab":-0.004,"mik":0.02,"bo":0.043,"kir":-0.021,"annie":0.039,"eren":-0.007,"black":-0.021,"bj":0.021,"sak":-0.051,"a17":0.031,"mg":0.039,"hange":0.037,"zeke":0.021,"rd":0.0,"ar":0.058,"beast":0.075,"cl":-0.013,"za":-0.032,"mv":-0.022,"gbk":0.018,"g2":0.048,"sas":0.071,"madoka":-0.063,"kf":0.007,"jw":0.043,"tu":-0.032,"sayaka":0.023,"homura":-0.001},"madoka":{"mami":0.032,"rd":-0.007,"gbk":-0.002,"sak":0.053,"ab":-0.012,"cl":-0.009,"tu":0.006,"lv":-0.022,"hange":-0.012,"bj":-0.051,"black":-0.056,"gd":-0.005,"gu":-0.044,"nar":-0.041,"zeke":-0.094,"mv":0.064,"mik":0.002,"jw":0.021,"eren":-0.005,"kf":-0.047,"za":0.006,"armin":-0.052,"ar":0.037,"tr":-0.011,"rb":-0.032,"sas":0.033,"g2":0.026,"gi":-0.004,"beast":-0.011,"kir":0.043,"bo":0.041,"annie":0.028,"a17":0.032,"mg":0.058,"gg":-0.036,"sayaka":-0.007,"homura":-0.004},"tu":{"sas":-0.054,"gu":0.024,"beast":0.009,"rd":0.023,"mik":0.05,"sak":0.019,"kir":0.04,"gbk":-0.047,"a17":-0.008,"gi":-0.053,"mg":-0.084,"madoka":-0.032,"za":-0.039,"kf":0.03,"zeke":0.0,"lv":0.024,"cl":-0.047,"mami":-0.013,"nar":0.013,"gd":0.006,"eren":0.06,"g2":0.049,"tr":-0.019,"mv":0.076,"annie":0.031,"armin":0.087,"ar":0.013,"bj":-0.065,"gg":0.024,"bo":-0.026,"rb":0.049,"ab":0.057,"black":0.01,"jw":0.057,"hange":0.035,"homura":0.014,"sayaka":-0.024},"mami":{"bj":0.054,"bo":0.004,"cl":0.023,"annie":0.011,"lv":0.064,"sas":-0.059,"rd":-0.004,"gd":-0.049,"kir":-0.032,"tu":0.019,"tr":0.025,"gg":0.003,"madoka":-0.016,"kf":0.03,"sak":-0.018,"eren":0.1,"nar":-0.044,"za":0.082,"gi":0.006,"a17":0.06,"beast":0.015,"ar":-0.066,"mv":0.084,"black":0.038,"zeke":0.003,"jw":0.018,"hange":0.025,"mg":-0.032,"rb":-0.047,"gbk":-0.057,"mik":0.05,"gu":0.038,"armin":-0.029,"ab":-0.012,"g2":-0.037,"sayaka":0.005,"homura":-0.031},"ar":{"rb":-0.015,"jw":-0.024,"tu":0.011,"ab":0.002,"sas":-0.021,"zeke":0.008,"za":-0.053,"mik":0.03,"annie":0.003,"tr":0.04,"mg":0.026,"mv":0.042,"gg":-0.006,"kf":-0.032,"nar":0.047,"mami":0.016,"bo":-0.023,"gd":0.019,"kir":0.029,"lv":0.042,"eren":0.045,"gbk":-0.012,"sak":-0.057,"a17":0.036,"gi":0.039,"bj":-0.036,"madoka":-0.047,"gu":-0.032,"black":-0.067,"cl":-0.03,"beast":0.038,"hange":-0.04,"rd":-0.057,"armin":-0.073,"g2":0.017,"sayaka":-0.015,"homura":-0.008},"zeke":{"sas":-0.054,"mg":-0.052,"rd":-0.044,"tu":-0.001,"hange":0.004,"kf":0.043,"za":0.028,"lv":-0.018,"gu":0.028,"a17":-0.01,"madoka":-0.053,"bo":0.036,"annie":-0.001,"sak":0.015,"eren":-0.019,"mv":0.016,"bj":0.017,"mik":-0.011,"kir":-0.019,"ar":0.077,"jw":-0.028,"gi":-0.067,"mami":-0.007,"ab":-0.005,"gd":-0.016,"gbk":0.004,"rb":-0.035,"armin":0.003,"nar":0.027,"black":-0.042,"g2":0.001,"beast":-0.054,"cl":-0.03,"tr":0.08,"gg":-0.01,"sayaka":-0.024,"homura":-0.044},"bo":{"tr":-0.024,"za":-0.005,"mv":0.015,"ab":-0.029,"gbk":-0.015,"tu":0.003,"sas":-0.03,"lv":-0.003,"kf":-0.048,"black":-0.02,"a17":-0.035,"zeke":-0.035,"bj":-0.013,"gd":-0.01,"g2":-0.01,"rd":-0.016,"armin":0.003,"gg":-0.006,"mami":-0.046,"mg":-0.039,"sak":0.062,"eren":-0.044,"cl":-0.032,"nar":-0.035,"rb":0.063,"hange":-0.024,"ar":0.059,"mik":-0.001,"beast":-0.075,"jw":0.006,"annie":0.068,"gu":0.055,"gi":-0.034,"madoka":-0.025,"kir":0.049,"sayaka":0.025,"homura":-0.014},"armin":{"gg":-0.069,"ar":0.042,"kir":-0.014,"mg":0.05,"gd":-0.023,"a17":0.03,"mami":-0.022,"jw":-0.01,"rd":-0.019,"zeke":0.054,"madoka":-0.034,"beast":0.008,"za":0.004,"gbk":-0.054,"mik":-0.028,"mv":0.057,"annie":-0.045,"gu":0.096,"black":0.033,"bj":0.008,"kf":-0.052,"sak":-0.028,"bo":-0.033,"nar":-0.059,"gi":-0.015,"cl":-0.015,"g2":0.062,"tr":-0.001,"sas":-0.018,"lv":-0.037,"rb":0.045,"ab":-0.017,"tu":0.006,"hange":-0.002,"eren":0.051,"sayaka":0.014,"homura":-0.024},"mv":{"ar":0.07,"kir":0.081,"gbk":0.009,"tu":-0.003,"jw":-0.03,"g2":0.006,"za":-0.009,"mik":-0.053,"beast":-0.016,"ab":-0.022,"madoka":-0.016,"a17":-0.034,"cl":-0.035,"sas":-0.038,"annie":-0.067,"hange":0.05,"rd":-0.031,"lv":-0.001,"kf":0.018,"bj":0.023,"mg":0.065,"gi":-0.056,"eren":0.004,"tr":0.05,"armin":0.028,"mami":0.001,"nar":0.013,"gu":-0.049,"gg":-0.017,"zeke":-0.033,"rb":0.062,"black":0.015,"gd":0.01,"bo":0.021,"sak":0.03,"sayaka":0.053,"homura":-0.029},"cl":{"rd":-0.025,"madoka":0.07,"ab":0.052,"gi":0.02,"gg":-0.037,"rb":-0.034,"a17":0.001,"tu":0.047,"mami":-0.051,"zeke":-0.029,"gd":0.012,"sas":-0.025,"eren":0.035,"nar":-0.055,"annie":-0.015,"gu":-0.005,"ar":0.1,"sak":-0.008,"mv":-0.014,"armin":-0.028,"g2":0.071,"mg":-0.033,"black":0.093,"bj":-0.018,"mik":-0.056,"hange":-0.019,"kf":-0.043,"lv":0.033,"za":-0.029,"kir":-0.039,"tr":0.044,"jw":-0.005,"bo":0.014,"beast":-0.069,"gbk":0.006,"sayaka":0.002,"homura":-0.017},"kf":{"beast":0.019,"ar":-0.078,"gg":0.042,"mik":-0.028,"rb":-0.036,"nar":0.079,"sak":-0.078,"lv":-0.002,"cl":0.021,"armin":-0.033,"gu":0.013,"eren":-0.056,"ab":0.022,"tr":0.044,"kir":0.039,"gbk":0.057,"g2":-0.017,"sas":0.002,"tu":-0.049,"rd":0.007,"jw":-0.001,"a17":0.065,"za":-0.073,"mv":0.054,"bj":-0.011,"zeke":0.002,"mg":0.032,"hange":0.034,"madoka":0.003,"annie":-0.032,"mami":0.032,"bo":0.019,"gd":0.005,"black":0.026,"gi":0.018,"sayaka":0.023,"homura":-0.024},"a17":{"cl":0.001,"beast":0.086,"gi":0.061,"tr":0.066,"mv":0.008,"tu":-0.002,"bo":0.024,"lv":0.017,"gu":0.051,"gd":-0.04,"eren":-0.023,"sak":-0.035,"mami":0.023,"nar":0.028,"armin":0.004,"sas":0.052,"za":-0.019,"g2":-0.067,"kf":-0.012,"ar":-0.047,"kir":0.1,"rb":0.053,"zeke":0.017,"madoka":-0.012,"black":0.007,"hange":-0.047,"rd":-0.017,"annie":-0.008,"ab":-0.023,"mg":-0.039,"mik":-0.04,"bj":-0.034,"gbk":-0.06,"gg":0.007,"jw":-0.01,"homura":-0.062,"sayaka":-0.0},"g2":{"tu":-0.003,"bo":0.073,"sas":-0.067,"mami":0.037,"za":-0.014,"cl":0.032,"tr":0.072,"ar":0.071,"eren":-0.001,"kir":-0.017,"hange":-0.05,"gu":0.022,"gi":-0.0,"gbk":-0.003,"mv":0.013,"rd":-0.029,"black":-0.007,"gg":0.015,"gd":-0.008,"mg":-0.01,"beast":-0.017,"kf":0.034,"zeke":-0.008,"armin":-0.089,"madoka":0.036,"ab":-0.018,"lv":0.068,"a17":-0.02,"bj":-0.005,"annie":0.045,"sak":0.014,"rb":0.033,"mik":-0.083,"jw":-0.01,"nar":0.003,"sayaka":-0.012,"homura":0.038},"mik":{"tu":0.006,"gg":0.014,"black":-0.02,"zeke":0.014,"gbk":-0.042,"za":0.001,"tr":0.011,"gd":-0.063,"mg":0.027,"hange":0.041,"a17":-0.014,"sas":0.012,"kf":-0.026,"ar":-0.036,"armin":-0.064,"annie":0.006,"rd":0.079,"ab":-0.02,"bj":-0.013,"gi":0.038,"kir":-0.055,"nar":0.016,"rb":-0.003,"bo":-0.044,"madoka":-0.071,"eren":0.003,"mv":0.044,"gu":-0.062,"jw":-0.009,"g2":-0.009,"mami":-0.081,"sak":-0.055,"beast":0.003,"cl":-0.034,"lv":0.076,"sayaka":-0.008,"homura":-0.025},"black":{"gbk":0.001,"madoka":0.012,"gd":0.004,"armin":0.021,"rd":0.067,"rb":-0.08,"zeke":-0.024,"gg":-0.062,"cl":0.022,"bo":-0.1,"beast":-0.003,"jw":0.063,"tr":0.0,"hange":-0.065,"mg":-0.025,"lv":-0.021,"gu":-0.018,"ab":-0.083,"sas":0.004,"kir":-0.015,"nar":-0.015,"g2":-0.038,"kf":-0.003,"sak":-0.026,"tu":0.049,"mik":0.014,"gi":-0.046,"eren":0.075,"bj":-0.02,"mv":0.1,"za":0.027,"mami":0.03,"a17":-0.06,"ar":0.027,"annie":0.024,"sayaka":0.025,"homura":-0.005},"jw":{"kir":-0.005,"lv":-0.016,"kf":0.01,"a17":0.016,"sas":-0.001,"tr":-0.047,"mik":0.038,"nar":-0.056,"black":0.058,"eren":-0.057,"bo":-0.027,"gg":-0.053,"beast":0.001,"ab":-0.054,"annie":0.04,"tu":0.022,"cl":-0.059,"rb":-0.008,"bj":0.043,"ar":0.029,"gi":-0.011,"za":-0.061,"gu":0.064,"sak":-0.013,"armin":0.077,"rd":0.038,"mv":0.006,"gbk":0.015,"mg":-0.01,"madoka":-0.007,"hange":-0.005,"zeke":0.008,"gd":0.018,"g2":0.012,"mami":0.016,"sayaka":-0.049,"homura":-0.025},"beast":{"kf":-0.022,"lv":0.037,"bj":-0.077,"gu":0.004,"gbk":-0.031,"tr":0.04,"rd":-0.017,"g2":0.032,"hange":0.013,"armin":0.024,"sas":-0.063,"black":0.011,"rb":0.044,"jw":0.043,"gd":0.038,"kir":0.054,"mik":-0.042,"gg":0.025,"ab":-0.004,"gi":-0.027,"sak":-0.037,"cl":-0.029,"ar":-0.011,"tu":0.004,"eren":-0.026,"nar":0.024,"za":0.09,"annie":0.046,"bo":-0.002,"mami":0.07,"mv":-0.042,"madoka":0.015,"zeke":0.005,"mg":-0.011,"a17":0.01,"sayaka":-0.004,"homura":0.029},"lv":{"gd":0.063,"sas":-0.02,"cl":-0.036,"mami":0.068,"armin":0.011,"gg":-0.036,"gu":-0.07,"zeke":0.021,"hange":-0.004,"g2":-0.03,"tu":0.035,"rd":-0.074,"eren":-0.017,"mv":-0.011,"gbk":-0.045,"mik":0.026,"mg":0.001,"rb":-0.009,"nar":0.001,"beast":0.032,"ar":0.011,"annie":-0.014,"kf":0.022,"black":0.029,"gi":-0.039,"ab":0.02,"bj":0.029,"kir":0.074,"sak":0.042,"jw":-0.065,"madoka":-0.041,"bo":-0.006,"za":0.033,"a17":0.019,"tr":-0.032,"sayaka":-0.011,"homura":-0.015},"sak":{"bj":-0.006,"lv":-0.013,"mg":0.002,"kf":0.023,"rb":-0.025,"sas":0.006,"mik":-0.003,"armin":-0.015,"gi":-0.002,"g2":-0.002,"black":0.038,"gbk":-0.01,"bo":-0.025,"beast":0.031,"zeke":0.029,"madoka":-0.007,"rd":0.048,"eren":-0.058,"tu":0.021,"kir":-0.029,"gd":0.01,"za":0.039,"mv":0.071,"gu":0.06,"gg":0.035,"jw":0.018,"tr":0.058,"mami":0.051,"a17":-0.041,"cl":0.024,"hange":-0.056,"ar":0.023,"ab":0.034,"annie":0.018,"nar":-0.007,"sayaka":0.003,"homura":-0.042},"ab":{"annie":0.031,"nar":-0.003,"jw":-0.004,"beast":-0.05,"black":0.009,"mik":0.036,"gd":0.047,"armin":-0.032,"hange":0.022,"zeke":-0.053,"gu":0.01,"cl":-0.012,"g2":0.077,"gi":-0.031,"rd":0.0,"mami":-0.072,"kf":0.047,"a17":0.01,"tu":0.057,"ar":-0.004,"gg":-0.057,"mg":-0.065,"rb":0.079,"tr":0.02,"bj":-0.032,"za":-0.002,"sas":-0.02,"bo":-0.016,"kir":0.025,"lv":0.045,"madoka":-0.066,"mv":-0.014,"eren":0.037,"sak":0.018,"gbk":-0.028,"sayaka":-0.028,"homura":-0.036},"kir":{"ab":0.013,"rb":-0.046,"rd":-0.02,"ar":0.059,"eren":0.031,"cl":0.078,"gi":0.075,"jw":-0.033,"gg":-0.059,"beast":0.056,"nar":0.046,"tu":0.004,"black":0.061,"mami":-0.035,"annie":-0.041,"sas":0.037,"lv":0.015,"sak":0.018,"a17":0.088,"kf":0.033,"zeke":0.024,"gu":0.059,"mg":-0.027,"gd":-0.026,"armin":0.037,"tr":-0.055,"gbk":-0.031,"mik":0.003,"mv":0.045,"hange":0.036,"za":-0.051,"madoka":0.004,"bj":-0.031,"g2":-0.025,"bo":-0.024,"sayaka":-0.034,"homura":-0.033},"annie":{"eren":0.014,"hange":0.058,"nar":0.029,"sak":0.013,"gg":0.015,"mv":0.007,"mik":0.024,"sas":-0.003,"gu":-0.021,"mg":-0.072,"black":-0.055,"lv":0.027,"g2":0.031,"ab":0.031,"armin":-0.061,"rb":-0.006,"beast":-0.031,"cl":-0.056,"madoka":-0.011,"bj":-0.021,"gbk":-0.003,"gi":0.006,"mami":0.016,"za":-0.017,"gd":-0.024,"tu":-0.052,"tr":-0.021,"kf":0.059,"a17":-0.097,"kir":-0.051,"rd":0.01,"ar":0.018,"zeke":-0.032,"jw":-0.025,"bo":0.008,"sayaka":0.051,"homura":0.005},"sas":{"cl":-0.024,"a17":0.012,"ar":0.045,"gu":0.043,"gg":0.035,"armin":-0.017,"gi":0.051,"za":0.016,"eren":0.006,"lv":-0.043,"black":0.006,"rd":-0.014,"annie":-0.039,"mik":0.002,"gd":-0.002,"zeke":-0.027,"beast":0.013,"gbk":0.014,"kir":-0.018,"madoka":-0.034,"rb":0.043,"jw":0.012,"hange":-0.047,"mg":0.016,"mv":-0.0,"ab":0.042,"bo":-0.015,"nar":-0.1,"tr":-0.005,"tu":-0.016,"bj":0.031,"kf":0.068,"mami":0.037,"sak":-0.036,"g2":-0.036,"sayaka":-0.037,"homura":0.005},"za":{"cl":-0.071,"tu":-0.024,"rb":0.031,"kf":-0.003,"black":-0.086,"beast":-0.013,"mv":-0.037,"nar":-0.0,"a17":-0.027,"g2":-0.078,"zeke":-0.023,"ar":-0.01,"gi":0.009,"sak":0.003,"bo":0.017,"gd":0.064,"mik":0.035,"mami":-0.016,"ab":-0.002,"eren":-0.03,"tr":0.066,"bj":-0.045,"lv":0.054,"mg":0.048,"armin":-0.004,"gbk":0.022,"kir":-0.034,"gu":-0.0,"rd":-0.021,"jw":-0.018,"annie":0.001,"madoka":-0.006,"hange":0.003,"gg":0.036,"sas":-0.001,"sayaka":0.017,"homura":0.001},"hange":{"kf":-0.003,"armin":0.005,"eren":-0.068,"mami":0.041,"lv":-0.026,"rd":0.008,"rb":0.071,"kir":0.002,"nar":0.052,"sak":-0.011,"cl":0.046,"ab":-0.019,"bj":0.003,"beast":-0.009,"gu":-0.006,"zeke":0.086,"gi":0.038,"a17":-0.015,"mv":0.016,"bo":0.01,"tu":0.003,"gbk":-0.004,"gd":-0.032,"za":-0.014,"jw":0.031,"madoka":0.012,"gg":0.05,"sas":-0.019,"g2":0.026,"mik":-0.039,"annie":0.006,"ar":-0.022,"mg":-0.004,"tr":-0.032,"black":-0.048,"sayaka":-0.007,"homura":-0.011},"gg":{"hange":-0.058,"ab":0.0,"gd":0.032,"lv":0.036,"rb":-0.03,"sas":-0.01,"jw":0.0,"mami":0.019,"zeke":-0.043,"tr":-0.005,"mg":-0.051,"kir":-0.003,"gi":-0.014,"annie":0.009,"bj":0.01,"eren":0.051,"sak":-0.023,"za":-0.079,"black":0.046,"kf":-0.0,"mik":0.008,"rd":0.001,"mv":0.011,"cl":-0.013,"tu":0.046,"beast":0.011,"nar":0.002,"ar":0.083,"a17":-0.029,"armin":0.021,"madoka":-0.043,"gu":0.043,"g2":0.033,"gbk":-0.031,"bo":-0.015,"sayaka":-0.038,"homura":0.01},"gbk":{"tr":-0.027,"zeke":0.01,"kf":-0.021,"gd":0.036,"ab":-0.027,"gg":0.062,"g2":0.008,"sas":0.025,"mv":0.045,"ar":-0.054,"jw":-0.027,"black":-0.011,"annie":-0.002,"kir":-0.029,"sak":0.024,"a17":-0.015,"gi":-0.018,"bj":0.026,"rb":-0.005,"mami":0.046,"tu":-0.004,"eren":0.037,"mg":-0.045,"beast":0.1,"madoka":0.04,"za":0.001,"armin":0.021,"bo":-0.087,"gu":-0.05,"hange":0.045,"cl":-0.025,"mik":-0.015,"rd":0.054,"lv":-0.015,"nar":0.042,"sayaka":0.009,"homura":0.006},"mg":{"tr":0.089,"gd":0.063,"cl":0.002,"a17":0.025,"sas":0.051,"black":0.044,"za":0.066,"ar":-0.015,"zeke":0.011,"kir":-0.053,"mv":0.017,"gi":0.035,"beast":0.047,"madoka":-0.013,"annie":0.001,"mami":0.036,"mik":0.073,"gbk":-0.059,"gu":-0.038,"rb":0.051,"hange":0.045,"tu":0.01,"g2":-0.034,"rd":-0.027,"ab":-0.1,"bo":0.014,"sak":-0.09,"jw":0.006,"nar":0.003,"bj":0.005,"eren":-0.014,"gg":-0.023,"kf":0.001,"armin":0.008,"lv":0.009,"sayaka":-0.018,"homura":-0.01},"nar":{"za":0.024,"ar":-0.073,"jw":-0.025,"black":0.031,"a17":-0.0,"gd":-0.064,"bo":0.004,"lv":-0.071,"gbk":-0.019,"sak":0.036,"kir":0.033,"rb":0.057,"gu":-0.046,"sas":0.037,"armin":0.0,"hange":-0.048,"rd":0.043,"mami":0.04,"madoka":0.014,"tr":0.035,"zeke":0.03,"beast":-0.053,"cl":-0.055,"kf":-0.058,"eren":-0.039,"g2":0.013,"tu":-0.027,"gg":-0.004,"ab":0.021,"mik":0.065,"mg":-0.062,"bj":0.005,"annie":0.038,"mv":0.011,"gi":0.028,"sayaka":0.018,"homura":-0.013},"bj":{"tr":-0.012,"mg":0.06,"mv":-0.022,"nar":-0.007,"mami":-0.001,"gg":0.013,"ar":-0.013,"gi":-0.048,"za":0.018,"madoka":0.018,"tu":-0.025,"eren":0.055,"lv":-0.024,"rb":-0.055,"gu":0.009,"jw":0.014,"cl":0.076,"mik":-0.064,"rd":0.003,"sas":-0.027,"gd":0.014,"bo":-0.039,"a17":-0.006,"sak":0.031,"kir":-0.014,"zeke":-0.024,"annie":0.004,"beast":0.035,"ab":0.013,"hange":0.003,"g2":0.001,"kf":0.082,"gbk":0.005,"black":0.055,"armin":0.005,"sayaka":0.007,"homura":0.027},"homura":{"za":0.003,"kir":0.034,"ar":-0.003,"gbk":-0.001,"ab":-0.068,"hange":-0.001,"armin":-0.003,"tu":-0.023,"gu":-0.015,"sayaka":0.021,"gd":-0.035,"rb":-0.022,"mami":0.003,"kf":0.024,"bo":-0.023,"rd":0.001,"sas":0.1,"sak":0.032,"madoka":-0.011,"black":-0.019,"g2":-0.029,"jw":0.031,"gg":0.016,"cl":-0.04,"eren":-0.056,"mg":0.025,"mik":-0.041,"tr":0.018,"beast":0.008,"gi":-0.049,"bj":-0.011,"nar":0.036,"annie":-0.021,"zeke":-0.039,"a17":-0.021,"mv":-0.003,"lv":-0.032},"sayaka":{"tu":-0.001,"ab":0.051,"madoka":-0.076,"annie":-0.038,"mv":-0.024,"gbk":-0.003,"kir":0.013,"mg":-0.055,"nar":0.002,"gu":0.019,"black":-0.035,"jw":0.009,"kf":0.029,"g2":-0.017,"tr":-0.041,"zeke":-0.002,"sas":-0.005,"eren":0.001,"mik":0.006,"mami":-0.087,"cl":-0.052,"ar":0.028,"sak":-0.046,"lv":0.033,"gi":0.014,"armin":-0.017,"za":-0.017,"gg":-0.051,"gd":0.012,"rb":0.051,"a17":0.011,"bo":0.015,"rd":-0.016,"bj":0.017,"beast":-0.035,"homura":-0.041,"hange":0.018}},"fs":{"aincrad":{"gbk":{"mv":0.032,"madoka":0.044,"rb":-0.011,"mami":-0.011,"gi":0.036,"za":0.056,"jw":0.067,"rd":0.063,"tu":-0.037,"sak":-0.04,"lv":0.026,"kf":-0.022,"gd":-0.009,"nar":-0.08,"kir":-0.016,"hange":0.032,"gu":-0.027,"gg":0.007,"mg":-0.064,"mik":0.022,"sas":-0.076,"tr":-0.021,"homura":-0.019,"sayaka":-0.031},"madoka":{"mv":-0.039,"sak":0.021,"mg":-0.022,"rd":0.045,"za":-0.031,"tu":-0.064,"rb":-0.018,"sas":-0.013,"nar":0.005,"zeke":-0.04,"sayaka":-0.009},"sak":{"sas":-0.027,"tr":0.014,"zeke":0.031,"tu":-0.08},"gu":{"sak":-0.05,"sas":0.027,"mik":0.063,"hange":0.005,"rd":-0.032,"zeke":-0.038,"jw":0.072,"rb":-0.035,"mami":0.037,"madoka":-0.079,"mg":-0.013,"tu":0.047,"lv":0.08,"kf":-0.024,"tr":-0.016,"nar":0.005,"mv":0.014,"homura":-0.071,"sayaka":0.044},"gg":{"zeke":-0.017,"mik":-0.059,"tu":-0.042,"tr":0.036,"sak":0.08,"mami":-0.04,"gi":-0.014,"madoka":0.025,"kir":0.032,"nar":0.053,"hange":0.046,"sas":0.009,"mg":0.013,"gu":-0.017,"mv":0.02,"lv":-0.041,"za":0.062,"kf":0.013,"sayaka":0.025,"homura":0.045},"ar":{"zeke":-0.05,"gg":-0.046,"jw":0.08,"rd":0.024,"bj":-0.048,"sas":-0.014,"g2":-0.027,"lv":0.01,"kf":0.055,"za":0.064,"mg":0.046,"kir":-0.024,"rb":0.027,"hange":-0.03,"gbk":0.014,"mik":0.047,"tu":0.05,"beast":0.08,"mami":-0.04,"eren":0.03,"sak":0.04,"black":0.059,"armin":0.013,"gi":0.053,"mv":0.069,"gd":-0.03,"madoka":0.055,"nar":0.008,"homura":-0.01,"sayaka":0.03},"rd":{"sak":0.041,"tu":0.012,"za":0.02,"sas":-0.041,"tr":0.08,"sayaka":0.035},"gi":{"rd":0.066,"sak":0.037,"lv":0.08,"kir":0.014,"mv":0.018,"za":-0.06,"mami":0.014,"tr":-0.054,"rb":-0.039,"gu":-0.009,"tu":0.039,"mik":0.08,"zeke":0.034,"nar":0.019,"hange":0.036,"sas":-0.012,"mg":0.028,"kf":0.057,"homura":-0.037,"sayaka":0.04},"bo":{"gu":-0.04,"kf":0.017,"gd":-0.066,"g2":-0.08,"gbk":-0.06,"zeke":0.008,"kir":0.054,"madoka":-0.055,"rb":0.016,"sas":-0.075,"mg":-0.033,"sak":-0.029,"rd":0.009,"gg":-0.052,"nar":0.023,"mik":-0.039,"tu":-0.08,"hange":0.044,"tr":0.026,"za":0.067,"jw":0.08,"eren":0.006,"lv":-0.016,"mami":0.035,"cl":0.022,"mv":0.08,"sayaka":-0.01},"bj":{"nar":0.029,"sas":-0.051,"g2":-0.08,"black":-0.022,"sak":-0.007,"gi":-0.08,"za":-0.033,"gd":0.044,"rb":0.005,"tr":0.048,"mik":-0.036,"eren":-0.079,"tu":-0.039,"kir":-0.017,"hange":0.022,"cl":-0.009,"mg":-0.025,"bo":-0.051,"gu":-0.031,"kf":-0.013,"zeke":-0.08,"mv":-0.058,"gbk":-0.076,"rd":0.015,"jw":-0.052,"madoka":-0.019,"gg":-0.048,"lv":0.08,"homura":-0.025,"sayaka":0.007},"nar":{"sas":0.011,"za":-0.052,"tu":-0.012,"tr":0.041,"rd":0.032,"sak":0.021,"rb":0.006,"zeke":0.031,"sayaka":-0.005},"mik":{"tr":0.042,"za":-0.039,"rb":0.04,"nar":-0.039,"sas":0.014,"sak":0.035,"tu":0.012,"mv":-0.035,"sayaka":0.077},"hange":{"mik":0.008,"tr":0.052,"rb":0.049,"zeke":0.016,"sak":-0.037,"mg":0.024,"mami":0.032,"tu":0.026,"sas":0.037,"lv":0.032,"mv":0.029,"nar":0.005,"kf":0.049,"jw":0.014,"madoka":-0.034,"kir":0.009,"rd":0.012,"za":-0.023,"sayaka":-0.011,"homura":-0.013},"eren":{"lv":0.045,"gi":-0.059,"mg":0.021,"rb":-0.057,"za":0.043,"mv":-0.024,"mik":0.068,"mami":0.011,"gg":0.046,"kir":0.068,"sak":0.03,"jw":0.022,"tu":-0.009,"g2":-0.068,"zeke":-0.045,"gu":0.038,"gbk":-0.049,"kf":0.049,"nar":0.029,"hange":-0.02,"madoka":-0.052,"tr":-0.023,"gd":0.04,"rd":-0.028,"homura":-0.08,"sayaka":-0.033},"jw":{"rd":0.048,"lv":0.009,"madoka":0.065,"za":0.049,"tu":-0.024,"sas":0.049,"nar":0.022,"mami":0.054,"sak":0.056,"kir":0.006,"mik":0.024,"mv":0.08,"kf":0.023,"mg":0.044,"zeke":0.005,"tr":0.022,"sayaka":0.051},"gd":{"mik":-0.08,"kf":-0.02,"mv":-0.021,"mami":0.021,"rd":-0.029,"madoka":-0.03,"rb":0.036,"tu":-0.039,"gi":-0.013,"gu":0.026,"kir":-0.005,"jw":0.08,"tr":-0.06,"nar":0.031,"hange":-0.011,"zeke":-0.07,"lv":-0.05,"sas":-0.046,"sak":0.029,"gg":-0.014,"mg":0.05,"homura":0.072,"sayaka":0.017},"black":{"gd":-0.065,"mik":-0.011,"kf":0.036,"rd":-0.023,"zeke":0.035,"za":-0.03,"nar":-0.021,"mv":0.005,"cl":0.08,"tu":-0.054,"gg":-0.08,"gbk":0.054,"g2":-0.08,"hange":-0.017,"sas":0.06,"sak":0.008,"madoka":0.051,"mg":0.007,"mami":0.005,"kir":-0.066,"gu":-0.08,"gi":0.043,"jw":0.008,"tr":0.065,"rb":0.03,"eren":-0.008,"homura":0.04},"kf":{"rd":-0.033,"sak":0.029,"mv":0.018,"za":0.016,"mami":-0.013,"tu":-0.044,"zeke":0.057,"rb":0.014,"lv":0.06,"kir":0.08,"tr":-0.012,"madoka":0.039,"nar":-0.007,"mik":0.012,"sayaka":0.06},"a17":{"sak":-0.024,"beast":0.009,"lv":0.007,"jw":0.019,"madoka":-0.08,"armin":0.055,"mg":0.055,"eren":0.08,"mik":0.042,"zeke":-0.028,"gbk":0.035,"mami":-0.005,"tu":-0.052,"rb":-0.066,"za":0.061,"g2":-0.071,"bj":0.011,"tr":-0.08,"ab":-0.072,"rd":0.05,"hange":0.08,"gu":-0.064,"gg":0.028,"gd":-0.031,"cl":-0.08,"annie":-0.021,"gi":-0.005,"kir":-0.054,"ar":0.058,"bo":-0.021,"mv":-0.027,"sas":-0.038,"homura":0.052,"sayaka":0.033},"armin":{"black":-0.016,"za":-0.063,"nar":-0.048,"madoka":0.015,"kir":0.039,"mik":-0.069,"sas":-0.025,"sak":0.056,"g2":-0.05,"mv":-0.051,"kf":0.02,"cl":0.016,"eren":0.017,"rd":0.075,"hange":0.034,"bo":0.051,"gd":-0.026,"rb":0.039,"beast":-0.007,"mg":0.036,"mami":0.05,"zeke":-0.018,"gi":0.028,"tu":0.04,"gu":-0.024,"gg":-0.009,"tr":-0.047,"jw":-0.022,"homura":-0.009},"annie":{"armin":0.031,"black":0.04,"bo":-0.071,"gd":-0.035,"eren":0.051,"cl":-0.045,"hange":0.008,"tu":0.046,"ar":0.05,"beast":-0.029,"kir":0.057,"lv":0.054,"mami":-0.052,"za":0.015,"nar":0.044,"rd":-0.036,"sak":-0.012,"g2":-0.08,"kf":0.006,"tr":0.04,"sas":0.039,"gbk":-0.08,"bj":-0.027,"rb":0.057,"zeke":-0.045,"gg":-0.006,"mg":0.006,"madoka":-0.032,"gu":-0.028,"jw":0.018,"sayaka":0.08},"za":{"zeke":0.051},"beast":{"lv":0.017,"eren":0.017,"za":-0.019,"nar":0.023,"cl":-0.066,"gbk":0.08,"rd":0.007,"bo":0.044,"kir":0.08,"tu":0.031,"mami":0.042,"gg":0.048,"kf":-0.061,"tr":0.033,"sak":-0.05,"gu":0.021,"mv":-0.042,"rb":0.013,"madoka":-0.007,"mg":-0.032,"gd":0.017,"sas":-0.02,"gi":0.037,"mik":-0.019,"hange":0.058,"bj":-0.015,"jw":0.046,"g2":-0.08,"sayaka":0.05,"zeke":-0.08,"homura":-0.032},"ab":{"g2":-0.072,"annie":0.044,"gi":0.017,"gd":-0.018,"mami":-0.007,"hange":-0.056,"sak":-0.08,"black":0.06,"mik":0.033,"za":-0.073,"gu":-0.046,"tu":-0.066,"armin":-0.058,"rd":0.03,"mv":0.08,"kf":-0.033,"beast":-0.007,"gbk":-0.057,"mg":-0.011,"madoka":0.018,"lv":0.029,"eren":0.067,"nar":-0.017,"gg":-0.044,"zeke":-0.017,"jw":-0.023,"tr":-0.01,"ar":0.043,"cl":0.007,"homura":0.021,"sayaka":0.013},"cl":{"rd":-0.008,"mv":0.031,"lv":0.058,"jw":-0.01,"gbk":-0.019,"madoka":0.028,"hange":-0.046,"zeke":0.049,"gg":-0.041,"mami":0.08,"g2":-0.026,"nar":0.013,"sas":0.02,"eren":0.013,"gd":-0.018,"tu":-0.034,"sak":-0.047,"gu":-0.056,"gi":0.076,"mg":0.009,"kir":0.011,"mik":0.066,"za":-0.013,"kf":0.045,"rb":-0.028,"tr":0.038,"homura":0.074,"sayaka":-0.035},"mv":{"rd":0.08,"sak":-0.025,"za":-0.031,"zeke":0.052,"nar":0.055,"sas":0.08,"tu":-0.03,"tr":0.036,"sayaka":-0.019},"mg":{"rb":0.039,"za":-0.029,"nar":0.03,"sak":0.032,"zeke":-0.028,"mik":-0.066,"sas":0.051,"tr":0.02,"tu":0.009},"lv":{"rd":0.019,"tu":0.033,"mami":-0.008,"za":0.013,"sas":-0.038,"mv":0.032,"zeke":-0.031,"nar":-0.076,"tr":0.007,"mg":0.015,"rb":-0.006,"mik":-0.007,"sak":0.017,"sayaka":0.045},"g2":{"hange":-0.064,"tr":-0.058,"gg":-0.08,"madoka":-0.08,"gbk":0.025,"tu":-0.072,"za":-0.066,"jw":-0.076,"mik":-0.08,"rb":-0.08,"gi":-0.08,"mv":-0.08,"zeke":-0.032,"sas":-0.08,"sak":-0.08,"kf":-0.047,"gd":-0.08,"mami":-0.036,"lv":-0.08,"kir":0.036,"rd":-0.022,"mg":-0.08,"homura":-0.021,"sayaka":-0.067},"kir":{"mg":-0.028,"madoka":0.03,"sas":0.019,"mik":-0.08,"rb":0.025,"lv":0.07,"sak":-0.042,"tr":-0.058,"mami":-0.03,"rd":0.046,"nar":0.009,"za":0.018,"zeke":-0.005,"tu":0.014,"sayaka":0.009},"mami":{"sak":0.012,"rb":0.057,"tu":0.015,"mik":0.028,"mv":-0.035,"rd":-0.051,"za":0.027,"sas":0.041,"mg":0.025,"tr":0.041,"sayaka":0.03},"tr":{"za":0.071,"zeke":-0.021},"sas":{"tu":0.026,"za":0.033,"tr":-0.08,"zeke":0.005,"sayaka":-0.026},"tu":{"za":0.016,"zeke":-0.014},"rb":{"sas":-0.013,"tr":0.038,"za":-0.03,"sak":-0.065,"zeke":0.018,"tu":-0.038,"rd":-0.024,"sayaka":0.011},"homura":{"nar":-0.019,"rb":-0.006,"tr":-0.028,"madoka":0.009,"lv":0.008,"mik":0.076,"tu":0.019,"jw":-0.075,"mami":0.022,"kf":0.027,"mg":0.02,"mv":0.007,"rd":0.024,"kir":0.035,"sas":0.01,"sak":0.048,"sayaka":-0.019,"za":-0.019,"zeke":-0.044},"sayaka":{"tu":0.015,"tr":-0.018,"zeke":-0.007,"za":0.043}},"maria":{"mami":{"mv":-0.034,"tu":-0.01,"rb":0.028,"za":-0.014,"sas":0.045,"nar":-0.051,"rd":-0.024,"mik":-0.06,"sak":0.061,"mg":0.037,"zeke":0.044,"sayaka":-0.01},"hange":{"mami":-0.008,"mv":0.005,"rd":-0.039,"lv":0.062,"madoka":0.032,"sak":0.025,"rb":0.007,"tu":-0.049,"nar":0.049,"za":-0.008,"tr":0.055,"kf":-0.065,"jw":-0.014,"sas":-0.027,"zeke":-0.045,"mik":0.031,"mg":-0.018,"sayaka":0.052},"black":{"gu":-0.025,"gbk":-0.039,"nar":-0.023,"bo":-0.026,"mg":-0.074,"gg":-0.08,"rb":-0.042,"hange":-0.039,"zeke":-0.069,"madoka":-0.023,"gd":0.022,"tr":0.039,"za":0.024,"sas":-0.054,"mami":0.033,"eren":-0.016,"lv":0.005,"kf":-0.08,"g2":-0.015,"gi":-0.034,"mik":0.005,"jw":-0.045,"kir":-0.077,"rd":-0.063,"homura":0.014,"sayaka":-0.03},"gbk":{"gu":-0.08,"zeke":-0.032,"lv":0.019,"mg":0.025,"gd":0.08,"kf":0.006,"hange":0.077,"gi":0.013,"sak":0.014,"rd":0.037,"rb":-0.017,"mv":0.079,"sas":-0.014,"tu":0.018,"gg":0.012,"tr":0.063,"mik":-0.046,"mami":-0.011,"jw":0.022,"madoka":0.044,"homura":-0.047,"sayaka":0.047},"bj":{"hange":-0.015,"bo":-0.032,"rb":-0.009,"nar":0.047,"eren":0.08,"mami":-0.005,"madoka":0.01,"cl":0.044,"g2":0.024,"kir":0.023,"jw":0.063,"zeke":0.049,"gd":0.049,"gu":0.042,"lv":0.027,"tu":0.078,"rd":-0.026,"mg":0.047,"sak":0.071,"mv":-0.015,"black":-0.053,"gbk":0.036,"mik":0.013,"tr":0.019,"za":0.047,"homura":0.04,"sayaka":0.006},"madoka":{"sak":-0.046,"mg":0.02,"mv":-0.007,"za":-0.023,"mami":0.041,"tu":-0.052,"zeke":0.033,"sas":0.028,"rb":-0.057,"mik":0.019,"rd":0.027,"nar":-0.009,"sayaka":0.035},"mg":{"sak":0.011,"nar":0.017,"tu":0.042,"zeke":-0.058,"rb":-0.01,"za":0.034,"tr":-0.055,"mik":0.015,"sas":0.011,"rd":-0.016},"beast":{"gbk":-0.054,"zeke":-0.08,"bo":-0.08,"black":0.008,"mv":-0.045,"kir":0.08,"bj":-0.013,"cl":0.077,"mg":-0.041,"g2":0.044,"gd":-0.063,"kf":-0.009,"eren":-0.023,"gi":-0.037,"za":0.05,"mami":-0.06,"mik":-0.024,"rd":-0.06,"lv":-0.033,"gg":0.031,"sak":0.079,"madoka":0.036,"rb":0.08,"tu":-0.044,"hange":0.043,"tr":0.025,"jw":-0.053,"gu":0.039,"nar":-0.021,"homura":0.041,"sayaka":-0.038},"annie":{"g2":-0.02,"tu":-0.054,"mami":-0.071,"bo":0.022,"mik":0.021,"zeke":0.034,"eren":-0.042,"gg":-0.022,"gu":0.056,"sak":-0.06,"za":0.026,"gbk":-0.015,"lv":-0.026,"bj":0.08,"kir":0.007,"beast":0.04,"sas":-0.041,"mg":-0.036,"rb":-0.073,"rd":-0.061,"black":-0.01,"nar":0.02,"gi":-0.027,"cl":0.008,"hange":-0.056,"ar":-0.05,"jw":0.012,"kf":0.013,"madoka":0.01,"mv":0.008,"armin":-0.007,"tr":-0.068,"homura":-0.059,"sayaka":-0.08},"cl":{"zeke":0.006,"za":0.028,"rd":-0.077,"gi":-0.03,"mv":0.048,"madoka":-0.051,"sak":0.063,"nar":0.021,"sas":-0.054,"g2":0.039,"hange":-0.014,"rb":-0.046,"tr":-0.025,"kir":0.005,"eren":0.078,"tu":0.027,"gg":-0.005,"mg":-0.08,"mik":0.06,"gu":-0.026,"lv":0.071,"kf":-0.01,"mami":0.023,"gbk":0.013,"gd":-0.02,"homura":0.037,"sayaka":0.022},"mv":{"tu":0.022,"rd":-0.009,"sas":0.08,"rb":0.028,"za":-0.016,"tr":-0.023,"nar":0.014,"sayaka":0.025},"gd":{"tu":-0.021,"mv":-0.037,"rb":0.033,"nar":-0.068,"gg":-0.037,"mik":0.038,"kf":-0.077,"sak":-0.027,"gu":-0.011,"gi":0.045,"mg":0.07,"zeke":-0.066,"rd":0.08,"lv":-0.024,"madoka":-0.052,"za":-0.078,"sas":0.027,"kir":-0.02,"hange":-0.022,"homura":-0.025,"sayaka":0.008},"gi":{"rd":0.025,"rb":0.037,"sak":-0.016,"madoka":0.015,"gu":0.046,"nar":0.067,"tr":-0.006,"lv":-0.044,"za":0.006,"mg":0.013,"jw":-0.047,"mik":-0.032,"kf":-0.034,"sas":0.016,"hange":0.013,"homura":0.015,"sayaka":-0.053},"g2":{"mami":-0.026,"lv":-0.008,"zeke":-0.036,"nar":-0.062,"hange":0.031,"rd":0.016,"mik":-0.008,"sas":0.042,"jw":0.059,"tu":0.052,"rb":0.038,"za":0.052,"kir":-0.067,"mv":0.08,"gbk":0.053,"kf":-0.008,"gu":0.033,"gi":-0.015,"tr":-0.025,"madoka":-0.048,"sak":0.031,"gg":-0.031,"homura":0.016,"sayaka":-0.039},"lv":{"mami":-0.063,"zeke":-0.029,"rd":0.017,"rb":0.032,"sak":0.027,"mik":-0.013,"nar":-0.025,"sas":0.058,"tr":0.035,"madoka":-0.036,"mv":0.02,"sayaka":-0.012},"armin":{"mg":0.048,"nar":0.031,"kir":-0.045,"sas":-0.04,"bj":0.032,"gbk":0.047,"tr":0.022,"rd":-0.08,"cl":0.058,"g2":0.044,"tu":-0.022,"mik":0.029,"mv":-0.062,"rb":0.056,"sak":0.029,"mami":0.012,"za":-0.038,"gg":-0.028,"eren":-0.014,"hange":0.038,"black":-0.074,"zeke":0.02,"gi":-0.031,"gu":-0.048,"kf":-0.08,"lv":0.012,"bo":-0.047,"madoka":0.06,"jw":0.009,"homura":-0.013,"sayaka":0.006},"bo":{"sas":0.065,"tu":-0.031,"rb":-0.041,"jw":0.032,"mik":0.044,"eren":0.026,"nar":0.08,"mv":0.08,"tr":0.011,"gi":-0.017,"gd":0.064,"kf":0.015,"g2":0.036,"rd":0.08,"zeke":-0.036,"kir":-0.014,"za":0.043,"mami":0.076,"madoka":-0.056,"gg":-0.011,"gu":-0.008,"sak":0.038,"cl":0.062,"gbk":0.012,"lv":0.033,"mg":-0.008,"homura":-0.038,"sayaka":-0.007},"nar":{"sak":0.036,"sas":-0.014,"rb":0.038,"za":0.006,"rd":-0.03,"zeke":-0.037},"eren":{"gi":0.03,"gg":0.038,"gu":-0.011,"nar":0.022,"tu":-0.005,"kir":0.021,"tr":0.045,"za":0.076,"madoka":-0.038,"mami":0.044,"rb":0.071,"lv":0.07,"mg":-0.024,"sas":-0.023,"kf":-0.015,"jw":-0.02,"hange":0.016,"zeke":-0.03,"g2":0.08,"mv":0.034,"rd":0.058,"mik":0.051,"homura":-0.046,"sayaka":0.08},"gg":{"gi":-0.03,"kir":0.016,"za":-0.046,"mg":-0.033,"madoka":0.051,"kf":0.06,"tu":0.023,"jw":-0.025,"mv":-0.025,"lv":-0.033,"sak":-0.04,"hange":0.026,"tr":-0.076,"rb":0.056,"gu":0.061,"mik":-0.08,"nar":-0.08,"rd":-0.037,"zeke":-0.018,"mami":-0.016,"homura":0.01},"sak":{"sas":0.08,"za":0.005,"zeke":-0.08,"tr":0.044,"tu":-0.017,"sayaka":0.009},"jw":{"rb":-0.035,"mv":0.052,"rd":0.017,"sas":0.012,"za":-0.042,"kir":0.039,"mami":0.069,"madoka":0.08,"mik":0.032,"kf":0.08,"sak":0.009,"mg":0.048,"tr":0.04,"lv":0.049,"zeke":-0.009,"sayaka":0.047},"kir":{"za":-0.013,"sas":0.05,"mv":-0.009,"tu":-0.005,"mik":0.006,"nar":-0.035,"zeke":-0.048,"tr":0.04,"rd":0.017,"rb":0.005,"mami":-0.074,"mg":-0.035,"madoka":0.036,"lv":-0.064,"sak":-0.023,"sayaka":0.032},"gu":{"rb":-0.058,"mg":-0.064,"sak":0.02,"kf":-0.047,"tr":-0.08,"mv":-0.035,"lv":-0.005,"tu":-0.023,"kir":0.031,"zeke":-0.022,"hange":0.061,"nar":0.025,"madoka":-0.069,"mik":0.026,"sas":0.055,"za":0.006,"jw":0.054,"rd":-0.069,"homura":-0.038,"sayaka":-0.051},"ab":{"zeke":-0.08,"annie":0.069,"mg":0.012,"gu":0.007,"kir":-0.033,"tu":-0.034,"cl":0.042,"black":0.052,"tr":0.008,"bj":0.045,"gg":-0.041,"armin":-0.04,"mik":-0.018,"lv":-0.02,"gi":-0.008,"sak":0.014,"eren":0.028,"madoka":0.011,"ar":-0.016,"gbk":-0.04,"jw":0.052,"mv":0.037,"kf":-0.009,"g2":-0.015,"beast":0.021,"gd":0.044,"bo":-0.019,"za":-0.034,"nar":-0.059,"mami":0.018,"rd":-0.013,"homura":-0.031,"sayaka":-0.056},"a17":{"mv":0.048,"jw":0.062,"bj":0.04,"mami":0.071,"ab":-0.031,"tr":0.007,"zeke":-0.054,"mg":-0.008,"za":0.007,"hange":0.012,"madoka":-0.046,"g2":0.042,"sas":-0.005,"kf":0.066,"ar":0.047,"rd":-0.024,"eren":-0.034,"gi":0.036,"beast":0.045,"gd":-0.028,"gu":-0.08,"armin":-0.017,"bo":-0.025,"rb":-0.035,"black":-0.016,"lv":0.024,"annie":-0.028,"gg":-0.014,"sak":-0.009,"tu":-0.059,"mik":0.057,"kir":-0.018,"nar":-0.055,"homura":0.021},"rb":{"sak":0.02,"za":0.031,"rd":-0.038,"sas":-0.007,"tu":-0.041,"sayaka":0.035},"kf":{"sak":0.049,"rb":0.017,"kir":-0.049,"mik":-0.069,"tr":-0.023,"rd":0.018,"mv":-0.017,"tu":-0.038,"madoka":0.008,"mg":0.005,"sas":0.055,"lv":-0.035,"zeke":-0.007,"za":-0.03},"ar":{"mg":0.043,"tu":0.009,"gbk":-0.032,"lv":-0.053,"kir":-0.061,"eren":0.036,"rb":0.052,"zeke":0.07,"g2":-0.04,"sas":-0.024,"za":0.009,"black":0.042,"mami":-0.034,"rd":-0.073,"beast":-0.076,"jw":-0.019,"gd":0.053,"bj":0.035,"madoka":0.046,"gi":-0.02,"armin":0.028,"sak":0.026,"kf":-0.031,"cl":0.047,"mv":-0.034,"nar":0.042,"bo":0.051,"mik":-0.08,"homura":0.023,"sayaka":0.018},"mik":{"rb":0.049,"tr":-0.027,"nar":-0.045,"rd":0.025,"sas":-0.033,"sak":0.026,"zeke":-0.056,"mv":-0.006,"sayaka":-0.022},"rd":{"sas":0.02,"tu":0.08,"tr":-0.028,"zeke":-0.067,"sak":-0.025,"za":-0.046,"sayaka":-0.08},"sas":{"tu":0.035,"zeke":-0.006,"za":-0.08,"sayaka":-0.018},"tu":{"za":0.023,"zeke":-0.009},"tr":{"zeke":-0.058,"tu":0.046},"homura":{"nar":-0.04,"sayaka":0.039,"rb":0.063,"zeke":-0.057,"tu":0.042,"mg":0.038,"kf":-0.014,"mik":-0.027,"sas":0.028,"lv":-0.01,"rd":0.033,"madoka":0.005,"za":-0.043,"jw":0.046,"mv":0.026,"kir":-0.013,"mami":-0.03,"sak":0.023,"tr":-0.01},"sayaka":{"tr":-0.021,"za":-0.05,"zeke":-0.05,"tu":0.049}},"konoha":{"g2":{"madoka":0.055,"mv":0.017,"zeke":0.07,"mik":0.038,"mg":0.015,"gu":0.029,"hange":0.047,"sak":0.053,"sas":-0.039,"gd":0.007,"gbk":-0.02,"nar":0.015,"rb":-0.006,"kir":0.037,"gg":0.04,"gi":-0.008,"lv":-0.039,"tr":0.061,"rd":-0.007,"za":0.032,"kf":0.009,"tu":-0.01,"mami":0.026,"jw":0.01,"sayaka":-0.043},"bj":{"madoka":0.043,"g2":0.033,"mv":-0.033,"tr":-0.009,"gd":-0.009,"zeke":0.034,"mami":0.068,"jw":0.04,"bo":0.033,"gg":-0.038,"za":-0.031,"kir":-0.036,"mg":0.025,"hange":0.075,"gbk":-0.063,"eren":-0.016,"kf":0.045,"rb":-0.043,"rd":0.007,"sas":-0.075,"tu":0.07,"cl":0.041,"nar":-0.048,"lv":0.014,"gu":-0.023,"sak":0.008,"homura":-0.028,"sayaka":0.021},"gg":{"nar":-0.012,"kf":-0.045,"gi":-0.02,"kir":0.026,"rb":-0.049,"madoka":-0.017,"za":-0.008,"mik":0.039,"lv":0.067,"zeke":0.042,"mami":0.046,"tr":-0.025,"sas":-0.008,"mg":-0.031,"tu":0.035,"sak":-0.037,"jw":-0.013,"hange":0.042,"mv":-0.042,"rd":-0.08,"homura":0.08},"kf":{"nar":-0.011,"sas":-0.015,"madoka":0.009,"sak":0.026,"lv":0.019,"mv":0.07,"za":0.06,"tu":-0.01,"rd":0.013,"zeke":-0.08,"tr":-0.017,"mik":-0.068,"rb":-0.074,"kir":0.046,"mg":-0.062,"sayaka":-0.042},"mg":{"tr":-0.006,"zeke":-0.025,"mv":0.046,"za":0.009,"sak":-0.08,"nar":-0.013,"sas":-0.052,"tu":0.08,"rb":-0.006,"mik":-0.034,"rd":-0.047,"sayaka":-0.011},"annie":{"tr":0.008,"tu":0.055,"lv":0.062,"mv":0.066,"madoka":-0.033,"kir":0.056,"sak":-0.048,"bj":0.012,"gbk":0.046,"gd":0.008,"armin":0.033,"rb":-0.026,"ar":0.041,"beast":-0.037,"black":0.029,"kf":-0.005,"cl":0.061,"gu":-0.048,"mami":-0.038,"g2":-0.006,"gi":-0.007,"sas":-0.008,"bo":0.046,"gg":-0.021,"hange":-0.059,"eren":0.051,"jw":0.056,"zeke":0.035,"nar":0.028,"mik":-0.006,"rd":-0.023,"za":0.041,"homura":0.08,"sayaka":0.023},"gu":{"mg":0.025,"zeke":0.017,"mv":-0.032,"mik":0.025,"tu":0.021,"jw":0.08,"sak":0.021,"nar":0.051,"sas":0.046,"mami":0.037,"za":0.014,"kf":0.012,"hange":0.059,"lv":0.013,"rd":-0.042,"kir":0.011,"rb":-0.08,"tr":0.08,"homura":-0.04,"sayaka":-0.051},"armin":{"kir":0.039,"tu":0.03,"kf":0.049,"gd":0.075,"gu":-0.013,"bo":-0.027,"gg":-0.021,"rb":-0.08,"mik":-0.026,"gi":-0.026,"sak":-0.013,"mv":0.025,"mg":-0.06,"eren":0.08,"jw":-0.022,"rd":-0.022,"cl":-0.075,"zeke":-0.009,"za":-0.053,"g2":0.018,"black":-0.031,"nar":0.007,"gbk":-0.037,"tr":-0.013,"sas":-0.006,"mami":0.011,"hange":-0.031,"lv":-0.013,"madoka":-0.019,"beast":0.03,"homura":0.022,"sayaka":0.048},"lv":{"sas":-0.08,"tu":0.053,"zeke":0.01,"mv":0.009,"nar":-0.007,"madoka":-0.023,"za":0.041,"tr":-0.055,"mg":0.012,"rb":0.026,"sak":0.053,"mami":0.039,"mik":-0.069,"rd":-0.045},"gi":{"sas":0.05,"lv":0.029,"kir":-0.013,"mik":0.042,"za":0.042,"mg":0.064,"hange":0.043,"sak":0.066,"zeke":0.018,"madoka":-0.027,"rb":-0.032,"jw":-0.011,"tu":0.045,"mami":0.08,"nar":0.08,"gu":0.028,"rd":0.028,"tr":-0.005,"mv":0.027,"homura":-0.005,"sayaka":-0.03},"hange":{"kf":0.026,"sas":0.01,"sak":-0.08,"mik":0.015,"jw":-0.025,"mv":-0.058,"tu":0.029,"kir":0.019,"rb":-0.061,"tr":0.025,"madoka":-0.019,"nar":0.009,"za":-0.03,"zeke":-0.025,"lv":0.041,"mg":-0.014,"homura":0.033,"sayaka":0.012},"cl":{"kf":-0.007,"gbk":0.035,"zeke":-0.044,"madoka":0.032,"jw":0.047,"tr":-0.037,"sak":-0.005,"rb":-0.074,"mg":-0.037,"lv":0.031,"mik":0.022,"eren":-0.008,"rd":-0.011,"g2":0.01,"mv":0.015,"gi":0.051,"gu":-0.079,"za":0.024,"gd":0.023,"tu":-0.043,"sas":0.027,"nar":0.017,"homura":0.08,"sayaka":0.025},"mv":{"sak":-0.012,"sas":-0.077,"tr":-0.024,"za":-0.017,"rd":-0.072,"rb":-0.028,"tu":0.009,"zeke":0.024,"nar":-0.053,"sayaka":0.032},"ar":{"sak":-0.055,"mv":-0.005,"mik":-0.016,"gi":0.031,"jw":-0.031,"bj":-0.076,"kir":-0.014,"beast":-0.037,"tu":0.063,"gg":-0.027,"sas":-0.028,"gbk":-0.08,"rb":-0.08,"rd":0.08,"gd":0.028,"bo":-0.054,"gu":-0.045,"kf":0.06,"hange":-0.02,"madoka":0.039,"za":0.022,"tr":-0.039,"zeke":0.025,"mami":-0.028,"lv":-0.025,"eren":-0.006,"armin":-0.07,"mg":0.03,"nar":-0.007,"homura":-0.072,"sayaka":-0.08},"gd":{"kf":0.032,"tr":-0.077,"mik":-0.046,"tu":-0.061,"gu":0.012,"jw":-0.013,"zeke":0.009,"za":0.076,"madoka":0.08,"gg":0.03,"mami":-0.049,"kir":0.035,"rd":0.007,"hange":0.036,"lv":0.015,"gi":-0.02,"nar":0.032,"rb":-0.005,"sak":-0.022,"mv":-0.02,"homura":0.005,"sayaka":0.01},"black":{"sas":0.021,"gi":-0.017,"eren":-0.08,"nar":0.08,"kir":-0.01,"mv":-0.005,"lv":-0.046,"mik":0.015,"gg":0.012,"madoka":0.023,"zeke":0.013,"bo":-0.017,"gbk":0.018,"cl":0.015,"sak":0.012,"g2":0.058,"gu":0.034,"tr":0.014,"kf":-0.032,"rd":0.014,"mg":-0.039,"tu":0.066,"jw":0.02,"rb":0.009,"gd":-0.012,"hange":-0.024,"homura":-0.015},"jw":{"kir":0.03,"sak":0.026,"lv":0.017,"rd":-0.049,"mami":0.025,"mv":0.029,"rb":-0.08,"sas":0.01,"nar":-0.015,"za":-0.026,"tr":-0.022,"mg":-0.015,"madoka":0.021,"zeke":-0.029,"kf":0.025,"mik":-0.024},"ab":{"jw":-0.006,"kir":-0.015,"tu":0.016,"sak":-0.05,"mik":0.033,"armin":-0.023,"gu":0.064,"gd":-0.013,"eren":-0.065,"lv":-0.052,"annie":0.008,"bj":0.029,"g2":0.056,"madoka":-0.031,"hange":-0.039,"rb":-0.08,"mg":-0.061,"cl":0.08,"beast":-0.01,"gbk":-0.034,"kf":-0.056,"ar":0.014,"black":0.069,"nar":0.047,"gi":-0.012,"mami":-0.026,"tr":0.02,"za":0.08,"rd":-0.017,"homura":0.01,"sayaka":-0.074},"mik":{"tu":0.017,"zeke":-0.022,"rb":-0.006,"za":-0.058,"nar":-0.065,"sak":0.034,"sas":-0.055,"tr":-0.008,"sayaka":0.027},"madoka":{"mv":-0.029,"sak":0.014,"mg":0.075,"rd":0.08,"zeke":0.073,"rb":-0.033,"tr":-0.03,"mik":0.012,"nar":0.07,"tu":-0.062,"mami":0.025,"sas":0.006,"za":0.049,"sayaka":0.021},"a17":{"jw":-0.027,"gd":0.029,"mg":-0.057,"mv":-0.032,"armin":0.02,"tr":-0.08,"bo":-0.008,"tu":0.03,"mik":-0.011,"madoka":0.032,"mami":0.065,"beast":0.011,"gg":0.027,"ar":-0.019,"bj":0.08,"annie":0.028,"hange":0.046,"lv":0.025,"kf":0.035,"ab":0.01,"kir":0.032,"za":0.038,"sas":-0.016,"zeke":0.08,"nar":0.049,"rb":-0.08,"gbk":-0.079,"g2":0.007,"eren":-0.072,"gu":-0.08,"homura":-0.017,"sayaka":0.01},"kir":{"sak":0.034,"nar":0.022,"zeke":-0.026,"za":-0.061,"rd":-0.005,"tr":-0.011,"mami":0.034,"mv":0.036,"mik":-0.019,"lv":0.018,"sayaka":-0.023},"sak":{"tu":-0.036,"tr":0.012,"zeke":-0.028,"sas":-0.008,"za":-0.013,"sayaka":-0.068},"bo":{"gd":0.043,"rd":0.005,"eren":-0.051,"tu":0.038,"gu":-0.047,"tr":-0.036,"jw":0.024,"zeke":0.011,"g2":0.016,"mv":-0.03,"kir":-0.029,"nar":-0.045,"mg":0.015,"gi":0.013,"madoka":0.01,"sas":-0.018,"lv":0.04,"za":-0.008,"mik":0.017,"rb":-0.057,"cl":-0.037,"hange":-0.053,"kf":0.05,"mami":-0.041,"sak":-0.047,"homura":-0.074,"sayaka":0.044},"eren":{"rd":0.042,"lv":0.014,"mami":0.024,"mik":-0.059,"madoka":-0.021,"kf":0.014,"kir":0.034,"tr":0.013,"gd":0.028,"gu":-0.047,"nar":0.055,"gi":0.007,"g2":0.037,"gg":0.03,"za":-0.041,"hange":0.045,"mg":-0.065,"mv":-0.013,"jw":-0.023,"gbk":-0.059,"sak":0.042,"zeke":-0.007,"tu":0.057,"sas":-0.01,"rb":-0.02,"homura":-0.058,"sayaka":-0.027},"beast":{"black":0.08,"eren":0.03,"gi":0.052,"madoka":0.041,"tu":0.042,"gbk":0.012,"cl":0.042,"jw":0.018,"mik":-0.019,"kir":0.019,"mami":-0.044,"sas":-0.057,"sak":0.023,"gg":0.008,"bo":0.06,"bj":0.024,"tr":-0.032,"nar":0.08,"rb":-0.033,"za":-0.037,"gu":0.039,"mg":0.055,"gd":-0.024,"lv":-0.027,"zeke":0.038,"mv":-0.041,"g2":-0.006,"sayaka":0.036,"homura":0.072},"gbk":{"sak":0.012,"kir":-0.025,"zeke":-0.079,"gd":-0.01,"gi":-0.009,"jw":0.035,"lv":0.023,"tu":-0.026,"rb":-0.075,"sas":-0.043,"kf":-0.01,"za":0.014,"mik":0.007,"hange":0.017,"mv":0.024,"mg":-0.045,"mami":0.009,"nar":-0.009,"gu":-0.08,"rd":-0.051,"tr":-0.019,"gg":-0.034,"homura":0.011,"sayaka":-0.033},"nar":{"sak":-0.005,"rd":-0.028,"rb":-0.039,"sas":-0.013,"zeke":-0.034,"tu":-0.015,"tr":-0.008,"za":0.048,"sayaka":-0.071},"mami":{"zeke":0.015,"mik":-0.045,"sas":-0.05,"mg":0.019,"tr":-0.015,"nar":0.047,"sak":-0.08,"tu":0.044,"mv":-0.03,"za":-0.015,"rd":-0.024,"rb":0.08,"sayaka":-0.044},"sas":{"tr":-0.008,"za":-0.012,"tu":0.026,"sayaka":-0.021},"za":{"zeke":0.01},"rd":{"za":-0.06,"sak":0.015,"sas":-0.008,"tu":-0.009,"zeke":0.045,"tr":-0.006,"sayaka":-0.08},"rb":{"tu":-0.052,"rd":-0.022,"tr":-0.012,"za":-0.005,"zeke":0.037,"sak":-0.075,"sayaka":-0.018},"tr":{"zeke":0.036,"za":-0.026},"tu":{"za":-0.018,"zeke":-0.009},"homura":{"madoka":0.023,"kir":0.037,"sas":0.013,"tu":0.029,"rd":-0.051,"nar":0.009,"mami":0.038,"kf":-0.068,"mv":-0.027,"mik":-0.059,"mg":0.034,"tr":0.071,"sak":-0.012,"lv":0.019,"jw":0.005,"zeke":-0.015,"sayaka":-0.031},"sayaka":{"tr":-0.05,"zeke":0.019,"tu":0.021,"za":-0.021}},"cell":{"gg":{"gu":-0.007,"nar":-0.041,"mv":0.013,"gi":0.018,"sas":-0.032,"lv":-0.041,"mg":0.03,"mami":-0.08,"rb":-0.005,"tu":0.041,"zeke":0.066,"za":-0.03,"madoka":0.056,"hange":-0.033,"tr":0.064,"sak":-0.007,"rd":-0.007,"kir":0.009,"kf":0.038,"mik":-0.021,"homura":-0.009,"sayaka":-0.052},"a17":{"gu":-0.059,"gg":0.049,"gi":-0.08,"hange":0.055,"lv":0.021,"za":-0.076,"beast":0.028,"gbk":-0.08,"g2":-0.054,"mik":0.015,"armin":0.033,"sak":-0.041,"kir":0.031,"jw":0.065,"bo":0.031,"nar":-0.08,"rd":0.074,"ab":-0.068,"cl":-0.08,"bj":-0.006,"sas":-0.012,"gd":-0.036,"kf":0.017,"annie":0.017,"rb":0.025,"tr":-0.076,"eren":0.012,"mami":-0.079,"ar":0.08,"mg":0.045,"madoka":-0.035,"mv":0.018,"black":-0.073,"zeke":-0.026,"homura":-0.04,"sayaka":0.053},"jw":{"zeke":-0.077,"tu":-0.043,"mik":-0.026,"za":0.01,"sak":0.031,"rb":0.036,"rd":-0.024,"nar":-0.008,"sas":0.068,"mg":0.067,"mami":-0.058,"madoka":-0.034,"mv":0.05,"tr":-0.025,"sayaka":0.075},"tu":{"zeke":0.059,"za":0.07},"mik":{"tr":-0.02,"tu":0.08,"zeke":-0.068,"mv":0.008,"rb":0.008,"nar":-0.046,"sas":-0.08,"sak":0.006,"rd":-0.041,"sayaka":-0.015},"kir":{"tr":-0.009,"mik":0.067,"mv":0.027,"tu":0.058,"rd":-0.022,"nar":0.02,"mg":-0.02,"za":0.02,"zeke":-0.046,"rb":0.011,"lv":0.006,"sas":-0.059,"mami":0.029,"sak":0.059,"madoka":0.023,"sayaka":0.032},"gu":{"nar":0.015,"jw":-0.052,"madoka":-0.039,"kir":-0.01,"rd":-0.005,"mv":0.05,"sas":0.08,"kf":0.08,"lv":0.026,"mg":-0.016,"mami":0.061,"tr":0.055,"rb":-0.021,"hange":0.058,"sak":-0.05,"mik":0.022,"zeke":0.055,"homura":0.037,"sayaka":0.031},"beast":{"madoka":-0.006,"mik":0.056,"gbk":-0.043,"rb":0.041,"za":-0.047,"rd":0.073,"g2":0.034,"tr":-0.077,"gi":0.022,"gg":-0.012,"nar":-0.04,"bo":0.022,"mv":-0.048,"lv":0.046,"sas":0.017,"mami":0.019,"hange":-0.036,"kir":0.024,"gu":0.008,"zeke":0.08,"sak":0.056,"gd":0.044,"kf":-0.005,"bj":0.038,"tu":0.063,"mg":-0.037,"jw":0.038,"homura":0.016,"sayaka":-0.007},"madoka":{"mik":-0.031,"mg":0.03,"mv":0.038,"tu":-0.055,"sak":-0.054,"sas":0.038,"za":-0.029,"mami":0.022,"nar":0.01,"rb":0.042,"rd":0.02,"sayaka":0.017},"black":{"kir":0.043,"madoka":0.041,"mik":0.068,"gbk":0.039,"gg":-0.017,"sas":0.006,"gi":0.08,"g2":0.031,"rb":0.049,"sak":0.01,"hange":-0.01,"mv":0.017,"rd":0.028,"eren":0.018,"nar":0.017,"jw":0.007,"tr":0.031,"za":0.023,"tu":0.054,"zeke":-0.012,"cl":-0.009,"mg":-0.044,"gd":0.044,"gu":0.021,"lv":-0.059,"homura":0.029,"sayaka":0.018},"kf":{"kir":0.08,"madoka":-0.005,"mv":0.04,"nar":0.041,"sas":0.036,"tu":-0.032,"rd":0.022,"sak":0.08,"mg":0.011,"lv":0.04,"za":-0.008,"zeke":-0.032,"rb":-0.005,"tr":0.019,"sayaka":0.064},"gi":{"hange":0.024,"tr":-0.044,"mik":0.051,"lv":-0.014,"sas":0.007,"jw":0.01,"sak":0.022,"rd":0.01,"mg":0.026,"madoka":0.039,"tu":0.015,"mami":0.043,"rb":0.005,"nar":0.047,"kir":0.01,"zeke":-0.017,"za":-0.014,"kf":0.08,"sayaka":0.038},"nar":{"tu":-0.066,"za":-0.02,"zeke":-0.08,"tr":-0.075,"sas":0.037,"rd":-0.007,"rb":0.021,"sak":-0.04,"sayaka":-0.006},"armin":{"nar":-0.079,"tu":-0.013,"rb":0.044,"sak":0.028,"mik":0.021,"jw":0.009,"kir":0.034,"bo":-0.061,"gi":0.007,"madoka":-0.04,"gbk":-0.065,"sas":0.08,"za":0.036,"gg":0.06,"beast":-0.006,"hange":0.006,"gu":0.08,"cl":-0.064,"kf":-0.051,"mami":-0.026,"gd":0.072,"mg":0.079,"bj":0.019,"tr":-0.018,"rd":0.033,"zeke":0.043,"lv":-0.035,"eren":0.033,"g2":0.016,"homura":0.01,"sayaka":0.018},"lv":{"nar":-0.02,"za":-0.044,"tr":-0.026,"zeke":-0.055,"sak":-0.005,"tu":0.068,"mik":0.008,"mami":-0.029,"mg":-0.07,"rb":0.008,"sas":0.048,"madoka":0.012,"mv":-0.04,"rd":-0.056,"sayaka":-0.013},"gbk":{"madoka":0.012,"kf":-0.08,"gd":-0.007,"mg":-0.08,"gu":-0.077,"jw":-0.012,"rb":-0.074,"mami":-0.076,"nar":-0.068,"kir":-0.048,"mik":-0.067,"tr":-0.018,"gg":-0.08,"sas":-0.071,"tu":-0.017,"hange":0.049,"rd":-0.022,"zeke":-0.027,"sak":-0.021,"za":-0.005,"gi":0.032,"homura":-0.08,"sayaka":0.016},"eren":{"kir":-0.033,"hange":0.022,"tu":-0.017,"zeke":-0.012,"mami":-0.017,"rb":-0.063,"mv":0.015,"gg":0.044,"gi":0.053,"sak":-0.02,"jw":0.024,"gu":-0.057,"za":-0.028,"rd":0.029,"tr":0.041,"sas":0.009,"kf":-0.009,"gbk":-0.019,"madoka":-0.005,"gd":0.012,"nar":0.018,"lv":-0.006,"g2":-0.032,"homura":-0.026,"sayaka":0.006},"hange":{"kir":0.033,"mami":-0.021,"sak":0.029,"kf":0.048,"rb":0.005,"tu":0.08,"madoka":0.022,"nar":-0.032,"za":-0.068,"mik":0.056,"mg":-0.016,"sas":-0.042,"mv":-0.074,"rd":-0.049,"zeke":0.011,"lv":-0.017,"tr":0.03,"jw":0.014,"homura":-0.021,"sayaka":-0.034},"rb":{"sak":-0.021,"za":0.057,"tr":0.041,"tu":-0.019,"zeke":0.08,"rd":-0.043,"sayaka":0.023},"cl":{"jw":-0.036,"kf":-0.039,"rb":-0.061,"mv":-0.08,"mg":0.023,"g2":0.009,"mami":0.012,"gd":0.045,"za":-0.006,"lv":-0.018,"tu":-0.018,"gbk":-0.08,"hange":-0.029,"zeke":-0.03,"gi":-0.034,"madoka":-0.02,"nar":-0.036,"tr":0.037,"eren":-0.05,"sas":-0.08,"rd":0.052,"sayaka":0.021},"bj":{"mg":-0.047,"rb":-0.062,"za":0.007,"black":0.076,"tr":0.08,"kf":-0.008,"nar":0.032,"gi":-0.01,"jw":-0.012,"bo":-0.067,"gu":-0.008,"hange":-0.055,"mik":0.076,"cl":-0.07,"zeke":-0.009,"lv":-0.08,"madoka":0.019,"gbk":-0.031,"gd":0.01,"g2":0.055,"sas":-0.016,"gg":0.018,"tu":0.008,"mv":-0.011,"kir":0.017,"mami":-0.012,"homura":0.008,"sayaka":-0.033},"sak":{"za":0.025,"sas":0.031,"tu":-0.075,"zeke":0.008,"tr":0.008,"sayaka":-0.006},"bo":{"jw":0.041,"gi":-0.011,"kir":-0.034,"hange":0.046,"mami":0.019,"gd":-0.034,"g2":0.037,"madoka":0.015,"gu":-0.059,"eren":-0.031,"kf":0.048,"sas":0.035,"cl":-0.011,"nar":-0.019,"mik":0.016,"mv":0.029,"rd":0.023,"gbk":-0.057,"tu":-0.04,"tr":0.027,"zeke":-0.067,"mg":0.006,"gg":-0.007,"homura":-0.018,"sayaka":-0.069},"ab":{"jw":-0.049,"bo":-0.055,"mik":0.051,"mg":-0.01,"tu":-0.007,"tr":-0.042,"beast":0.007,"bj":-0.024,"black":0.08,"gbk":-0.08,"rb":-0.022,"nar":-0.038,"kf":-0.034,"gi":0.005,"gu":-0.077,"mv":0.034,"lv":-0.069,"rd":0.013,"sas":-0.063,"za":-0.073,"gd":0.007,"annie":0.012,"g2":-0.021,"ar":0.03,"zeke":0.045,"kir":-0.066,"gg":-0.019,"hange":-0.051,"mami":-0.008,"sak":-0.007,"armin":-0.047,"eren":-0.026,"homura":-0.014,"sayaka":-0.02},"mg":{"mik":0.056,"tu":0.068,"sas":-0.017,"rd":-0.007,"sak":0.036,"nar":0.05,"tr":-0.046,"mv":0.022,"za":-0.02,"zeke":-0.08,"sayaka":0.007},"g2":{"sak":0.019,"za":-0.034,"mik":0.014,"rd":0.079,"gd":0.027,"mami":-0.077,"hange":-0.066,"mg":0.023,"rb":0.008,"gbk":0.02,"zeke":0.022,"tr":0.04,"tu":-0.017,"jw":0.08,"gg":0.063,"nar":0.012,"mv":0.08,"kir":0.038,"kf":0.034,"gu":0.076,"lv":0.007,"madoka":-0.06,"homura":0.04,"sayaka":-0.04},"gd":{"mg":0.017,"rd":0.063,"kir":0.021,"mami":-0.037,"nar":-0.069,"tu":-0.056,"kf":0.044,"tr":-0.027,"sas":-0.017,"hange":0.03,"gu":0.016,"madoka":-0.028,"gi":-0.061,"za":0.016,"jw":0.023,"zeke":-0.063,"mv":-0.039,"lv":-0.071,"sak":-0.037,"mik":0.01,"rb":0.011,"gg":0.04,"sayaka":0.007},"mv":{"rb":0.052,"za":0.02,"rd":-0.049,"sak":-0.01,"zeke":0.013,"sas":0.04,"tu":-0.021,"nar":-0.015,"tr":0.08},"annie":{"bj":0.047,"black":0.08,"gbk":-0.08,"beast":0.019,"rd":-0.08,"mg":0.027,"sas":0.03,"kf":0.025,"sak":-0.018,"lv":0.021,"mv":0.035,"gi":0.014,"armin":0.026,"gd":-0.052,"hange":-0.011,"rb":-0.064,"nar":-0.08,"kir":0.058,"mami":-0.042,"mik":0.02,"tr":-0.019,"eren":0.014,"gg":-0.04,"cl":-0.067,"za":-0.018,"tu":-0.039,"g2":0.027,"madoka":0.01,"ar":0.055,"zeke":0.055,"bo":-0.005,"gu":-0.023,"homura":0.019,"sayaka":0.032},"ar":{"bo":-0.02,"gi":0.04,"mg":-0.005,"sas":-0.027,"nar":-0.08,"sak":-0.014,"gg":0.028,"gu":-0.025,"za":-0.03,"eren":-0.022,"gbk":0.022,"zeke":0.06,"armin":0.024,"black":0.08,"g2":0.078,"jw":0.022,"mik":0.012,"tu":0.029,"hange":0.013,"rd":-0.006,"mami":0.033,"mv":0.08,"cl":-0.034,"kf":-0.022,"kir":0.042,"gd":-0.053,"madoka":0.02,"lv":0.026,"rb":0.071,"homura":-0.011,"tr":-0.04},"sas":{"tr":0.014,"tu":0.074,"za":-0.01,"zeke":0.041,"sayaka":0.009},"tr":{"tu":0.024,"za":-0.026,"zeke":0.011},"mami":{"rb":0.044,"nar":-0.08,"mg":-0.041,"sak":0.028,"tr":0.08,"mv":0.058,"rd":-0.067,"zeke":0.055,"mik":-0.061,"tu":-0.041,"za":-0.016,"sayaka":-0.053},"rd":{"tr":-0.031,"tu":-0.029,"sas":0.03,"zeke":0.012,"sak":0.027,"sayaka":0.036},"za":{"zeke":-0.037},"homura":{"rd":-0.007,"lv":-0.017,"sas":-0.016,"mv":0.08,"mik":0.026,"kir":0.08,"nar":-0.039,"sak":-0.043,"sayaka":0.011,"mg":-0.041,"mami":-0.077,"tu":0.039,"rb":-0.022,"zeke":-0.043,"za":0.014,"jw":0.012,"tr":-0.021,"kf":0.068},"sayaka":{"tu":0.057,"zeke":-0.046,"za":-0.027}},"makai":{"kf":{"zeke":-0.044,"sak":-0.042,"mami":0.031,"rb":-0.08,"sas":-0.051,"nar":-0.08,"lv":-0.013,"za":-0.08,"mik":-0.033,"tr":-0.041,"mg":0.031,"mv":-0.039,"rd":-0.009,"tu":-0.037,"madoka":0.02,"kir":0.016,"sayaka":-0.044},"gbk":{"kf":-0.013,"zeke":0.08,"za":0.03,"tr":0.038,"lv":0.08,"sak":-0.037,"mv":0.008,"mg":0.027,"sas":0.007,"mami":0.08,"gi":0.067,"rd":0.028,"madoka":0.068,"gg":0.074,"gu":0.058,"mik":0.023,"kir":0.08,"tu":0.08,"gd":0.061,"rb":0.046,"jw":0.047,"homura":0.005,"nar":0.045,"sayaka":0.019},"ar":{"sak":-0.013,"mami":0.017,"eren":-0.059,"kir":-0.08,"mg":0.026,"armin":-0.05,"kf":-0.08,"gi":-0.08,"beast":-0.037,"cl":-0.039,"bo":-0.08,"zeke":0.058,"lv":-0.07,"rb":-0.03,"rd":-0.066,"bj":-0.05,"black":0.038,"jw":-0.08,"tu":-0.071,"gd":-0.08,"gg":0.038,"tr":0.011,"za":-0.059,"gu":-0.006,"mik":0.036,"hange":-0.067,"g2":0.022,"mv":-0.05,"nar":-0.014,"gbk":0.029,"homura":-0.055,"sayaka":-0.08},"mami":{"sak":-0.064,"rd":0.026,"mik":-0.013,"mv":-0.029,"nar":0.034,"mg":-0.047,"rb":-0.024,"sas":-0.024,"tu":-0.022,"za":-0.022,"tr":-0.053,"sayaka":0.018},"gu":{"lv":0.017,"kir":0.08,"nar":0.042,"jw":0.018,"mik":0.066,"mv":-0.036,"mami":0.045,"hange":-0.008,"sak":0.016,"sas":0.08,"tr":-0.04,"rb":0.005,"rd":0.08,"za":-0.012,"mg":0.019,"madoka":-0.015,"zeke":0.051,"kf":0.015,"homura":-0.011,"sayaka":-0.016},"beast":{"gu":0.02,"lv":-0.013,"kir":-0.014,"jw":-0.06,"mik":-0.049,"mami":-0.023,"bj":-0.025,"tr":-0.058,"mv":0.067,"gd":-0.016,"mg":0.012,"gbk":0.045,"gi":-0.034,"za":-0.08,"madoka":0.08,"rd":-0.065,"gg":0.026,"sak":-0.005,"hange":-0.031,"nar":0.036,"eren":-0.052,"tu":-0.024,"kf":0.008,"cl":0.054,"rb":-0.051,"black":-0.076,"bo":-0.035,"sas":-0.042,"homura":0.039,"sayaka":0.026},"cl":{"za":-0.022,"gbk":0.043,"kf":-0.048,"hange":-0.031,"eren":-0.01,"gi":-0.038,"gg":0.007,"mg":0.073,"tu":0.016,"mami":0.078,"g2":0.028,"lv":0.034,"zeke":0.005,"gu":0.01,"kir":-0.064,"mik":0.005,"sak":0.017,"gd":-0.022,"sas":0.02,"mv":0.023,"madoka":0.046,"jw":0.012,"tr":-0.069,"nar":0.055,"rb":-0.028,"rd":0.043,"homura":0.005,"sayaka":-0.042},"annie":{"sak":-0.037,"kf":-0.026,"gbk":0.025,"tr":-0.024,"madoka":-0.076,"armin":0.026,"tu":-0.053,"gi":-0.08,"za":0.012,"bj":0.022,"gu":-0.007,"gd":-0.059,"kir":0.017,"black":0.036,"ar":-0.037,"zeke":0.017,"sas":0.046,"mg":-0.017,"mami":-0.035,"rd":0.05,"mik":0.015,"beast":0.064,"eren":0.021,"jw":0.016,"rb":-0.029,"bo":0.01,"lv":0.021,"hange":-0.018,"gg":0.029,"nar":0.028,"cl":-0.054,"homura":-0.074,"sayaka":-0.02},"nar":{"sas":-0.035,"tu":-0.029,"sak":0.008,"zeke":0.05,"rd":-0.051,"za":0.016,"tr":0.021,"rb":-0.009,"sayaka":-0.042},"mg":{"sas":0.08,"mv":0.021,"za":0.023,"tu":0.014,"rd":0.045,"mik":-0.022,"rb":0.063,"tr":-0.026,"sak":0.051},"jw":{"nar":-0.024,"kir":-0.049,"mik":-0.08,"tu":-0.08,"za":-0.052,"mv":-0.022,"sak":0.012,"zeke":0.016,"mg":0.026,"tr":-0.074,"rd":0.034,"rb":-0.052,"mami":-0.08,"sas":0.047,"lv":-0.017,"kf":-0.056,"madoka":-0.04,"sayaka":-0.024},"hange":{"nar":-0.073,"jw":-0.08,"rd":0.014,"sak":-0.017,"tu":-0.08,"kir":-0.011,"mik":0.04,"sas":0.072,"za":-0.067,"mami":-0.05,"lv":0.008,"madoka":-0.068,"tr":-0.027,"kf":-0.08,"mv":-0.056,"zeke":0.039,"rb":0.014,"homura":-0.026,"sayaka":-0.027},"ab":{"lv":0.024,"bj":0.08,"annie":0.045,"gbk":0.08,"madoka":0.072,"gi":0.022,"cl":0.012,"kf":0.028,"ar":-0.027,"tu":0.072,"black":0.067,"sas":0.08,"bo":0.007,"eren":0.013,"gg":0.08,"za":0.074,"mami":0.08,"nar":0.044,"beast":0.065,"sak":0.03,"g2":0.08,"mv":0.08,"zeke":0.073,"mg":0.08,"gd":0.08,"armin":0.046,"rd":0.039,"gu":0.064,"kir":0.038,"rb":0.01,"jw":0.006,"mik":0.08,"tr":0.06,"sayaka":0.08},"bj":{"lv":0.039,"cl":-0.034,"kf":0.027,"gi":0.012,"kir":-0.007,"eren":-0.068,"tr":-0.017,"za":-0.08,"tu":-0.015,"gg":-0.044,"jw":-0.08,"rd":0.007,"black":0.021,"rb":-0.07,"nar":-0.034,"hange":0.007,"mami":0.032,"gbk":0.08,"sak":0.023,"g2":0.073,"gd":0.022,"mg":0.058,"mv":0.008,"bo":-0.019,"zeke":-0.046,"homura":-0.038},"sak":{"tu":-0.036,"zeke":0.008,"sas":-0.026,"tr":0.028,"sayaka":-0.053},"gg":{"tu":0.056,"sak":0.028,"tr":0.062,"rd":0.062,"mg":0.03,"kir":-0.07,"za":0.047,"madoka":0.08,"nar":-0.056,"kf":-0.077,"gi":0.019,"rb":0.023,"hange":0.039,"zeke":0.05,"mv":-0.007,"mami":0.013,"jw":-0.041,"mik":0.017,"gu":0.08,"sas":0.007,"lv":-0.046,"homura":0.041,"sayaka":0.028},"tr":{"tu":0.025,"za":0.034},"mv":{"sak":-0.016,"tu":-0.045,"rd":-0.025,"zeke":0.08,"sas":-0.005,"nar":0.08,"tr":-0.024,"rb":-0.028,"za":0.071,"sayaka":0.011},"a17":{"sak":-0.055,"mv":-0.031,"rb":-0.021,"gd":-0.069,"lv":0.058,"g2":0.017,"za":0.067,"zeke":0.067,"mami":0.03,"black":0.056,"madoka":-0.061,"eren":-0.013,"annie":-0.025,"ar":-0.051,"armin":0.019,"jw":-0.059,"sas":0.063,"gbk":0.023,"gu":-0.035,"ab":-0.04,"tu":-0.021,"beast":0.016,"nar":0.035,"rd":-0.02,"bj":-0.005,"mik":0.036,"kf":-0.036,"gi":-0.08,"cl":-0.06,"gg":0.035,"homura":-0.033,"sayaka":0.045},"gi":{"jw":-0.08,"kir":-0.08,"nar":-0.028,"lv":-0.03,"tr":-0.069,"tu":-0.032,"kf":-0.08,"za":-0.08,"hange":-0.08,"rd":-0.024,"sas":-0.018,"zeke":-0.044,"mik":0.015,"mv":-0.08,"madoka":-0.013,"sak":-0.044,"rb":-0.08,"mg":-0.056,"homura":0.005,"sayaka":0.013},"bo":{"gi":0.011,"jw":-0.029,"nar":-0.008,"kir":0.031,"rd":0.014,"gg":0.08,"cl":-0.047,"gd":-0.015,"zeke":-0.04,"g2":0.08,"za":0.015,"gu":0.013,"eren":-0.065,"mami":-0.034,"rb":-0.045,"tu":-0.056,"gbk":0.08,"sak":0.03,"kf":-0.08,"mv":-0.042,"hange":-0.02,"homura":-0.08,"sayaka":-0.03},"armin":{"tu":-0.023,"g2":-0.039,"mg":0.068,"za":-0.017,"sak":-0.009,"gg":0.052,"jw":-0.08,"mik":-0.079,"beast":-0.08,"gd":-0.03,"mami":0.061,"nar":0.018,"sas":-0.024,"hange":-0.064,"gbk":0.063,"madoka":0.041,"gu":0.023,"kf":-0.08,"mv":0.07,"kir":0.028,"black":-0.014,"zeke":-0.007,"rb":-0.011,"cl":-0.037,"lv":0.08,"eren":-0.027,"homura":-0.019,"sayaka":0.013},"gd":{"sak":-0.055,"gi":-0.069,"nar":-0.08,"mv":0.018,"kir":0.013,"zeke":0.038,"mami":-0.014,"gu":0.061,"tu":-0.08,"sas":0.049,"gg":0.051,"rb":-0.019,"mik":-0.053,"hange":-0.08,"rd":-0.079,"mg":0.017,"kf":-0.017,"jw":0.006,"za":-0.04,"lv":0.014,"tr":0.019,"homura":-0.039,"sayaka":-0.02},"black":{"mg":0.063,"mv":-0.01,"mik":-0.054,"jw":0.006,"sas":-0.064,"zeke":0.034,"cl":-0.025,"madoka":0.033,"lv":-0.023,"rd":0.053,"kf":-0.04,"za":0.01,"gu":0.017,"rb":-0.078,"nar":0.035,"bo":0.011,"kir":-0.032,"g2":0.025,"gi":0.054,"sak":0.034,"eren":-0.031,"gbk":0.058,"mami":-0.048,"hange":-0.042,"tr":0.015,"tu":0.038,"gd":0.031,"homura":-0.033,"sayaka":-0.024},"eren":{"hange":-0.08,"kir":0.018,"kf":-0.045,"lv":-0.054,"gbk":0.037,"tr":-0.072,"sas":0.012,"rb":-0.021,"za":-0.043,"mik":0.044,"rd":-0.042,"gi":-0.063,"jw":-0.074,"mg":0.06,"nar":-0.017,"gd":-0.046,"mv":-0.053,"gu":-0.038,"sak":0.023,"gg":0.08,"madoka":0.008,"zeke":-0.019,"homura":-0.08,"sayaka":-0.012},"lv":{"tr":-0.067,"zeke":0.045,"madoka":-0.023,"rb":0.029,"mami":-0.043,"mg":-0.037,"mv":0.01,"rd":-0.026,"sas":-0.018,"mik":-0.023,"tu":-0.007,"nar":-0.005,"za":-0.08,"sak":-0.036,"sayaka":-0.08},"g2":{"lv":0.08,"mami":0.079,"sak":-0.033,"mik":0.046,"rb":0.045,"tr":-0.08,"mg":0.039,"za":0.039,"gu":0.024,"jw":0.036,"kf":0.05,"gd":0.015,"nar":-0.01,"madoka":0.08,"zeke":0.021,"sas":0.006,"tu":0.061,"gbk":0.064,"gg":0.048,"hange":0.03,"kir":0.054,"sayaka":0.054},"rd":{"sak":0.044,"za":0.021,"tr":0.008,"tu":-0.028,"sas":0.033,"zeke":0.054,"sayaka":0.017},"rb":{"sas":0.068,"tr":-0.015,"tu":0.006,"sak":-0.006,"za":0.048,"rd":0.072,"zeke":0.04,"sayaka":-0.013},"sas":{"zeke":0.075,"tr":-0.032,"tu":0.036,"za":0.024,"sayaka":0.008},"mik":{"sak":0.039,"tu":0.03,"nar":0.018,"sas":0.039,"rb":0.032,"tr":0.042,"rd":-0.035,"mv":0.005,"zeke":0.04,"za":-0.067,"sayaka":-0.009},"kir":{"tr":0.057,"rd":0.073,"mami":-0.02,"za":0.021,"mik":-0.02,"zeke":-0.014,"tu":0.026,"madoka":0.039,"mv":-0.013,"nar":0.062,"mg":0.048,"sas":0.019,"sak":-0.046,"sayaka":0.039},"madoka":{"za":0.057,"rd":0.073,"tu":-0.032,"mami":0.055,"nar":0.022,"zeke":0.08,"rb":-0.033,"sak":-0.017,"mv":-0.015,"mik":0.016,"tr":-0.022,"sas":0.08,"mg":0.078,"sayaka":0.049},"tu":{"za":-0.03},"za":{"zeke":0.007},"homura":{"zeke":0.039,"za":0.048,"rd":0.017,"lv":0.012,"mv":-0.07,"mik":0.049,"mg":0.043,"sas":-0.018,"sayaka":0.022,"sak":-0.025,"tr":0.007,"tu":-0.023,"rb":0.01,"madoka":-0.032,"mami":-0.047},"sayaka":{"zeke":-0.05,"za":-0.059,"tr":0.056}},"carth":{"gu":{"tr":-0.01,"tu":0.042,"nar":-0.056,"za":-0.041,"mik":-0.022,"jw":-0.016,"rb":-0.043,"sas":0.057,"madoka":-0.076,"mg":0.049,"mv":-0.021,"zeke":-0.015,"kf":0.021,"hange":0.013,"rd":-0.043,"mami":0.035,"sak":0.073,"kir":-0.019,"lv":0.005,"sayaka":-0.01,"homura":-0.049},"gbk":{"tr":0.08,"gu":-0.08,"tu":0.021,"zeke":-0.048,"rb":-0.019,"kir":0.009,"madoka":-0.076,"mik":0.012,"hange":0.024,"za":0.009,"lv":0.066,"jw":0.011,"mg":-0.063,"mv":-0.015,"sak":0.048,"rd":-0.026,"gi":-0.08,"kf":0.01,"sas":0.012,"gd":0.017,"gg":0.042,"mami":0.049,"nar":0.068,"homura":-0.034,"sayaka":-0.018},"ab":{"cl":0.01,"gg":-0.054,"tu":0.01,"beast":-0.061,"zeke":-0.014,"gi":-0.031,"rb":-0.035,"hange":0.027,"gbk":-0.008,"annie":-0.068,"kf":0.08,"bo":-0.032,"eren":-0.054,"madoka":-0.08,"tr":-0.051,"mg":-0.032,"black":-0.012,"sak":0.077,"rd":0.037,"za":-0.043,"jw":-0.08,"mv":-0.02,"nar":-0.06,"gd":-0.03,"ar":-0.02,"g2":-0.022,"mami":-0.061,"sas":-0.038,"gu":-0.033,"lv":0.026,"armin":-0.065,"bj":0.007,"mik":-0.018,"kir":-0.016,"homura":-0.025},"a17":{"cl":-0.062,"ab":-0.075,"lv":0.013,"mik":-0.023,"eren":0.008,"beast":-0.009,"tr":0.031,"kf":0.08,"hange":0.08,"bo":0.027,"nar":0.08,"sak":-0.012,"rb":0.013,"ar":0.08,"bj":0.007,"gd":0.08,"zeke":0.048,"g2":0.063,"tu":0.009,"mv":-0.037,"mg":0.028,"gu":0.011,"gi":0.059,"jw":-0.047,"annie":-0.071,"madoka":-0.043,"black":-0.006,"mami":0.065,"za":0.044,"rd":0.038,"gbk":-0.012,"armin":0.01,"gg":0.01,"homura":0.048},"madoka":{"tu":-0.08,"nar":-0.011,"rd":0.008,"mik":-0.019,"sas":-0.08,"rb":0.08,"mg":-0.079,"sak":-0.059,"mami":-0.054,"mv":-0.069,"tr":-0.006,"zeke":-0.03,"sayaka":0.017},"tu":{"za":0.047},"bo":{"cl":0.08,"kir":0.017,"nar":0.069,"hange":0.005,"gbk":0.013,"jw":0.037,"gi":-0.051,"eren":-0.074,"mami":0.056,"tu":-0.046,"mv":-0.006,"rb":0.011,"gd":0.08,"madoka":-0.042,"kf":0.005,"mik":0.034,"gu":-0.057,"g2":-0.011,"mg":0.074,"lv":0.032,"rd":-0.02,"zeke":-0.021,"za":-0.038,"sak":0.01,"gg":0.037,"tr":-0.007,"homura":-0.045,"sayaka":-0.023},"black":{"bo":0.008,"cl":-0.08,"mami":0.027,"rb":-0.016,"gd":-0.052,"gbk":0.029,"hange":0.007,"mv":0.03,"gi":-0.031,"mg":-0.017,"mik":0.03,"rd":-0.008,"sak":-0.04,"kf":0.056,"za":0.02,"eren":0.01,"jw":0.067,"sas":-0.055,"gg":0.03,"tr":-0.017,"nar":-0.012,"gu":-0.04,"madoka":-0.043,"zeke":-0.045,"tu":0.012,"homura":0.008,"sayaka":0.006},"ar":{"gu":0.02,"tu":0.08,"rd":0.007,"jw":0.012,"mik":0.055,"sas":-0.024,"za":-0.08,"madoka":0.008,"bj":-0.022,"mv":-0.045,"mami":-0.039,"kir":-0.006,"rb":0.013,"kf":-0.037,"tr":0.08,"cl":-0.02,"black":0.061,"lv":0.017,"nar":0.007,"beast":0.014,"sak":0.062,"bo":-0.025,"gg":0.021,"eren":0.024,"gi":0.03,"g2":0.08,"gd":0.02,"armin":-0.03,"homura":-0.032,"sayaka":-0.062},"armin":{"beast":-0.013,"jw":-0.058,"eren":-0.008,"gu":0.058,"nar":0.017,"tu":0.078,"rb":0.08,"za":-0.02,"gbk":-0.08,"zeke":0.008,"kir":-0.024,"bj":-0.033,"mami":0.014,"sak":0.022,"g2":0.02,"gi":-0.007,"gg":0.016,"gd":0.08,"mv":-0.051,"mg":0.01,"rd":-0.024,"cl":-0.062,"lv":-0.037,"black":0.027,"mik":-0.005,"hange":-0.036,"kf":-0.045,"bo":0.016,"homura":-0.039},"beast":{"jw":-0.021,"zeke":0.022,"eren":0.005,"cl":-0.026,"za":0.037,"lv":-0.08,"mami":-0.029,"bo":-0.037,"gi":-0.025,"rb":0.08,"madoka":-0.08,"mg":-0.05,"black":-0.08,"kir":-0.032,"gg":-0.058,"bj":-0.043,"tu":-0.046,"g2":-0.047,"sak":0.034,"gbk":0.03,"mik":-0.053,"gd":0.04,"kf":-0.009,"mv":-0.013,"rd":0.057,"hange":0.017,"tr":-0.039,"sas":-0.029,"nar":-0.032,"homura":0.02},"jw":{"kf":0.006,"tu":-0.013,"tr":0.058,"nar":0.023,"mik":0.016,"madoka":-0.053,"rd":0.022,"mami":-0.016,"kir":-0.038,"zeke":0.031,"za":0.058,"sak":0.039,"lv":-0.052,"rb":0.02,"sas":-0.069,"mv":-0.068,"mg":-0.008,"sayaka":0.017},"gd":{"jw":0.08,"kf":0.012,"lv":0.007,"sak":0.037,"kir":-0.036,"hange":0.021,"rb":0.055,"mik":0.034,"mami":0.02,"gi":0.08,"gu":0.077,"tu":0.048,"mg":-0.019,"gg":-0.019,"nar":0.006,"sas":0.016,"zeke":-0.026,"sayaka":0.011},"lv":{"mik":-0.014,"sak":0.014,"rd":-0.08,"mami":-0.08,"mv":-0.075,"za":0.009,"mg":-0.042,"rb":0.006,"sas":-0.024,"tu":0.006,"zeke":-0.046,"sayaka":-0.054},"mami":{"rb":0.08,"rd":0.022,"zeke":0.013,"mik":-0.017,"tr":0.008,"nar":0.073,"mv":-0.059,"sak":0.022,"za":0.022,"mg":0.029,"sas":-0.038,"tu":0.074,"sayaka":0.026},"tr":{"tu":0.076,"zeke":0.029,"za":-0.007},"gg":{"tu":-0.036,"lv":-0.038,"rd":-0.018,"madoka":-0.08,"gu":-0.01,"mami":-0.044,"sak":-0.05,"nar":-0.04,"jw":-0.04,"hange":0.036,"sas":-0.006,"mg":-0.04,"mv":-0.013,"tr":0.046,"rb":0.077,"zeke":0.04,"gi":-0.033,"kf":0.073,"za":0.02,"homura":-0.015,"sayaka":-0.008},"cl":{"sak":0.076,"rd":0.023,"mg":-0.008,"tr":0.05,"za":-0.059,"zeke":-0.059,"gbk":-0.01,"mik":-0.015,"jw":0.027,"madoka":-0.08,"gu":-0.031,"kir":-0.047,"mv":-0.052,"gg":-0.031,"sas":-0.036,"hange":-0.052,"tu":0.04,"kf":0.072,"g2":-0.027,"lv":0.025,"gd":0.034,"mami":0.056,"eren":-0.026,"rb":0.031,"homura":0.017,"sayaka":0.053},"rd":{"sak":0.018,"za":0.015,"tr":-0.024,"tu":0.052,"sas":0.038,"zeke":-0.014,"sayaka":0.048},"hange":{"rd":0.01,"za":0.017,"rb":0.08,"kir":-0.029,"kf":0.028,"jw":-0.021,"mg":-0.032,"nar":0.022,"mami":-0.02,"mv":0.056,"lv":-0.035,"tu":0.026,"tr":0.01,"mik":0.011,"zeke":0.049,"madoka":-0.031,"sas":0.007,"homura":0.07,"sayaka":0.058},"gi":{"tu":0.033,"tr":-0.029,"mv":-0.033,"zeke":-0.02,"sas":-0.08,"za":0.018,"mami":-0.029,"mik":-0.051,"gu":-0.02,"jw":0.006,"nar":0.02,"kf":0.006,"sak":0.027,"hange":0.037,"mg":0.037,"rb":0.015,"rd":0.037,"homura":0.033,"sayaka":0.05},"annie":{"mami":-0.009,"gbk":-0.012,"black":0.06,"bo":0.021,"kir":0.012,"rb":-0.028,"gd":0.017,"bj":-0.039,"sak":0.031,"mv":-0.026,"ar":0.03,"sas":-0.08,"tu":0.015,"gg":0.025,"mik":-0.006,"gu":-0.02,"tr":-0.011,"kf":0.08,"nar":0.016,"eren":-0.014,"jw":0.038,"hange":0.013,"armin":0.055,"mg":-0.036,"lv":0.023,"cl":0.028,"g2":-0.017,"za":0.08,"madoka":-0.058,"zeke":0.034,"gi":-0.024,"beast":0.016,"homura":-0.033,"sayaka":0.049},"nar":{"rd":-0.06,"sas":-0.019,"sak":-0.033,"tu":0.08,"rb":-0.013,"zeke":0.01,"sayaka":0.027},"rb":{"zeke":0.076,"rd":0.08,"za":0.08,"tu":0.036,"sas":0.073,"tr":0.063,"sak":0.035,"sayaka":0.034},"eren":{"hange":0.016,"za":0.031,"tu":0.032,"madoka":-0.054,"kir":-0.021,"kf":0.08,"jw":-0.05,"nar":0.064,"zeke":0.08,"mik":0.079,"tr":0.08,"gi":0.017,"lv":0.053,"mv":-0.044,"sak":-0.04,"mg":-0.046,"gu":-0.009,"g2":-0.021,"gbk":-0.016,"rd":0.047,"gg":0.076,"rb":-0.03,"gd":0.036,"mami":-0.006,"homura":-0.025,"sayaka":0.018},"mv":{"tr":-0.011,"tu":-0.039,"za":0.007,"zeke":-0.072,"nar":-0.026,"sas":-0.069,"rb":0.056,"rd":-0.06,"sak":-0.074,"sayaka":-0.025},"mg":{"tr":-0.023,"rd":-0.023,"sak":-0.056,"za":-0.047,"sas":-0.042,"nar":-0.05,"rb":0.045,"mv":0.04,"tu":0.008,"sayaka":-0.055},"kf":{"zeke":0.041,"kir":-0.022,"madoka":-0.039,"za":0.065,"sak":0.08,"lv":-0.011,"nar":-0.016,"mv":0.016,"rb":0.042,"mik":-0.076,"tu":0.045,"rd":0.04,"mg":-0.032,"tr":0.048,"sas":0.05,"sayaka":-0.079},"kir":{"nar":-0.029,"mik":0.042,"za":-0.038,"madoka":-0.064,"sas":-0.016,"mv":-0.007,"mami":-0.022,"rb":0.025,"tr":-0.02,"rd":-0.043,"sak":-0.041,"lv":0.033,"mg":-0.013,"tu":-0.034,"sayaka":0.03},"g2":{"gu":0.042,"za":0.041,"sak":-0.08,"tu":0.049,"rb":-0.022,"zeke":0.024,"kir":-0.079,"kf":0.018,"madoka":-0.024,"jw":-0.033,"mv":-0.005,"gbk":0.034,"sas":-0.043,"rd":-0.006,"lv":-0.019,"mik":0.049,"mg":-0.039,"gi":0.018,"nar":-0.034,"homura":0.025,"sayaka":0.019},"sas":{"tu":-0.079,"za":-0.026,"zeke":0.046,"tr":-0.075,"sayaka":-0.057},"mik":{"za":-0.046,"zeke":0.039,"rd":-0.032,"tu":0.007,"sak":0.016,"rb":0.05,"sas":-0.016,"mv":-0.073,"nar":-0.036,"sayaka":-0.014},"sak":{"tu":-0.017,"tr":0.028,"sas":-0.066,"zeke":-0.028,"za":0.035,"sayaka":-0.014},"bj":{"mg":0.015,"za":-0.054,"sak":0.017,"madoka":-0.08,"jw":-0.038,"rd":-0.08,"black":0.006,"mami":0.051,"hange":-0.051,"eren":-0.059,"gbk":-0.047,"bo":0.006,"gg":0.025,"zeke":0.032,"tu":-0.034,"nar":0.017,"gi":-0.052,"rb":-0.026,"gd":0.054,"mik":0.08,"kir":-0.024,"lv":-0.025,"tr":0.008,"g2":0.024,"kf":0.033,"sas":-0.005,"gu":-0.038,"cl":-0.024,"homura":-0.08,"sayaka":-0.042},"homura":{"zeke":0.018,"tu":0.035,"sas":-0.013,"kir":-0.036,"tr":0.032,"mg":-0.046,"mv":-0.015,"sak":0.007,"madoka":0.009,"za":0.052,"mami":0.023,"lv":-0.034,"rd":-0.018,"sayaka":0.03,"kf":-0.021,"mik":0.056},"sayaka":{"zeke":-0.031,"tu":0.013,"tr":0.036,"za":0.028}}}};
+const DSTAT={"w":{"a17":0.034,"ab":-0.024,"annie":0.031,"ar":0.021,"armin":0.002,"beast":-0.002,"bj":-0.057,"black":0.06,"bo":-0.024,"cl":-0.004,"eren":0.024,"g2":0.096,"gbk":-0.014,"gd":-0.018,"gg":0.144,"gi":0.041,"gu":-0.011,"hange":-0.001,"homura":0.021,"itachi":-0.227,"jw":0.093,"kf":-0.007,"kir":-0.005,"kyoko":-0.162,"lv":-0.018,"madara":-0.112,"madoka":0.011,"mami":-0.055,"mg":0.126,"mik":0.045,"minato":0.181,"mv":-0.113,"nar":-0.041,"pain":-0.14,"rb":-0.111,"rd":-0.006,"sak":0.064,"sas":-0.042,"sayaka":-0.005,"tr":-0.097,"tu":-0.001,"za":0.063,"zeke":0.052},"lw":{"a17":0.018,"ab":-0.091,"annie":0.033,"ar":-0.105,"armin":-0.064,"beast":0.068,"bj":-0.019,"black":0.064,"bo":-0.102,"cl":-0.089,"eren":-0.063,"g2":0.059,"gbk":-0.005,"gd":-0.012,"gg":-0.004,"gi":0.095,"gu":0.068,"hange":-0.046,"homura":0.078,"itachi":-0.08,"jw":0.042,"kf":0.033,"kir":-0.014,"kyoko":-0.048,"lv":-0.02,"madara":-0.014,"madoka":-0.053,"mami":0.021,"mg":-0.005,"mik":-0.086,"minato":-0.064,"mv":0.015,"nar":-0.041,"pain":-0.031,"rb":0.077,"rd":0.029,"sak":0.215,"sas":-0.113,"sayaka":0.12,"tr":0.114,"tu":0.101,"za":-0.089,"zeke":-0.091},"f":{"aincrad":{"gbk":-0.03,"mv":0.028,"madoka":-0.03,"sak":-0.015,"sas":-0.006,"gu":-0.006,"zeke":-0.027,"gg":-0.003,"ar":0.054,"rd":0.044,"gi":0.014,"bo":-0.022,"bj":-0.011,"nar":0.017,"mik":0.018,"hange":0.019,"tr":0.021,"lv":-0.006,"eren":0.021,"jw":0.055,"gd":-0.003,"black":0.006,"kf":0.034,"za":0.018,"a17":-0.012,"armin":0.001,"annie":-0.009,"g2":-0.11,"beast":0.013,"ab":-0.025,"cl":0.001,"mg":0.014,"rb":0.015,"kir":0.021,"mami":0.02,"tu":-0.029,"homura":-0.001,"sayaka":0.007,"madara":0.001,"kyoko":-0.056,"pain":-0.022,"itachi":0.011,"minato":0.023},"maria":{"mami":-0.0,"mv":0.008,"hange":0.004,"black":-0.043,"gu":-0.023,"gbk":0.004,"bo":0.023,"bj":0.049,"sak":0.03,"madoka":0.004,"mg":-0.002,"beast":-0.011,"zeke":-0.052,"g2":0.027,"annie":-0.021,"gd":-0.015,"cl":0.024,"za":0.006,"tu":-0.001,"rd":-0.037,"gi":0.003,"lv":0.013,"nar":-0.013,"armin":-0.028,"sas":0.034,"rb":0.005,"eren":0.037,"gg":-0.034,"jw":0.044,"kir":-0.02,"mik":-0.012,"ab":-0.019,"a17":0.014,"kf":-0.019,"ar":0.007,"tr":0.003,"homura":0.018,"sayaka":-0.023,"madara":0.009,"kyoko":-0.021,"itachi":0.037,"pain":-0.018,"minato":0.044},"konoha":{"madoka":0.028,"g2":0.039,"bj":0.011,"gg":0.002,"nar":0.007,"kf":0.006,"mv":-0.017,"mg":-0.006,"tr":-0.006,"annie":0.023,"zeke":-0.013,"gu":-0.022,"armin":-0.004,"kir":0.027,"tu":0.03,"sas":-0.018,"lv":0.025,"gi":0.035,"hange":-0.005,"cl":0.015,"sak":-0.001,"ar":-0.02,"gd":-0.003,"black":0.028,"jw":-0.005,"ab":-0.008,"mik":-0.007,"a17":-0.01,"bo":-0.015,"rd":-0.018,"eren":-0.003,"za":0.008,"beast":0.029,"rb":-0.076,"gbk":-0.029,"mami":0.008,"sayaka":-0.025,"homura":0.004,"madara":-0.003,"kyoko":0.014,"itachi":-0.053,"pain":-0.004,"minato":0.011},"cell":{"gu":0.006,"gg":-0.012,"a17":0.012,"zeke":-0.015,"jw":0.029,"tu":0.029,"tr":-0.004,"mik":0.003,"kir":0.028,"nar":-0.047,"beast":0.012,"madoka":-0.008,"black":0.027,"kf":0.021,"gi":0.03,"hange":-0.002,"armin":0.027,"za":-0.029,"lv":-0.001,"gbk":-0.065,"eren":-0.02,"rb":0.017,"sak":0.0,"cl":-0.046,"bj":-0.002,"mg":0.005,"bo":-0.005,"ab":-0.042,"g2":0.054,"gd":-0.015,"mv":0.033,"annie":-0.0,"ar":0.021,"rd":-0.004,"mami":-0.024,"sas":0.019,"homura":-0.008,"sayaka":-0.009,"madara":0.005,"kyoko":-0.007,"pain":-0.008,"itachi":-0.021,"minato":-0.001},"makai":{"kf":-0.058,"zeke":0.062,"gbk":0.11,"ar":-0.094,"sak":-0.021,"mami":0.018,"gu":0.031,"beast":-0.006,"lv":-0.017,"za":-0.019,"cl":0.01,"annie":-0.002,"nar":-0.002,"sas":0.048,"mg":0.06,"jw":-0.098,"hange":-0.063,"ab":0.11,"bj":-0.015,"kir":0.017,"tr":-0.017,"tu":-0.032,"gg":0.046,"mv":0.005,"a17":-0.03,"gi":-0.084,"bo":-0.015,"madoka":0.057,"rb":-0.033,"armin":-0.02,"gd":-0.023,"black":0.001,"eren":-0.046,"g2":0.084,"rd":0.024,"mik":0.008,"homura":-0.022,"sayaka":-0.002,"madara":-0.01,"kyoko":-0.036,"pain":-0.006,"itachi":-0.011,"minato":0.02},"carth":{"tr":0.041,"gu":0.005,"gbk":-0.025,"cl":-0.026,"ab":-0.039,"a17":0.029,"za":0.018,"madoka":-0.074,"tu":0.038,"bo":0.016,"black":-0.004,"ar":0.04,"armin":0.011,"beast":-0.024,"jw":-0.002,"gd":0.054,"kf":0.045,"lv":-0.026,"mik":-0.003,"mami":0.002,"rb":0.091,"gg":0.014,"sak":-0.002,"rd":-0.002,"zeke":0.035,"hange":0.059,"gi":-0.015,"annie":0.012,"eren":0.02,"nar":0.014,"mv":-0.049,"mg":-0.068,"kir":-0.045,"g2":-0.003,"sas":-0.084,"bj":-0.034,"homura":-0.002,"sayaka":0.032,"madara":-0.037,"kyoko":0.03,"pain":-0.009,"itachi":-0.034,"minato":-0.108}},"vs":{"gbk":{"sak":0.012,"sas":-0.03,"gu":0.007,"mami":-0.019,"mv":0.009,"hange":0.018,"ar":-0.054,"beast":0.041,"lv":0.016,"g2":0.01,"annie":-0.043,"gd":-0.011,"cl":0.029,"ab":-0.036,"a17":0.024,"kir":-0.004,"jw":0.015,"nar":0.03,"za":0.024,"tu":-0.024,"gg":-0.071,"black":-0.024,"rb":-0.008,"tr":-0.015,"mik":0.046,"gi":-0.092,"kf":0.041,"eren":-0.063,"bo":-0.047,"mg":0.03,"zeke":0.002,"armin":-0.024,"rd":0.066,"madoka":0.01,"bj":0.033,"homura":-0.04,"sayaka":0.012,"madara":-0.012,"kyoko":0.048,"pain":0.036,"itachi":0.018,"minato":0.03},"mv":{"sak":0.018,"sas":0.031,"gu":-0.101,"black":-0.047,"gbk":-0.009,"cl":-0.033,"zeke":-0.005,"za":0.063,"mg":-0.014,"tr":0.007,"annie":-0.032,"bo":-0.048,"beast":0.008,"gg":0.062,"tu":0.027,"gd":0.014,"a17":0.01,"kf":0.069,"armin":0.104,"bj":-0.048,"nar":0.028,"ab":-0.056,"jw":0.008,"kir":0.045,"g2":-0.041,"mik":0.058,"rd":0.025,"rb":-0.023,"gi":0.001,"madoka":-0.008,"lv":0.023,"hange":0.048,"ar":-0.015,"mami":0.025,"eren":-0.04,"homura":-0.032,"sayaka":-0.013,"madara":-0.027,"pain":0.006,"kyoko":0.012,"itachi":-0.024,"minato":0.001},"madoka":{"sak":0.064,"sas":-0.067,"gu":0.015,"gg":-0.021,"nar":-0.047,"kf":-0.015,"hange":-0.048,"bo":0.018,"bj":0.026,"kir":-0.011,"black":-0.055,"cl":0.055,"beast":-0.039,"za":-0.088,"lv":0.012,"gi":0.044,"jw":-0.009,"gd":-0.001,"armin":0.006,"eren":0.061,"tu":-0.022,"mik":-0.015,"ab":0.033,"rb":-0.026,"tr":0.02,"annie":0.022,"mv":0.008,"mami":0.004,"g2":0.018,"a17":-0.014,"mg":-0.06,"gbk":-0.01,"zeke":-0.022,"rd":0.032,"ar":-0.04,"homura":0.022,"sayaka":-0.018,"madara":0.085,"kyoko":0.046,"itachi":0.032,"pain":-0.042,"minato":-0.034},"sak":{"gbk":-0.012,"mv":-0.018,"madoka":-0.064,"zeke":-0.049,"gg":0.021,"ar":0.104,"kf":-0.055,"hange":0.072,"bo":0.005,"bj":0.026,"nar":0.005,"sas":-0.055,"mg":-0.07,"armin":-0.017,"annie":-0.044,"black":-0.012,"gi":0.078,"rb":0.04,"jw":-0.021,"ab":0.03,"tr":0.008,"tu":0.035,"cl":-0.064,"gd":-0.022,"lv":-0.052,"mik":0.104,"rd":0.036,"a17":-0.062,"eren":-0.064,"kir":-0.033,"g2":0.029,"gu":-0.041,"mami":0.036,"za":0.095,"beast":-0.038,"homura":0.011,"sayaka":-0.06,"madara":0.05,"kyoko":0.014,"pain":0.005,"itachi":0.039,"minato":-0.041},"sas":{"gbk":0.03,"mv":-0.031,"madoka":0.067,"sak":0.055,"kf":-0.068,"annie":0.001,"bo":0.037,"gu":0.05,"ar":-0.027,"black":-0.028,"rd":-0.012,"cl":0.104,"rb":0.019,"jw":-0.006,"g2":-0.015,"zeke":-0.011,"lv":-0.045,"hange":0.011,"tr":-0.017,"bj":0.048,"gd":0.032,"mik":-0.094,"gi":-0.09,"mami":-0.042,"za":-0.014,"beast":-0.063,"armin":-0.04,"eren":0.042,"gg":-0.014,"nar":-0.029,"tu":-0.001,"a17":0.032,"kir":0.007,"mg":0.049,"ab":-0.018,"sayaka":0.044,"homura":0.037,"madara":-0.03,"pain":0.026,"kyoko":-0.006,"itachi":0.037,"minato":-0.028},"gu":{"gbk":-0.007,"mv":0.101,"madoka":-0.015,"mami":0.024,"hange":0.048,"zeke":0.012,"jw":-0.01,"tu":-0.004,"za":-0.039,"cl":-0.025,"tr":0.037,"mik":-0.047,"kir":-0.018,"bj":-0.092,"nar":0.058,"sas":-0.05,"ab":0.077,"a17":-0.05,"bo":-0.012,"kf":0.077,"gd":0.019,"armin":0.009,"beast":-0.05,"g2":-0.077,"annie":-0.016,"gi":0.027,"black":0.014,"rb":-0.041,"eren":-0.023,"rd":-0.035,"gg":0.078,"sak":0.041,"mg":0.003,"ar":-0.065,"lv":-0.032,"homura":0.023,"sayaka":-0.006,"madara":0.029,"kyoko":-0.025,"itachi":0.034,"pain":0.039,"minato":-0.058},"mami":{"black":-0.034,"gu":-0.024,"gbk":0.019,"kf":-0.03,"zeke":-0.001,"rd":-0.016,"cl":0.042,"gi":0.07,"mg":-0.023,"nar":0.004,"armin":0.029,"g2":0.022,"tu":-0.014,"tr":0.012,"ab":-0.048,"sas":0.042,"bo":0.018,"gd":-0.0,"kir":0.011,"rb":0.034,"jw":0.036,"ar":0.015,"a17":0.078,"madoka":-0.004,"lv":-0.034,"hange":-0.037,"annie":-0.007,"bj":-0.013,"za":0.061,"sak":-0.036,"gg":0.005,"beast":0.046,"eren":0.039,"mik":-0.073,"mv":-0.025,"homura":0.046,"sayaka":-0.018,"madara":-0.059,"kyoko":0.024,"itachi":0.007,"pain":-0.019,"minato":-0.015},"hange":{"black":0.073,"gu":-0.048,"gbk":-0.018,"sak":-0.072,"madoka":0.048,"mg":-0.031,"lv":0.079,"eren":0.047,"gi":0.104,"nar":0.064,"tu":-0.104,"armin":-0.071,"ab":0.004,"bj":0.005,"za":-0.022,"a17":-0.074,"sas":-0.011,"tr":-0.008,"zeke":0.085,"beast":0.076,"mik":0.043,"ar":-0.104,"rb":0.026,"jw":-0.015,"kir":0.024,"annie":0.006,"mami":0.037,"rd":0.036,"kf":-0.001,"mv":-0.048,"gg":-0.089,"bo":0.05,"gd":-0.002,"cl":0.011,"g2":0.025,"homura":0.005,"sayaka":0.003,"madara":-0.002,"kyoko":-0.032,"pain":-0.049,"itachi":-0.007,"minato":0.0},"black":{"mami":0.034,"mv":0.047,"hange":-0.073,"beast":0.001,"madoka":0.055,"mik":-0.013,"ar":0.008,"jw":0.046,"rd":0.023,"bj":0.024,"sas":0.028,"za":-0.075,"tu":-0.009,"sak":0.012,"a17":-0.002,"kf":0.031,"g2":0.002,"gd":0.035,"tr":0.002,"cl":-0.05,"gbk":0.024,"ab":-0.018,"zeke":0.031,"annie":-0.042,"eren":-0.008,"mg":0.01,"nar":0.013,"gu":-0.014,"gi":-0.091,"gg":0.038,"rb":-0.051,"armin":0.008,"bo":-0.021,"kir":0.002,"lv":0.03,"sayaka":0.059,"homura":-0.045,"madara":0.022,"kyoko":0.048,"itachi":0.016,"pain":0.008,"minato":-0.034},"g2":{"gg":0.104,"nar":0.005,"kf":0.098,"beast":-0.01,"gbk":-0.01,"zeke":-0.037,"rd":0.028,"cl":0.014,"gi":0.021,"mg":-0.013,"tr":-0.037,"annie":-0.007,"za":-0.062,"black":-0.002,"bj":0.029,"sas":0.015,"lv":-0.078,"a17":0.013,"mami":-0.022,"rb":-0.009,"gu":0.077,"kir":-0.085,"armin":0.015,"mik":0.004,"ab":-0.01,"mv":0.041,"eren":-0.021,"gd":0.008,"bo":0.064,"ar":0.068,"sak":-0.029,"tu":-0.035,"madoka":-0.018,"jw":0.037,"hange":-0.025,"sayaka":0.013,"homura":-0.058,"madara":-0.031,"kyoko":0.039,"itachi":-0.009,"pain":-0.005,"minato":-0.036},"bj":{"gg":0.061,"nar":0.021,"kf":-0.005,"sak":-0.026,"madoka":-0.026,"mg":0.017,"bo":0.011,"gu":0.092,"ar":0.005,"black":-0.024,"rd":-0.035,"jw":-0.042,"hange":-0.005,"tr":-0.038,"annie":0.003,"cl":0.037,"zeke":0.037,"za":-0.007,"g2":-0.029,"lv":-0.039,"mik":-0.07,"armin":0.036,"tu":0.011,"sas":-0.048,"gi":-0.06,"mv":0.048,"a17":0.017,"eren":0.025,"kir":-0.015,"rb":0.03,"gbk":-0.033,"gd":-0.011,"mami":0.013,"beast":-0.053,"ab":0.083,"homura":0.02,"sayaka":-0.042,"madara":0.014,"kyoko":0.013,"pain":0.06,"itachi":0.001,"minato":-0.007},"gg":{"madoka":0.021,"g2":-0.104,"bj":-0.061,"rd":-0.055,"gi":0.104,"sak":-0.021,"zeke":-0.0,"jw":0.036,"tu":0.047,"tr":-0.004,"mik":0.05,"kir":-0.017,"annie":0.019,"bo":0.023,"ab":0.032,"gbk":0.071,"mv":-0.062,"a17":0.013,"lv":-0.049,"cl":-0.02,"ar":0.104,"eren":-0.035,"kf":0.047,"za":0.018,"nar":0.019,"beast":-0.025,"black":-0.038,"gu":-0.078,"mami":-0.005,"armin":0.006,"sas":0.014,"hange":0.089,"mg":-0.046,"gd":-0.009,"rb":-0.047,"homura":0.05,"sayaka":-0.034,"madara":-0.031,"pain":-0.025,"kyoko":-0.011,"itachi":-0.001,"minato":-0.027},"nar":{"madoka":0.047,"g2":-0.005,"bj":-0.021,"tr":-0.005,"mik":-0.02,"kir":0.026,"sak":-0.005,"kf":-0.015,"annie":0.022,"bo":0.022,"gu":-0.058,"ar":-0.046,"a17":0.042,"gi":0.093,"hange":-0.064,"ab":-0.043,"lv":-0.004,"tu":-0.01,"mami":-0.004,"gbk":-0.03,"rb":-0.03,"zeke":-0.058,"cl":-0.044,"rd":-0.032,"mv":-0.028,"eren":0.036,"beast":-0.012,"armin":0.012,"black":-0.013,"gg":-0.019,"za":0.007,"jw":0.008,"mg":-0.006,"sas":0.029,"gd":0.013,"sayaka":0.003,"homura":0.027,"madara":-0.014,"itachi":0.024,"kyoko":-0.011,"pain":0.052,"minato":-0.029},"kf":{"madoka":0.015,"g2":-0.098,"bj":0.005,"ar":-0.047,"sak":0.055,"mami":0.03,"nar":0.015,"sas":0.068,"mg":0.018,"beast":0.059,"mik":0.048,"za":0.091,"gu":-0.077,"armin":-0.046,"annie":-0.006,"black":-0.031,"lv":0.04,"rb":0.0,"gi":0.028,"tu":-0.008,"mv":-0.069,"a17":-0.012,"gbk":-0.041,"gd":0.059,"bo":-0.019,"eren":-0.0,"gg":-0.047,"kir":0.009,"jw":-0.038,"cl":0.065,"ab":-0.033,"zeke":0.022,"hange":0.001,"rd":0.009,"tr":-0.006,"homura":0.017,"sayaka":0.07,"madara":-0.01,"kyoko":0.022,"itachi":0.034,"pain":0.042,"minato":-0.025},"zeke":{"rd":-0.025,"gi":-0.093,"sak":0.049,"gu":-0.012,"gg":0.0,"a17":0.025,"ar":-0.026,"mami":0.001,"g2":0.037,"annie":0.003,"gd":0.028,"tu":0.071,"mv":0.005,"armin":-0.02,"kir":0.023,"bj":-0.037,"sas":0.011,"nar":0.058,"cl":-0.002,"hange":-0.085,"eren":0.014,"beast":-0.084,"black":-0.031,"bo":0.042,"za":0.013,"tr":0.042,"gbk":-0.002,"rb":-0.075,"ab":-0.054,"mg":0.016,"mik":0.023,"kf":-0.022,"madoka":0.022,"jw":0.001,"lv":-0.046,"homura":0.049,"sayaka":0.002,"madara":0.034,"kyoko":0.011,"pain":-0.044,"itachi":0.018,"minato":-0.029},"ar":{"rd":-0.065,"gi":-0.019,"sak":-0.104,"kf":0.047,"zeke":0.026,"gbk":0.054,"bj":-0.005,"nar":0.046,"sas":0.027,"gd":-0.074,"black":-0.008,"mik":-0.003,"armin":-0.064,"beast":0.028,"jw":-0.003,"za":-0.049,"mg":0.104,"rb":0.012,"eren":0.006,"ab":0.033,"gg":-0.104,"hange":0.104,"lv":-0.002,"bo":0.016,"g2":-0.068,"mami":-0.015,"mv":0.015,"annie":0.006,"tu":-0.068,"a17":-0.045,"gu":0.065,"madoka":0.04,"cl":0.051,"kir":-0.018,"tr":-0.049,"homura":-0.018,"sayaka":0.007,"madara":0.037,"kyoko":0.011,"itachi":-0.01,"pain":0.063,"minato":0.063},"rd":{"zeke":0.025,"gg":0.055,"ar":0.065,"gd":0.005,"black":-0.023,"mik":0.049,"bj":0.035,"sas":0.012,"g2":-0.028,"mami":0.016,"lv":-0.003,"nar":0.032,"mg":-0.052,"rb":-0.041,"eren":-0.041,"ab":-0.027,"tu":0.018,"gi":0.045,"sak":-0.036,"beast":0.028,"kir":-0.025,"armin":0.055,"bo":0.008,"tr":0.024,"mv":-0.025,"za":-0.008,"cl":0.015,"gbk":-0.066,"gu":0.035,"jw":0.035,"hange":-0.036,"madoka":-0.032,"kf":-0.009,"annie":0.014,"a17":-0.005,"homura":-0.033,"sayaka":-0.029,"madara":-0.01,"kyoko":-0.007,"pain":-0.01,"itachi":-0.007,"minato":-0.023},"gi":{"zeke":0.093,"gg":-0.104,"ar":0.019,"mik":-0.082,"hange":-0.104,"tr":-0.103,"g2":-0.021,"mami":-0.07,"lv":0.104,"nar":-0.093,"tu":-0.038,"armin":0.074,"sak":-0.078,"cl":-0.103,"annie":0.104,"bo":0.095,"ab":-0.037,"madoka":-0.044,"kf":-0.028,"bj":0.06,"gd":-0.001,"beast":0.104,"a17":-0.006,"gbk":0.092,"za":-0.08,"gu":-0.027,"kir":-0.101,"rd":-0.045,"sas":0.09,"eren":0.004,"mg":-0.008,"jw":-0.057,"black":0.091,"rb":-0.019,"mv":-0.001,"homura":-0.071,"sayaka":0.052,"madara":-0.07,"kyoko":0.039,"itachi":0.005,"pain":-0.013,"minato":0.104},"a17":{"zeke":-0.025,"jw":0.017,"tu":-0.0,"tr":0.009,"gu":0.05,"gbk":-0.024,"nar":-0.042,"armin":-0.009,"annie":0.004,"black":0.002,"eren":0.05,"kir":-0.035,"hange":0.074,"gg":-0.013,"g2":-0.013,"ab":0.066,"bo":0.045,"mg":-0.006,"mv":-0.01,"gd":-0.003,"kf":0.012,"mik":-0.04,"gi":0.006,"bj":-0.017,"sak":0.062,"rb":0.045,"cl":-0.036,"za":0.015,"mami":-0.078,"lv":-0.059,"beast":0.003,"madoka":0.014,"ar":0.045,"rd":0.005,"sas":-0.032,"homura":-0.035,"sayaka":-0.004,"madara":0.002,"pain":0.005,"kyoko":0.003,"itachi":-0.034,"minato":-0.026},"jw":{"gu":0.01,"gg":-0.036,"a17":-0.017,"gd":0.038,"black":-0.046,"mik":0.022,"ab":-0.052,"lv":0.023,"bj":0.042,"ar":0.003,"tu":-0.013,"gbk":-0.015,"tr":-0.008,"annie":0.03,"sas":0.006,"sak":0.021,"cl":0.051,"madoka":0.009,"armin":0.03,"rb":0.033,"mg":0.031,"beast":0.027,"za":0.003,"mv":-0.008,"eren":-0.012,"gi":0.057,"hange":0.015,"mami":-0.036,"bo":-0.014,"kf":0.038,"rd":-0.035,"kir":0.011,"zeke":-0.001,"nar":-0.008,"g2":-0.037,"homura":0.012,"sayaka":-0.055,"madara":0.02,"kyoko":-0.012,"pain":0.011,"itachi":-0.017,"minato":0.004},"tu":{"gu":0.004,"gg":-0.047,"a17":0.0,"cl":-0.04,"zeke":-0.071,"za":0.011,"bo":0.025,"black":0.009,"gi":0.038,"hange":0.104,"mg":0.007,"nar":0.01,"armin":0.008,"beast":-0.055,"jw":0.013,"eren":0.021,"ab":0.04,"annie":0.016,"gbk":0.024,"sak":-0.035,"mv":-0.027,"rb":0.016,"kir":-0.009,"bj":-0.011,"kf":0.008,"mami":0.014,"rd":-0.018,"gd":-0.039,"madoka":0.022,"g2":0.035,"tr":0.034,"mik":0.094,"lv":-0.017,"ar":0.068,"sas":0.001,"homura":0.009,"sayaka":-0.055,"madara":0.011,"kyoko":0.052,"itachi":-0.004,"pain":0.016,"minato":-0.026},"beast":{"za":0.012,"gbk":-0.041,"cl":0.058,"g2":0.01,"annie":-0.039,"gd":0.035,"kir":-0.015,"black":-0.001,"kf":-0.059,"gu":0.05,"ar":-0.028,"tu":0.055,"tr":-0.004,"mv":-0.008,"madoka":0.039,"ab":0.001,"bo":-0.033,"mik":-0.061,"gi":-0.104,"zeke":0.084,"jw":-0.027,"hange":-0.076,"rd":-0.028,"nar":0.012,"lv":0.015,"armin":0.075,"rb":0.012,"sas":0.063,"gg":0.025,"mg":0.011,"eren":0.038,"a17":-0.003,"bj":0.053,"mami":-0.046,"sak":0.038,"homura":0.051,"sayaka":-0.0,"madara":0.007,"itachi":-0.042,"kyoko":-0.038,"pain":-0.004,"minato":0.009},"lv":{"za":0.005,"gbk":-0.016,"cl":0.034,"mik":0.014,"hange":-0.079,"tr":-0.047,"rd":0.003,"gi":-0.104,"nar":0.004,"jw":-0.023,"madoka":-0.012,"kf":-0.04,"eren":-0.043,"kir":0.018,"bj":0.039,"sas":0.045,"g2":0.078,"ab":0.011,"bo":-0.055,"gg":0.049,"gd":0.044,"mg":-0.018,"rb":-0.004,"sak":0.052,"beast":-0.015,"ar":0.002,"armin":0.033,"annie":-0.078,"mv":-0.023,"a17":0.059,"mami":0.034,"black":-0.03,"zeke":0.046,"tu":0.017,"gu":0.032,"homura":-0.027,"sayaka":0.01,"madara":0.006,"kyoko":-0.011,"itachi":0.048,"pain":-0.016,"minato":-0.03},"za":{"gu":0.039,"beast":-0.012,"lv":-0.005,"tu":-0.011,"mv":-0.063,"gd":-0.059,"bo":0.048,"kf":-0.091,"black":0.075,"cl":0.045,"gbk":-0.024,"madoka":0.088,"bj":0.007,"ar":0.049,"g2":0.062,"eren":0.041,"kir":-0.07,"hange":0.022,"annie":0.049,"mik":0.005,"gi":0.08,"tr":-0.032,"jw":-0.003,"ab":0.023,"mg":-0.09,"sas":0.014,"armin":-0.073,"a17":-0.015,"rb":0.066,"gg":-0.018,"zeke":-0.013,"rd":0.008,"nar":-0.007,"mami":-0.061,"sak":-0.095,"sayaka":-0.007,"homura":0.049,"madara":0.015,"kyoko":0.032,"pain":-0.053,"itachi":-0.007,"minato":-0.025},"cl":{"gu":0.025,"beast":-0.058,"lv":-0.034,"tu":0.04,"mv":0.033,"gd":0.05,"tr":-0.001,"gbk":-0.029,"za":-0.045,"madoka":-0.055,"g2":-0.014,"mami":-0.042,"sas":-0.104,"bo":0.034,"bj":-0.037,"gi":0.103,"rb":-0.016,"jw":-0.051,"armin":-0.01,"sak":0.064,"nar":0.044,"black":0.05,"zeke":0.002,"gg":0.02,"ab":0.068,"kir":-0.059,"mik":-0.053,"a17":0.036,"eren":0.06,"annie":0.01,"mg":-0.013,"rd":-0.015,"kf":-0.065,"hange":-0.011,"ar":-0.051,"homura":0.01,"sayaka":-0.019,"madara":-0.002,"kyoko":0.015,"itachi":0.043,"pain":-0.01,"minato":0.027},"tr":{"nar":0.005,"gu":-0.037,"gg":0.004,"lv":0.047,"eren":0.013,"gi":0.103,"cl":0.001,"ab":0.046,"a17":-0.009,"mv":-0.007,"g2":0.037,"bj":0.038,"kir":-0.027,"beast":0.004,"jw":0.008,"sak":-0.008,"sas":0.017,"black":-0.002,"hange":0.008,"mami":-0.012,"rb":0.04,"gbk":0.015,"za":0.032,"rd":-0.024,"madoka":-0.02,"mik":-0.006,"annie":-0.029,"zeke":-0.042,"armin":0.005,"bo":-0.02,"tu":-0.034,"gd":0.013,"mg":0.005,"kf":0.006,"ar":0.049,"homura":0.003,"sayaka":-0.025,"madara":0.013,"kyoko":0.005,"pain":0.006,"itachi":0.04,"minato":0.053},"mik":{"nar":0.02,"gu":0.047,"gg":-0.05,"lv":-0.014,"eren":0.033,"gi":0.082,"kir":-0.021,"black":0.013,"kf":-0.048,"ar":0.003,"jw":-0.022,"rd":-0.049,"bo":0.045,"gd":-0.064,"bj":0.07,"mg":-0.049,"rb":0.014,"za":-0.005,"ab":-0.052,"beast":0.061,"a17":0.04,"gbk":-0.046,"sak":-0.104,"g2":-0.004,"mv":-0.058,"cl":0.053,"sas":0.094,"hange":-0.043,"madoka":0.015,"armin":0.064,"tr":0.006,"annie":0.02,"zeke":-0.023,"tu":-0.094,"mami":0.073,"sayaka":-0.036,"homura":0.073,"madara":-0.039,"kyoko":-0.012,"itachi":0.02,"pain":0.045,"minato":0.03},"kir":{"nar":-0.026,"gu":0.018,"gg":0.017,"beast":0.015,"madoka":0.011,"mik":0.021,"mg":-0.041,"zeke":-0.023,"gbk":0.004,"tr":0.027,"annie":-0.019,"lv":-0.018,"za":0.07,"a17":0.035,"bo":-0.087,"armin":0.054,"tu":0.009,"gd":0.047,"g2":0.085,"gi":0.101,"ab":-0.055,"cl":0.059,"mv":-0.045,"sak":0.033,"rd":0.025,"mami":-0.011,"rb":0.037,"hange":-0.024,"kf":-0.009,"bj":0.015,"black":-0.002,"jw":-0.011,"eren":-0.049,"ar":0.018,"sas":-0.007,"homura":-0.031,"sayaka":0.027,"madara":-0.015,"kyoko":-0.03,"itachi":-0.012,"pain":0.011,"minato":-0.016},"bo":{"sak":-0.005,"madoka":-0.018,"mg":-0.022,"bj":-0.011,"nar":-0.022,"sas":-0.037,"za":-0.048,"mik":-0.045,"gu":0.012,"tu":-0.025,"cl":-0.034,"mv":0.048,"gi":-0.095,"eren":0.023,"gg":-0.023,"ab":0.012,"annie":-0.029,"beast":0.033,"lv":0.055,"a17":-0.045,"kir":0.087,"rb":-0.013,"kf":0.019,"mami":-0.018,"zeke":-0.042,"rd":-0.008,"g2":-0.064,"jw":0.014,"gbk":0.047,"ar":-0.016,"black":0.021,"tr":0.02,"armin":-0.019,"hange":-0.05,"gd":0.048,"homura":-0.01,"sayaka":0.045,"madara":0.082,"kyoko":0.082,"pain":0.056,"itachi":0.04,"minato":-0.012},"mg":{"hange":0.031,"bo":0.022,"bj":-0.017,"sak":0.07,"kf":-0.018,"annie":-0.061,"tu":-0.007,"mami":0.023,"mv":0.014,"g2":0.013,"armin":-0.038,"kir":0.041,"mik":0.049,"jw":-0.031,"gd":0.059,"a17":0.006,"rd":0.052,"ar":-0.104,"lv":0.018,"za":0.09,"black":-0.01,"gi":0.008,"eren":-0.02,"rb":-0.064,"gbk":-0.03,"ab":-0.042,"cl":0.013,"beast":-0.011,"zeke":-0.016,"madoka":0.06,"tr":-0.005,"gu":-0.003,"nar":0.006,"gg":0.046,"sas":-0.049,"homura":0.049,"sayaka":0.035,"madara":0.025,"kyoko":0.027,"itachi":-0.028,"pain":0.034,"minato":-0.032},"annie":{"beast":0.039,"gbk":0.043,"zeke":-0.003,"nar":-0.022,"sas":-0.001,"mg":0.061,"armin":-0.062,"mv":0.032,"g2":0.007,"bj":-0.003,"sak":0.044,"a17":-0.004,"kf":0.006,"kir":0.019,"jw":-0.03,"gi":-0.104,"eren":-0.072,"gg":-0.019,"tu":-0.016,"bo":0.029,"za":-0.049,"rb":0.031,"gu":0.016,"gd":-0.04,"black":0.042,"ab":0.032,"cl":-0.01,"tr":0.029,"madoka":-0.022,"mik":-0.02,"lv":0.078,"hange":-0.006,"mami":0.007,"ar":-0.006,"rd":-0.014,"homura":-0.014,"sayaka":0.05,"madara":0.041,"kyoko":-0.034,"itachi":0.007,"pain":0.049,"minato":0.045},"gd":{"beast":-0.035,"gbk":0.011,"zeke":-0.028,"ar":0.074,"jw":-0.038,"rd":-0.005,"cl":-0.05,"za":0.059,"mik":0.064,"gu":-0.019,"black":-0.035,"mg":-0.059,"mv":-0.014,"sak":0.022,"sas":-0.032,"gi":0.001,"a17":0.003,"lv":-0.044,"kir":-0.047,"ab":0.064,"annie":0.04,"madoka":0.001,"kf":-0.059,"tu":0.039,"g2":-0.008,"mami":0.0,"tr":-0.013,"bj":0.011,"hange":0.002,"bo":-0.048,"gg":0.009,"nar":-0.013,"armin":-0.001,"rb":0.035,"eren":0.015,"homura":0.008,"sayaka":0.019,"madara":0.03,"kyoko":0.01,"itachi":0.042,"pain":-0.037,"minato":-0.014},"eren":{"mik":-0.033,"hange":-0.047,"tr":-0.013,"annie":0.072,"bo":-0.023,"tu":-0.021,"lv":0.043,"za":-0.041,"a17":-0.05,"zeke":-0.014,"rd":0.041,"ar":-0.006,"sak":0.064,"gg":0.035,"madoka":-0.061,"nar":-0.036,"bj":-0.025,"black":0.008,"armin":0.015,"g2":0.021,"gi":-0.004,"cl":-0.06,"jw":0.012,"ab":0.023,"kf":0.0,"rb":-0.016,"gbk":0.063,"mg":0.02,"beast":-0.038,"gu":0.023,"sas":-0.042,"kir":0.049,"mami":-0.039,"mv":0.04,"gd":-0.015,"homura":-0.026,"sayaka":0.049,"madara":0.053,"kyoko":0.04,"itachi":0.002,"pain":0.001,"minato":0.029},"ab":{"tr":-0.046,"gu":-0.077,"gbk":0.036,"nar":0.043,"jw":0.052,"hange":-0.004,"tu":-0.04,"sak":-0.03,"gg":-0.032,"gi":0.037,"bo":-0.012,"beast":-0.001,"lv":-0.011,"a17":-0.066,"mik":0.052,"gd":-0.064,"cl":-0.068,"rd":0.027,"black":0.018,"mv":0.056,"rb":-0.056,"za":-0.023,"kir":0.055,"g2":0.01,"ar":-0.033,"mami":0.048,"annie":-0.032,"armin":-0.035,"eren":-0.023,"madoka":-0.033,"mg":0.042,"zeke":0.054,"kf":0.033,"bj":-0.083,"sas":0.018,"homura":-0.0,"sayaka":0.033,"madara":0.045,"kyoko":-0.037,"itachi":0.005,"pain":0.032,"minato":0.104},"armin":{"a17":0.009,"gi":-0.074,"hange":0.071,"tu":-0.008,"mami":-0.029,"annie":0.062,"gu":-0.009,"ar":0.064,"mg":0.038,"zeke":0.02,"sak":0.017,"kf":0.046,"jw":-0.03,"cl":0.01,"bj":-0.036,"rb":0.019,"kir":-0.054,"mv":-0.104,"madoka":-0.006,"g2":-0.015,"nar":-0.012,"rd":-0.055,"ab":0.035,"eren":-0.015,"lv":-0.033,"za":0.073,"beast":-0.075,"mik":-0.064,"black":-0.008,"gbk":0.024,"tr":-0.005,"sas":0.04,"bo":0.019,"gg":-0.006,"gd":0.001,"homura":-0.013,"sayaka":0.002,"madara":0.018,"kyoko":-0.034,"pain":0.04,"itachi":-0.008,"minato":-0.024},"rb":{"sak":-0.04,"nar":0.03,"cl":0.016,"sas":-0.019,"jw":-0.033,"kf":-0.0,"mik":-0.014,"armin":-0.019,"tu":-0.016,"annie":-0.031,"g2":0.009,"rd":0.041,"ar":-0.012,"lv":0.004,"gbk":0.008,"tr":-0.04,"bo":0.013,"ab":0.056,"a17":-0.045,"za":-0.066,"eren":0.016,"hange":-0.026,"beast":-0.012,"mami":-0.034,"gu":0.041,"mv":0.023,"gi":0.019,"mg":0.064,"madoka":0.026,"kir":-0.037,"black":0.051,"zeke":0.075,"bj":-0.03,"gg":0.047,"gd":-0.035,"homura":-0.01,"sayaka":0.055,"madara":-0.033,"kyoko":0.024,"itachi":0.065,"pain":0.039,"minato":0.04},"homura":{"beast":-0.051,"sayaka":-0.001,"mv":0.032,"zeke":-0.049,"kf":-0.017,"madoka":-0.022,"g2":0.058,"a17":0.035,"gi":0.071,"gg":-0.05,"jw":-0.012,"rd":0.033,"nar":-0.027,"mg":-0.049,"cl":-0.01,"gu":-0.023,"rb":0.01,"lv":0.027,"hange":-0.005,"tu":-0.009,"ab":0.0,"mami":-0.046,"armin":0.013,"annie":0.014,"eren":0.026,"bo":0.01,"sak":-0.011,"bj":-0.02,"ar":0.018,"tr":-0.003,"za":-0.049,"mik":-0.073,"gd":-0.008,"sas":-0.037,"gbk":0.04,"kir":0.031,"black":0.045,"madara":0.049,"kyoko":0.012,"pain":-0.005,"itachi":0.03,"minato":0.007},"sayaka":{"homura":0.001,"g2":-0.013,"nar":-0.003,"madoka":0.018,"za":0.007,"lv":-0.01,"mik":0.036,"sas":-0.044,"tu":0.055,"ar":-0.007,"black":-0.059,"armin":-0.002,"gi":-0.052,"mv":0.013,"eren":-0.049,"mami":0.018,"rb":-0.055,"ab":-0.033,"bo":-0.045,"bj":0.042,"hange":-0.003,"rd":0.029,"a17":0.004,"kir":-0.027,"gbk":-0.012,"sak":0.06,"tr":0.025,"gd":-0.019,"gg":0.034,"zeke":-0.002,"jw":0.055,"cl":0.019,"kf":-0.07,"mg":-0.035,"annie":-0.05,"gu":0.006,"beast":0.0,"madara":0.053,"kyoko":0.029,"itachi":-0.004,"pain":0.027,"minato":0.007},"madara":{"gg":0.031,"gbk":0.012,"homura":-0.049,"gi":0.07,"bo":-0.082,"tu":-0.011,"ar":-0.037,"armin":-0.018,"bj":-0.014,"mik":0.039,"gu":-0.029,"za":-0.015,"sayaka":-0.053,"eren":-0.053,"rd":0.01,"cl":0.002,"ab":-0.045,"mg":-0.025,"beast":-0.007,"tr":-0.013,"black":-0.022,"g2":0.031,"mami":0.059,"sak":-0.05,"hange":0.002,"rb":0.033,"zeke":-0.034,"madoka":-0.085,"nar":0.014,"lv":-0.006,"kf":0.01,"sas":0.03,"mv":0.027,"kir":0.015,"annie":-0.041,"jw":-0.02,"a17":-0.002,"gd":-0.03,"kyoko":0.078,"itachi":0.01,"pain":0.06,"minato":0.036},"kyoko":{"pain":-0.02,"madara":-0.078,"lv":0.011,"gu":0.025,"sayaka":-0.029,"rb":-0.024,"bo":-0.082,"cl":-0.015,"madoka":-0.046,"kir":0.03,"hange":0.032,"homura":-0.012,"zeke":-0.011,"sak":-0.014,"bj":-0.013,"tr":-0.005,"mik":0.012,"mv":-0.012,"mg":-0.027,"black":-0.048,"annie":0.034,"ar":-0.011,"eren":-0.04,"gbk":-0.048,"ab":0.037,"gg":0.011,"kf":-0.022,"armin":0.034,"tu":-0.052,"g2":-0.039,"za":-0.032,"rd":0.007,"gd":-0.01,"itachi":-0.002,"mami":-0.024,"sas":0.006,"jw":0.012,"a17":-0.003,"beast":0.038,"nar":0.011,"gi":-0.039,"minato":0.004},"pain":{"kyoko":0.02,"mv":-0.006,"gg":0.025,"homura":0.005,"tr":-0.006,"itachi":0.016,"armin":-0.04,"a17":-0.005,"ab":-0.032,"sak":-0.005,"sas":-0.026,"gbk":-0.036,"bj":-0.06,"ar":-0.063,"rd":0.01,"g2":0.005,"rb":-0.039,"lv":0.016,"za":0.053,"bo":-0.056,"jw":-0.011,"gd":0.037,"annie":-0.049,"zeke":0.044,"mg":-0.034,"hange":0.049,"beast":0.004,"gu":-0.039,"madoka":0.042,"madara":-0.06,"eren":-0.001,"sayaka":-0.027,"cl":0.01,"mami":0.019,"kir":-0.011,"black":-0.008,"gi":0.013,"mik":-0.045,"nar":-0.052,"tu":-0.016,"kf":-0.042,"minato":-0.052},"itachi":{"cl":-0.043,"gu":-0.034,"lv":-0.048,"ab":-0.005,"mv":0.024,"pain":-0.016,"kyoko":0.002,"kir":0.012,"tu":0.004,"nar":-0.024,"sayaka":0.004,"beast":0.042,"eren":-0.002,"madara":-0.01,"rb":-0.065,"ar":0.01,"mami":-0.007,"mik":-0.02,"gd":-0.042,"g2":0.009,"annie":-0.007,"black":-0.016,"madoka":-0.032,"armin":0.008,"mg":0.028,"bo":-0.04,"tr":-0.04,"bj":-0.001,"gbk":-0.018,"hange":0.007,"jw":0.017,"kf":-0.034,"sak":-0.039,"gg":0.001,"sas":-0.037,"za":0.007,"homura":-0.03,"zeke":-0.018,"gi":-0.005,"rd":0.007,"a17":0.034,"minato":0.005},"minato":{"kf":0.025,"hange":-0.0,"tu":0.026,"mami":0.015,"bj":0.007,"gg":0.027,"gu":0.058,"ar":-0.063,"a17":0.026,"sayaka":-0.007,"mik":-0.03,"mg":0.032,"gi":-0.104,"kir":0.016,"annie":-0.045,"madara":-0.036,"sas":0.028,"armin":0.024,"bo":0.012,"rb":-0.04,"homura":-0.007,"jw":-0.004,"za":0.025,"sak":0.041,"cl":-0.027,"itachi":-0.005,"black":0.034,"ab":-0.104,"pain":0.052,"rd":0.023,"eren":-0.029,"madoka":0.034,"g2":0.036,"tr":-0.053,"nar":0.029,"mv":-0.001,"gbk":-0.03,"zeke":0.029,"kyoko":-0.004,"beast":-0.009,"gd":0.014,"lv":0.03}},"syn":{"gbk":{"mv":0.053,"madoka":0.029,"black":0.052,"gu":-0.086,"kf":-0.04,"zeke":-0.031,"za":0.047,"cl":-0.043,"beast":0.016,"tr":0.093,"annie":-0.037,"ab":-0.033,"tu":0.039,"a17":-0.041,"gd":0.059,"mg":-0.103,"lv":0.096,"eren":-0.037,"rb":-0.049,"jw":0.076,"armin":-0.009,"kir":-0.004,"mik":-0.033,"sak":0.009,"mami":0.027,"bo":-0.017,"gi":0.033,"ar":-0.01,"nar":-0.021,"hange":0.059,"g2":0.033,"rd":0.001,"sas":-0.063,"gg":0.001,"bj":-0.002,"homura":-0.058,"sayaka":-0.052,"madara":0.025,"kyoko":-0.054,"itachi":-0.024,"pain":-0.003,"minato":0.04},"mv":{"gbk":0.053,"madoka":-0.043,"mami":-0.03,"hange":-0.025,"tu":-0.047,"gd":-0.043,"g2":0.039,"bj":-0.041,"cl":-0.009,"sak":-0.043,"a17":0.008,"black":0.023,"mg":0.037,"ar":-0.003,"rd":-0.023,"annie":0.038,"beast":-0.07,"gu":-0.015,"mik":-0.017,"kir":0.011,"kf":0.041,"rb":0.023,"jw":0.052,"tr":0.012,"gi":0.002,"bo":0.017,"armin":-0.04,"eren":-0.019,"za":0.01,"gg":-0.031,"zeke":0.018,"sas":0.049,"lv":-0.047,"ab":0.08,"nar":0.025,"sayaka":0.015,"homura":0.019,"madara":0.037,"kyoko":0.014,"itachi":0.037,"pain":-0.015,"minato":-0.035},"madoka":{"gbk":0.029,"mv":-0.043,"g2":-0.023,"bj":-0.027,"sak":-0.045,"mg":0.029,"beast":0.075,"mik":0.002,"za":-0.019,"tu":-0.113,"cl":-0.021,"kf":0.0,"ab":-0.02,"annie":-0.044,"nar":0.066,"rd":0.098,"mami":0.042,"gi":0.012,"armin":0.013,"hange":-0.043,"black":0.005,"eren":-0.065,"lv":0.008,"jw":0.023,"kir":0.018,"a17":-0.091,"bo":-0.009,"gu":-0.084,"gg":0.052,"sas":0.035,"gd":0.01,"tr":-0.016,"rb":-0.045,"zeke":0.057,"ar":0.045,"homura":0.004,"sayaka":0.07,"madara":-0.024,"kyoko":-0.032,"itachi":-0.068,"pain":-0.043,"minato":-0.008},"sak":{"sas":0.031,"gu":0.035,"rd":0.045,"gi":0.007,"ar":-0.003,"mami":-0.002,"madoka":-0.045,"mg":-0.001,"kf":0.06,"annie":-0.076,"a17":-0.029,"nar":0.008,"cl":0.027,"tu":-0.077,"gg":-0.023,"mv":-0.043,"armin":0.028,"rb":-0.008,"gd":-0.015,"za":-0.025,"bj":0.033,"g2":-0.05,"eren":-0.016,"kir":-0.008,"ab":-0.013,"hange":-0.076,"mik":0.03,"lv":0.012,"gbk":0.009,"tr":0.035,"jw":0.026,"bo":0.005,"black":0.023,"zeke":-0.037,"beast":0.059,"sayaka":-0.02,"homura":0.004,"madara":0.054,"pain":0.009,"kyoko":0.036,"itachi":-0.062,"minato":0.031},"sas":{"sak":0.031,"gu":0.094,"nar":-0.021,"mg":0.025,"bj":-0.039,"ar":-0.029,"bo":0.015,"beast":-0.02,"cl":-0.028,"lv":-0.027,"gi":-0.028,"black":-0.038,"kf":0.004,"hange":0.022,"kir":0.013,"armin":0.001,"rb":0.041,"tr":-0.038,"zeke":0.062,"eren":0.005,"tu":0.049,"za":-0.014,"jw":0.037,"rd":0.006,"madoka":0.035,"mv":0.049,"annie":0.032,"mik":-0.014,"gg":-0.015,"mami":-0.007,"gbk":-0.063,"ab":-0.009,"gd":0.013,"g2":-0.037,"a17":-0.002,"homura":0.005,"sayaka":-0.066,"madara":-0.047,"kyoko":-0.07,"itachi":0.013,"pain":-0.03,"minato":0.065},"gu":{"sak":0.035,"sas":0.094,"black":-0.029,"gbk":-0.086,"gg":0.031,"a17":-0.113,"beast":0.101,"lv":0.032,"nar":0.041,"bo":-0.055,"ar":-0.035,"tr":0.006,"za":-0.002,"mik":0.045,"tu":-0.001,"mg":0.021,"zeke":0.026,"mami":0.065,"rb":-0.086,"gd":0.083,"armin":0.028,"mv":-0.015,"kir":0.037,"hange":0.09,"g2":0.071,"ab":-0.027,"gi":0.033,"jw":0.06,"eren":-0.026,"annie":-0.065,"rd":-0.005,"madoka":-0.084,"kf":0.046,"bj":-0.02,"cl":-0.113,"sayaka":0.021,"homura":-0.038,"madara":-0.052,"pain":-0.042,"kyoko":-0.019,"itachi":-0.014,"minato":-0.025},"mami":{"mv":-0.03,"hange":-0.023,"ar":-0.045,"sak":-0.002,"g2":-0.026,"lv":-0.049,"tu":0.036,"annie":-0.101,"rb":0.094,"gu":0.065,"black":-0.007,"rd":-0.062,"kf":0.049,"za":-0.015,"madoka":0.042,"mik":-0.062,"beast":-0.001,"bo":0.02,"bj":0.025,"gbk":0.027,"eren":0.028,"a17":0.066,"zeke":0.031,"nar":-0.015,"cl":0.113,"gi":0.046,"gg":-0.046,"gd":-0.015,"ab":0.012,"mg":-0.002,"sas":-0.007,"kir":-0.029,"tr":0.028,"jw":0.012,"armin":0.032,"homura":-0.025,"sayaka":-0.002,"madara":-0.029,"kyoko":-0.043,"pain":0.004,"itachi":0.018,"minato":0.003},"hange":{"mami":-0.023,"mv":-0.025,"bo":-0.014,"bj":-0.025,"mik":0.059,"tr":0.02,"a17":0.113,"gi":0.05,"nar":-0.002,"jw":-0.044,"eren":-0.011,"kir":0.022,"kf":0.003,"cl":-0.023,"g2":-0.016,"gu":0.09,"rd":-0.031,"lv":0.019,"ar":-0.025,"sas":0.022,"sak":-0.076,"za":-0.063,"rb":0.042,"ab":-0.052,"madoka":-0.043,"black":-0.028,"tu":0.022,"gd":-0.008,"gbk":0.059,"zeke":-0.01,"armin":-0.021,"annie":-0.029,"mg":-0.026,"beast":0.001,"gg":0.079,"homura":0.027,"sayaka":0.034,"madara":-0.002,"kyoko":-0.038,"itachi":0.014,"pain":0.012,"minato":0.027},"black":{"gu":-0.029,"gbk":0.052,"kir":-0.016,"kf":-0.008,"gd":-0.025,"mik":0.029,"rd":-0.003,"bo":-0.013,"cl":0.023,"armin":-0.054,"annie":0.053,"zeke":-0.029,"za":0.009,"mg":-0.042,"mv":0.023,"sas":-0.038,"gi":-0.011,"bj":0.029,"nar":0.013,"mami":-0.007,"rb":-0.006,"beast":-0.035,"jw":-0.002,"madoka":0.005,"eren":-0.01,"gg":-0.078,"lv":-0.067,"ab":0.113,"hange":-0.028,"ar":0.09,"g2":-0.017,"sak":0.023,"a17":-0.02,"tu":0.062,"tr":0.025,"homura":0.02,"sayaka":-0.008,"madara":-0.026,"kyoko":0.03,"itachi":0.082,"pain":-0.047,"minato":-0.063},"g2":{"madoka":-0.023,"bj":0.079,"annie":-0.042,"gd":-0.035,"mami":-0.026,"lv":-0.007,"mv":0.039,"ar":0.041,"zeke":0.029,"ab":0.03,"bo":0.023,"nar":-0.055,"cl":0.012,"a17":-0.027,"hange":-0.016,"gu":0.071,"sak":-0.05,"za":-0.025,"mik":0.024,"armin":0.015,"gi":-0.057,"rd":0.025,"beast":-0.025,"tr":-0.026,"rb":-0.009,"mg":-0.01,"black":-0.017,"gbk":0.033,"tu":0.028,"gg":-0.025,"jw":0.052,"eren":-0.004,"kir":-0.004,"sas":-0.037,"kf":0.013,"homura":0.037,"sayaka":-0.024,"madara":0.006,"kyoko":0.041,"pain":0.056,"itachi":0.025,"minato":0.019},"bj":{"madoka":-0.027,"g2":0.079,"hange":-0.025,"bo":-0.027,"nar":0.033,"sas":-0.039,"ar":-0.077,"ab":0.086,"lv":0.013,"mv":-0.041,"gi":-0.059,"rb":-0.067,"mg":0.017,"cl":-0.053,"kf":0.018,"tr":0.059,"gd":0.064,"black":0.029,"kir":-0.036,"sak":0.033,"za":-0.043,"annie":0.047,"eren":-0.017,"beast":0.013,"armin":-0.01,"mami":0.025,"a17":0.05,"gg":-0.03,"zeke":0.026,"tu":0.049,"jw":-0.03,"gu":-0.02,"rd":-0.031,"mik":0.047,"gbk":-0.002,"homura":-0.004,"sayaka":-0.054,"madara":-0.036,"kyoko":0.066,"pain":-0.027,"itachi":0.007,"minato":0.07},"gg":{"nar":-0.034,"kf":0.018,"zeke":0.034,"ar":-0.047,"gu":0.031,"a17":0.055,"gi":-0.037,"eren":0.113,"tu":0.012,"sak":-0.023,"tr":0.042,"kir":0.004,"za":0.029,"ab":-0.034,"rd":-0.034,"rb":0.046,"mik":-0.011,"annie":0.001,"armin":-0.017,"cl":-0.015,"black":-0.078,"mg":-0.026,"gd":0.024,"jw":-0.038,"madoka":0.052,"bj":-0.03,"mv":-0.031,"lv":-0.011,"bo":0.023,"mami":-0.046,"sas":-0.015,"beast":0.033,"g2":-0.025,"gbk":0.001,"hange":0.079,"homura":0.072,"sayaka":-0.023,"madara":0.024,"kyoko":0.034,"pain":0.015,"itachi":-0.027,"minato":-0.103},"nar":{"gg":-0.034,"kf":-0.041,"gu":0.041,"sas":-0.021,"mg":0.017,"bj":0.033,"tu":-0.026,"armin":-0.015,"jw":-0.013,"hange":-0.002,"za":-0.029,"lv":-0.033,"sak":0.008,"cl":0.048,"g2":-0.055,"black":0.013,"madoka":0.066,"rd":-0.018,"bo":0.022,"gi":0.077,"gd":-0.046,"zeke":-0.046,"tr":-0.009,"rb":0.014,"kir":0.012,"beast":-0.007,"eren":0.031,"mami":-0.015,"mik":-0.055,"gbk":-0.021,"ab":-0.014,"ar":-0.025,"a17":0.031,"mv":0.025,"annie":0.005,"homura":0.017,"sayaka":-0.038,"madara":-0.021,"kyoko":-0.059,"pain":-0.006,"itachi":0.007,"minato":0.022},"kf":{"gg":0.018,"nar":-0.041,"zeke":-0.068,"gbk":-0.04,"sak":0.06,"annie":0.045,"kir":0.051,"black":-0.008,"rd":0.033,"bo":0.029,"gd":-0.01,"a17":0.067,"madoka":0.0,"jw":0.039,"cl":0.01,"hange":0.003,"bj":0.018,"armin":-0.104,"mv":0.041,"sas":0.004,"eren":0.044,"mami":0.049,"ab":0.014,"ar":-0.014,"za":-0.002,"rb":-0.009,"mik":-0.095,"gi":0.047,"tu":-0.02,"gu":0.046,"tr":-0.017,"mg":-0.003,"beast":-0.012,"lv":0.028,"g2":0.013,"sayaka":-0.006,"homura":0.012,"madara":0.022,"kyoko":-0.047,"pain":0.029,"itachi":-0.032,"minato":-0.067},"zeke":{"gg":0.034,"ar":0.08,"jw":-0.028,"tu":0.049,"kf":-0.068,"gbk":-0.031,"beast":-0.029,"cl":0.002,"za":0.001,"mg":-0.076,"gu":0.026,"black":-0.029,"g2":0.029,"lv":-0.065,"tr":0.004,"ab":-0.004,"annie":0.027,"nar":-0.046,"rb":0.097,"sas":0.062,"rd":-0.002,"eren":0.037,"mik":-0.054,"gi":0.007,"kir":-0.029,"bj":0.026,"mami":0.031,"mv":0.018,"gd":-0.06,"bo":-0.051,"hange":-0.01,"a17":0.061,"armin":0.011,"madoka":0.057,"sak":-0.037,"homura":-0.026,"sayaka":-0.062,"madara":0.02,"kyoko":0.019,"pain":-0.02,"itachi":0.036,"minato":-0.069},"ar":{"zeke":0.08,"gg":-0.047,"sak":-0.003,"mami":-0.045,"bo":-0.021,"gu":-0.035,"jw":-0.005,"rd":-0.013,"bj":-0.077,"sas":-0.029,"tu":0.04,"g2":0.041,"mv":-0.003,"lv":-0.011,"hange":-0.025,"eren":0.008,"kir":-0.039,"mik":-0.006,"gi":0.02,"mg":0.036,"armin":-0.019,"ab":0.001,"kf":-0.014,"za":-0.006,"tr":0.074,"rb":0.005,"gbk":-0.01,"black":0.09,"beast":-0.031,"cl":-0.003,"nar":-0.025,"annie":0.056,"a17":0.095,"gd":-0.029,"madoka":0.045,"homura":-0.023,"sayaka":-0.046,"madara":-0.03,"kyoko":0.016,"itachi":0.038,"pain":0.03,"minato":0.033},"rd":{"gi":0.019,"sak":0.045,"ar":-0.013,"jw":0.027,"black":-0.003,"kf":0.033,"cl":-0.021,"mv":-0.023,"lv":-0.057,"hange":-0.031,"mami":-0.062,"annie":-0.059,"gg":-0.034,"madoka":0.098,"nar":-0.018,"g2":0.025,"beast":-0.007,"za":-0.021,"rb":0.018,"bo":0.017,"eren":0.056,"mg":0.016,"tr":0.005,"gu":-0.005,"zeke":-0.002,"armin":-0.014,"sas":0.006,"kir":0.041,"mik":-0.051,"tu":0.026,"gd":-0.01,"gbk":0.001,"bj":-0.031,"ab":0.038,"a17":0.065,"sayaka":-0.009,"homura":-0.017,"madara":0.079,"kyoko":-0.031,"itachi":-0.047,"pain":0.021,"minato":-0.089},"gi":{"rd":0.019,"sak":0.007,"lv":0.008,"eren":0.043,"cl":-0.015,"a17":-0.026,"hange":0.05,"bj":-0.059,"rb":-0.066,"gg":-0.037,"jw":-0.062,"bo":-0.016,"sas":-0.028,"black":-0.011,"kir":-0.06,"tr":-0.041,"mik":0.024,"ab":-0.023,"tu":0.019,"ar":0.02,"armin":0.032,"g2":-0.057,"gd":0.011,"nar":0.077,"madoka":0.012,"gu":0.033,"mv":0.002,"za":-0.041,"mg":0.021,"kf":0.047,"annie":-0.053,"gbk":0.033,"zeke":0.007,"beast":-0.003,"mami":0.046,"homura":0.017,"sayaka":0.02,"madara":-0.016,"kyoko":-0.01,"pain":-0.023,"itachi":-0.025,"minato":0.018},"a17":{"gu":-0.113,"gg":0.055,"cl":-0.113,"ab":-0.098,"gi":-0.026,"hange":0.113,"sak":-0.029,"kf":0.067,"lv":0.042,"za":0.07,"mv":0.008,"beast":0.028,"rb":-0.075,"kir":-0.012,"gd":-0.019,"mik":0.037,"gbk":-0.041,"g2":-0.027,"jw":0.009,"mg":0.034,"armin":0.051,"madoka":-0.091,"bj":0.05,"mami":0.066,"tr":-0.04,"bo":-0.009,"tu":-0.047,"zeke":0.061,"black":-0.02,"eren":-0.012,"nar":0.031,"ar":0.095,"annie":-0.013,"sas":-0.002,"rd":0.065,"homura":0.022,"sayaka":0.06,"madara":-0.001,"kyoko":-0.001,"itachi":-0.067,"pain":-0.059,"minato":0.028},"jw":{"zeke":-0.028,"tu":-0.079,"ar":-0.005,"rd":0.027,"nar":-0.013,"hange":-0.044,"armin":-0.057,"beast":-0.043,"kir":0.013,"rb":-0.014,"bo":0.04,"gi":-0.062,"cl":0.017,"kf":0.039,"mik":-0.025,"gd":0.075,"ab":-0.033,"a17":0.009,"lv":0.026,"mv":0.052,"za":0.013,"gu":0.06,"gbk":0.076,"black":-0.002,"madoka":0.023,"tr":0.004,"gg":-0.038,"eren":-0.056,"sas":0.037,"bj":-0.03,"sak":0.026,"g2":0.052,"mami":0.012,"mg":0.075,"annie":0.08,"homura":-0.048,"sayaka":0.067,"madara":-0.081,"kyoko":-0.051,"itachi":-0.07,"pain":0.022,"minato":-0.064},"tu":{"zeke":0.049,"jw":-0.079,"mv":-0.047,"gd":-0.075,"za":0.064,"madoka":-0.113,"nar":-0.026,"armin":0.032,"mami":0.036,"annie":-0.004,"gu":-0.001,"ar":0.04,"kir":0.02,"bo":-0.053,"sak":-0.077,"gg":0.012,"tr":0.021,"lv":0.055,"mik":0.069,"gbk":0.039,"ab":-0.032,"gi":0.019,"eren":0.018,"mg":0.095,"rb":-0.028,"kf":-0.02,"sas":0.049,"hange":0.022,"cl":-0.003,"bj":0.049,"rd":0.026,"a17":-0.047,"beast":0.009,"black":0.062,"g2":0.028,"homura":0.046,"sayaka":0.042,"madara":0.005,"kyoko":0.011,"pain":-0.023,"itachi":-0.029,"minato":0.064},"beast":{"gu":0.101,"lv":-0.051,"gbk":0.016,"zeke":-0.029,"madoka":0.075,"mik":-0.018,"armin":-0.012,"jw":-0.043,"kir":0.104,"sas":-0.02,"bo":0.024,"a17":0.028,"black":-0.035,"mv":-0.07,"rb":0.048,"za":-0.034,"ab":-0.021,"eren":0.011,"rd":-0.007,"g2":-0.025,"mami":-0.001,"bj":0.013,"tr":-0.022,"cl":0.025,"annie":0.025,"nar":-0.007,"gi":-0.003,"gd":0.008,"ar":-0.031,"tu":0.009,"mg":-0.008,"gg":0.033,"kf":-0.012,"sak":0.059,"hange":0.001,"sayaka":0.011,"homura":0.03,"madara":-0.017,"kyoko":-0.037,"itachi":0.021,"pain":0.01,"minato":-0.072},"lv":{"gu":0.032,"beast":-0.051,"eren":0.046,"gi":0.008,"g2":-0.007,"mami":-0.049,"ab":-0.014,"bj":0.013,"nar":-0.033,"za":-0.002,"a17":0.042,"zeke":-0.065,"sas":-0.027,"tu":0.055,"annie":0.038,"mik":-0.045,"tr":-0.052,"rd":-0.057,"ar":-0.011,"kir":0.013,"hange":0.019,"cl":0.055,"jw":0.026,"gbk":0.096,"gd":-0.078,"sak":0.012,"madoka":0.008,"black":-0.067,"armin":-0.001,"rb":0.041,"gg":-0.011,"kf":0.028,"mv":-0.047,"mg":-0.012,"bo":0.045,"homura":-0.013,"sayaka":-0.044,"madara":0.055,"pain":-0.016,"kyoko":-0.002,"itachi":-0.019,"minato":-0.042},"za":{"gbk":0.047,"cl":-0.029,"zeke":0.001,"mik":-0.069,"gu":-0.002,"madoka":-0.019,"tu":0.064,"nar":-0.029,"lv":-0.002,"black":0.009,"a17":0.07,"gg":0.029,"kir":-0.033,"sak":-0.025,"bj":-0.043,"beast":-0.034,"rb":0.109,"armin":-0.041,"g2":-0.025,"eren":0.007,"mami":-0.015,"mg":-0.033,"jw":0.013,"ar":-0.006,"kf":-0.002,"hange":-0.063,"rd":-0.021,"gi":-0.041,"annie":0.05,"sas":-0.014,"mv":0.01,"tr":0.022,"gd":-0.017,"bo":0.04,"ab":0.018,"homura":0.037,"sayaka":-0.052,"madara":0.01,"kyoko":0.058,"itachi":0.008,"pain":0.068,"minato":0.005},"cl":{"za":-0.029,"gbk":-0.043,"zeke":0.002,"ab":0.065,"a17":-0.113,"bo":0.038,"black":0.023,"rd":-0.021,"gi":-0.015,"mv":-0.009,"madoka":-0.021,"sak":0.027,"nar":0.048,"sas":-0.028,"jw":0.017,"kf":0.01,"hange":-0.023,"bj":-0.053,"g2":0.012,"eren":-0.004,"rb":-0.105,"lv":0.055,"mg":-0.016,"tr":0.021,"gg":-0.015,"beast":0.025,"tu":-0.003,"mami":0.113,"ar":-0.003,"gd":0.006,"mik":0.034,"gu":-0.113,"annie":-0.006,"kir":-0.031,"armin":-0.017,"homura":0.061,"sayaka":0.054,"madara":-0.021,"itachi":-0.048,"kyoko":-0.018,"pain":-0.023,"minato":-0.014},"tr":{"mik":-0.008,"kir":0.013,"hange":0.02,"gu":0.006,"gbk":0.093,"mg":-0.033,"annie":0.004,"gg":0.042,"tu":0.021,"bj":0.059,"gd":-0.019,"lv":-0.052,"zeke":0.004,"gi":-0.041,"mv":0.012,"rb":0.052,"nar":-0.009,"sas":-0.038,"cl":0.021,"beast":-0.022,"rd":0.005,"ab":-0.024,"eren":0.053,"g2":-0.026,"ar":0.074,"jw":0.004,"kf":-0.017,"za":0.022,"armin":-0.02,"a17":-0.04,"bo":0.011,"sak":0.035,"mami":0.028,"madoka":-0.016,"black":0.025,"homura":-0.001,"sayaka":0.012,"madara":-0.047,"itachi":-0.022,"kyoko":-0.056,"pain":-0.023,"minato":-0.002},"mik":{"tr":-0.008,"kir":-0.004,"hange":0.059,"beast":-0.018,"madoka":0.002,"gd":-0.049,"black":0.029,"za":-0.069,"gu":0.045,"armin":-0.069,"jw":-0.025,"annie":0.018,"bo":0.005,"a17":0.037,"lv":-0.045,"tu":0.069,"gi":0.024,"mv":-0.017,"mg":-0.006,"ab":0.033,"g2":0.024,"ar":-0.006,"rb":0.061,"gg":-0.011,"mami":-0.062,"sak":0.03,"kf":-0.095,"gbk":-0.033,"eren":0.066,"zeke":-0.054,"nar":-0.055,"rd":-0.051,"sas":-0.014,"cl":0.034,"bj":0.047,"homura":0.038,"sayaka":-0.012,"madara":0.063,"pain":0.032,"itachi":0.035,"kyoko":-0.008,"minato":0.032},"kir":{"tr":0.013,"mik":-0.004,"black":-0.016,"kf":0.051,"armin":0.011,"tu":0.02,"beast":0.104,"jw":0.013,"eren":0.03,"hange":0.022,"gg":0.004,"za":-0.033,"rb":0.021,"a17":-0.012,"gi":-0.06,"ab":-0.047,"bj":-0.036,"gu":0.037,"lv":0.013,"mv":0.011,"annie":0.077,"sak":-0.008,"ar":-0.039,"sas":0.013,"bo":0.009,"gbk":-0.004,"nar":0.012,"mg":-0.025,"madoka":0.018,"zeke":-0.029,"gd":0.028,"rd":0.041,"mami":-0.029,"cl":-0.031,"g2":-0.004,"homura":0.037,"sayaka":0.053,"madara":0.01,"kyoko":-0.006,"pain":-0.036,"itachi":-0.03,"minato":0.031},"bo":{"hange":-0.014,"bj":-0.027,"gu":-0.055,"ar":-0.021,"kf":0.029,"gd":0.036,"black":-0.013,"cl":0.038,"sas":0.015,"beast":0.024,"annie":-0.001,"tu":-0.053,"rb":-0.022,"jw":0.04,"gi":-0.016,"g2":0.023,"ab":-0.025,"mik":0.005,"armin":0.001,"nar":0.022,"kir":0.009,"eren":-0.09,"mami":0.02,"rd":0.017,"mv":0.017,"gbk":-0.017,"madoka":-0.009,"a17":-0.009,"tr":0.011,"gg":0.023,"zeke":-0.051,"sak":0.005,"za":0.04,"mg":0.009,"lv":0.045,"homura":-0.112,"sayaka":-0.031,"madara":-0.043,"kyoko":0.027,"itachi":0.039,"pain":-0.023,"minato":0.045},"mg":{"sak":-0.001,"madoka":0.029,"nar":0.017,"sas":0.025,"armin":0.023,"tr":-0.033,"annie":-0.017,"zeke":-0.076,"gu":0.021,"bj":0.017,"rb":0.079,"black":-0.042,"mv":0.037,"eren":-0.022,"mik":-0.006,"ab":-0.026,"gbk":-0.103,"gd":0.048,"a17":0.034,"tu":0.095,"ar":0.036,"za":-0.033,"gi":0.021,"cl":-0.016,"gg":-0.026,"rd":0.016,"kir":-0.025,"g2":-0.01,"beast":-0.008,"mami":-0.002,"kf":-0.003,"jw":0.075,"hange":-0.026,"lv":-0.012,"bo":0.009,"homura":0.013,"sayaka":-0.052,"madara":0.027,"kyoko":0.064,"itachi":0.027,"pain":-0.038,"minato":-0.103},"annie":{"g2":-0.042,"gd":-0.023,"sak":-0.076,"kf":0.045,"tu":-0.004,"mami":-0.101,"mg":-0.017,"tr":0.004,"armin":0.042,"black":0.053,"gbk":-0.037,"bo":-0.001,"ab":0.013,"madoka":-0.044,"mik":0.018,"lv":0.038,"mv":0.038,"zeke":0.027,"rd":-0.059,"kir":0.077,"bj":0.047,"eren":0.02,"gg":0.001,"gu":-0.065,"za":0.05,"beast":0.025,"gi":-0.053,"sas":0.032,"rb":-0.037,"cl":-0.006,"hange":-0.029,"ar":0.056,"a17":-0.013,"nar":0.005,"jw":0.08,"homura":-0.028,"sayaka":0.025,"madara":-0.026,"kyoko":-0.05,"itachi":0.005,"pain":-0.06,"minato":0.027},"gd":{"g2":-0.035,"annie":-0.023,"black":-0.025,"mik":-0.049,"tu":-0.075,"mv":-0.043,"bo":0.036,"kf":-0.01,"a17":-0.019,"sak":-0.015,"armin":0.051,"tr":-0.019,"bj":0.064,"jw":0.075,"gu":0.083,"gbk":0.059,"mg":0.048,"gi":0.011,"nar":-0.046,"rb":0.051,"gg":0.024,"lv":-0.078,"kir":0.028,"zeke":-0.06,"za":-0.017,"beast":0.008,"hange":-0.008,"madoka":0.01,"mami":-0.015,"ab":0.037,"rd":-0.01,"cl":0.006,"sas":0.013,"ar":-0.029,"eren":0.017,"homura":-0.005,"sayaka":0.004,"madara":-0.034,"itachi":-0.033,"kyoko":-0.04,"pain":0.002,"minato":-0.012},"eren":{"lv":0.046,"gi":0.043,"gg":0.113,"kir":0.03,"hange":-0.011,"cl":-0.004,"mg":-0.022,"rb":-0.048,"sak":-0.016,"ar":0.008,"beast":0.011,"armin":0.049,"tu":0.018,"bj":-0.017,"kf":0.044,"za":0.007,"gbk":-0.037,"bo":-0.09,"annie":0.02,"rd":0.056,"gu":-0.026,"madoka":-0.065,"black":-0.01,"zeke":0.037,"mik":0.066,"tr":0.053,"sas":0.005,"mami":0.028,"mv":-0.019,"nar":0.031,"jw":-0.056,"a17":-0.012,"g2":-0.004,"ab":-0.047,"gd":0.017,"homura":-0.113,"sayaka":0.04,"madara":-0.045,"kyoko":-0.043,"itachi":-0.094,"pain":-0.026,"minato":0.05},"ab":{"cl":0.065,"a17":-0.098,"lv":-0.014,"bj":0.086,"annie":0.013,"gbk":-0.033,"madoka":-0.02,"g2":0.03,"bo":-0.025,"jw":-0.033,"kir":-0.047,"gg":-0.034,"tu":-0.032,"zeke":-0.004,"gi":-0.023,"mik":0.033,"mg":-0.026,"beast":-0.021,"sak":-0.013,"gu":-0.027,"kf":0.014,"ar":0.001,"rb":-0.061,"hange":-0.052,"tr":-0.024,"black":0.113,"armin":-0.046,"nar":-0.014,"gd":0.037,"mami":0.012,"sas":-0.009,"eren":-0.047,"mv":0.08,"za":0.018,"rd":0.038,"homura":0.011,"sayaka":-0.015,"madara":0.064,"kyoko":0.028,"pain":0.011,"itachi":0.008,"minato":0.059},"armin":{"nar":-0.015,"tu":0.032,"mg":0.023,"beast":-0.012,"jw":-0.057,"kir":0.011,"annie":0.042,"black":-0.054,"rb":0.019,"sak":0.028,"mik":-0.069,"kf":-0.104,"gd":0.051,"gu":0.028,"za":-0.041,"eren":0.049,"bo":0.001,"g2":0.015,"gi":0.032,"ar":-0.019,"sas":0.001,"a17":0.051,"madoka":0.013,"gbk":-0.009,"bj":-0.01,"gg":-0.017,"rd":-0.014,"mv":-0.04,"lv":-0.001,"tr":-0.02,"ab":-0.046,"hange":-0.021,"zeke":0.011,"cl":-0.017,"mami":0.032,"homura":-0.024,"sayaka":0.026,"madara":0.01,"kyoko":-0.06,"itachi":0.052,"pain":-0.003,"minato":0.071},"rb":{"bj":-0.067,"gi":-0.066,"bo":-0.022,"jw":-0.014,"armin":0.019,"sak":-0.008,"mg":0.079,"a17":-0.075,"kir":0.021,"mami":0.094,"gu":-0.086,"eren":-0.048,"black":-0.006,"beast":0.048,"za":0.109,"mv":0.023,"cl":-0.105,"mik":0.061,"gg":0.046,"zeke":0.097,"gbk":-0.049,"kf":-0.009,"sas":0.041,"hange":0.042,"ab":-0.061,"rd":0.018,"tr":0.052,"gd":0.051,"nar":0.014,"tu":-0.028,"g2":-0.009,"lv":0.041,"ar":0.005,"annie":-0.037,"madoka":-0.045,"homura":0.025,"sayaka":0.042,"madara":-0.016,"kyoko":0.041,"itachi":-0.017,"pain":-0.07,"minato":0.018},"homura":{"g2":0.037,"nar":0.017,"armin":-0.024,"bj":-0.004,"gbk":-0.058,"gg":0.072,"bo":-0.112,"rb":0.025,"zeke":-0.026,"za":0.037,"tr":-0.001,"gi":0.017,"madoka":0.004,"cl":0.061,"kir":0.037,"rd":-0.017,"lv":-0.013,"mik":0.038,"gd":-0.005,"ar":-0.023,"mv":0.019,"black":0.02,"tu":0.046,"sas":0.005,"sayaka":0.015,"beast":0.03,"hange":0.027,"eren":-0.113,"mg":0.013,"a17":0.022,"annie":-0.028,"jw":-0.048,"gu":-0.038,"mami":-0.025,"kf":0.012,"ab":0.011,"sak":0.004,"madara":-0.021,"itachi":-0.062,"kyoko":-0.078,"pain":0.027,"minato":-0.008},"sayaka":{"beast":0.011,"mv":0.015,"rd":-0.009,"kf":-0.006,"armin":0.026,"bo":-0.031,"nar":-0.038,"gu":0.021,"homura":0.015,"black":-0.008,"gd":0.004,"sak":-0.02,"tr":0.012,"kir":0.053,"mg":-0.052,"sas":-0.066,"gg":-0.023,"a17":0.06,"ar":-0.046,"tu":0.042,"hange":0.034,"rb":0.042,"jw":0.067,"g2":-0.024,"zeke":-0.062,"gbk":-0.052,"ab":-0.015,"mik":-0.012,"annie":0.025,"bj":-0.054,"lv":-0.044,"madoka":0.07,"cl":0.054,"eren":0.04,"gi":0.02,"za":-0.052,"mami":-0.002,"madara":-0.046,"kyoko":-0.027,"itachi":-0.006,"pain":-0.013,"minato":-0.104},"madara":{"eren":-0.045,"mg":0.027,"ab":0.064,"beast":-0.017,"black":-0.026,"bo":-0.043,"gg":0.024,"armin":0.01,"kir":0.01,"gbk":0.025,"sas":-0.047,"tr":-0.047,"annie":-0.026,"hange":-0.002,"gu":-0.052,"kf":0.022,"nar":-0.021,"gd":-0.034,"bj":-0.036,"gi":-0.016,"mv":0.037,"sayaka":-0.046,"za":0.01,"tu":0.005,"madoka":-0.024,"zeke":0.02,"homura":-0.021,"sak":0.054,"lv":0.055,"jw":-0.081,"g2":0.006,"mik":0.063,"a17":-0.001,"cl":-0.021,"ar":-0.03,"rb":-0.016,"mami":-0.029,"rd":0.079,"pain":-0.028,"kyoko":0.015,"itachi":-0.032,"minato":-0.027},"kyoko":{"mv":0.014,"gg":0.034,"rb":0.041,"hange":-0.038,"mami":-0.043,"jw":-0.051,"ar":0.016,"nar":-0.059,"kf":-0.047,"tu":0.011,"bo":0.027,"rd":-0.031,"madara":0.015,"madoka":-0.032,"gbk":-0.054,"sayaka":-0.027,"g2":0.041,"bj":0.066,"eren":-0.043,"itachi":-0.028,"ab":0.028,"annie":-0.05,"sas":-0.07,"beast":-0.037,"cl":-0.018,"pain":-0.015,"lv":-0.002,"armin":-0.06,"a17":-0.001,"zeke":0.019,"kir":-0.006,"gu":-0.019,"black":0.03,"gi":-0.01,"za":0.058,"homura":-0.078,"mik":-0.008,"gd":-0.04,"sak":0.036,"mg":0.064,"tr":-0.056,"minato":0.036},"pain":{"madara":-0.028,"lv":-0.016,"kyoko":-0.015,"mami":0.004,"gg":0.015,"gu":-0.042,"mik":0.032,"sak":0.009,"cl":-0.023,"madoka":-0.043,"beast":0.01,"tu":-0.023,"gi":-0.023,"g2":0.056,"jw":0.022,"ab":0.011,"zeke":-0.02,"hange":0.012,"gd":0.002,"nar":-0.006,"sas":-0.03,"kir":-0.036,"black":-0.047,"homura":0.027,"tr":-0.023,"za":0.068,"kf":0.029,"armin":-0.003,"sayaka":-0.013,"eren":-0.026,"bj":-0.027,"a17":-0.059,"mv":-0.015,"rb":-0.07,"itachi":-0.037,"rd":0.021,"mg":-0.038,"ar":0.03,"gbk":-0.003,"annie":-0.06,"bo":-0.023,"minato":-0.002},"itachi":{"ar":0.038,"kyoko":-0.028,"cl":-0.048,"homura":-0.062,"tr":-0.022,"gd":-0.033,"madoka":-0.068,"mik":0.035,"mami":0.018,"armin":0.052,"jw":-0.07,"beast":0.021,"rb":-0.017,"sas":0.013,"hange":0.014,"black":0.082,"gbk":-0.024,"bo":0.039,"mv":0.037,"madara":-0.032,"a17":-0.067,"eren":-0.094,"za":0.008,"gi":-0.025,"sayaka":-0.006,"lv":-0.019,"mg":0.027,"sak":-0.062,"gg":-0.027,"ab":0.008,"bj":0.007,"kf":-0.032,"zeke":0.036,"kir":-0.03,"gu":-0.014,"rd":-0.047,"annie":0.005,"tu":-0.029,"g2":0.025,"pain":-0.037,"nar":0.007,"minato":0.039},"minato":{"madoka":-0.008,"kyoko":0.036,"sas":0.065,"sak":0.031,"mami":0.003,"annie":0.027,"lv":-0.042,"mv":-0.035,"jw":-0.064,"pain":-0.002,"kir":0.031,"gi":0.018,"tr":-0.002,"itachi":0.039,"bj":0.07,"sayaka":-0.104,"rb":0.018,"gu":-0.025,"hange":0.027,"ar":0.033,"black":-0.063,"a17":0.028,"bo":0.045,"mg":-0.103,"zeke":-0.069,"g2":0.019,"madara":-0.027,"ab":0.059,"gbk":0.04,"mik":0.032,"eren":0.05,"cl":-0.014,"kf":-0.067,"nar":0.022,"gd":-0.012,"tu":0.064,"rd":-0.089,"beast":-0.072,"homura":-0.008,"armin":0.071,"za":0.005,"gg":-0.103}},"lf":{"cell":{"rd":0.041,"gd":-0.069,"tu":0.027,"mami":0.082,"mv":-0.005,"kf":-0.006,"zeke":-0.008,"sak":-0.057,"mik":-0.039,"sas":0.028,"gbk":-0.018,"cl":-0.121,"nar":0.007,"madoka":-0.016,"g2":0.004,"annie":0.054,"gg":0.015,"armin":-0.027,"gu":0.031,"beast":0.011,"tr":-0.008,"ab":0.029,"eren":0.014,"za":-0.039,"a17":-0.003,"hange":0.072,"bj":-0.015,"gi":0.03,"jw":-0.036,"ar":-0.005,"kir":0.05,"rb":0.021,"black":-0.08,"mg":-0.014,"lv":-0.031,"bo":-0.024,"homura":0.077,"sayaka":-0.022,"madara":-0.045,"kyoko":0.023,"pain":0.009,"itachi":-0.026,"minato":0.004},"carth":{"tr":-0.022,"rd":-0.064,"gu":-0.071,"sak":0.005,"mami":-0.039,"zeke":-0.017,"gd":0.047,"sas":-0.011,"hange":-0.05,"ar":0.038,"mg":-0.04,"za":0.021,"bo":0.038,"annie":-0.022,"bj":-0.007,"beast":-0.061,"black":-0.015,"cl":0.071,"eren":-0.007,"kir":-0.054,"madoka":0.041,"ab":0.077,"a17":0.082,"jw":0.055,"mv":-0.068,"lv":-0.031,"g2":0.009,"kf":-0.002,"rb":-0.008,"tu":0.036,"nar":-0.034,"gg":-0.0,"gi":-0.047,"armin":-0.018,"gbk":0.022,"mik":-0.042,"homura":0.018,"sayaka":-0.005,"madara":0.051,"kyoko":0.002,"itachi":-0.03,"pain":0.054,"minato":0.017},"makai":{"gi":0.002,"gu":0.029,"tu":0.032,"rd":0.029,"a17":0.022,"g2":0.043,"jw":0.021,"mik":-0.039,"beast":-0.026,"ar":-0.009,"gbk":-0.004,"kir":0.048,"sas":0.015,"gg":-0.032,"armin":-0.055,"za":-0.022,"lv":0.02,"tr":0.041,"nar":-0.001,"gd":0.037,"mg":0.045,"cl":0.146,"zeke":0.049,"hange":0.002,"kf":-0.018,"mv":0.032,"bo":0.017,"sak":-0.006,"bj":0.057,"annie":-0.085,"madoka":-0.037,"black":0.071,"rb":-0.068,"eren":0.013,"ab":-0.038,"mami":0.042,"homura":-0.15,"sayaka":0.028,"madara":0.018,"kyoko":0.018,"itachi":0.044,"pain":-0.043,"minato":0.01},"maria":{"eren":0.048,"rb":0.037,"gi":0.072,"tu":-0.04,"kf":0.035,"mami":0.009,"black":-0.001,"tr":0.045,"ar":-0.024,"lv":-0.066,"g2":-0.003,"zeke":0.051,"mv":0.029,"kir":-0.006,"annie":0.033,"beast":0.05,"za":-0.061,"sak":0.082,"rd":0.009,"jw":-0.018,"gd":-0.009,"armin":0.014,"gu":0.001,"mg":-0.046,"nar":-0.019,"ab":0.034,"gg":0.031,"bo":-0.06,"bj":-0.017,"a17":-0.043,"cl":0.045,"sas":0.042,"hange":-0.017,"mik":0.002,"gbk":0.015,"madoka":-0.061,"homura":0.011,"sayaka":-0.068,"madara":-0.031,"kyoko":-0.055,"itachi":0.049,"pain":-0.013,"minato":-0.008},"konoha":{"madoka":0.055,"gi":0.038,"ar":0.006,"zeke":-0.036,"bo":-0.025,"armin":0.028,"tu":-0.027,"cl":-0.113,"ab":-0.042,"kf":-0.049,"gd":0.007,"gg":-0.031,"jw":-0.085,"tr":0.033,"gu":0.017,"rb":-0.012,"mg":0.034,"mv":0.007,"beast":0.054,"mik":0.03,"kir":-0.005,"sak":0.009,"g2":-0.025,"hange":0.01,"rd":-0.003,"bj":0.02,"za":0.059,"nar":0.009,"black":-0.069,"a17":-0.008,"annie":0.038,"mami":-0.016,"lv":0.009,"gbk":0.018,"sas":-0.045,"eren":-0.038,"homura":0.024,"sayaka":0.059,"madara":0.04,"kyoko":-0.032,"itachi":-0.033,"pain":-0.017,"minato":-0.028},"aincrad":{"mik":0.075,"rb":0.033,"ar":-0.014,"mv":0.013,"kf":0.021,"beast":0.013,"armin":0.032,"gu":-0.034,"gd":-0.008,"za":0.017,"ab":-0.062,"tu":-0.03,"hange":-0.019,"gi":-0.048,"bj":-0.024,"zeke":-0.056,"sak":0.015,"tr":-0.07,"sas":-0.024,"jw":0.038,"black":0.02,"rd":0.03,"madoka":-0.014,"mg":0.025,"nar":0.032,"bo":-0.013,"eren":-0.015,"kir":-0.017,"g2":-0.042,"cl":-0.028,"gg":-0.007,"gbk":0.007,"lv":0.098,"a17":-0.014,"annie":0.025,"mami":-0.006,"homura":0.061,"sayaka":-0.015,"madara":-0.041,"kyoko":-0.029,"pain":0.004,"itachi":0.001,"minato":0.01}},"ls":{"rd":{"madoka":0.012,"gi":0.017,"gbk":0.061,"mg":0.045,"eren":-0.082,"jw":0.069,"mami":0.007,"bj":0.045,"tr":-0.06,"mik":0.072,"hange":0.077,"ab":-0.049,"g2":0.045,"mv":-0.018,"rb":0.003,"za":0.001,"nar":0.044,"lv":-0.05,"bo":0.024,"a17":-0.024,"cl":0.001,"sas":-0.014,"black":-0.036,"annie":-0.001,"ar":-0.015,"zeke":-0.015,"gd":-0.02,"kir":-0.001,"armin":-0.022,"tu":-0.004,"gu":-0.047,"gg":0.068,"beast":-0.008,"kf":0.059,"sak":0.05,"sayaka":0.061,"homura":-0.047,"madara":-0.003,"itachi":-0.014,"kyoko":-0.016,"pain":-0.003},"gd":{"gu":-0.037,"a17":-0.014,"bj":0.002,"mg":-0.009,"ar":0.004,"kir":0.025,"madoka":0.011,"hange":0.024,"beast":0.052,"armin":0.013,"lv":0.013,"annie":-0.044,"za":-0.063,"gi":0.038,"tr":0.068,"mik":0.009,"sas":-0.022,"mami":0.072,"sak":0.062,"mv":-0.001,"rd":-0.004,"g2":0.009,"nar":-0.047,"zeke":0.01,"gg":-0.074,"eren":0.033,"rb":-0.021,"jw":-0.1,"kf":-0.049,"bo":-0.001,"cl":0.062,"black":0.034,"gbk":0.04,"tu":0.058,"ab":-0.045,"sayaka":-0.01,"homura":-0.08,"madara":-0.031,"pain":-0.022,"kyoko":-0.027,"itachi":0.001},"tr":{"a17":-0.003,"ar":0.038,"kf":-0.01,"armin":-0.024,"rd":0.02,"bj":-0.007,"mg":0.01,"tu":0.054,"eren":0.028,"cl":0.019,"gd":0.014,"rb":0.02,"zeke":0.007,"sas":0.062,"annie":0.008,"mik":-0.033,"jw":0.037,"nar":-0.005,"gi":0.003,"lv":-0.057,"mv":0.032,"beast":-0.046,"bo":0.012,"ab":0.008,"kir":0.018,"mami":0.035,"hange":-0.048,"gbk":0.051,"g2":-0.075,"sak":-0.052,"madoka":-0.012,"gg":0.028,"gu":0.041,"za":-0.053,"black":-0.019,"sayaka":-0.07,"homura":0.012,"madara":-0.015,"itachi":0.051,"pain":-0.016,"kyoko":0.001},"gi":{"lv":0.003,"bo":-0.026,"jw":-0.023,"za":0.059,"bj":-0.005,"kir":0.03,"nar":-0.006,"tr":0.02,"eren":0.023,"mg":-0.021,"sak":0.034,"ar":-0.015,"mik":-0.056,"tu":0.013,"zeke":0.047,"rd":-0.017,"hange":-0.036,"annie":-0.02,"rb":-0.069,"madoka":0.007,"beast":0.084,"mami":0.082,"ab":-0.006,"gbk":0.018,"gu":0.054,"g2":-0.04,"gg":-0.018,"armin":0.017,"mv":0.043,"gd":-0.014,"black":0.047,"cl":0.027,"a17":0.054,"sas":-0.007,"kf":-0.019,"sayaka":0.027,"homura":-0.056,"itachi":0.011,"pain":-0.025,"madara":0.015,"kyoko":0.011},"gu":{"beast":-0.006,"hange":-0.1,"gbk":-0.041,"mik":-0.035,"armin":0.029,"lv":-0.003,"sas":-0.02,"kf":0.016,"zeke":0.017,"gi":-0.065,"bo":0.017,"mv":0.058,"bj":-0.011,"tr":0.007,"rd":0.042,"black":0.015,"sak":-0.007,"gd":-0.006,"g2":0.057,"eren":0.034,"nar":-0.035,"kir":0.007,"annie":-0.001,"mg":-0.047,"tu":0.044,"cl":0.016,"a17":-0.039,"madoka":-0.017,"mami":-0.011,"za":0.002,"gg":0.074,"ar":-0.041,"rb":-0.022,"jw":0.006,"ab":-0.024,"sayaka":-0.048,"homura":-0.009,"itachi":0.042,"pain":-0.009,"madara":-0.02,"kyoko":0.027},"eren":{"bj":0.039,"gu":0.021,"gg":0.02,"gbk":0.003,"za":-0.005,"mami":-0.005,"mg":0.045,"zeke":0.052,"sas":-0.025,"mik":-0.003,"black":0.003,"ar":-0.001,"mv":-0.007,"rb":-0.007,"sak":-0.029,"beast":-0.071,"g2":-0.019,"gd":-0.033,"lv":-0.016,"jw":0.034,"kf":0.034,"bo":0.021,"armin":-0.042,"tr":0.014,"cl":0.005,"annie":-0.034,"gi":-0.071,"tu":0.033,"rd":-0.006,"hange":0.024,"madoka":-0.024,"nar":0.029,"ab":-0.012,"kir":0.018,"a17":0.003,"sayaka":0.025,"homura":0.017,"itachi":0.012,"pain":0.024,"madara":0.002,"kyoko":0.023},"rb":{"mami":-0.021,"gd":-0.013,"armin":0.044,"nar":0.049,"tr":0.048,"gg":0.028,"lv":-0.072,"gu":-0.045,"gi":-0.061,"ab":-0.022,"mik":0.027,"bo":0.032,"kir":-0.042,"annie":-0.007,"eren":-0.01,"black":-0.008,"bj":0.012,"sak":-0.045,"a17":-0.017,"mg":0.033,"hange":0.006,"zeke":-0.024,"rd":0.016,"ar":0.058,"beast":0.071,"cl":-0.044,"za":-0.035,"mv":-0.017,"gbk":0.041,"g2":0.028,"sas":0.065,"madoka":-0.099,"kf":-0.0,"jw":0.034,"tu":-0.015,"sayaka":0.044,"homura":0.063,"pain":0.014,"itachi":-0.025,"madara":-0.016,"kyoko":0.006},"madoka":{"mami":0.027,"rd":0.013,"gbk":-0.024,"sak":0.06,"ab":-0.039,"cl":-0.007,"tu":0.028,"lv":-0.026,"hange":-0.031,"bj":-0.072,"black":-0.066,"gd":0.02,"gu":-0.035,"nar":-0.049,"zeke":-0.071,"mv":0.053,"mik":-0.019,"jw":0.021,"eren":-0.01,"kf":-0.041,"za":-0.004,"armin":-0.071,"ar":0.007,"tr":-0.02,"rb":-0.022,"sas":-0.001,"g2":0.035,"gi":0.028,"beast":-0.019,"kir":0.033,"bo":0.02,"annie":0.006,"a17":0.042,"mg":0.072,"gg":-0.009,"sayaka":0.017,"homura":-0.009,"madara":0.029,"itachi":-0.029,"pain":0.012,"kyoko":-0.01},"tu":{"sas":-0.082,"gu":0.013,"beast":0.017,"rd":0.032,"mik":0.016,"sak":0.013,"kir":0.047,"gbk":-0.053,"a17":0.017,"gi":-0.048,"mg":-0.052,"madoka":-0.047,"za":0.001,"kf":0.015,"zeke":0.026,"lv":0.043,"cl":-0.025,"mami":-0.044,"nar":0.012,"gd":-0.014,"eren":0.017,"g2":0.035,"tr":-0.003,"mv":0.064,"annie":0.044,"armin":0.047,"ar":0.012,"bj":-0.062,"gg":0.039,"bo":-0.008,"rb":0.005,"ab":0.006,"black":-0.057,"jw":0.057,"hange":0.047,"homura":0.0,"sayaka":-0.068,"pain":0.014,"madara":-0.029,"itachi":-0.011,"kyoko":-0.007},"mami":{"bj":0.068,"bo":-0.0,"cl":0.02,"annie":0.052,"lv":0.074,"sas":-0.067,"rd":0.002,"gd":-0.059,"kir":-0.01,"tu":-0.006,"tr":0.057,"gg":-0.003,"madoka":-0.048,"kf":0.026,"sak":-0.013,"eren":0.07,"nar":-0.038,"za":0.085,"gi":-0.027,"a17":0.06,"beast":0.024,"ar":-0.072,"mv":0.073,"black":0.042,"zeke":-0.024,"jw":0.027,"hange":0.038,"mg":-0.055,"rb":-0.011,"gbk":-0.07,"mik":0.039,"gu":0.036,"armin":0.003,"ab":0.024,"g2":-0.017,"sayaka":-0.05,"homura":0.003,"pain":-0.011,"itachi":-0.015,"kyoko":-0.011,"madara":0.006},"ar":{"rb":-0.032,"jw":-0.045,"tu":-0.011,"ab":0.003,"sas":-0.021,"zeke":0.005,"za":-0.037,"mik":0.012,"annie":0.042,"tr":0.042,"mg":0.024,"mv":0.025,"gg":-0.014,"kf":-0.051,"nar":0.035,"mami":-0.008,"bo":0.003,"gd":0.055,"kir":0.062,"lv":0.062,"eren":0.054,"gbk":0.005,"sak":-0.078,"a17":0.054,"gi":0.007,"bj":-0.02,"madoka":-0.003,"gu":-0.004,"black":-0.074,"cl":-0.026,"beast":0.051,"hange":-0.043,"rd":-0.054,"armin":-0.056,"g2":0.013,"sayaka":0.009,"homura":-0.002,"pain":0.014,"itachi":-0.003,"madara":0.016,"kyoko":0.007},"zeke":{"sas":-0.012,"mg":-0.051,"rd":-0.035,"tu":0.006,"hange":0.018,"kf":0.041,"za":0.038,"lv":0.002,"gu":0.041,"a17":-0.009,"madoka":-0.068,"bo":0.032,"annie":0.021,"sak":0.004,"eren":-0.027,"mv":0.014,"bj":0.001,"mik":-0.011,"kir":-0.053,"ar":0.076,"jw":-0.023,"gi":-0.075,"mami":0.009,"ab":-0.011,"gd":-0.032,"gbk":0.017,"rb":-0.043,"armin":-0.005,"nar":0.012,"black":-0.022,"g2":-0.022,"beast":-0.014,"cl":-0.02,"tr":0.1,"gg":0.03,"sayaka":0.022,"homura":-0.007,"itachi":-0.021,"pain":-0.0,"madara":-0.046,"kyoko":-0.003},"bo":{"tr":-0.023,"za":-0.018,"mv":0.051,"ab":-0.047,"gbk":-0.019,"tu":0.002,"sas":-0.032,"lv":-0.027,"kf":-0.049,"black":0.009,"a17":-0.058,"zeke":-0.001,"bj":0.025,"gd":-0.012,"g2":-0.034,"rd":-0.049,"armin":0.017,"gg":-0.01,"mami":-0.057,"mg":-0.015,"sak":0.021,"eren":-0.027,"cl":-0.038,"nar":-0.027,"rb":0.048,"hange":-0.021,"ar":0.024,"mik":-0.036,"beast":-0.06,"jw":-0.005,"annie":0.062,"gu":0.042,"gi":-0.024,"madoka":0.019,"kir":0.032,"sayaka":0.008,"homura":0.011,"madara":0.007,"kyoko":0.032,"pain":0.027,"itachi":0.036},"armin":{"gg":-0.025,"ar":0.088,"kir":0.031,"mg":0.04,"gd":-0.04,"a17":0.051,"mami":-0.019,"jw":-0.006,"rd":-0.007,"zeke":0.019,"madoka":-0.028,"beast":0.021,"za":-0.008,"gbk":-0.031,"mik":0.005,"mv":0.03,"annie":-0.059,"gu":0.1,"black":0.03,"bj":0.008,"kf":-0.077,"sak":-0.041,"bo":-0.024,"nar":-0.053,"gi":-0.062,"cl":-0.037,"g2":0.032,"tr":0.013,"sas":-0.021,"lv":-0.018,"rb":0.044,"ab":-0.007,"tu":-0.042,"hange":-0.043,"eren":0.036,"sayaka":-0.006,"homura":-0.015,"pain":-0.016,"itachi":0.019,"madara":-0.056,"kyoko":-0.002},"mv":{"ar":0.087,"kir":0.077,"gbk":0.034,"tu":-0.044,"jw":-0.047,"g2":0.035,"za":-0.02,"mik":-0.06,"beast":-0.048,"ab":-0.02,"madoka":-0.006,"a17":-0.046,"cl":-0.006,"sas":0.007,"annie":-0.059,"hange":0.04,"rd":-0.042,"lv":-0.001,"kf":0.023,"bj":0.012,"mg":0.068,"gi":-0.065,"eren":0.014,"tr":0.053,"armin":-0.002,"mami":0.029,"nar":0.034,"gu":-0.045,"gg":0.008,"zeke":-0.015,"rb":0.069,"black":0.016,"gd":0.005,"bo":-0.018,"sak":-0.001,"sayaka":0.036,"homura":-0.027,"madara":-0.005,"pain":-0.044,"kyoko":-0.007,"itachi":-0.005},"cl":{"rd":-0.028,"madoka":0.058,"ab":0.067,"gi":0.04,"gg":-0.021,"rb":-0.042,"a17":-0.014,"tu":0.027,"mami":-0.021,"zeke":-0.05,"gd":0.014,"sas":-0.031,"eren":0.053,"nar":-0.064,"annie":-0.005,"gu":-0.025,"ar":0.09,"sak":0.013,"mv":-0.031,"armin":0.003,"g2":0.054,"mg":-0.038,"black":0.06,"bj":-0.039,"mik":-0.037,"hange":-0.009,"kf":-0.028,"lv":0.011,"za":-0.018,"kir":-0.058,"tr":0.028,"jw":0.01,"bo":0.006,"beast":-0.074,"gbk":-0.002,"sayaka":0.021,"homura":-0.021,"itachi":0.005,"madara":-0.006,"pain":0.003,"kyoko":-0.004},"kf":{"beast":0.011,"ar":-0.083,"gg":0.042,"mik":-0.012,"rb":-0.041,"nar":0.058,"sak":-0.09,"lv":-0.005,"cl":0.044,"armin":-0.043,"gu":0.003,"eren":-0.1,"ab":0.011,"tr":0.05,"kir":-0.01,"gbk":0.032,"g2":-0.035,"sas":0.003,"tu":-0.043,"rd":-0.01,"jw":0.025,"a17":0.02,"za":-0.064,"mv":0.022,"bj":-0.002,"zeke":0.024,"mg":0.026,"hange":0.056,"madoka":0.011,"annie":-0.08,"mami":0.053,"bo":0.027,"gd":0.012,"black":-0.011,"gi":-0.054,"sayaka":0.076,"homura":-0.001,"itachi":0.041,"kyoko":-0.016,"madara":-0.032,"pain":0.012},"a17":{"cl":0.005,"beast":0.09,"gi":0.063,"tr":0.077,"mv":0.039,"tu":-0.035,"bo":0.037,"lv":0.007,"gu":0.049,"gd":-0.002,"eren":0.019,"sak":-0.019,"mami":0.017,"nar":0.019,"armin":0.02,"sas":0.072,"za":-0.004,"g2":-0.085,"kf":-0.005,"ar":-0.059,"kir":0.098,"rb":0.024,"zeke":0.036,"madoka":-0.051,"black":0.014,"hange":-0.056,"rd":-0.02,"annie":-0.013,"ab":-0.022,"mg":-0.071,"mik":-0.017,"bj":-0.056,"gbk":-0.032,"gg":0.009,"jw":-0.014,"homura":-0.056,"sayaka":-0.006,"pain":-0.018,"itachi":0.032,"madara":0.037,"kyoko":0.009},"g2":{"tu":0.023,"bo":0.055,"sas":-0.026,"mami":0.028,"za":-0.012,"cl":0.035,"tr":0.08,"ar":0.036,"eren":0.003,"kir":-0.024,"hange":-0.03,"gu":0.017,"gi":-0.047,"gbk":-0.054,"mv":0.028,"rd":-0.035,"black":-0.001,"gg":0.024,"gd":0.003,"mg":0.007,"beast":-0.035,"kf":0.028,"zeke":-0.02,"armin":-0.082,"madoka":0.046,"ab":-0.013,"lv":0.038,"a17":-0.029,"bj":-0.008,"annie":0.029,"sak":0.004,"rb":-0.001,"mik":-0.1,"jw":0.016,"nar":-0.01,"sayaka":0.015,"homura":0.046,"pain":-0.026,"madara":0.022,"itachi":-0.027,"kyoko":-0.063},"mik":{"tu":-0.019,"gg":0.02,"black":-0.025,"zeke":0.012,"gbk":-0.053,"za":0.029,"tr":-0.001,"gd":-0.021,"mg":0.017,"hange":0.043,"a17":0.009,"sas":0.039,"kf":0.012,"ar":0.006,"armin":-0.033,"annie":0.017,"rd":0.057,"ab":-0.009,"bj":-0.013,"gi":0.014,"kir":-0.073,"nar":0.012,"rb":-0.055,"bo":-0.06,"madoka":-0.086,"eren":-0.018,"mv":0.055,"gu":-0.003,"jw":0.026,"g2":-0.024,"mami":-0.056,"sak":-0.022,"beast":-0.02,"cl":0.002,"lv":0.084,"sayaka":0.007,"homura":-0.007,"itachi":0.047,"madara":-0.011,"pain":0.023,"kyoko":0.031},"black":{"gbk":-0.022,"madoka":-0.009,"gd":-0.015,"armin":0.049,"rd":0.08,"rb":-0.092,"zeke":-0.003,"gg":-0.06,"cl":0.011,"bo":-0.1,"beast":-0.033,"jw":0.045,"tr":0.018,"hange":-0.068,"mg":-0.013,"lv":-0.023,"gu":-0.025,"ab":-0.083,"sas":-0.003,"kir":-0.005,"nar":-0.001,"g2":-0.062,"kf":-0.005,"sak":-0.037,"tu":0.038,"mik":-0.024,"gi":-0.017,"eren":0.028,"bj":-0.02,"mv":0.053,"za":-0.017,"mami":0.035,"a17":-0.048,"ar":0.009,"annie":0.019,"sayaka":0.041,"homura":-0.071,"madara":-0.02,"itachi":-0.01,"kyoko":0.029,"pain":0.016},"jw":{"kir":0.002,"lv":-0.021,"kf":0.039,"a17":-0.019,"sas":-0.015,"tr":-0.067,"mik":0.019,"nar":-0.062,"black":0.065,"eren":-0.016,"bo":-0.039,"gg":-0.037,"beast":-0.024,"ab":-0.067,"annie":0.028,"tu":0.035,"cl":-0.039,"rb":-0.019,"bj":0.036,"ar":0.026,"gi":-0.015,"za":-0.046,"gu":0.054,"sak":0.011,"armin":0.076,"rd":0.034,"mv":-0.001,"gbk":-0.005,"mg":-0.011,"madoka":-0.01,"hange":0.016,"zeke":0.016,"gd":0.005,"g2":0.032,"mami":-0.015,"sayaka":-0.008,"homura":-0.025,"itachi":-0.008,"madara":0.013,"pain":-0.029,"kyoko":-0.006},"beast":{"kf":-0.012,"lv":0.017,"bj":-0.041,"gu":0.021,"gbk":0.009,"tr":0.005,"rd":-0.04,"g2":0.052,"hange":0.024,"armin":-0.025,"sas":-0.07,"black":-0.01,"rb":0.061,"jw":0.034,"gd":0.057,"kir":0.065,"mik":-0.046,"gg":0.006,"ab":-0.01,"gi":-0.034,"sak":-0.021,"cl":-0.01,"ar":-0.008,"tu":-0.006,"eren":-0.035,"nar":0.002,"za":0.073,"annie":0.042,"bo":-0.019,"mami":0.08,"mv":-0.039,"madoka":0.01,"zeke":-0.016,"mg":-0.017,"a17":0.015,"sayaka":0.008,"homura":0.031,"madara":-0.045,"pain":0.015,"itachi":0.019,"kyoko":0.007},"lv":{"gd":0.067,"sas":-0.02,"cl":-0.036,"mami":0.054,"armin":0.006,"gg":-0.027,"gu":-0.037,"zeke":-0.021,"hange":-0.019,"g2":-0.041,"tu":0.02,"rd":-0.053,"eren":-0.009,"mv":-0.029,"gbk":-0.013,"mik":-0.003,"mg":-0.009,"rb":0.017,"nar":-0.015,"beast":0.021,"ar":0.044,"annie":-0.051,"kf":0.005,"black":0.008,"gi":-0.003,"ab":-0.003,"bj":0.007,"kir":0.079,"sak":0.05,"jw":-0.036,"madoka":-0.033,"bo":-0.008,"za":0.039,"a17":0.038,"tr":-0.023,"sayaka":0.018,"homura":-0.002,"pain":0.014,"madara":0.018,"itachi":-0.005,"kyoko":0.027},"sak":{"bj":0.007,"lv":0.007,"mg":0.022,"kf":0.004,"rb":-0.061,"sas":0.005,"mik":0.03,"armin":-0.035,"gi":-0.045,"g2":-0.008,"black":0.023,"gbk":-0.033,"bo":-0.028,"beast":0.067,"zeke":0.038,"madoka":-0.001,"rd":0.068,"eren":-0.086,"tu":0.032,"kir":-0.013,"gd":-0.007,"za":0.034,"mv":0.078,"gu":0.015,"gg":0.028,"jw":0.037,"tr":0.064,"mami":0.05,"a17":-0.013,"cl":0.021,"hange":-0.042,"ar":0.015,"ab":0.033,"annie":-0.008,"nar":-0.003,"sayaka":-0.034,"homura":-0.038,"pain":-0.005,"itachi":-0.065,"madara":-0.031,"kyoko":0.017},"ab":{"annie":0.054,"nar":0.016,"jw":0.004,"beast":-0.028,"black":0.031,"mik":0.01,"gd":0.063,"armin":-0.051,"hange":-0.004,"zeke":-0.036,"gu":0.011,"cl":0.01,"g2":0.054,"gi":0.009,"rd":-0.006,"mami":-0.039,"kf":0.044,"a17":0.001,"tu":0.061,"ar":0.006,"gg":-0.074,"mg":-0.07,"rb":0.07,"tr":0.016,"bj":-0.043,"za":0.013,"sas":-0.021,"bo":0.014,"kir":0.037,"lv":-0.003,"madoka":-0.032,"mv":-0.036,"eren":0.044,"sak":0.003,"gbk":-0.013,"sayaka":-0.03,"homura":-0.046,"madara":-0.03,"pain":0.008,"kyoko":0.026,"itachi":0.026},"kir":{"ab":-0.003,"rb":-0.013,"rd":-0.032,"ar":0.04,"eren":0.024,"cl":0.037,"gi":0.019,"jw":-0.036,"gg":-0.071,"beast":0.007,"nar":0.034,"tu":-0.014,"black":0.054,"mami":-0.017,"annie":-0.001,"sas":0.031,"lv":0.012,"sak":0.009,"a17":0.067,"kf":0.029,"zeke":0.039,"gu":0.011,"mg":-0.064,"gd":-0.041,"armin":0.035,"tr":-0.052,"gbk":-0.005,"mik":0.019,"mv":0.033,"hange":0.056,"za":-0.044,"madoka":-0.021,"bj":-0.044,"g2":-0.005,"bo":-0.013,"sayaka":-0.019,"homura":0.005,"madara":-0.051,"pain":0.016,"itachi":-0.002,"kyoko":0.021},"annie":{"eren":0.025,"hange":0.078,"nar":0.045,"sak":0.021,"gg":0.041,"mv":0.018,"mik":0.029,"sas":0.008,"gu":-0.014,"mg":-0.053,"black":-0.068,"lv":0.041,"g2":0.031,"ab":0.031,"armin":-0.037,"rb":0.007,"beast":-0.021,"cl":-0.022,"madoka":0.005,"bj":0.003,"gbk":0.011,"gi":0.013,"mami":0.036,"za":-0.01,"gd":-0.013,"tu":-0.049,"tr":-0.0,"kf":0.057,"a17":-0.079,"kir":-0.023,"rd":0.041,"ar":0.033,"zeke":-0.024,"jw":-0.011,"bo":-0.008,"sayaka":0.053,"homura":0.002,"madara":0.036,"itachi":0.01,"pain":0.015,"kyoko":0.01},"sas":{"cl":-0.033,"a17":0.049,"ar":0.006,"gu":0.029,"gg":0.039,"armin":-0.009,"gi":0.067,"za":0.019,"eren":-0.009,"lv":-0.022,"black":-0.005,"rd":-0.008,"annie":-0.044,"mik":0.007,"gd":-0.002,"zeke":-0.009,"beast":0.005,"gbk":-0.012,"kir":-0.021,"madoka":-0.021,"rb":0.016,"jw":0.021,"hange":-0.024,"mg":0.002,"mv":0.008,"ab":0.024,"bo":-0.002,"nar":-0.1,"tr":-0.015,"tu":-0.028,"bj":0.04,"kf":0.081,"mami":0.048,"sak":-0.022,"g2":-0.061,"sayaka":-0.004,"homura":0.001,"itachi":0.012,"pain":-0.038,"madara":-0.032,"kyoko":-0.007},"za":{"cl":-0.081,"tu":-0.011,"rb":0.037,"kf":0.029,"black":-0.057,"beast":-0.026,"mv":-0.053,"nar":-0.004,"a17":-0.001,"g2":-0.072,"zeke":-0.014,"ar":0.008,"gi":0.006,"sak":0.038,"bo":0.025,"gd":0.069,"mik":0.034,"mami":-0.036,"ab":-0.007,"eren":-0.027,"tr":0.029,"bj":-0.049,"lv":0.055,"mg":-0.005,"armin":0.018,"gbk":0.044,"kir":-0.01,"gu":0.028,"rd":0.008,"jw":-0.015,"annie":0.004,"madoka":0.014,"hange":-0.003,"gg":0.024,"sas":-0.052,"sayaka":0.032,"homura":-0.057,"itachi":-0.026,"madara":-0.012,"pain":-0.027,"kyoko":-0.045},"hange":{"kf":-0.014,"armin":-0.017,"eren":-0.057,"mami":0.02,"lv":-0.043,"rd":0.008,"rb":0.035,"kir":-0.027,"nar":0.086,"sak":-0.012,"cl":0.018,"ab":-0.028,"bj":0.032,"beast":0.002,"gu":0.021,"zeke":0.064,"gi":0.033,"a17":-0.049,"mv":0.016,"bo":0.018,"tu":0.005,"gbk":0.006,"gd":-0.044,"za":-0.022,"jw":0.041,"madoka":-0.016,"gg":0.032,"sas":-0.015,"g2":0.031,"mik":-0.03,"annie":-0.022,"ar":0.004,"mg":-0.012,"tr":-0.055,"black":0.019,"sayaka":0.008,"homura":0.011,"pain":-0.018,"madara":-0.005,"itachi":0.009,"kyoko":-0.001},"gg":{"hange":-0.048,"ab":0.002,"gd":0.009,"lv":0.065,"rb":-0.03,"sas":0.01,"jw":0.013,"mami":0.019,"zeke":-0.067,"tr":0.025,"mg":-0.039,"kir":0.032,"gi":-0.039,"annie":0.037,"bj":0.01,"eren":0.033,"sak":-0.022,"za":-0.1,"black":0.03,"kf":-0.031,"mik":0.007,"rd":-0.007,"mv":0.019,"cl":-0.025,"tu":0.033,"beast":0.031,"nar":-0.004,"ar":0.077,"a17":-0.015,"armin":0.009,"madoka":-0.049,"gu":0.014,"g2":0.032,"gbk":-0.01,"bo":-0.033,"sayaka":-0.07,"homura":0.031,"madara":0.009,"itachi":-0.034,"pain":-0.066,"kyoko":0.037},"gbk":{"tr":-0.005,"zeke":0.013,"kf":-0.024,"gd":0.034,"ab":-0.022,"gg":0.053,"g2":0.025,"sas":0.013,"mv":0.049,"ar":-0.041,"jw":-0.029,"black":0.003,"annie":-0.004,"kir":0.004,"sak":0.012,"a17":-0.026,"gi":-0.033,"bj":0.004,"rb":-0.015,"mami":0.035,"tu":-0.007,"eren":0.005,"mg":-0.042,"beast":0.085,"madoka":0.034,"za":0.006,"armin":0.015,"bo":-0.099,"gu":-0.061,"hange":0.027,"cl":-0.022,"mik":-0.007,"rd":0.037,"lv":-0.016,"nar":0.071,"sayaka":0.045,"homura":0.053,"madara":-0.0,"itachi":0.004,"pain":0.01,"kyoko":0.003},"mg":{"tr":0.097,"gd":0.081,"cl":0.012,"a17":0.037,"sas":0.049,"black":0.025,"za":0.089,"ar":-0.005,"zeke":-0.009,"kir":-0.05,"mv":0.005,"gi":0.008,"beast":0.007,"madoka":0.016,"annie":-0.01,"mami":0.046,"mik":0.049,"gbk":-0.087,"gu":-0.047,"rb":0.015,"hange":0.053,"tu":-0.001,"g2":0.001,"rd":-0.037,"ab":-0.1,"bo":-0.032,"sak":-0.057,"jw":0.013,"nar":-0.007,"bj":-0.018,"eren":0.0,"gg":-0.012,"kf":0.027,"armin":0.006,"lv":-0.017,"sayaka":0.05,"homura":-0.052,"madara":0.016,"pain":0.003,"kyoko":-0.023,"itachi":-0.04},"nar":{"za":0.004,"ar":-0.075,"jw":0.0,"black":0.036,"a17":-0.005,"gd":-0.065,"bo":0.012,"lv":-0.05,"gbk":-0.042,"sak":0.038,"kir":0.009,"rb":0.051,"gu":-0.049,"sas":0.038,"armin":0.032,"hange":-0.035,"rd":0.026,"mami":0.026,"madoka":0.039,"tr":0.04,"zeke":0.025,"beast":-0.023,"cl":-0.043,"kf":-0.059,"eren":-0.034,"g2":-0.017,"tu":-0.067,"gg":-0.005,"ab":0.027,"mik":0.051,"mg":-0.014,"bj":-0.012,"annie":0.012,"mv":-0.019,"gi":0.052,"sayaka":0.008,"homura":0.008,"itachi":-0.018,"pain":-0.013,"madara":0.036,"kyoko":0.013},"bj":{"tr":-0.018,"mg":0.045,"mv":-0.013,"nar":0.012,"mami":-0.011,"gg":0.028,"ar":-0.025,"gi":-0.02,"za":0.024,"madoka":0.022,"tu":-0.047,"eren":0.068,"lv":-0.038,"rb":-0.026,"gu":0.011,"jw":0.002,"cl":0.027,"mik":-0.013,"rd":0.042,"sas":-0.043,"gd":0.013,"bo":-0.075,"a17":0.024,"sak":0.003,"kir":0.017,"zeke":-0.049,"annie":-0.009,"beast":0.003,"ab":0.015,"hange":0.013,"g2":-0.008,"kf":0.092,"gbk":0.013,"black":0.028,"armin":-0.005,"sayaka":0.047,"homura":-0.006,"madara":-0.03,"pain":-0.049,"kyoko":-0.01,"itachi":0.026},"homura":{"za":0.021,"kir":0.055,"ar":-0.004,"gbk":0.021,"ab":-0.072,"hange":0.021,"armin":-0.024,"tu":-0.005,"gu":-0.023,"sayaka":0.024,"gd":-0.022,"rb":-0.018,"mami":0.013,"kf":0.018,"bo":-0.029,"rd":0.012,"sas":0.1,"sak":0.007,"madoka":-0.019,"black":-0.035,"g2":-0.013,"jw":0.021,"gg":0.008,"cl":-0.037,"eren":-0.048,"mg":0.021,"mik":-0.019,"tr":0.04,"beast":0.023,"gi":-0.035,"bj":0.008,"nar":0.059,"annie":-0.003,"zeke":-0.02,"a17":-0.021,"mv":-0.003,"lv":-0.004,"itachi":0.074,"pain":-0.019,"madara":0.036,"kyoko":0.052},"sayaka":{"tu":-0.002,"ab":0.058,"madoka":-0.061,"annie":-0.022,"mv":-0.012,"gbk":0.007,"kir":0.017,"mg":-0.05,"nar":0.015,"gu":0.021,"black":-0.034,"jw":0.019,"kf":0.036,"g2":-0.026,"tr":-0.018,"zeke":-0.007,"sas":-0.001,"eren":0.017,"mik":0.014,"mami":-0.082,"cl":-0.048,"ar":0.028,"sak":-0.047,"lv":0.04,"gi":0.038,"armin":-0.009,"za":-0.03,"gg":-0.045,"gd":0.012,"rb":0.065,"a17":0.029,"bo":0.018,"rd":-0.006,"bj":0.03,"beast":-0.024,"homura":-0.047,"hange":0.025,"madara":0.007,"pain":0.011,"kyoko":-0.044,"itachi":-0.001},"madara":{"jw":0.005,"tu":0.065,"kf":-0.035,"mg":-0.047,"zeke":0.019,"mami":-0.024,"bo":0.004,"rb":-0.015,"a17":-0.003,"eren":0.06,"gu":0.051,"annie":-0.014,"bj":0.031,"sak":0.012,"sayaka":-0.034,"ab":-0.024,"nar":-0.069,"black":0.023,"lv":-0.08,"gbk":-0.059,"kir":-0.046,"g2":0.061,"armin":-0.013,"gd":0.022,"beast":-0.065,"mik":-0.011,"mv":0.007,"rd":0.004,"sas":0.062,"homura":0.058,"hange":0.002,"ar":-0.07,"za":0.009,"gg":0.021,"madoka":0.062,"tr":0.01,"cl":-0.013,"gi":-0.002,"itachi":-0.011,"pain":-0.031,"kyoko":-0.003},"kyoko":{"bo":0.01,"pain":0.022,"sayaka":-0.067,"armin":-0.006,"gd":-0.005,"tu":-0.009,"za":-0.055,"sas":-0.042,"g2":0.032,"black":-0.034,"zeke":-0.006,"gi":0.0,"nar":-0.091,"tr":0.013,"annie":0.009,"a17":0.003,"madoka":-0.009,"rd":0.048,"itachi":-0.052,"gg":-0.06,"hange":-0.017,"beast":0.048,"mami":0.058,"cl":0.013,"madara":-0.039,"ab":-0.015,"gbk":-0.073,"mv":-0.001,"rb":0.015,"eren":-0.005,"mik":-0.005,"kir":0.029,"sak":0.006,"mg":-0.007,"kf":0.021,"bj":-0.018,"jw":-0.054,"ar":-0.038,"homura":-0.026,"gu":-0.027,"lv":0.006},"pain":{"zeke":-0.011,"a17":0.007,"gg":0.028,"gd":-0.017,"mv":0.027,"ab":0.003,"bj":-0.022,"bo":0.023,"madara":-0.014,"mik":-0.015,"gu":0.008,"eren":-0.014,"annie":-0.028,"homura":-0.055,"lv":-0.004,"kf":0.013,"rb":0.029,"hange":0.008,"madoka":-0.011,"gi":0.065,"sak":-0.033,"mg":0.056,"kir":0.008,"rd":0.047,"black":0.012,"gbk":0.009,"za":0.015,"itachi":-0.061,"mami":0.021,"nar":-0.019,"tr":0.0,"sayaka":0.029,"jw":-0.003,"tu":-0.034,"beast":0.033,"armin":-0.055,"cl":0.005,"ar":-0.037,"sas":0.004,"g2":0.017,"kyoko":-0.046},"itachi":{"hange":-0.002,"tr":-0.034,"mik":0.006,"annie":-0.041,"mv":0.016,"sak":0.042,"madara":-0.037,"cl":0.015,"gu":0.053,"gbk":-0.004,"rb":0.081,"bo":-0.047,"gg":-0.031,"beast":-0.002,"rd":-0.037,"a17":0.011,"kf":-0.042,"eren":-0.007,"homura":-0.0,"nar":0.003,"madoka":0.016,"sayaka":-0.057,"zeke":0.005,"armin":0.012,"mami":0.035,"gd":0.016,"ab":0.01,"black":-0.002,"bj":-0.022,"sas":-0.003,"gi":0.02,"g2":-0.019,"ar":0.04,"mg":0.024,"kir":0.001,"pain":0.012,"tu":0.08,"za":-0.047,"jw":0.057,"lv":-0.039,"kyoko":-0.004},"minato":{"black":0.005,"sak":0.02,"gd":0.021,"zeke":0.03,"mg":0.1,"madoka":-0.015,"gi":-0.025,"cl":-0.074,"mv":-0.006,"gg":0.1,"a17":-0.013,"rd":-0.04,"homura":0.018,"pain":0.034,"lv":0.016,"jw":-0.014,"madara":-0.003,"gbk":0.011,"ab":-0.014,"mami":-0.025,"bo":-0.032,"ar":0.017,"armin":0.004,"tu":-0.045,"kir":-0.032,"sas":-0.065,"tr":0.0,"gu":-0.034,"mik":0.014,"kyoko":-0.0,"bj":0.013,"hange":0.008,"nar":0.056,"za":-0.038,"annie":-0.019,"beast":-0.076,"g2":0.0,"kf":0.028,"sayaka":0.036,"rb":0.008,"itachi":0.011,"eren":-0.061}},"fs":{"aincrad":{"gbk":{"mv":0.052,"madoka":0.033,"rb":-0.028,"mami":0.017,"gi":0.054,"za":0.034,"jw":0.048,"rd":0.05,"tu":-0.044,"zeke":-0.014,"sak":-0.074,"lv":0.042,"kf":-0.04,"nar":-0.08,"kir":-0.036,"hange":0.04,"gu":-0.023,"mg":-0.058,"sas":-0.066,"tr":0.008,"homura":-0.046,"sayaka":-0.074,"madara":-0.015,"kyoko":-0.064,"itachi":-0.035,"pain":-0.056,"minato":-0.031},"madoka":{"mv":-0.06,"sak":-0.011,"mg":-0.022,"rd":0.065,"za":-0.051,"tu":-0.08,"rb":-0.016,"sas":-0.024,"mik":0.02,"tr":-0.024,"nar":0.035,"zeke":-0.038,"mami":-0.012,"pain":-0.055,"minato":0.021},"sak":{"sas":0.017,"tu":-0.08,"za":-0.007,"sayaka":-0.009},"gu":{"sak":-0.022,"sas":0.027,"za":0.036,"mik":0.058,"hange":0.025,"rd":-0.031,"zeke":-0.038,"jw":0.08,"rb":-0.046,"mami":0.032,"kir":0.058,"madoka":-0.08,"mg":0.017,"tu":0.016,"lv":0.064,"tr":0.025,"nar":0.066,"mv":0.021,"homura":-0.018,"sayaka":0.045,"madara":-0.015,"kyoko":0.013,"pain":-0.048,"minato":-0.018},"gg":{"zeke":-0.009,"mik":-0.029,"tu":-0.043,"jw":0.01,"tr":0.045,"sak":0.06,"mami":-0.042,"gi":-0.022,"madoka":0.028,"rd":0.006,"kir":0.026,"nar":0.059,"hange":0.062,"mg":0.013,"gu":-0.022,"mv":0.018,"lv":-0.066,"za":0.08,"sayaka":0.046,"homura":0.077,"madara":0.045,"pain":0.05,"kyoko":-0.06,"itachi":0.043,"minato":-0.031},"ar":{"zeke":0.014,"gg":-0.024,"bo":-0.006,"gu":0.018,"jw":0.08,"rd":0.018,"bj":-0.039,"sas":0.014,"g2":-0.052,"lv":0.026,"kf":0.053,"za":0.073,"mg":0.08,"tr":0.033,"rb":0.073,"hange":-0.034,"gbk":0.042,"mik":0.007,"cl":0.026,"tu":0.057,"beast":0.078,"mami":-0.08,"eren":0.023,"sak":0.032,"black":0.059,"armin":0.018,"gi":0.063,"mv":0.072,"gd":-0.011,"madoka":0.054,"homura":-0.059,"sayaka":0.011,"madara":0.031,"kyoko":0.023,"itachi":0.027,"pain":0.039,"minato":-0.008},"rd":{"sak":0.075,"zeke":0.022,"tu":0.057,"za":0.036,"sas":-0.074,"tr":0.08,"sayaka":0.049},"gi":{"rd":0.074,"sak":0.059,"lv":0.039,"kir":0.026,"mv":0.063,"za":-0.051,"mami":0.05,"tr":-0.047,"rb":-0.074,"gu":0.011,"mik":0.08,"zeke":0.022,"nar":0.05,"hange":0.048,"sas":-0.048,"mg":0.032,"madoka":-0.007,"kf":0.08,"homura":-0.03,"sayaka":0.08,"madara":-0.045,"kyoko":-0.051,"pain":-0.011,"itachi":0.011,"minato":-0.012},"bj":{"nar":0.072,"sas":-0.034,"g2":-0.08,"black":0.023,"mami":0.027,"gi":-0.061,"za":-0.014,"gd":0.032,"rb":0.043,"tr":0.065,"mik":0.014,"eren":-0.028,"tu":-0.032,"kir":-0.015,"hange":0.005,"cl":-0.026,"mg":-0.029,"bo":0.029,"gu":-0.045,"kf":-0.026,"zeke":-0.08,"mv":-0.018,"gbk":-0.044,"rd":0.024,"jw":-0.038,"madoka":-0.027,"gg":-0.035,"lv":0.08,"homura":-0.026,"sayaka":-0.016,"madara":0.051,"kyoko":0.037,"itachi":0.04,"pain":-0.033,"minato":0.033},"nar":{"sas":0.024,"za":-0.075,"tu":-0.013,"tr":0.049,"rd":0.061,"sak":0.02,"rb":0.006,"zeke":0.014,"sayaka":-0.05,"pain":-0.01},"mik":{"tr":0.023,"za":-0.023,"rb":0.078,"nar":-0.071,"sas":0.026,"rd":-0.02,"sak":0.059,"tu":0.006,"mv":-0.034,"zeke":0.013,"sayaka":0.049,"pain":0.047,"minato":0.043},"hange":{"tr":0.041,"rb":0.08,"zeke":0.006,"sak":-0.08,"mg":0.035,"mami":0.008,"tu":0.042,"sas":0.036,"lv":-0.012,"mv":0.039,"nar":0.023,"kf":0.059,"jw":0.044,"madoka":-0.006,"kir":-0.013,"rd":0.015,"za":-0.011,"sayaka":0.03,"homura":-0.007,"madara":-0.031,"pain":-0.052,"kyoko":-0.029,"itachi":0.008,"minato":0.02},"eren":{"lv":0.018,"gi":-0.047,"mg":-0.015,"rb":-0.04,"za":0.03,"mv":0.008,"mik":0.079,"mami":0.03,"gg":0.059,"kir":0.08,"sak":0.006,"jw":0.021,"g2":-0.076,"gu":0.051,"gbk":-0.059,"sas":0.005,"kf":0.045,"nar":0.038,"madoka":-0.042,"tr":0.028,"gd":0.064,"rd":-0.04,"homura":-0.08,"sayaka":-0.028,"madara":-0.046,"itachi":-0.03,"pain":0.038,"minato":0.052},"jw":{"rd":0.044,"lv":-0.009,"madoka":0.077,"za":0.059,"rb":0.041,"tu":-0.015,"sas":0.076,"nar":0.02,"mami":0.043,"sak":0.068,"kir":0.024,"mik":0.015,"mv":0.08,"kf":0.01,"mg":0.071,"tr":0.022,"sayaka":0.043,"madara":-0.023,"kyoko":0.015,"pain":-0.014,"minato":-0.033},"gd":{"mik":-0.08,"kf":-0.008,"mv":-0.023,"mami":0.063,"rd":-0.025,"madoka":-0.032,"rb":0.052,"tu":-0.028,"gu":0.062,"kir":0.032,"jw":0.08,"tr":-0.014,"nar":0.031,"hange":0.012,"zeke":-0.054,"lv":-0.056,"sas":-0.059,"sak":0.033,"gg":-0.019,"mg":0.022,"za":-0.011,"homura":0.076,"sayaka":-0.034,"madara":-0.046,"kyoko":-0.005,"itachi":0.005,"pain":0.01,"minato":0.073},"black":{"gd":-0.024,"kf":0.025,"zeke":0.021,"za":-0.022,"nar":-0.016,"mv":0.034,"bo":0.02,"cl":0.08,"tu":-0.033,"gg":-0.08,"gbk":0.064,"g2":-0.08,"hange":-0.029,"sas":0.031,"sak":0.026,"madoka":0.01,"mami":-0.008,"kir":-0.05,"gu":-0.08,"gi":0.028,"lv":-0.046,"jw":0.022,"tr":0.058,"rb":0.027,"eren":0.033,"homura":0.031,"sayaka":0.011,"madara":0.014,"pain":0.013,"itachi":0.026,"minato":-0.035},"kf":{"rd":-0.022,"mv":0.033,"za":0.039,"mami":0.032,"tu":-0.052,"zeke":0.033,"mg":0.006,"rb":0.021,"lv":0.066,"kir":0.08,"tr":0.009,"madoka":0.067,"sas":-0.026,"nar":0.038,"mik":0.028,"sayaka":0.055,"madara":0.046,"pain":0.045,"kyoko":-0.035,"minato":-0.006},"bo":{"kf":0.033,"gd":-0.08,"g2":-0.08,"gbk":-0.08,"gi":-0.045,"zeke":0.012,"kir":0.022,"madoka":-0.075,"rb":0.056,"sas":-0.06,"mg":-0.049,"sak":-0.021,"gg":-0.034,"mik":-0.033,"tu":-0.046,"hange":0.052,"za":0.08,"jw":0.061,"eren":-0.019,"lv":-0.006,"mami":0.008,"cl":0.019,"mv":0.08,"sayaka":-0.067,"homura":-0.021,"madara":-0.017,"kyoko":-0.054,"itachi":0.01,"pain":-0.028,"minato":0.025},"a17":{"sak":-0.03,"kf":-0.014,"beast":0.005,"lv":-0.054,"jw":0.041,"madoka":-0.08,"armin":0.044,"mg":0.074,"eren":0.072,"mik":0.054,"zeke":-0.019,"mami":-0.011,"tu":-0.068,"rb":-0.08,"za":0.08,"g2":-0.08,"bj":0.03,"tr":-0.065,"ab":-0.065,"rd":0.08,"hange":0.08,"gu":-0.08,"gg":0.04,"gd":0.009,"cl":-0.08,"annie":-0.047,"gi":-0.006,"kir":-0.042,"ar":0.052,"bo":-0.049,"mv":-0.026,"sas":-0.035,"homura":0.076,"madara":-0.012,"kyoko":0.033,"itachi":-0.052,"minato":0.01},"annie":{"black":0.071,"bo":-0.08,"gd":-0.016,"eren":0.035,"gi":0.018,"cl":-0.058,"tu":0.046,"ar":0.08,"beast":-0.024,"kir":0.08,"lv":-0.018,"mami":-0.061,"za":0.008,"nar":0.029,"rd":-0.035,"sak":-0.028,"g2":-0.08,"kf":0.026,"tr":0.038,"sas":0.068,"gbk":-0.08,"bj":0.018,"rb":0.052,"zeke":-0.08,"mg":0.01,"mik":0.008,"madoka":-0.019,"gu":-0.08,"jw":0.013,"sayaka":0.08,"madara":-0.047,"kyoko":-0.08,"itachi":0.014,"pain":-0.005,"minato":-0.026},"za":{"zeke":0.055},"ab":{"g2":-0.08,"annie":0.055,"gi":0.008,"gd":0.012,"mami":-0.019,"sas":-0.021,"rb":-0.006,"hange":-0.076,"sak":-0.071,"black":0.079,"za":-0.08,"gu":-0.028,"tu":-0.08,"armin":-0.053,"rd":0.071,"mv":0.068,"kf":-0.011,"beast":-0.013,"gbk":-0.061,"mg":-0.008,"madoka":0.014,"bj":0.011,"lv":0.011,"kir":-0.023,"eren":0.026,"gg":-0.037,"zeke":-0.046,"jw":-0.012,"tr":-0.025,"ar":0.042,"cl":0.029,"homura":0.028,"sayaka":-0.036,"madara":0.023,"pain":0.009,"kyoko":-0.013,"itachi":-0.013,"minato":0.026},"cl":{"rd":0.018,"mv":0.021,"jw":-0.014,"gbk":0.011,"madoka":0.032,"hange":-0.035,"zeke":0.025,"gg":-0.028,"mami":0.08,"g2":-0.012,"nar":0.07,"sas":0.02,"eren":-0.01,"gd":-0.022,"tu":-0.048,"sak":-0.055,"gu":-0.062,"mg":0.011,"kir":0.011,"mik":0.08,"za":-0.03,"kf":0.033,"rb":-0.062,"tr":0.042,"homura":0.046,"sayaka":-0.032,"madara":-0.014,"kyoko":-0.021,"itachi":-0.025,"minato":0.02},"mv":{"rd":0.08,"sak":-0.016,"za":0.026,"nar":0.067,"sas":0.073,"tu":-0.04,"tr":0.068,"rb":0.007,"sayaka":-0.006,"pain":-0.037},"mg":{"rb":0.072,"za":-0.033,"nar":0.039,"sak":0.009,"zeke":-0.025,"mik":-0.054,"rd":0.014,"sas":0.064,"tr":0.036,"tu":0.011,"sayaka":-0.033,"pain":0.016,"minato":-0.08},"g2":{"hange":-0.08,"gu":-0.025,"tr":-0.076,"gg":-0.08,"madoka":-0.08,"gbk":-0.026,"tu":-0.08,"za":-0.08,"jw":-0.044,"mik":-0.08,"rb":-0.08,"gi":-0.08,"mv":-0.08,"zeke":-0.026,"sas":-0.08,"sak":-0.08,"kf":-0.056,"gd":-0.08,"mami":-0.017,"lv":-0.08,"kir":-0.018,"nar":-0.057,"rd":-0.038,"mg":-0.07,"homura":-0.042,"sayaka":-0.069,"madara":-0.08,"kyoko":-0.08,"pain":-0.066,"itachi":-0.058,"minato":-0.041},"armin":{"za":-0.054,"nar":-0.017,"kir":0.038,"lv":-0.021,"mik":-0.08,"sas":-0.015,"sak":0.039,"g2":-0.072,"mv":-0.042,"kf":-0.019,"eren":0.026,"rd":0.041,"hange":0.006,"bj":-0.018,"bo":0.032,"gd":0.021,"rb":0.018,"beast":-0.013,"mg":0.049,"mami":0.063,"zeke":-0.055,"gi":0.028,"tu":0.08,"gu":0.02,"gg":-0.045,"tr":-0.054,"jw":-0.011,"sayaka":0.027,"madara":0.047,"kyoko":-0.016,"itachi":0.04,"minato":0.007},"beast":{"eren":0.046,"nar":-0.024,"black":-0.036,"cl":-0.009,"gbk":0.045,"bo":0.038,"kir":0.08,"tu":0.013,"mami":0.037,"gg":0.02,"kf":-0.058,"tr":0.031,"sak":-0.038,"gu":0.015,"mv":-0.053,"rb":0.033,"mg":-0.027,"gd":0.044,"sas":0.005,"gi":0.025,"hange":0.049,"bj":0.005,"jw":0.048,"g2":-0.08,"sayaka":0.035,"zeke":-0.08,"madara":0.006,"kyoko":0.02,"pain":-0.01,"itachi":0.035,"minato":-0.023},"kir":{"mg":-0.013,"madoka":0.012,"mv":-0.014,"sas":0.033,"mik":-0.08,"rb":-0.012,"lv":0.027,"sak":-0.062,"tr":-0.032,"mami":-0.017,"rd":0.073,"nar":-0.015,"za":0.019,"zeke":-0.014,"kyoko":-0.011,"pain":-0.008,"minato":0.05},"mami":{"sak":0.015,"rb":0.069,"tu":0.016,"mik":0.02,"nar":0.014,"mv":-0.042,"rd":-0.077,"za":0.039,"mg":0.042,"zeke":0.012,"tr":0.056,"sayaka":0.035,"pain":-0.013,"minato":0.046},"tr":{"za":0.08,"zeke":0.008,"tu":-0.034},"sas":{"tu":0.013,"za":0.048,"tr":-0.073,"zeke":-0.02,"sayaka":-0.03},"lv":{"tu":0.022,"mami":-0.012,"za":0.03,"sas":-0.022,"mv":0.034,"zeke":-0.08,"nar":-0.077,"tr":-0.029,"rb":0.01,"sak":0.02,"sayaka":0.047,"madara":0.039,"pain":-0.036},"tu":{"za":0.023,"zeke":0.011},"rb":{"sas":-0.011,"tr":0.026,"za":0.014,"sak":-0.061,"zeke":0.039,"tu":-0.05,"sayaka":0.016},"homura":{"nar":0.016,"rb":0.008,"tr":-0.061,"lv":0.007,"mik":0.08,"tu":-0.016,"jw":-0.08,"mami":0.015,"kf":0.039,"mg":0.027,"rd":0.039,"kir":0.025,"sas":0.016,"sak":0.08,"sayaka":-0.031,"za":-0.012,"zeke":-0.032,"madara":-0.036,"kyoko":-0.074,"pain":-0.009,"minato":0.01},"sayaka":{"tu":0.032,"tr":-0.009,"zeke":-0.024,"za":0.041},"madara":{"za":0.049,"sayaka":-0.018,"sak":-0.006,"madoka":0.031,"mami":-0.033,"rb":0.023,"mik":0.049,"zeke":-0.026,"rd":0.048,"mv":0.08,"tr":-0.015,"sas":-0.014,"tu":0.048,"pain":-0.051},"kyoko":{"nar":-0.009,"mv":-0.046,"sas":-0.03,"rb":0.039,"sayaka":-0.032,"mik":0.009,"tu":-0.017,"za":-0.026,"sak":0.027,"lv":-0.026,"rd":-0.018,"tr":-0.048,"madoka":-0.066,"mg":0.031,"mami":-0.054,"pain":0.015,"zeke":-0.018,"minato":-0.02},"itachi":{"mik":0.08,"mami":0.006,"za":-0.007,"lv":-0.023,"madoka":-0.02,"sak":-0.04,"kf":0.012,"sas":0.035,"rd":-0.032,"tr":0.009,"tu":-0.011,"kyoko":0.021,"nar":0.015,"mv":-0.008,"rb":0.005,"jw":-0.009,"kir":-0.017,"madara":-0.011,"sayaka":-0.013,"zeke":0.037,"minato":0.061},"pain":{"tu":-0.009,"za":0.011,"sak":-0.036,"rd":0.029,"sas":-0.056,"rb":-0.008,"zeke":0.028},"minato":{"sak":0.06,"mv":0.013,"za":-0.033,"tr":0.052,"rb":0.033,"sas":0.031,"zeke":-0.02,"sayaka":-0.053,"tu":0.047}},"maria":{"mami":{"mv":-0.036,"tu":-0.029,"rb":0.055,"za":-0.045,"sas":0.073,"nar":-0.059,"rd":-0.04,"mik":-0.08,"sak":0.066,"mg":0.018,"zeke":0.032,"sayaka":0.034,"pain":-0.026,"minato":0.017},"hange":{"mami":-0.014,"mv":0.043,"rd":-0.033,"lv":0.069,"madoka":-0.02,"sak":0.03,"tu":-0.033,"nar":0.007,"tr":0.032,"kf":-0.058,"jw":0.021,"sas":-0.038,"zeke":-0.054,"mik":0.024,"kir":-0.02,"mg":0.008,"homura":-0.007,"sayaka":0.039,"madara":-0.04,"kyoko":0.044,"itachi":-0.02,"pain":-0.019,"minato":0.025},"black":{"gu":-0.043,"gbk":-0.057,"mv":-0.016,"nar":-0.03,"bo":-0.029,"mg":-0.078,"gg":-0.08,"cl":0.028,"rb":-0.047,"hange":-0.018,"zeke":-0.053,"sak":-0.013,"madoka":-0.022,"gd":0.009,"tr":0.05,"za":0.021,"sas":-0.033,"mami":0.028,"lv":-0.045,"kf":-0.08,"tu":0.048,"gi":-0.075,"mik":-0.015,"jw":-0.056,"kir":-0.05,"rd":-0.08,"homura":0.032,"sayaka":-0.034,"madara":-0.022,"kyoko":0.025,"itachi":0.061,"pain":-0.041,"minato":-0.018},"gbk":{"gu":-0.08,"zeke":-0.077,"lv":0.041,"mg":-0.012,"gd":0.08,"kf":-0.054,"hange":0.068,"gi":0.013,"sak":0.039,"rd":0.045,"rb":0.021,"mv":0.032,"tu":0.043,"nar":0.009,"gg":-0.014,"tr":0.08,"mik":-0.066,"za":-0.029,"mami":-0.005,"jw":0.041,"madoka":0.055,"kir":-0.017,"homura":-0.075,"sayaka":0.031,"madara":-0.008,"kyoko":-0.02,"itachi":0.007,"minato":0.012},"bo":{"hange":-0.023,"sas":0.08,"tu":-0.02,"rb":-0.053,"jw":0.041,"mik":-0.009,"eren":0.007,"nar":0.075,"mv":0.055,"tr":0.015,"gi":0.008,"gd":0.076,"kf":0.012,"g2":0.015,"rd":0.08,"zeke":-0.027,"kir":0.01,"za":0.05,"mami":0.055,"madoka":-0.027,"gg":-0.01,"gu":-0.017,"sak":0.051,"cl":0.08,"gbk":-0.015,"lv":0.036,"mg":-0.01,"homura":-0.04,"sayaka":0.013,"madara":-0.006,"kyoko":0.021,"itachi":0.05,"pain":-0.011,"minato":0.042},"bj":{"hange":-0.045,"bo":-0.021,"gi":-0.019,"rb":-0.04,"sas":0.021,"nar":0.04,"eren":0.08,"mami":-0.029,"madoka":0.027,"gg":-0.029,"cl":0.029,"g2":0.052,"kir":0.009,"jw":0.069,"zeke":0.037,"gd":0.051,"gu":0.045,"lv":0.012,"tu":0.08,"mg":0.059,"sak":0.08,"mv":-0.027,"black":-0.06,"gbk":0.046,"mik":0.013,"tr":0.047,"za":0.052,"homura":0.06,"sayaka":-0.011,"madara":0.007,"kyoko":0.036,"itachi":0.04,"pain":0.041,"minato":0.033},"madoka":{"sak":-0.028,"mg":0.006,"mv":-0.021,"za":-0.03,"mami":0.071,"tu":-0.073,"tr":0.01,"zeke":0.032,"sas":0.031,"rb":-0.08,"mik":0.016,"nar":0.012,"sayaka":0.08,"pain":-0.022},"mg":{"sak":0.007,"nar":0.016,"tu":0.046,"zeke":-0.036,"rb":0.014,"za":0.043,"tr":-0.037,"mik":0.014,"sas":0.043,"mv":-0.022,"pain":-0.039,"minato":-0.042},"beast":{"gbk":-0.064,"zeke":-0.08,"sas":0.005,"bo":-0.062,"black":-0.02,"mv":-0.051,"kir":0.08,"bj":-0.014,"cl":0.064,"mg":-0.029,"g2":0.035,"gd":-0.08,"kf":0.006,"eren":-0.006,"gi":-0.038,"za":0.065,"mami":-0.028,"mik":-0.047,"rd":-0.08,"lv":-0.032,"gg":0.057,"sak":0.071,"madoka":0.045,"rb":0.067,"tu":-0.059,"hange":0.041,"tr":0.024,"jw":-0.049,"gu":0.077,"nar":-0.062,"homura":0.02,"sayaka":-0.073,"madara":0.009,"itachi":0.005,"kyoko":-0.071,"pain":0.025,"minato":-0.039},"g2":{"gd":-0.016,"mami":-0.028,"lv":0.012,"zeke":-0.035,"nar":-0.077,"hange":0.017,"rd":0.01,"mik":-0.028,"sas":0.046,"jw":0.08,"tu":0.068,"rb":0.015,"za":0.025,"kir":-0.029,"mv":0.027,"gbk":0.009,"kf":-0.014,"gu":0.05,"gi":0.009,"tr":-0.013,"madoka":-0.008,"sak":0.015,"gg":0.017,"homura":0.038,"sayaka":-0.037,"madara":0.033,"itachi":0.039,"pain":0.046,"minato":0.016},"annie":{"g2":-0.01,"tu":-0.071,"mami":-0.08,"mik":0.023,"zeke":0.036,"eren":-0.026,"gg":-0.03,"gu":0.066,"sak":-0.059,"za":0.028,"gbk":-0.026,"bj":0.08,"kir":0.009,"beast":0.042,"sas":-0.02,"mg":-0.022,"rb":-0.08,"rd":-0.075,"black":0.026,"nar":0.037,"gi":-0.05,"hange":-0.06,"ar":-0.036,"jw":0.035,"kf":0.017,"madoka":0.007,"mv":0.011,"tr":-0.054,"homura":-0.06,"sayaka":-0.068,"madara":0.011,"kyoko":-0.032,"itachi":-0.019,"pain":0.014,"minato":0.01},"cl":{"zeke":0.035,"rd":-0.08,"gi":-0.024,"mv":0.045,"madoka":-0.026,"sak":0.064,"nar":0.053,"sas":-0.017,"g2":0.027,"hange":-0.045,"rb":-0.065,"jw":0.015,"kir":0.015,"eren":0.076,"tu":0.037,"gg":-0.019,"mg":-0.08,"mik":0.065,"gu":-0.048,"lv":0.08,"kf":-0.015,"mami":0.077,"gd":-0.011,"homura":0.05,"sayaka":0.02,"madara":-0.01,"kyoko":-0.041,"itachi":0.012,"pain":-0.012,"minato":0.009},"za":{"zeke":-0.043},"gd":{"tu":-0.017,"mv":-0.076,"rb":0.045,"nar":-0.068,"gg":-0.04,"mik":0.019,"kf":-0.08,"sak":-0.041,"gu":0.025,"gi":0.046,"mg":0.079,"zeke":-0.062,"rd":0.031,"jw":-0.026,"tr":-0.007,"lv":-0.033,"mami":0.009,"madoka":-0.056,"za":-0.072,"sas":0.028,"hange":-0.008,"homura":-0.035,"sayaka":0.03,"madara":0.018,"kyoko":-0.075,"itachi":-0.043},"gi":{"rd":-0.017,"rb":0.038,"sak":-0.008,"tu":0.011,"madoka":0.027,"gu":0.075,"nar":0.054,"tr":0.027,"lv":-0.048,"za":0.027,"mg":0.007,"kir":-0.052,"jw":-0.043,"mik":-0.013,"kf":-0.032,"sas":0.049,"hange":0.054,"mami":0.022,"homura":0.05,"sayaka":-0.08,"madara":-0.023,"kyoko":-0.026,"itachi":0.053,"minato":0.018},"lv":{"mami":-0.04,"zeke":-0.029,"rd":0.045,"rb":0.056,"sak":0.021,"tu":0.008,"mik":-0.008,"nar":-0.025,"sas":0.037,"mg":0.037,"tr":0.049,"madoka":0.014,"za":0.01,"sayaka":-0.019,"madara":0.072,"pain":0.062,"minato":0.018},"armin":{"mg":0.014,"kir":-0.046,"sas":-0.051,"bj":0.009,"gd":-0.013,"gbk":0.062,"tr":0.044,"rd":-0.08,"cl":0.058,"g2":0.052,"tu":-0.045,"mik":-0.012,"mv":-0.067,"rb":0.031,"sak":0.014,"mami":-0.033,"za":0.012,"beast":0.017,"gg":-0.067,"eren":-0.012,"hange":-0.021,"black":-0.08,"zeke":0.027,"gu":-0.077,"kf":-0.08,"lv":-0.023,"bo":-0.006,"madoka":0.08,"jw":-0.017,"homura":-0.037,"sayaka":-0.018,"madara":-0.02,"kyoko":-0.042,"itachi":0.036,"pain":0.018,"minato":0.013},"nar":{"sak":0.049,"sas":-0.04,"rb":0.03,"tu":-0.036,"tr":0.012,"zeke":-0.054,"sayaka":0.006,"pain":-0.066},"eren":{"gi":0.067,"gg":0.06,"sak":-0.042,"gu":-0.023,"nar":0.012,"tu":0.016,"kir":0.028,"tr":0.08,"za":0.033,"madoka":-0.066,"mami":0.079,"rb":0.021,"lv":0.08,"mg":-0.019,"sas":-0.03,"jw":-0.019,"gd":0.006,"hange":0.008,"zeke":-0.018,"gbk":-0.005,"g2":0.078,"mv":0.066,"rd":0.042,"mik":0.078,"homura":-0.041,"sayaka":0.08,"kyoko":-0.041,"itachi":0.013,"pain":-0.012,"minato":0.024},"gg":{"gi":-0.08,"kir":-0.011,"za":-0.015,"mg":-0.067,"madoka":0.065,"kf":0.055,"tu":0.009,"jw":-0.027,"mv":-0.057,"lv":-0.026,"hange":0.041,"tr":-0.08,"rb":0.068,"gu":0.032,"mik":-0.066,"nar":-0.073,"sas":-0.015,"rd":-0.021,"zeke":-0.043,"mami":-0.032,"homura":0.057,"madara":0.021,"itachi":-0.044,"pain":-0.023,"minato":-0.029},"sak":{"sas":0.08,"za":-0.02,"zeke":-0.08,"tr":0.055,"tu":-0.03,"sayaka":0.018},"jw":{"rb":-0.044,"mv":0.08,"rd":0.05,"sas":0.021,"za":-0.024,"kir":0.05,"tu":-0.019,"mami":0.04,"madoka":0.08,"mik":0.023,"kf":0.08,"mg":0.047,"tr":0.045,"lv":0.08,"zeke":-0.04,"sayaka":0.042,"madara":-0.024,"pain":0.037,"kyoko":-0.029,"minato":-0.076},"kir":{"za":0.012,"sas":0.075,"mv":0.016,"tu":-0.029,"mik":0.018,"nar":-0.055,"zeke":-0.036,"tr":0.006,"rb":-0.014,"mami":-0.055,"mg":-0.043,"madoka":0.027,"lv":-0.067,"sak":-0.036,"sayaka":0.045,"madara":-0.02,"kyoko":-0.022,"pain":-0.078,"minato":0.025},"gu":{"mami":0.011,"rb":-0.042,"mg":-0.029,"sak":0.028,"kf":-0.011,"tr":-0.08,"mv":-0.045,"lv":-0.028,"tu":-0.02,"kir":0.028,"zeke":0.013,"hange":0.073,"nar":0.035,"madoka":-0.08,"mik":0.051,"sas":0.032,"za":-0.031,"jw":0.08,"rd":-0.077,"homura":-0.033,"sayaka":-0.062,"madara":-0.053,"kyoko":-0.018,"itachi":0.018,"pain":-0.013,"minato":0.01},"ab":{"zeke":-0.08,"annie":0.044,"mg":-0.011,"gu":-0.015,"kir":-0.06,"tu":-0.026,"cl":0.041,"black":0.067,"tr":0.006,"bj":0.064,"gg":-0.031,"armin":-0.042,"mik":-0.027,"lv":-0.016,"gi":-0.022,"sas":-0.013,"sak":0.032,"rb":0.008,"eren":-0.015,"madoka":-0.023,"ar":-0.005,"gbk":-0.066,"jw":0.025,"mv":0.009,"kf":-0.01,"g2":-0.016,"beast":-0.015,"gd":0.024,"bo":-0.018,"hange":-0.024,"za":-0.009,"nar":-0.052,"mami":-0.026,"rd":-0.015,"homura":0.042,"sayaka":-0.051,"madara":0.052,"pain":-0.016,"itachi":0.024,"minato":-0.005},"a17":{"mv":0.069,"jw":0.08,"bj":0.051,"mami":0.08,"ab":-0.042,"tr":0.013,"zeke":-0.043,"mg":0.012,"za":0.02,"hange":0.073,"madoka":-0.039,"g2":0.038,"sas":-0.01,"kf":0.071,"ar":0.063,"rd":0.012,"eren":-0.041,"gi":0.078,"beast":0.073,"gd":-0.052,"gu":-0.08,"armin":-0.033,"bo":-0.045,"rb":-0.015,"cl":0.016,"lv":-0.016,"gbk":0.044,"gg":0.009,"sak":0.044,"tu":-0.04,"mik":0.068,"kir":-0.061,"nar":-0.028,"homura":0.019,"kyoko":0.027,"itachi":0.009,"pain":-0.046,"minato":0.043},"rb":{"sak":0.02,"tr":0.009,"za":0.027,"zeke":0.036,"rd":-0.038,"sas":0.009,"tu":-0.049},"kf":{"sak":0.045,"rb":0.03,"kir":0.024,"mik":-0.08,"tr":-0.05,"rd":0.044,"mv":-0.021,"tu":-0.019,"nar":0.021,"mami":-0.007,"madoka":0.029,"mg":-0.013,"sas":0.033,"lv":-0.026,"zeke":-0.022,"za":-0.05,"sayaka":0.007,"madara":0.014,"kyoko":-0.08,"pain":-0.029,"minato":0.022},"ar":{"mg":0.013,"tu":-0.014,"gbk":-0.008,"lv":-0.053,"kir":-0.077,"eren":0.032,"tr":0.042,"rb":0.037,"zeke":0.063,"g2":-0.026,"sas":-0.027,"za":0.043,"black":0.06,"mami":-0.047,"rd":-0.077,"beast":-0.052,"gu":-0.009,"gd":0.042,"bj":0.024,"madoka":0.038,"gi":0.008,"armin":0.051,"sak":0.015,"gg":-0.065,"kf":-0.036,"cl":0.046,"mv":-0.041,"nar":0.049,"bo":0.062,"mik":-0.08,"sayaka":0.038,"madara":0.011,"itachi":0.05,"kyoko":0.036,"pain":0.015},"mik":{"rb":0.053,"tr":-0.045,"nar":-0.036,"rd":0.014,"sas":-0.028,"tu":0.047,"zeke":-0.057,"mv":0.008,"sayaka":-0.039,"pain":0.019},"rd":{"sas":0.03,"tu":0.069,"tr":-0.053,"zeke":-0.08,"sak":-0.027,"za":-0.066,"sayaka":-0.08},"mv":{"rd":-0.039,"zeke":-0.035,"sas":0.08,"rb":0.011,"za":-0.007,"tr":-0.022,"nar":-0.03,"pain":0.042},"sas":{"tu":0.064,"za":-0.057,"tr":0.03,"sayaka":-0.024},"tu":{"zeke":-0.005},"tr":{"zeke":-0.08,"tu":0.037},"homura":{"nar":-0.028,"sayaka":0.043,"rb":0.08,"zeke":-0.055,"tu":0.059,"mg":0.044,"kf":-0.005,"mik":-0.037,"sas":0.009,"lv":-0.037,"rd":0.037,"madoka":0.04,"jw":0.057,"mv":0.043,"mami":-0.021,"sak":0.014,"tr":-0.014,"madara":0.017,"itachi":-0.027,"kyoko":0.012,"pain":-0.011,"minato":0.066},"sayaka":{"tr":-0.047,"za":-0.064,"zeke":-0.08,"tu":0.014},"madara":{"mg":0.053,"sayaka":-0.045,"sas":-0.007,"zeke":0.011,"tu":0.011,"rb":-0.013,"za":0.028,"rd":0.045,"madoka":-0.042,"sak":0.027,"tr":-0.009,"mik":0.044,"nar":0.03,"pain":-0.01},"kyoko":{"rb":0.023,"mv":0.03,"pain":-0.041,"lv":0.017,"zeke":0.019,"nar":-0.052,"rd":-0.026,"mg":0.015,"mami":-0.009,"za":0.044,"tu":0.006,"sak":0.046,"madara":-0.007,"sas":0.014,"madoka":-0.023,"tr":-0.028,"sayaka":-0.041,"minato":0.027},"itachi":{"kyoko":-0.021,"tr":-0.016,"jw":0.008,"mv":0.045,"sas":0.024,"lv":0.024,"zeke":0.042,"madara":-0.005,"rd":-0.024,"madoka":-0.028,"kf":0.006,"mami":-0.014,"rb":-0.017,"za":0.076,"sayaka":0.005,"kir":-0.023,"mg":0.08,"tu":0.015,"sak":-0.026,"nar":0.024,"minato":0.032},"pain":{"zeke":-0.074,"sak":0.024,"sas":0.035,"za":0.046,"rb":-0.059,"sayaka":-0.036,"rd":-0.029,"tu":-0.053},"minato":{"mv":-0.018,"zeke":0.034,"sak":0.02,"sas":0.077,"pain":0.071,"sayaka":-0.073,"nar":0.021,"tr":-0.036,"rd":0.029,"rb":-0.018,"za":0.024,"tu":0.007}},"konoha":{"g2":{"madoka":0.023,"mv":0.053,"zeke":0.035,"mik":0.026,"mg":0.034,"gu":0.041,"hange":0.07,"sak":0.032,"sas":-0.024,"gd":-0.023,"nar":-0.012,"gi":-0.014,"lv":-0.048,"tr":0.06,"rd":0.039,"za":0.041,"kf":-0.018,"tu":0.021,"mami":0.022,"jw":-0.009,"homura":0.044,"sayaka":-0.035,"madara":-0.023,"kyoko":0.069,"pain":0.043,"itachi":-0.013,"minato":0.021},"bj":{"madoka":0.049,"g2":0.068,"mv":-0.036,"tr":0.017,"gd":-0.037,"black":0.036,"zeke":0.068,"mami":0.039,"jw":0.016,"bo":0.017,"gg":-0.043,"za":-0.032,"kir":-0.066,"mg":0.031,"hange":0.058,"gbk":-0.07,"eren":-0.033,"kf":0.061,"rb":-0.027,"rd":-0.013,"sas":-0.061,"tu":0.068,"cl":0.055,"gi":-0.036,"nar":-0.058,"lv":0.045,"gu":-0.007,"sak":-0.014,"homura":-0.007,"sayaka":-0.014,"madara":-0.019,"kyoko":0.051,"pain":0.006,"itachi":-0.011,"minato":0.044},"kf":{"nar":-0.034,"sas":0.021,"madoka":-0.025,"sak":0.042,"mami":0.024,"lv":0.024,"mv":0.067,"za":0.042,"tu":-0.01,"rd":0.022,"zeke":-0.08,"tr":-0.012,"mik":-0.028,"rb":-0.053,"kir":0.052,"mg":-0.013,"sayaka":-0.029,"madara":-0.006,"pain":-0.025,"minato":-0.047},"mg":{"tr":0.01,"zeke":-0.037,"mv":0.026,"za":-0.006,"sak":-0.055,"nar":-0.028,"sas":-0.034,"tu":0.08,"rb":0.044,"mik":-0.007,"rd":-0.021,"sayaka":-0.061,"pain":-0.034,"minato":-0.038},"annie":{"mg":0.009,"tr":0.037,"tu":0.048,"lv":0.08,"mv":0.06,"madoka":-0.033,"kir":0.058,"sak":-0.075,"gbk":0.046,"gd":0.023,"armin":0.025,"rb":-0.017,"ar":0.078,"beast":-0.021,"black":0.008,"cl":0.053,"gu":-0.08,"mami":-0.049,"g2":0.014,"gi":-0.015,"bo":0.04,"gg":-0.015,"hange":-0.074,"eren":0.073,"jw":0.08,"zeke":0.025,"nar":0.02,"rd":-0.032,"za":0.045,"homura":0.059,"madara":-0.01,"kyoko":0.016,"itachi":-0.014,"pain":-0.007,"minato":0.008},"gu":{"mg":0.035,"zeke":0.023,"mv":-0.062,"tu":0.016,"jw":0.07,"sak":0.051,"nar":0.045,"sas":0.044,"mami":0.02,"za":0.018,"kf":-0.031,"hange":0.061,"lv":0.008,"rd":-0.027,"rb":-0.08,"tr":0.08,"madoka":-0.016,"homura":-0.043,"sayaka":-0.025,"madara":-0.041,"kyoko":-0.022,"itachi":-0.01,"pain":-0.031,"minato":-0.008},"armin":{"kir":0.066,"tu":0.045,"kf":0.043,"gd":0.03,"gu":-0.025,"bo":-0.01,"gg":-0.02,"rb":-0.067,"mik":-0.056,"gi":-0.009,"sak":0.01,"mv":-0.013,"mg":-0.052,"eren":0.078,"jw":0.019,"cl":-0.018,"bj":0.013,"za":-0.05,"g2":0.044,"black":-0.011,"gbk":-0.077,"tr":-0.034,"sas":-0.031,"mami":-0.006,"hange":-0.028,"lv":-0.024,"beast":0.035,"homura":0.007,"sayaka":0.052,"madara":0.046,"itachi":-0.028,"kyoko":-0.028,"minato":0.038},"kir":{"tu":0.038,"sak":0.071,"nar":0.041,"zeke":-0.034,"za":-0.08,"rd":0.017,"tr":0.012,"madoka":0.008,"mg":-0.026,"mami":-0.008,"mv":0.04,"mik":-0.007,"lv":0.029,"rb":0.038,"sas":-0.014,"sayaka":0.018,"madara":0.058,"kyoko":0.008,"pain":-0.029,"minato":0.009},"lv":{"sas":-0.062,"tu":0.032,"zeke":-0.006,"mv":-0.026,"nar":0.025,"madoka":0.009,"za":0.063,"tr":-0.045,"mg":-0.014,"rb":0.037,"sak":0.019,"mami":0.035,"mik":-0.063,"rd":-0.05,"sayaka":-0.031,"madara":0.036,"pain":-0.011,"minato":0.013},"gi":{"sas":0.048,"lv":0.052,"kir":-0.045,"mik":0.02,"za":0.053,"mg":0.044,"hange":0.075,"sak":0.033,"zeke":0.031,"madoka":-0.025,"rb":-0.028,"jw":-0.011,"tu":0.038,"kf":0.021,"mami":0.079,"nar":0.08,"gu":0.046,"rd":0.051,"tr":0.009,"mv":0.032,"sayaka":-0.029,"pain":0.027,"kyoko":0.028,"itachi":-0.023,"minato":0.024},"hange":{"kf":0.023,"sak":-0.08,"mik":0.013,"jw":-0.077,"rd":-0.017,"mami":-0.024,"mv":-0.06,"tu":0.03,"kir":0.043,"rb":-0.059,"tr":0.01,"madoka":0.005,"nar":0.016,"za":-0.049,"zeke":-0.07,"lv":0.046,"mg":-0.03,"homura":0.07,"sayaka":0.028,"madara":0.027,"kyoko":-0.052,"itachi":0.021,"pain":-0.02,"minato":0.024},"cl":{"kf":0.012,"hange":0.023,"gbk":0.028,"zeke":-0.044,"madoka":0.047,"jw":0.072,"tr":0.015,"sak":0.008,"rb":-0.08,"mami":-0.007,"gg":0.018,"mg":-0.029,"lv":0.048,"mik":0.027,"rd":-0.016,"g2":0.014,"mv":0.013,"gi":0.059,"gu":-0.08,"za":0.01,"gd":0.009,"tu":-0.021,"sas":0.038,"nar":0.02,"homura":0.08,"sayaka":0.051,"madara":-0.06,"kyoko":0.005,"itachi":-0.044,"minato":-0.013},"mv":{"sak":-0.018,"sas":-0.069,"tr":-0.022,"za":-0.044,"rd":-0.056,"rb":-0.055,"zeke":0.058,"nar":-0.025,"sayaka":0.017,"pain":0.015},"ar":{"sak":-0.07,"mv":-0.027,"mik":-0.006,"gi":0.02,"jw":-0.051,"bj":-0.08,"black":0.006,"beast":-0.019,"tu":0.049,"gg":-0.046,"sas":-0.022,"gbk":-0.08,"rb":-0.08,"cl":0.006,"rd":0.08,"bo":-0.061,"gu":-0.08,"kf":0.064,"hange":0.007,"madoka":0.009,"za":0.007,"g2":0.022,"tr":-0.005,"mami":-0.019,"armin":-0.064,"mg":0.032,"nar":-0.018,"homura":-0.039,"sayaka":-0.055,"madara":-0.05,"kyoko":0.026,"itachi":0.019,"pain":0.04,"minato":0.04},"gd":{"kf":-0.013,"tr":-0.056,"mik":-0.026,"tu":-0.08,"gu":0.03,"jw":-0.045,"zeke":-0.015,"za":0.025,"madoka":0.08,"gg":0.045,"mg":0.013,"mami":-0.044,"kir":0.048,"rd":-0.028,"hange":-0.018,"lv":-0.011,"nar":0.012,"rb":0.015,"sak":-0.018,"mv":-0.009,"homura":-0.029,"sayaka":-0.023,"madara":-0.014,"itachi":-0.017,"kyoko":-0.019,"pain":-0.027,"minato":-0.013},"black":{"sas":-0.03,"gi":-0.007,"eren":-0.064,"nar":0.079,"kir":0.055,"mv":-0.019,"lv":-0.016,"mik":0.025,"gg":0.022,"zeke":0.008,"bo":-0.022,"za":-0.012,"gbk":0.02,"sak":0.066,"g2":0.03,"gu":0.015,"mami":-0.023,"tr":0.017,"rd":0.025,"mg":-0.034,"tu":0.07,"jw":0.02,"rb":0.031,"gd":-0.016,"hange":-0.03,"sayaka":0.045,"madara":0.053,"kyoko":0.062,"itachi":-0.018,"pain":-0.006,"minato":0.005},"gg":{"gi":0.005,"kir":0.077,"rb":-0.038,"madoka":-0.022,"za":-0.009,"mik":0.052,"lv":0.059,"zeke":0.04,"mami":0.059,"tr":-0.008,"sas":0.008,"mg":-0.035,"tu":0.029,"gu":0.014,"sak":-0.021,"jw":-0.043,"hange":0.054,"mv":-0.065,"rd":-0.08,"homura":0.033,"sayaka":-0.08,"madara":-0.016,"kyoko":0.028,"pain":0.014,"itachi":-0.022,"minato":0.009},"jw":{"kir":0.073,"tu":-0.021,"sak":-0.021,"lv":0.073,"rd":-0.059,"mami":0.044,"mv":0.031,"rb":-0.08,"sas":0.005,"nar":-0.034,"za":-0.029,"tr":-0.023,"mg":0.034,"madoka":0.014,"zeke":-0.043,"kf":0.038,"mik":-0.031,"sayaka":0.01,"madara":0.024,"kyoko":-0.026,"pain":0.018,"minato":-0.035},"ab":{"kir":-0.014,"sak":-0.034,"mik":0.012,"armin":-0.025,"gu":0.033,"bo":0.018,"gd":-0.018,"eren":-0.058,"lv":-0.073,"annie":-0.043,"bj":0.065,"g2":0.059,"madoka":-0.017,"hange":-0.054,"rb":-0.08,"mg":-0.06,"cl":0.072,"zeke":-0.018,"beast":-0.023,"gbk":-0.046,"kf":-0.029,"sas":0.007,"ar":0.012,"black":0.08,"nar":0.036,"gi":-0.055,"mami":0.059,"za":0.08,"gg":-0.033,"sayaka":-0.051,"madara":0.038,"kyoko":0.023,"itachi":-0.033,"minato":0.012},"mik":{"tu":0.028,"mv":0.018,"zeke":-0.055,"za":-0.043,"nar":-0.035,"sak":0.052,"rd":0.006,"sas":-0.037,"tr":-0.008,"sayaka":0.007,"pain":0.033,"minato":0.025},"madoka":{"mv":0.022,"sak":0.019,"mg":0.049,"rd":0.08,"zeke":0.047,"rb":-0.067,"tr":-0.031,"nar":0.077,"tu":-0.048,"mami":0.029,"sas":0.035,"za":0.011,"sayaka":0.044,"pain":0.012,"minato":0.016},"a17":{"jw":-0.036,"gd":0.015,"mg":-0.03,"mv":-0.011,"armin":0.057,"tr":-0.069,"bo":-0.017,"tu":0.023,"mik":-0.036,"madoka":0.023,"cl":-0.037,"mami":0.037,"gi":0.022,"beast":-0.017,"sak":0.04,"gg":0.033,"ar":-0.013,"bj":0.08,"annie":0.012,"hange":0.032,"lv":0.03,"rd":-0.014,"kf":0.031,"ab":-0.022,"kir":0.02,"za":0.045,"sas":-0.055,"zeke":0.08,"nar":0.036,"rb":-0.08,"gbk":-0.069,"black":-0.017,"g2":-0.013,"eren":-0.073,"gu":-0.08,"homura":-0.007,"sayaka":0.023,"madara":-0.052,"kyoko":0.041,"pain":-0.01,"itachi":-0.049},"sak":{"tu":0.011,"tr":0.033,"zeke":-0.044,"sas":0.034,"za":-0.02,"sayaka":-0.017},"bo":{"gd":0.071,"rd":-0.016,"eren":-0.065,"tu":-0.012,"gu":-0.057,"tr":0.007,"jw":0.011,"zeke":-0.062,"g2":0.03,"mv":-0.053,"kir":-0.019,"nar":-0.064,"mg":0.005,"gi":-0.016,"madoka":0.036,"lv":0.058,"za":0.022,"rb":-0.079,"cl":-0.018,"hange":-0.08,"kf":0.065,"mami":-0.045,"sak":-0.044,"homura":-0.08,"sayaka":0.049,"madara":-0.044,"kyoko":0.038,"itachi":-0.023,"minato":0.019},"eren":{"rd":0.057,"lv":0.011,"mami":0.034,"mik":-0.047,"madoka":-0.053,"kf":0.018,"kir":0.031,"tr":0.025,"gd":0.053,"gu":-0.061,"nar":0.068,"gi":0.027,"g2":0.042,"gg":0.06,"za":-0.015,"hange":0.037,"mg":-0.024,"jw":-0.042,"gbk":-0.057,"sak":0.066,"zeke":-0.037,"tu":0.051,"sas":-0.02,"homura":-0.08,"sayaka":0.026,"kyoko":-0.009,"itachi":-0.05,"pain":-0.041},"beast":{"black":0.073,"eren":0.012,"gi":0.052,"madoka":0.078,"tu":0.058,"gbk":-0.012,"cl":0.023,"jw":-0.013,"mik":0.023,"kir":0.047,"mami":-0.033,"sas":-0.037,"hange":-0.021,"sak":0.033,"gg":0.053,"bo":0.08,"bj":0.035,"tr":-0.028,"nar":0.08,"rb":-0.08,"za":-0.024,"gu":0.054,"mg":0.08,"lv":0.021,"mv":-0.071,"sayaka":0.031,"homura":0.034,"madara":0.08,"kyoko":-0.027,"pain":0.023,"itachi":-0.048,"minato":-0.013},"gbk":{"sak":0.027,"kir":-0.017,"zeke":-0.08,"gd":0.007,"gi":-0.01,"jw":0.059,"lv":0.024,"tu":-0.023,"rb":-0.08,"madoka":-0.022,"sas":-0.048,"kf":-0.015,"za":0.034,"hange":0.014,"mv":0.015,"mg":-0.06,"mami":0.035,"nar":-0.012,"gu":-0.08,"rd":-0.063,"gg":-0.016,"homura":0.038,"sayaka":-0.041,"madara":0.044,"itachi":0.032,"kyoko":0.011,"pain":0.01,"minato":0.044},"nar":{"sak":0.017,"rd":-0.039,"rb":-0.026,"sas":-0.008,"zeke":-0.08,"tu":0.008,"tr":-0.022,"sayaka":-0.08,"pain":0.016},"mami":{"zeke":-0.006,"mik":-0.054,"sas":-0.02,"mg":-0.017,"tr":-0.022,"nar":0.042,"sak":-0.08,"tu":0.028,"mv":-0.007,"za":0.009,"rd":-0.026,"rb":0.08,"sayaka":-0.048,"pain":-0.005,"minato":-0.031},"sas":{"tr":-0.008,"za":-0.011,"zeke":0.018,"tu":0.044,"sayaka":-0.054},"za":{"zeke":-0.026},"rd":{"za":-0.042,"sak":0.035,"sas":0.007,"tu":-0.017,"zeke":0.053,"tr":-0.007,"sayaka":-0.08},"rb":{"tu":-0.052,"rd":-0.023,"tr":-0.008,"za":-0.011,"zeke":0.017,"sas":0.006,"sak":-0.034,"sayaka":0.009},"tr":{"zeke":0.056,"tu":-0.012,"za":-0.006},"tu":{"za":0.041,"zeke":0.011},"homura":{"za":0.034,"kir":0.049,"tu":0.047,"rd":-0.073,"nar":0.031,"mami":0.021,"kf":-0.034,"rb":-0.007,"mv":-0.006,"mik":-0.056,"mg":0.036,"tr":0.019,"sak":-0.048,"lv":0.031,"jw":-0.011,"sayaka":-0.048,"madara":-0.025,"kyoko":-0.017,"itachi":-0.033,"pain":0.029,"minato":0.027},"sayaka":{"tr":-0.023,"zeke":-0.013,"za":0.015},"madara":{"nar":-0.055,"tu":-0.037,"mik":0.049,"tr":-0.022,"sayaka":0.038,"zeke":-0.036,"za":-0.023,"sak":-0.038,"rb":-0.062,"mg":0.02,"sas":-0.005,"mv":-0.041,"rd":0.029,"madoka":0.014,"pain":0.035,"minato":0.024},"kyoko":{"mami":0.022,"madoka":-0.044,"tu":-0.027,"madara":0.066,"pain":0.007,"mik":0.026,"rd":-0.039,"zeke":-0.061,"sak":0.019,"za":0.022,"sas":-0.04,"tr":-0.03,"nar":-0.014,"mv":0.028,"lv":0.038,"minato":0.014},"itachi":{"madoka":-0.044,"kyoko":-0.008,"sas":-0.005,"kir":-0.062,"mami":0.034,"kf":-0.032,"mik":0.023,"tu":-0.01,"jw":-0.053,"za":0.014,"mg":-0.08,"lv":-0.029,"tr":-0.012,"nar":0.02,"madara":-0.045,"pain":-0.011,"rd":-0.005,"sayaka":0.008,"rb":-0.012,"minato":0.025},"pain":{"sas":-0.014,"tu":0.005,"sak":0.032,"za":0.016,"zeke":0.056,"rb":-0.053,"rd":-0.045,"sayaka":-0.008,"tr":-0.06},"minato":{"tu":0.052,"nar":-0.013,"zeke":-0.041,"pain":-0.046,"mv":-0.012,"za":-0.008,"rb":-0.035,"sas":0.046,"tr":-0.021,"rd":-0.064,"sak":0.009}},"cell":{"gg":{"gu":-0.025,"nar":-0.071,"jw":-0.009,"mv":0.011,"sas":-0.051,"mg":0.017,"mami":-0.08,"tu":0.011,"zeke":0.033,"za":-0.013,"madoka":0.032,"tr":0.08,"sak":-0.057,"rd":-0.045,"kir":-0.008,"kf":0.016,"mik":-0.025,"homura":-0.038,"sayaka":-0.059,"madara":0.026,"kyoko":0.032,"itachi":-0.053,"pain":-0.014,"minato":-0.066},"a17":{"gu":-0.067,"gg":0.073,"gi":-0.065,"hange":0.048,"lv":0.064,"za":-0.058,"beast":0.052,"gbk":-0.08,"g2":-0.061,"armin":0.054,"sak":-0.064,"kir":0.063,"jw":0.043,"bo":0.08,"nar":-0.052,"rd":0.08,"ab":-0.048,"cl":-0.08,"bj":0.009,"gd":-0.016,"kf":0.042,"annie":0.043,"rb":0.012,"tr":-0.072,"mami":-0.044,"ar":0.08,"mg":0.066,"madoka":-0.038,"mv":0.058,"black":-0.078,"zeke":-0.015,"homura":-0.031,"sayaka":0.08,"madara":0.032,"kyoko":-0.039,"itachi":0.007,"pain":-0.013,"minato":0.043},"jw":{"zeke":-0.044,"tu":-0.055,"kf":0.007,"mik":-0.03,"za":0.023,"sak":0.048,"rb":0.069,"sas":0.071,"mg":0.076,"mami":-0.012,"madoka":-0.024,"mv":0.048,"lv":0.036,"tr":-0.011,"sayaka":0.08,"madara":-0.07,"kyoko":0.007,"pain":0.08,"minato":0.042},"tu":{"zeke":0.08,"za":0.08},"mik":{"tr":-0.021,"tu":0.08,"zeke":-0.08,"rb":0.022,"za":-0.023,"nar":-0.052,"sas":-0.072,"sak":-0.023,"rd":-0.033,"sayaka":-0.028,"pain":-0.011,"minato":0.021},"kir":{"tr":0.018,"mik":0.064,"mv":0.01,"tu":0.056,"rd":-0.014,"mg":-0.038,"za":-0.027,"zeke":-0.036,"rb":0.011,"lv":0.048,"sas":-0.042,"sak":0.047,"madoka":0.02,"sayaka":0.061,"kyoko":0.074,"pain":0.014,"minato":-0.057},"beast":{"madoka":0.034,"mik":0.039,"gbk":-0.012,"rb":0.017,"za":-0.08,"rd":0.073,"g2":0.048,"tr":-0.069,"gg":-0.011,"nar":-0.042,"bo":0.025,"mv":-0.059,"lv":0.013,"black":-0.035,"sas":0.017,"mami":0.072,"hange":-0.014,"kir":0.005,"gu":0.056,"zeke":0.074,"sak":0.056,"cl":0.014,"gd":0.059,"kf":-0.02,"bj":0.065,"tu":0.05,"mg":-0.059,"jw":0.029,"homura":0.007,"sayaka":-0.03,"madara":-0.019,"pain":-0.045,"kyoko":0.028,"itachi":-0.011,"minato":-0.024},"madoka":{"mik":-0.04,"mg":0.02,"mv":0.022,"tu":-0.058,"sak":-0.04,"sas":0.044,"za":-0.066,"mami":0.026,"zeke":0.026,"rd":0.038,"sayaka":0.024,"pain":-0.014,"minato":-0.035},"black":{"kir":0.054,"madoka":0.042,"mik":0.059,"gbk":0.031,"gg":-0.023,"sas":0.014,"gi":0.069,"g2":0.05,"rb":0.025,"sak":0.009,"mv":0.028,"nar":0.018,"jw":-0.01,"tr":-0.022,"bo":-0.027,"tu":0.051,"mami":0.023,"zeke":-0.024,"cl":0.007,"mg":-0.011,"gd":0.036,"gu":0.037,"lv":-0.08,"homura":0.029,"sayaka":-0.041,"madara":-0.031,"kyoko":-0.022,"pain":0.02,"minato":-0.013},"kf":{"kir":0.038,"madoka":-0.029,"mv":0.035,"nar":-0.005,"sas":0.016,"tu":-0.019,"mami":0.018,"rd":0.056,"mik":-0.055,"sak":0.067,"mg":0.046,"lv":0.047,"za":-0.041,"zeke":-0.08,"rb":0.014,"tr":0.005,"sayaka":0.08,"madara":0.02,"kyoko":-0.028,"pain":-0.019,"minato":-0.03},"gi":{"hange":0.033,"tr":-0.041,"mik":0.07,"sas":0.047,"jw":0.018,"sak":0.015,"rd":0.01,"mg":0.026,"madoka":0.068,"tu":0.014,"mami":0.035,"nar":0.055,"kir":0.01,"mv":-0.012,"zeke":-0.01,"kf":0.08,"sayaka":0.037,"madara":0.034,"kyoko":0.042,"itachi":-0.054},"nar":{"tu":-0.08,"za":-0.04,"zeke":-0.08,"tr":-0.074,"sas":0.021,"rb":0.041,"sak":-0.016,"sayaka":0.043,"pain":-0.019},"armin":{"nar":-0.042,"tu":-0.019,"rb":0.035,"sak":0.066,"mik":0.031,"jw":0.031,"bo":-0.08,"gi":0.042,"madoka":-0.055,"gbk":-0.051,"sas":0.08,"za":-0.018,"mv":-0.029,"gg":0.056,"hange":0.036,"gu":0.08,"cl":-0.031,"kf":-0.039,"mami":-0.03,"gd":0.075,"mg":0.068,"bj":0.038,"tr":-0.028,"rd":0.046,"black":-0.016,"zeke":0.08,"lv":-0.037,"eren":0.048,"g2":0.011,"sayaka":-0.012,"madara":-0.009,"itachi":0.035,"kyoko":-0.017,"pain":0.028},"lv":{"nar":-0.005,"tr":-0.051,"zeke":-0.071,"sak":0.013,"tu":0.08,"mik":0.014,"mg":0.006,"rb":0.031,"sas":0.046,"madoka":0.035,"mv":-0.049,"rd":0.006,"sayaka":-0.019,"madara":0.044,"pain":-0.046,"minato":-0.046},"gbk":{"madoka":-0.007,"kf":-0.024,"gd":-0.033,"mg":-0.08,"gu":-0.062,"jw":0.014,"rb":-0.08,"mami":-0.064,"nar":-0.07,"kir":-0.055,"mik":-0.056,"mv":0.064,"tr":-0.009,"gg":-0.075,"sas":-0.067,"lv":0.034,"tu":-0.01,"hange":0.052,"rd":-0.042,"zeke":-0.04,"sak":-0.023,"gi":0.058,"homura":-0.08,"sayaka":-0.017,"madara":0.015,"kyoko":-0.062,"pain":0.015,"itachi":-0.036},"eren":{"kir":-0.006,"tu":-0.031,"mg":-0.017,"zeke":0.019,"mik":-0.015,"mami":0.017,"rb":-0.079,"mv":-0.022,"gg":0.058,"gi":0.052,"sak":-0.012,"jw":-0.009,"gu":-0.049,"rd":0.033,"tr":0.027,"sas":0.022,"gbk":-0.028,"madoka":-0.022,"gd":0.006,"nar":-0.017,"lv":0.006,"homura":-0.071,"sayaka":-0.041,"madara":0.021,"kyoko":-0.025,"itachi":-0.048,"pain":-0.006,"minato":-0.018},"hange":{"kir":0.038,"mami":-0.051,"sak":0.03,"rb":0.026,"tu":0.08,"madoka":0.016,"nar":-0.048,"za":-0.08,"mik":0.071,"mg":-0.049,"sas":-0.012,"mv":-0.066,"rd":-0.045,"zeke":-0.02,"tr":0.054,"jw":-0.018,"homura":-0.027,"sayaka":-0.018,"madara":0.01,"kyoko":-0.012,"itachi":-0.025,"pain":-0.033,"minato":0.014},"rb":{"sak":0.021,"za":0.076,"tr":0.065,"tu":0.007,"zeke":0.08,"rd":-0.021,"sayaka":0.037},"cl":{"jw":-0.016,"kf":-0.032,"rb":-0.08,"mv":-0.08,"mg":0.037,"gd":-0.008,"gu":-0.04,"tu":0.011,"gbk":-0.08,"hange":-0.008,"zeke":-0.011,"gi":-0.034,"madoka":-0.03,"sak":-0.009,"nar":-0.014,"tr":0.025,"gg":-0.012,"eren":-0.063,"sas":-0.08,"rd":0.009,"homura":-0.009,"sayaka":0.036,"madara":0.015,"pain":-0.025,"kyoko":-0.02,"itachi":-0.021,"minato":-0.007},"bj":{"mg":-0.058,"rb":-0.056,"sak":0.008,"za":-0.009,"black":0.075,"tr":0.08,"kf":-0.024,"nar":0.014,"gi":-0.022,"jw":0.008,"bo":-0.064,"gu":0.009,"hange":-0.08,"mik":0.058,"cl":-0.08,"eren":-0.014,"lv":-0.078,"madoka":-0.041,"gbk":-0.023,"gd":0.034,"g2":0.08,"sas":-0.005,"gg":-0.007,"tu":0.03,"mv":-0.028,"kir":0.025,"rd":-0.008,"mami":0.007,"homura":0.016,"sayaka":-0.065,"madara":-0.055,"kyoko":0.005,"pain":-0.031,"minato":0.04},"sak":{"za":-0.019,"sas":0.024,"tu":-0.058,"zeke":0.008,"tr":-0.017,"sayaka":0.007},"bo":{"jw":0.034,"gi":0.014,"kir":-0.034,"hange":0.035,"mami":0.015,"gd":-0.034,"g2":0.055,"gu":-0.08,"eren":-0.055,"rb":0.024,"kf":0.019,"sas":0.024,"sak":-0.015,"cl":0.021,"nar":0.028,"mik":0.025,"mv":0.023,"rd":0.01,"za":0.025,"gbk":-0.042,"tr":0.018,"zeke":-0.08,"mg":-0.005,"gg":0.009,"homura":-0.018,"sayaka":-0.072,"madara":-0.019,"pain":0.03,"itachi":0.01,"minato":0.056},"ab":{"jw":-0.078,"bo":-0.066,"mik":0.029,"mg":-0.014,"tu":-0.041,"tr":-0.041,"beast":-0.039,"bj":0.016,"black":0.08,"gbk":-0.08,"nar":-0.02,"kf":-0.038,"gi":-0.006,"gu":-0.08,"mv":0.064,"lv":-0.052,"sas":-0.06,"za":-0.072,"gd":-0.019,"annie":-0.009,"g2":-0.005,"ar":-0.019,"zeke":0.044,"kir":-0.063,"gg":-0.046,"hange":-0.033,"mami":-0.049,"sak":-0.024,"armin":-0.047,"eren":-0.051,"homura":-0.037,"sayaka":-0.036,"madara":0.031,"kyoko":0.017,"itachi":-0.005,"pain":0.013,"minato":0.016},"mg":{"mik":0.044,"tu":0.068,"rd":-0.014,"sak":0.042,"nar":0.062,"tr":-0.06,"mv":0.023,"za":-0.052,"zeke":-0.08,"sayaka":-0.027,"pain":-0.008,"minato":0.012},"g2":{"sak":0.032,"za":-0.038,"mik":0.041,"rd":0.066,"gd":0.032,"mami":-0.08,"hange":-0.08,"mg":0.024,"rb":0.025,"gbk":0.023,"zeke":0.035,"tr":0.045,"tu":-0.029,"sas":0.016,"jw":0.08,"gg":0.074,"mv":0.08,"kir":0.054,"kf":0.05,"gu":0.08,"lv":0.046,"madoka":-0.072,"homura":0.068,"sayaka":-0.025,"madara":0.055,"kyoko":0.037,"pain":0.041,"itachi":0.08,"minato":0.01},"gd":{"mg":0.015,"rd":0.007,"kir":0.015,"mami":-0.051,"nar":-0.039,"tu":-0.051,"kf":0.065,"tr":-0.029,"sas":-0.036,"hange":0.042,"gu":0.008,"madoka":-0.031,"gi":-0.062,"za":-0.032,"jw":0.055,"zeke":-0.08,"mv":-0.032,"lv":-0.08,"sak":-0.021,"gg":0.021,"homura":0.02,"madara":0.023,"kyoko":-0.039,"itachi":-0.024,"pain":-0.016,"minato":-0.037},"mv":{"rb":0.063,"za":0.017,"rd":-0.049,"sak":-0.01,"zeke":0.016,"sas":0.062,"tu":-0.028,"tr":0.049,"sayaka":-0.006,"pain":0.014},"annie":{"bj":0.073,"black":0.064,"gbk":-0.078,"beast":0.01,"rd":-0.08,"mg":0.012,"sas":0.047,"kf":0.023,"sak":-0.034,"lv":0.037,"mv":0.06,"gi":-0.013,"armin":0.034,"gd":-0.03,"rb":-0.034,"nar":-0.08,"kir":0.079,"mami":-0.063,"mik":0.024,"tr":0.01,"eren":0.023,"gg":-0.029,"cl":-0.036,"za":-0.043,"tu":-0.025,"jw":0.032,"ar":0.068,"zeke":0.064,"bo":0.02,"gu":-0.027,"homura":0.031,"sayaka":0.011,"madara":-0.025,"kyoko":-0.021,"itachi":-0.057,"pain":-0.04,"minato":0.032},"ar":{"gi":0.064,"mg":0.025,"sas":-0.017,"beast":-0.026,"nar":-0.08,"sak":-0.019,"gg":0.013,"gu":-0.028,"za":-0.011,"eren":-0.018,"gbk":0.041,"zeke":0.072,"armin":0.006,"bj":-0.006,"black":0.067,"g2":0.063,"jw":0.065,"tu":0.032,"hange":0.005,"rd":-0.009,"mami":0.016,"mv":0.074,"cl":-0.045,"kf":-0.024,"kir":0.054,"gd":-0.037,"madoka":0.018,"lv":-0.01,"rb":0.039,"homura":0.017,"sayaka":-0.014,"tr":-0.028,"madara":0.036,"kyoko":-0.03,"itachi":-0.022,"pain":-0.039},"gu":{"jw":-0.058,"madoka":-0.024,"kir":-0.008,"rd":-0.025,"za":-0.01,"mv":0.071,"sas":0.08,"kf":0.08,"tu":-0.012,"lv":0.016,"mami":0.06,"tr":0.028,"rb":-0.021,"hange":0.08,"sak":-0.073,"mik":0.008,"zeke":0.043,"homura":-0.01,"sayaka":0.052,"madara":-0.021,"pain":-0.051,"kyoko":-0.039,"itachi":0.017},"sas":{"tr":0.025,"tu":0.08,"zeke":0.049,"sayaka":-0.025},"mami":{"rb":0.02,"nar":-0.08,"mg":-0.037,"sak":0.029,"tr":0.071,"sas":0.011,"mv":0.052,"rd":-0.071,"zeke":0.025,"mik":-0.054,"tu":-0.019,"za":-0.026,"sayaka":-0.063,"pain":0.047},"tr":{"za":-0.032,"zeke":-0.03},"rd":{"za":-0.029,"tr":-0.051,"sas":0.02,"zeke":-0.015,"sak":0.011,"sayaka":0.018},"za":{"zeke":-0.019},"homura":{"rd":-0.011,"lv":-0.027,"sas":0.018,"mv":0.08,"mik":0.045,"kir":0.071,"nar":-0.04,"sayaka":-0.008,"mg":-0.027,"mami":-0.053,"tu":0.027,"rb":-0.008,"zeke":-0.025,"za":0.008,"madoka":-0.01,"jw":0.022,"tr":-0.022,"kf":0.044,"madara":-0.032,"itachi":-0.023,"kyoko":-0.051,"pain":-0.015,"minato":-0.025},"sayaka":{"tr":-0.031,"tu":0.075,"zeke":-0.076,"za":-0.06},"madara":{"nar":-0.054,"sak":0.059,"za":0.011,"tu":0.074,"rb":0.011,"mik":-0.028,"mami":-0.019,"sas":-0.018,"mv":0.035,"mg":0.03,"sayaka":-0.051,"madoka":0.009,"rd":-0.021,"tr":-0.027,"zeke":0.036,"pain":0.024,"minato":-0.021},"kyoko":{"tu":0.076,"madoka":-0.012,"pain":0.008,"rd":-0.006,"nar":-0.018,"zeke":-0.021,"lv":0.009,"madara":-0.028,"rb":0.008,"mami":-0.02,"sas":-0.032,"tr":-0.014,"sak":-0.03,"mg":0.08,"mv":0.011,"za":0.052,"mik":-0.018,"minato":0.016},"pain":{"tu":-0.01,"tr":0.015,"rb":-0.03,"rd":0.038,"za":0.045,"sas":-0.021,"sayaka":-0.014,"sak":0.011,"zeke":-0.006},"itachi":{"kyoko":-0.025,"mami":-0.016,"mv":0.045,"lv":0.017,"sayaka":-0.035,"za":0.015,"mg":-0.014,"kf":0.01,"jw":-0.013,"rd":0.053,"sas":-0.032,"tr":0.017,"pain":-0.061,"madara":0.008,"sak":-0.025,"rb":-0.025,"kir":0.011,"tu":-0.02,"nar":0.017,"mik":-0.016,"madoka":0.014},"minato":{"tr":-0.012,"nar":0.043,"rb":0.039,"rd":-0.039,"zeke":-0.031,"mv":-0.005,"sas":0.029,"za":0.022,"tu":0.039,"sayaka":-0.038,"pain":0.029}},"makai":{"kf":{"zeke":-0.036,"sak":-0.066,"mami":0.071,"rb":-0.08,"sas":-0.04,"nar":-0.08,"lv":-0.011,"za":-0.074,"mik":-0.038,"tr":-0.008,"mg":0.01,"mv":-0.01,"rd":-0.055,"tu":-0.024,"madoka":0.005,"kir":0.015,"sayaka":-0.08,"madara":0.016,"kyoko":-0.059,"pain":0.008,"minato":0.011},"gbk":{"kf":0.005,"zeke":0.08,"za":0.08,"tr":0.08,"lv":0.08,"sak":0.015,"mv":0.029,"mg":0.019,"sas":0.037,"mami":0.069,"gi":0.08,"rd":0.029,"madoka":0.08,"gg":0.072,"gu":0.06,"mik":0.078,"kir":0.08,"hange":0.005,"tu":0.08,"gd":0.08,"rb":0.054,"jw":0.076,"homura":0.031,"nar":0.063,"sayaka":0.008,"madara":0.08,"itachi":0.03,"pain":0.08,"minato":0.058},"ar":{"sak":-0.01,"mami":0.028,"eren":-0.058,"kir":-0.08,"mg":-0.015,"armin":-0.053,"kf":-0.08,"gi":-0.08,"beast":-0.08,"cl":-0.009,"bo":-0.08,"zeke":0.047,"sas":-0.016,"lv":-0.052,"rb":-0.044,"rd":-0.08,"bj":-0.08,"black":0.019,"jw":-0.08,"tu":-0.072,"gd":-0.08,"madoka":-0.012,"gg":-0.03,"tr":-0.013,"za":-0.077,"mik":0.02,"hange":-0.069,"g2":0.04,"mv":-0.068,"nar":-0.039,"gbk":0.012,"homura":-0.051,"sayaka":-0.08,"madara":-0.045,"kyoko":-0.02,"pain":0.005,"itachi":-0.054,"minato":0.01},"mami":{"sak":-0.063,"rd":0.03,"mik":-0.012,"nar":0.019,"mg":-0.011,"rb":-0.015,"sas":-0.04,"tu":0.03,"zeke":0.009,"tr":-0.03,"sayaka":0.028,"pain":0.025,"minato":-0.014},"gu":{"lv":0.009,"kir":0.068,"nar":0.034,"jw":0.035,"mik":0.038,"mv":-0.054,"mami":0.049,"hange":-0.008,"sak":0.021,"sas":0.08,"tr":-0.013,"rb":-0.008,"rd":0.08,"tu":-0.018,"mg":0.024,"madoka":-0.011,"zeke":0.028,"kf":0.008,"homura":-0.015,"sayaka":0.042,"madara":-0.014,"kyoko":-0.031,"pain":-0.007,"itachi":-0.013},"beast":{"gu":0.075,"lv":-0.018,"kir":0.019,"jw":-0.08,"mik":-0.049,"mami":-0.046,"bj":-0.021,"tr":-0.022,"mv":0.022,"gd":0.013,"mg":0.055,"gbk":0.078,"gi":-0.046,"za":-0.08,"madoka":0.08,"rd":-0.058,"gg":0.032,"sak":0.016,"hange":-0.047,"nar":0.033,"eren":-0.015,"tu":-0.026,"kf":0.034,"cl":0.013,"rb":-0.014,"black":-0.031,"bo":-0.023,"sas":-0.056,"homura":0.009,"sayaka":0.01,"madara":-0.072,"kyoko":-0.033,"itachi":0.073,"pain":0.041,"minato":0.03},"cl":{"gbk":0.05,"kf":-0.035,"hange":-0.009,"eren":-0.015,"gi":-0.028,"gg":-0.024,"mg":0.08,"tu":-0.01,"mami":0.08,"g2":0.076,"lv":0.042,"zeke":0.051,"gu":-0.036,"kir":-0.065,"mik":-0.022,"sak":0.027,"gd":0.009,"sas":0.025,"mv":0.033,"madoka":0.066,"jw":0.007,"tr":-0.073,"nar":0.039,"rb":-0.055,"rd":0.036,"homura":0.026,"sayaka":-0.008,"madara":0.037,"kyoko":0.005},"annie":{"sak":-0.046,"kf":-0.008,"gbk":0.042,"tr":-0.008,"madoka":-0.037,"armin":0.012,"tu":-0.057,"gi":-0.074,"bj":0.012,"gu":-0.055,"gd":-0.08,"kir":0.059,"black":0.037,"ar":-0.039,"sas":0.072,"mg":-0.026,"mami":-0.038,"rd":0.073,"mik":0.032,"beast":0.058,"jw":0.02,"rb":-0.021,"bo":-0.019,"lv":0.015,"hange":-0.013,"gg":0.053,"nar":0.02,"cl":-0.016,"g2":0.024,"homura":-0.077,"sayaka":-0.028,"madara":0.022,"kyoko":-0.005,"itachi":0.05,"pain":-0.024,"minato":0.052},"nar":{"sas":-0.025,"tu":-0.053,"sak":-0.01,"zeke":0.058,"rd":-0.03,"za":0.026,"sayaka":-0.021,"pain":0.041},"mg":{"nar":0.006,"sas":0.064,"mv":0.061,"zeke":-0.042,"za":0.027,"tu":0.052,"rd":0.072,"mik":-0.013,"rb":0.056,"tr":-0.037,"sak":0.065,"sayaka":0.025,"pain":0.036,"minato":-0.014},"jw":{"nar":-0.054,"kir":-0.054,"mik":-0.08,"tu":-0.08,"za":-0.062,"sak":-0.031,"zeke":-0.029,"mg":0.046,"tr":-0.08,"rd":0.076,"rb":-0.048,"mami":-0.07,"sas":0.04,"lv":-0.021,"kf":-0.08,"madoka":-0.042,"sayaka":-0.045,"madara":-0.072,"kyoko":-0.056,"pain":-0.051},"hange":{"nar":-0.052,"jw":-0.08,"rd":-0.018,"sak":-0.03,"tu":-0.08,"kir":-0.005,"sas":0.08,"za":-0.073,"mami":-0.018,"lv":-0.01,"mg":-0.01,"madoka":-0.08,"tr":-0.039,"kf":-0.043,"mv":-0.078,"zeke":0.057,"rb":-0.005,"homura":-0.032,"sayaka":-0.058,"madara":-0.035,"kyoko":-0.012,"itachi":-0.021,"pain":0.008,"minato":-0.024},"ab":{"lv":0.029,"bj":0.075,"annie":0.066,"gbk":0.08,"madoka":0.069,"cl":0.041,"kf":0.042,"ar":-0.015,"tu":0.038,"black":0.08,"sas":0.08,"bo":-0.022,"eren":0.007,"gg":0.08,"za":0.08,"mami":0.08,"nar":0.026,"beast":0.077,"sak":0.053,"g2":0.08,"mv":0.08,"zeke":0.08,"mg":0.066,"gd":0.08,"armin":0.071,"rd":0.034,"gu":0.051,"kir":0.062,"rb":-0.024,"mik":0.08,"tr":0.06,"homura":0.012,"sayaka":0.08,"madara":0.072,"kyoko":0.05,"itachi":0.039,"pain":0.044,"minato":0.033},"bj":{"lv":0.025,"cl":-0.04,"kf":0.051,"gi":0.02,"kir":-0.032,"eren":-0.077,"tr":-0.056,"za":-0.065,"madoka":0.014,"tu":0.013,"gg":-0.045,"jw":-0.08,"rd":0.008,"black":0.005,"rb":-0.08,"nar":-0.02,"hange":0.037,"mami":0.008,"gu":0.018,"gbk":0.08,"sak":0.023,"g2":0.08,"gd":0.074,"mg":0.063,"mv":-0.017,"bo":-0.036,"sas":-0.044,"mik":-0.06,"zeke":-0.02,"homura":-0.021,"madara":-0.02,"kyoko":-0.007,"pain":-0.022},"sak":{"tu":-0.045,"zeke":0.025,"sas":-0.034,"tr":0.025,"za":-0.013,"sayaka":-0.079},"gg":{"tu":0.048,"tr":0.043,"rd":0.071,"mg":0.027,"kir":-0.063,"za":0.035,"madoka":0.08,"nar":-0.02,"kf":-0.068,"gi":-0.005,"rb":0.05,"hange":0.039,"zeke":0.037,"mv":0.005,"mami":0.019,"jw":-0.039,"mik":0.009,"gu":0.08,"sas":0.019,"lv":-0.014,"homura":0.057,"sayaka":0.041,"madara":-0.057,"kyoko":0.036,"itachi":0.017,"pain":-0.034,"minato":-0.035},"mv":{"sak":-0.047,"tu":-0.042,"rd":-0.012,"zeke":0.08,"sas":0.041,"nar":0.066,"tr":-0.011,"rb":-0.032,"za":0.024,"sayaka":0.044,"pain":-0.011},"a17":{"sak":-0.069,"mv":-0.028,"rb":-0.08,"kir":-0.01,"gd":-0.08,"lv":0.08,"za":0.053,"zeke":0.068,"mami":0.058,"black":0.065,"madoka":-0.062,"eren":-0.044,"annie":-0.014,"ar":-0.037,"armin":0.014,"jw":-0.08,"sas":0.075,"gbk":-0.005,"gu":-0.08,"ab":-0.068,"bo":-0.007,"tu":-0.08,"beast":0.028,"tr":0.014,"nar":0.01,"rd":-0.005,"mik":0.031,"kf":-0.037,"gi":-0.08,"cl":-0.051,"hange":-0.009,"homura":-0.019,"sayaka":0.049,"madara":0.008,"kyoko":-0.08,"pain":-0.047,"itachi":-0.022,"minato":-0.022},"gi":{"jw":-0.08,"kir":-0.08,"nar":-0.021,"lv":-0.022,"tr":-0.053,"tu":-0.037,"kf":-0.08,"za":-0.08,"hange":-0.059,"rd":-0.077,"sas":-0.034,"zeke":0.006,"mik":-0.021,"mv":-0.077,"mami":0.013,"madoka":-0.039,"sak":-0.05,"rb":-0.08,"mg":-0.044,"madara":-0.053,"kyoko":-0.072,"pain":-0.051,"minato":0.02},"bo":{"jw":-0.052,"nar":-0.01,"kir":0.03,"gg":0.08,"madoka":0.032,"cl":-0.038,"zeke":0.01,"g2":0.08,"za":-0.018,"gu":-0.014,"eren":-0.062,"tr":-0.032,"mami":-0.013,"rb":-0.066,"tu":-0.047,"mg":0.034,"gbk":0.073,"sak":0.032,"kf":-0.041,"lv":-0.019,"mv":-0.06,"hange":-0.029,"mik":-0.024,"homura":-0.08,"sayaka":-0.03,"madara":0.017,"kyoko":0.02,"itachi":0.026,"pain":0.034,"minato":-0.015},"kir":{"rb":-0.021,"lv":-0.006,"tr":0.08,"rd":0.08,"mami":-0.015,"za":0.047,"mik":-0.016,"madoka":0.059,"nar":0.08,"mg":0.04,"sas":0.025,"sak":-0.038,"sayaka":0.042,"madara":0.035,"kyoko":-0.059,"minato":0.038},"armin":{"tu":-0.052,"g2":-0.016,"gi":0.016,"mg":0.011,"za":-0.054,"tr":0.006,"sak":-0.046,"gg":0.009,"jw":-0.08,"mik":-0.074,"beast":-0.08,"gd":-0.046,"mami":0.079,"nar":-0.014,"hange":-0.08,"gbk":0.08,"madoka":0.031,"bo":0.042,"gu":0.019,"kf":-0.08,"mv":0.072,"bj":-0.028,"kir":0.025,"black":-0.034,"zeke":0.005,"rb":-0.061,"cl":-0.014,"lv":0.075,"eren":-0.017,"homura":-0.035,"sayaka":0.033,"madara":0.028,"kyoko":-0.041,"itachi":0.005,"minato":0.024},"gd":{"sak":-0.034,"gi":-0.023,"nar":-0.079,"mv":0.024,"kir":-0.011,"zeke":0.023,"mami":-0.019,"madoka":0.023,"gu":0.067,"tu":-0.08,"sas":0.079,"gg":0.05,"rb":-0.032,"mik":-0.057,"hange":-0.08,"rd":-0.054,"mg":0.04,"kf":0.007,"jw":0.007,"za":-0.007,"lv":-0.013,"tr":0.022,"homura":-0.043,"sayaka":0.011,"madara":-0.065,"pain":-0.008,"itachi":-0.015,"minato":-0.008},"black":{"mg":0.051,"mv":0.026,"mik":-0.043,"jw":-0.051,"sas":-0.044,"zeke":0.034,"gg":-0.03,"madoka":0.038,"lv":-0.021,"rd":0.047,"kf":-0.036,"za":0.029,"gu":0.055,"rb":-0.065,"kir":-0.04,"sak":0.041,"eren":-0.024,"gbk":0.052,"mami":-0.037,"hange":-0.044,"tr":-0.016,"tu":0.043,"homura":-0.042,"sayaka":-0.024,"madara":-0.024,"kyoko":-0.021,"itachi":0.057,"pain":-0.06,"minato":-0.059},"eren":{"hange":-0.08,"kir":-0.012,"kf":-0.023,"lv":-0.026,"gbk":0.065,"tr":-0.08,"sas":0.044,"mami":-0.014,"rb":-0.036,"za":-0.044,"mik":0.053,"g2":-0.019,"rd":0.006,"gi":-0.031,"jw":-0.08,"mg":0.058,"nar":-0.052,"gd":-0.076,"mv":-0.032,"gu":-0.038,"sak":0.019,"gg":0.079,"madoka":0.019,"zeke":-0.022,"homura":-0.08,"sayaka":-0.019,"madara":-0.031,"kyoko":-0.056,"pain":-0.034,"itachi":-0.053,"minato":0.051},"lv":{"tr":-0.074,"zeke":0.045,"madoka":-0.037,"rb":-0.005,"mami":-0.017,"mg":-0.005,"mv":-0.022,"rd":-0.062,"sas":-0.036,"mik":-0.048,"tu":0.01,"nar":-0.025,"za":-0.08,"sak":-0.066,"sayaka":-0.08,"madara":-0.026,"pain":-0.05,"minato":-0.03},"g2":{"lv":0.08,"gi":-0.01,"mami":0.078,"rd":-0.013,"sak":-0.016,"mik":0.08,"rb":0.047,"tr":-0.047,"mg":0.056,"za":0.037,"gu":0.032,"jw":0.05,"kf":0.061,"gd":-0.01,"nar":-0.011,"madoka":0.08,"zeke":0.049,"sas":0.021,"mv":0.061,"tu":0.056,"gbk":0.08,"gg":0.052,"hange":0.04,"kir":0.042,"sayaka":0.054,"madara":0.047,"kyoko":0.08,"itachi":0.046,"pain":0.034,"minato":0.017},"rd":{"sak":0.08,"za":0.02,"tu":-0.059,"sas":0.061,"zeke":0.056,"sayaka":-0.008},"rb":{"sas":0.08,"tr":-0.048,"tu":0.016,"za":0.021,"rd":0.066,"zeke":0.035,"sayaka":0.011},"sas":{"zeke":0.08,"tr":-0.02,"tu":0.068,"za":-0.01,"sayaka":-0.019},"mik":{"sak":0.029,"tu":0.026,"nar":0.012,"sas":0.08,"rb":0.028,"tr":0.07,"rd":-0.067,"mv":0.032,"zeke":0.034,"za":-0.08,"sayaka":-0.006,"pain":0.032,"minato":-0.022},"madoka":{"za":0.049,"rd":0.077,"tu":-0.021,"mami":0.067,"nar":0.049,"zeke":0.08,"rb":-0.076,"mv":-0.018,"mik":0.072,"tr":0.012,"sas":0.08,"mg":0.08,"sayaka":0.061,"pain":-0.034,"minato":0.03},"tu":{"za":-0.022,"zeke":0.017},"za":{"zeke":0.012},"homura":{"zeke":0.051,"za":0.043,"mv":-0.055,"mik":0.024,"mg":0.054,"sas":-0.013,"kf":0.007,"nar":0.037,"jw":-0.057,"sayaka":0.042,"sak":-0.033,"tr":0.027,"kir":0.016,"mami":-0.08,"kyoko":-0.058,"itachi":-0.007,"pain":0.063,"minato":-0.016},"sayaka":{"zeke":-0.031,"za":-0.08,"tu":-0.014,"tr":0.08},"madara":{"sas":-0.013,"tr":-0.017,"madoka":-0.038,"mami":-0.005,"mik":0.028,"rb":0.006,"nar":0.016,"rd":0.035,"sayaka":-0.028,"mg":0.009,"sak":0.044,"za":-0.023,"pain":-0.043,"minato":0.022},"kyoko":{"rd":0.01,"madara":0.007,"nar":-0.009,"mv":-0.008,"za":0.024,"tu":-0.026,"lv":-0.01,"mik":-0.037,"sayaka":-0.038,"zeke":0.061,"madoka":0.012,"pain":-0.018,"mg":0.021,"sas":-0.01,"tr":-0.032,"minato":0.039},"pain":{"sak":-0.049,"sayaka":0.059,"rd":0.047,"sas":0.026,"za":0.022,"rb":-0.067,"tu":-0.019,"zeke":-0.005},"itachi":{"kyoko":-0.035,"rb":-0.014,"sayaka":0.043,"madoka":-0.034,"mv":-0.021,"za":-0.066,"mg":0.08,"tr":-0.005,"kf":-0.017,"zeke":-0.006,"sas":0.042,"rd":-0.014,"pain":-0.022,"lv":-0.008,"kir":-0.009,"nar":-0.038,"madara":-0.02,"jw":-0.069,"sak":-0.057,"mik":-0.023,"mami":0.011,"minato":0.011},"minato":{"sas":0.022,"sak":0.008,"rb":0.026,"zeke":-0.036,"sayaka":0.013,"pain":-0.022,"za":0.038,"tr":0.023,"nar":0.009,"rd":-0.08,"mv":0.02}},"carth":{"gu":{"tr":0.005,"tu":0.019,"nar":-0.049,"za":-0.017,"mik":-0.01,"jw":0.006,"rb":-0.057,"sas":0.016,"madoka":-0.014,"mg":0.023,"mv":0.021,"zeke":0.011,"kf":0.061,"hange":0.047,"rd":-0.019,"mami":0.04,"sak":0.08,"kir":-0.019,"lv":0.048,"sayaka":0.015,"homura":-0.006,"madara":0.014,"kyoko":0.053,"pain":0.035,"itachi":-0.045,"minato":-0.021},"gbk":{"tr":0.08,"gu":-0.08,"tu":0.053,"zeke":-0.046,"rb":-0.027,"madoka":-0.043,"mik":-0.059,"hange":0.017,"za":0.008,"lv":0.054,"jw":0.029,"mg":-0.08,"mv":-0.019,"sak":0.045,"rd":-0.018,"gi":-0.067,"sas":-0.059,"gd":0.03,"gg":0.03,"mami":0.058,"nar":0.067,"homura":-0.049,"sayaka":-0.058,"madara":-0.045,"kyoko":0.01,"pain":-0.056,"itachi":-0.051,"minato":0.008},"ab":{"cl":0.02,"gg":-0.072,"tu":0.051,"beast":-0.051,"gi":-0.01,"rb":-0.05,"hange":0.021,"gbk":-0.009,"annie":-0.06,"kf":0.08,"eren":-0.057,"madoka":-0.08,"tr":-0.064,"mg":-0.063,"sak":0.022,"rd":0.051,"za":-0.028,"jw":-0.078,"mv":-0.035,"nar":-0.053,"gd":0.02,"ar":-0.005,"mami":-0.052,"sas":-0.055,"gu":-0.037,"lv":0.057,"armin":-0.056,"bj":0.039,"kir":-0.044,"homura":-0.007,"sayaka":0.022,"madara":-0.043,"kyoko":-0.013,"itachi":0.012,"pain":-0.014,"minato":0.035},"a17":{"cl":-0.08,"ab":-0.08,"lv":0.027,"mik":0.017,"eren":0.021,"beast":-0.05,"tr":0.028,"kf":0.08,"hange":0.08,"nar":0.08,"sak":-0.009,"rb":0.041,"kir":-0.025,"ar":0.08,"gd":0.08,"zeke":0.08,"g2":0.044,"tu":-0.015,"mv":-0.049,"gu":-0.042,"jw":-0.008,"annie":-0.051,"sas":0.012,"madoka":-0.079,"black":-0.053,"mami":0.076,"za":0.075,"rd":0.018,"gbk":-0.038,"armin":0.029,"gg":0.025,"homura":0.023,"sayaka":0.014,"madara":0.024,"kyoko":0.03,"itachi":-0.054,"pain":-0.021,"minato":-0.024},"madoka":{"za":0.024,"tu":-0.08,"nar":0.045,"rd":0.021,"mik":-0.063,"sas":-0.08,"rb":0.08,"mg":-0.062,"sak":-0.08,"mami":-0.056,"mv":-0.08,"tr":-0.021,"zeke":-0.028,"sayaka":-0.008,"pain":0.011,"minato":-0.043},"tu":{"za":0.063,"zeke":0.021},"bo":{"cl":0.057,"kir":0.019,"nar":0.058,"hange":0.006,"gbk":0.012,"jw":0.05,"gi":-0.015,"eren":-0.08,"mami":0.049,"tu":-0.057,"mv":-0.007,"rb":0.024,"gd":0.08,"sas":0.009,"madoka":-0.007,"kf":0.009,"mik":0.064,"gu":-0.02,"g2":-0.038,"mg":0.057,"lv":0.064,"rd":-0.03,"zeke":-0.014,"za":-0.029,"gg":0.012,"tr":0.019,"homura":-0.053,"sayaka":0.005,"madara":-0.048,"kyoko":0.043,"itachi":0.014,"pain":-0.08,"minato":-0.036},"black":{"bo":0.007,"cl":-0.053,"mami":-0.013,"rb":0.023,"kir":-0.035,"gd":-0.08,"gbk":0.04,"hange":0.013,"mv":0.034,"gi":-0.049,"mg":-0.053,"mik":0.055,"rd":0.027,"sak":-0.042,"kf":0.051,"za":0.022,"eren":0.041,"jw":0.064,"sas":-0.08,"gg":0.006,"g2":0.021,"gu":-0.02,"madoka":-0.049,"zeke":-0.079,"tu":0.042,"homura":0.008,"sayaka":0.028,"madara":-0.052,"kyoko":0.034,"pain":-0.033,"itachi":0.06},"ar":{"gu":-0.009,"tu":0.08,"rd":0.026,"jw":-0.028,"mik":0.06,"sas":-0.033,"zeke":0.066,"za":-0.08,"mg":-0.032,"madoka":0.025,"bj":-0.056,"mv":-0.054,"mami":-0.023,"kir":-0.008,"rb":0.037,"kf":-0.032,"tr":0.08,"cl":-0.035,"black":0.077,"lv":0.047,"nar":0.023,"sak":0.051,"bo":0.04,"gg":-0.012,"eren":0.043,"gbk":-0.016,"gi":0.018,"g2":0.079,"gd":0.015,"armin":-0.014,"homura":0.037,"sayaka":-0.035,"madara":-0.057,"kyoko":0.006,"itachi":0.062,"pain":0.024,"minato":0.023},"armin":{"jw":-0.08,"eren":0.033,"gu":0.076,"nar":0.013,"tu":0.079,"rb":0.08,"madoka":-0.012,"za":0.016,"gbk":-0.068,"zeke":-0.024,"kir":-0.046,"bj":-0.044,"mami":0.042,"sak":0.006,"g2":0.028,"gi":0.021,"gg":0.026,"gd":0.08,"mv":-0.051,"mg":-0.025,"cl":-0.063,"lv":0.033,"black":0.01,"mik":-0.033,"hange":0.036,"kf":-0.029,"bo":0.044,"homura":-0.008,"sayaka":-0.007,"madara":-0.063,"kyoko":-0.017,"pain":-0.049,"itachi":0.035,"minato":0.039},"beast":{"jw":-0.044,"zeke":0.032,"eren":0.008,"cl":-0.013,"za":0.048,"lv":-0.08,"mami":-0.019,"bo":-0.014,"rb":0.08,"madoka":-0.06,"mg":-0.059,"black":-0.054,"kir":-0.029,"gg":-0.04,"bj":-0.031,"tu":-0.01,"g2":-0.056,"gu":0.005,"sak":0.05,"mik":-0.042,"gd":0.009,"mv":-0.005,"rd":0.066,"hange":0.014,"nar":-0.049,"homura":0.013,"sayaka":0.059,"madara":-0.068,"kyoko":-0.012,"itachi":0.011,"pain":-0.013,"minato":-0.072},"jw":{"kf":0.057,"tu":-0.01,"tr":0.078,"nar":0.032,"mik":0.033,"madoka":-0.026,"rd":0.009,"kir":-0.039,"zeke":0.076,"za":0.06,"sak":0.027,"lv":-0.076,"rb":0.042,"sas":-0.08,"mv":-0.08,"mg":-0.03,"sayaka":0.052,"madara":-0.04,"kyoko":-0.042,"pain":-0.034,"minato":-0.024},"gd":{"jw":0.08,"kf":-0.011,"lv":-0.063,"sak":0.029,"hange":0.043,"rb":0.071,"mik":-0.017,"mami":-0.012,"gi":0.08,"mv":-0.02,"gu":0.08,"tu":0.036,"mg":-0.007,"za":0.051,"gg":0.011,"nar":-0.007,"tr":0.025,"sas":0.029,"rd":0.031,"homura":-0.009,"sayaka":0.023,"madara":-0.008,"kyoko":0.035,"itachi":0.016,"pain":0.047,"minato":-0.039},"lv":{"mik":-0.041,"sak":0.017,"rd":-0.08,"mami":-0.08,"mv":-0.08,"za":-0.011,"madoka":0.012,"nar":-0.015,"mg":-0.065,"rb":0.005,"sas":-0.069,"tu":0.028,"zeke":-0.075,"sayaka":-0.007,"madara":-0.018,"pain":0.028,"minato":-0.037},"mami":{"rb":0.08,"rd":-0.005,"zeke":0.026,"mik":-0.022,"tr":0.022,"nar":0.041,"mv":-0.065,"sak":0.035,"za":-0.02,"mg":0.007,"sas":-0.062,"tu":0.08,"pain":-0.009,"minato":-0.01},"tr":{"tu":0.078,"zeke":0.069,"za":-0.018},"gg":{"tu":-0.013,"rd":-0.022,"madoka":-0.064,"gu":0.011,"mami":-0.044,"sak":-0.055,"nar":-0.026,"jw":-0.032,"hange":0.064,"mik":0.01,"mg":-0.057,"mv":0.009,"tr":0.045,"rb":0.08,"zeke":0.054,"gi":-0.01,"kf":0.06,"za":0.031,"homura":0.024,"sayaka":0.022,"madara":0.049,"kyoko":0.046,"pain":0.047,"minato":-0.069},"cl":{"sak":0.06,"mg":-0.032,"tr":0.058,"za":-0.064,"zeke":-0.028,"gbk":-0.07,"mik":-0.042,"gi":-0.025,"madoka":-0.08,"gu":-0.08,"kir":-0.055,"mv":-0.029,"gg":0.013,"sas":-0.075,"hange":0.005,"tu":0.023,"kf":0.076,"g2":-0.066,"lv":0.03,"gd":0.044,"mami":0.08,"eren":-0.009,"rb":0.021,"homura":-0.022,"sayaka":0.08,"madara":-0.02,"itachi":-0.025,"kyoko":0.022,"pain":-0.019,"minato":-0.038},"rd":{"sak":-0.024,"tr":0.011,"tu":0.042,"sas":-0.027,"sayaka":0.08},"gi":{"tu":0.036,"tr":-0.015,"mv":-0.012,"zeke":-0.039,"kir":-0.009,"sas":-0.08,"za":-0.014,"mami":-0.037,"mik":-0.061,"gu":-0.033,"jw":-0.009,"nar":0.014,"kf":0.04,"sak":-0.026,"hange":0.014,"madoka":0.011,"mg":-0.008,"rb":0.009,"rd":0.036,"homura":0.036,"sayaka":0.056,"madara":0.043,"kyoko":0.039,"itachi":-0.041,"pain":-0.017,"minato":-0.02},"annie":{"mami":-0.056,"black":0.009,"bo":0.048,"kir":-0.01,"rb":-0.032,"gd":0.03,"bj":-0.009,"sak":-0.029,"mv":-0.016,"ar":0.042,"sas":-0.072,"tu":0.047,"gg":0.038,"mik":-0.019,"gu":-0.027,"tr":-0.019,"kf":0.08,"nar":0.041,"eren":-0.026,"jw":0.08,"hange":0.045,"armin":0.073,"mg":-0.061,"lv":0.012,"cl":0.039,"g2":-0.013,"za":0.08,"madoka":-0.08,"zeke":0.054,"gi":-0.046,"beast":0.035,"homura":-0.041,"sayaka":0.06,"madara":-0.023,"kyoko":0.009,"itachi":0.052,"pain":-0.073,"minato":-0.023},"nar":{"rd":-0.055,"sas":-0.044,"sak":-0.03,"tu":0.08,"zeke":0.025,"sayaka":0.029,"za":-0.014,"pain":0.028},"rb":{"zeke":0.08,"rd":0.079,"za":0.08,"tu":0.037,"sas":0.031,"tr":0.08,"sak":0.023,"sayaka":0.071},"eren":{"hange":0.033,"za":0.013,"tu":0.037,"madoka":-0.037,"kir":-0.04,"kf":0.08,"jw":-0.033,"nar":0.049,"zeke":0.08,"mik":0.073,"sas":-0.01,"tr":0.08,"gi":0.059,"lv":0.062,"mv":-0.074,"sak":-0.064,"mg":-0.062,"gu":0.041,"g2":-0.024,"gbk":-0.037,"rd":0.074,"gg":0.08,"rb":-0.026,"gd":0.015,"mami":-0.043,"homura":-0.007,"sayaka":0.08,"madara":-0.043,"kyoko":0.024,"pain":-0.023,"itachi":-0.05,"minato":-0.021},"hange":{"za":0.037,"rb":0.08,"kir":0.017,"kf":0.036,"jw":0.028,"sak":-0.059,"mg":-0.033,"nar":0.062,"mami":0.021,"mv":0.052,"lv":-0.024,"tu":0.06,"tr":-0.029,"mik":0.071,"zeke":0.046,"madoka":-0.032,"homura":0.08,"sayaka":0.08,"madara":0.062,"kyoko":-0.035,"pain":0.08,"itachi":0.079,"minato":-0.005},"mv":{"tr":-0.021,"tu":-0.048,"za":0.015,"zeke":-0.08,"nar":-0.013,"sas":-0.076,"rb":0.074,"rd":-0.048,"sak":-0.046,"pain":-0.05},"mg":{"tr":-0.028,"rd":-0.01,"sak":-0.066,"za":-0.079,"sas":-0.039,"nar":-0.055,"rb":0.079,"mv":0.022,"tu":0.014,"sayaka":-0.062,"pain":-0.062,"minato":-0.029},"kf":{"zeke":0.008,"kir":-0.045,"madoka":-0.035,"za":0.065,"sak":0.08,"lv":-0.006,"mami":0.021,"nar":-0.028,"mv":0.018,"rb":0.04,"mik":-0.08,"tu":0.042,"rd":0.057,"mg":-0.048,"tr":-0.005,"sas":0.013,"sayaka":-0.061,"madara":-0.036,"kyoko":0.067,"pain":0.08,"minato":-0.08},"kir":{"nar":-0.061,"mik":0.025,"za":-0.078,"zeke":0.016,"madoka":-0.067,"sas":-0.046,"mv":-0.027,"rb":0.07,"tr":-0.039,"rd":-0.039,"sak":-0.042,"mg":-0.015,"tu":-0.021,"sayaka":0.005,"madara":-0.049,"pain":0.013,"minato":-0.005},"g2":{"gu":0.036,"za":-0.005,"hange":-0.012,"sak":-0.08,"tu":0.066,"zeke":0.03,"kir":-0.05,"kf":0.022,"madoka":-0.009,"jw":-0.018,"mami":-0.032,"tr":-0.029,"mv":0.018,"gbk":0.026,"sas":-0.08,"rd":0.015,"lv":-0.005,"gg":-0.009,"mik":0.041,"mg":-0.08,"gi":-0.01,"nar":-0.018,"homura":0.03,"sayaka":0.035,"madara":0.02,"kyoko":0.019,"itachi":-0.047,"pain":0.055,"minato":0.021},"sas":{"tu":-0.067,"za":-0.026,"zeke":0.067,"tr":-0.068,"sayaka":-0.052},"mik":{"za":-0.045,"zeke":0.022,"tr":-0.029,"rd":-0.063,"tu":0.035,"rb":0.039,"sas":-0.028,"mv":-0.078,"nar":-0.008,"sayaka":-0.015,"pain":-0.051},"sak":{"tu":-0.01,"tr":0.031,"sas":-0.08,"zeke":-0.016,"sayaka":0.026},"za":{"zeke":0.019},"bj":{"mg":-0.017,"za":-0.064,"madoka":-0.08,"jw":-0.026,"rd":-0.08,"black":0.007,"mami":0.02,"hange":-0.053,"eren":-0.018,"gbk":-0.038,"bo":-0.01,"gg":0.059,"zeke":0.065,"tu":0.012,"nar":0.051,"gi":-0.067,"rb":-0.044,"gd":0.063,"mik":0.08,"kir":-0.048,"lv":-0.045,"mv":-0.008,"tr":0.046,"g2":0.036,"sas":-0.018,"gu":-0.08,"cl":-0.08,"homura":-0.035,"sayaka":-0.053,"madara":-0.051,"kyoko":0.04,"itachi":-0.055,"pain":-0.03,"minato":-0.009},"homura":{"zeke":-0.011,"tu":0.031,"sas":-0.016,"kir":-0.051,"tr":0.043,"nar":0.036,"mg":-0.08,"mv":-0.015,"sak":-0.005,"madoka":-0.018,"za":0.048,"mami":0.061,"lv":-0.014,"rd":-0.054,"sayaka":0.053,"kf":-0.025,"mik":0.045,"jw":-0.042,"madara":0.038,"pain":0.014,"itachi":-0.066,"minato":-0.065},"sayaka":{"zeke":0.015,"tu":0.026,"tr":0.056,"za":-0.015},"madara":{"mv":0.011,"za":-0.017,"mg":-0.035,"tr":-0.026,"mik":0.031,"rd":0.059,"sas":-0.061,"mami":-0.023,"sak":0.042,"madoka":-0.032,"tu":-0.08,"sayaka":-0.016,"nar":0.017,"zeke":0.075,"rb":-0.009,"pain":-0.011,"minato":-0.073},"kyoko":{"mv":0.024,"nar":-0.041,"sas":-0.064,"sak":0.022,"madoka":0.039,"tu":-0.006,"rb":0.037,"za":0.042,"zeke":0.061,"mami":-0.042,"mg":-0.01,"lv":-0.017,"sayaka":0.039,"tr":0.012,"pain":-0.018,"minato":-0.013},"itachi":{"kyoko":-0.011,"madara":-0.009,"sas":-0.036,"madoka":-0.043,"sak":0.009,"rd":-0.08,"rb":0.018,"zeke":0.014,"mami":0.024,"kf":-0.059,"mg":0.012,"tu":-0.047,"jw":-0.039,"kir":0.023,"za":-0.031,"nar":-0.02,"lv":-0.032,"mv":0.018,"pain":-0.01,"sayaka":-0.011,"tr":-0.049,"minato":-0.052},"pain":{"sas":-0.051,"tr":-0.016,"sayaka":-0.026,"za":0.035,"rd":0.013,"zeke":-0.039,"tu":0.025,"rb":0.047,"sak":0.032},"minato":{"pain":-0.039,"mv":-0.061,"sas":-0.065,"rd":-0.006,"zeke":-0.049,"tu":-0.023,"nar":-0.024,"tr":-0.009,"rb":-0.007,"sayaka":-0.042,"sak":-0.038,"za":-0.028}}}};
 const bTxt=k=>{const c=C[k];return c?[c.ld,c.ps&&c.ps.t].concat(c.sk.map(s=>s.t)).join(" \n "):""};
 const bFx=k=>new Set((typeof fxOf=="function"?fxOf(k):[]).map(f=>f.n));
 const BTAG={};function bTag(k){if(BTAG[k])return BTAG[k];const t=bTxt(k),fx=bFx(k),T={};
@@ -4413,7 +4472,7 @@ function bCounter(k,opp){if(!opp.length)return 0;const a=bTag(k);let v=0;opp.for
  if(a.pur&&b.deb>=2)v+=.5;if(a.rmb&&b.buf>=2)v+=.5;if(a.pen&&b.def)v+=.45;if(a.bcura&&b.heal)v+=.35;if(a.aoe&&b.esq)v+=.4;if(a.iinv&&b.inv)v+=.4;
  if(b.pur&&a.deb>=3)v-=.35;if(b.rmb&&a.buf>=3)v-=.35;if(b.pen&&a.def&&!a.heal)v-=.25});return v}
 const bD=(m,a,b)=>((m[a]||{})[b])||0;
-const BW={lw:1.2,f:1.1,syn:.5,vs:4,b:0,lf:1.1,ls:.5,fs:.5,nfb:.8};
+const BW={lw:1.2,f:1.1,syn:.5,vs:4,lf:1.1,ls:.5,fs:.5,nfb:.8};
 /* Regras genericas por etiqueta: so entram quando a tabela medida nao tem o
    personagem naquele campo (personagem novo, ainda sem simulacao). */
 const BFDT={aincrad:{rev:-.05},maria:{hpmx:.03}};
@@ -4425,7 +4484,7 @@ function bNfGanho(fd){const S=DSTAT;if(!fd||!S.f[fd])return 0;
  const top=ROS.filter(k=>C[k]).sort((a,b)=>(S.w[b]||0)-(S.w[a]||0)).slice(0,10);
  return Math.max(0,-top.reduce((a,k)=>a+Math.min(0,bFd(fd,k)),0)/top.length)}
 /* L = lider do time de quem esta sendo avaliado (quando ja e conhecido) */
-function bVal(k,mine,opp,fd,asLead,L){const S=DSTAT;let v=asLead?(S.lw[k]||0)*BW.lw:(S.w[k]||0);v+=BW.b*((asLead?LRV[k]:DRV[k])||5)/100;
+function bVal(k,mine,opp,fd,asLead,L){const S=DSTAT;let v=asLead?(S.lw[k]||0)*BW.lw:(S.w[k]||0);
  const lid=asLead?k:(L||null),semCampo=bNf(lid);
  if(fd){
   if(asLead){v+=bD(S.lf||{},fd,k)*BW.lf;if(semCampo)v+=bNfGanho(fd)*BW.nfb}
@@ -4447,24 +4506,32 @@ function bBest(arr,f){let b=null,bv=-1e9;arr.forEach(k=>{const v=f(k)+Math.rando
 function bBanVar(op,f,lv){const L=op.map(k=>[k,f(k)]).sort((a,b)=>b[1]-a[1]);if(!L.length)return null;const M=lv>=4?.05:.08,c=L.filter(x=>x[1]>=L[0][1]-M).slice(0,4),w=[4,3,2,1].slice(0,c.length);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<c.length;i++){r-=w[i];if(r<0)return c[i][0]}return c[0][0]}
 /* a124: viés da partida, por lado (amplitude por nível) */
 /* Ranqueada Rápida (BVRAP): variação grande; draft: pequena, o melhor pick contra o oponente quase sempre vence */
-const BVIES={3:.1,4:.08},BVIESD={3:.03,4:.02};let BVRAP=0;
+const BVIES={3:.1,4:.08},BVIESD={3:.03,4:.02};/* Iniciante a Médio: o erro maior vem do nzz */let BVRAP=0;
 function bVies(X,s,lv){const a=X?((BVRAP?BVIES:BVIESD)[lv>=4?4:3]||0):0;if(!a)return()=>0;X._bv=X._bv||[null,null];const M=X._bv[s]||(X._bv[s]={});return k=>(M[k]!=null?M[k]:(M[k]=(Math.random()*2-1)*a))}
-function bChoose(X,s,op,lv){const st=bState(X,s),nzz=lv>=4?.004:.02,R=()=>Math.random()*nzz,V=bVies(X,s,lv);
+/* giro: últimos times do adversário neste aparelho ([líder, 3 em campo], do mais novo para o mais antigo) */
+const BGIRO={n:60,/* 1ª escolha: rodízio do elenco */r:{b:.45,n:14,fw:.35},/* demais: força e confronto, sem repetir as últimas partidas */p:{b:.18,n:8,fw:.85},l:{b:.2,n:8,fw:.7}};
+function bHist(){let h;try{h=JSON.parse(localStorage.getItem("za_bdr"))}catch(e){}if(Array.isArray(h)&&h.length&&h.every(Array.isArray))return h;
+ /* aparelho sem histórico: começa com um rodízio sorteado, para variar desde a primeira partida */
+ const mix=()=>ROS.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),P=mix();h=mix().map((l,i)=>[l].concat(P.slice(3*i,3*i+3)));try{localStorage.setItem("za_bdr",JSON.stringify(h))}catch(e){}return h}
+function bGrava(t){try{localStorage.setItem("za_bdr",JSON.stringify([t.slice(0,4)].concat(bHist()).slice(0,BGIRO.n)))}catch(e){}}
+/* quanto somar na escolha: 0 para quem acabou de aparecer, cresce a cada partida fora; fw = quanto pesa a força medida */
+function bGiro(q){const H=bHist(),P=BGIRO[q],L=q=="l";
+ return k=>{let i=H.findIndex(t=>L?t[0]===k:t.indexOf(k,1)>0);if(i<0)i=H.length;return P.b*(Math.min(1,i/P.n)+Math.max(0,i-P.n)/20)-(1-P.fw)*(L?(DSTAT.lw[k]||0)*BW.lw:(DSTAT.w[k]||0))}}
+function bChoose(X,s,op,lv){const st=bState(X,s),nzz=[.2,.12,.06,.02,.004][lv]||.004,GP=bGiro((X.picks[s]||[]).length?"p":"r"),GL=bGiro("l"),R=()=>Math.random()*nzz,V=bVies(X,s,lv);
  switch(X.ph){
   case"fvote":{const core=ROS.filter(k=>C[k]).map(k=>[k,(DSTAT.w[k]||0)+(DSTAT.lw[k]||0)*.5]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
    const sc=f=>core.reduce((a,k)=>a+((DSTAT.f[f]||{})[k]||0),0)+R()+V("f:"+f);return op.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,2)}
-  case"pre":{const n=typeof npre=="function"&&X.cfg?npre(X):3;return op.slice().sort((a,b)=>(bVal(b,[],[],st.fd,1)+R()+2*V("L:"+b))-(bVal(a,[],[],st.fd,1)+R()+2*V("L:"+a))).slice(0,n)}
-  case"lead":return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,1)+R()+2*V("L:"+k));
+  case"pre":{const n=typeof npre=="function"&&X.cfg?npre(X):3;return op.map(k=>[k,bVal(k,[],[],st.fd,1)+GL(k)+R()+2*V("L:"+k)]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
+  case"lead":return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,1)+GL(k)+R()+2*V("L:"+k));
   case"seq":{const t=X.seq[X.si];
    if(t.t=="ban"){const myPl=(X.pre&&X.pre[s])||[];return bBanVar(op,k=>bVal(k,st.opp,st.mine,st.fd,0,st.oL)+.6*Math.max(0,bD(DSTAT.vs,k,st.mine[0]||"")+st.mine.reduce((a,m)=>a+bD(DSTAT.vs,k,m),0))+R()+V("b:"+k),lv)}
    const oppNext=op.slice().sort((a,b)=>bVal(b,st.opp,st.mine,st.fd,0,st.oL)-bVal(a,st.opp,st.mine,st.fd,0,st.oL)).slice(0,3);
-   return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,0,st.L)+(lv>=4&&oppNext.includes(k)?.015:0)+R()+V(k))}
+   return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,0,st.L)+GP(k)+(lv>=4&&oppNext.includes(k)?.015:0)+R()+V(k))}
   case"fban":{const myT=st.mine;return bBanVar(op,k=>{const isL=X.lead&&X.lead[st.o]===k;return(isL?bVal(k,st.opp.filter(x=>x!==k),myT,st.fd,1)*1.1:bVal(k,st.opp.filter(x=>x!==k),myT,st.fd,0,st.oL))+myT.reduce((a,m)=>a+bD(DSTAT.vs,k,m),0)+R()+V("b:"+k)},lv)}
   case"newlead":return bBest(op,k=>bVal(k,st.mine.filter(x=>x!==k),st.opp,st.fd,1)-bVal(k,st.mine.filter(x=>x!==k),st.opp,st.fd,0)*.7+R()+2*V("L:"+k))}
  return null}
 
-const bOn=()=>typeof blv=="function"&&blv()>=3;
-function botFv(){if(bOn())return bChoose(D,1,FDS.map(f=>f.k),blv());return FDS.map(f=>f.k).sort(()=>Math.random()-.5).slice(0,2)}
+function botFv(){return bChoose(D,1,FDS.map(f=>f.k),blv())}
 function resFv(){D.fd=fvPick(D.fv);D.ph="field";D.who=0;D.hide=0;D.sel=[];D.rolled=0;D.fa=0;D.rd=[0,0];dClear();dRender()}
 function fieldVote(){const w=mk("div","fvw"),my=D.on?O.seat:D.who;w.append(mk("div","dhead t"+my,"Escolha 2 campos que você gostaria de jogar. Os campos escolhidos pelos jogadores têm mais chance de cair no sorteio."));
  const g=mk("div","fvg");FDS.forEach(f=>{const on=D.sel.includes(f.k),e=mk("button","fvc"+(on?" s":""));e.disabled=!on&&D.sel.length>=2;e.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';e.append(mk("div","fvt","<b>"+f.n+"</b><small>"+f.d+"</small>"));if(on)e.append(mk("span","fvk","✓"));e.onclick=()=>dToggle(f.k);g.append(e)});w.append(g);
@@ -4508,7 +4575,7 @@ function pgShell0(title,cls){dClear();document.body.classList.remove("bt");docum
  w.innerHTML="<div class='mmsky'><i class='mmsun'></i><i class='cl c1'></i><i class='cl c2'></i><i class='cl c3'></i></div><div class='mmcam'>"+mmScene()+"</div><div class='pgdim'></div>";
  try{telaBg(w,cls)}catch(e){}
  const hd=mk("div","pghd"),bk=mk("button","pgbk","◀ Menu");bk.onclick=showMenu;hd.append(bk,mk("h1","",title));w.append(hd);r.append(w);zHud();return w}
-const skCost=k=>k.ho?(k.hc?"−"+k.hc+" HP":"Sem custo")+" · "+(k.cd>=99?"Uso único":"Recarga "+(k.cd||0)):(k.zk?k.zk+" Essência":(k.kz?"Essência variável":(k.ki||0)+" Energia"))+(k.hc?" · −"+k.hc+" HP":"")+" · "+(k.cd>=99?"Uso único":"Recarga "+(k.cd||0));
+const skCost=k=>k.ho?(k.hc?"−"+k.hc+" HP":"Sem custo")+" · "+(k.cd>=99?"Uso único":"Recarga "+(k.cd||0)):(k.zk?k.zk+" Essência":k.z0?"0 Essência":(k.kz?"Essência variável":(k.ki||0)+" Energia"))+(k.hc?" · −"+k.hc+" HP":"")+" · "+(k.cd>=99?"Uso único":"Recarga "+(k.cd||0));
 const sphere=k=>{const m=(C[k]?C[k].n:"").match(/\((S|Z|D|C|GT|H|N|Daima|Heroes)\)/);return m?({N:"Naruto Shippuden",S:"Dragon Ball Super",Z:"Dragon Ball Z",D:"Dragon Ball Daima",Daima:"Dragon Ball Daima",C:"Dragon Ball Clássico",GT:"Dragon Ball GT",H:"Dragon Ball Heroes",Heroes:"Dragon Ball Heroes"})[m[1]]:""};
 let CHSEL=null;
 
@@ -4621,37 +4688,37 @@ const RES={
  a17:{t:"Suporte de BARREIRA: protege o time, PURIFICA debuffs e cura todos com a própria barreira. A ultimate transforma a barreira do time em dano.",lg:"Cura 15 de HP de todos os aliados no início de cada turno.",dc:1},
  black:{t:"Atacante que bate mais forte quanto mais vida perde. Uma vez por partida não morre (IMORTALIDADE) e, nesse momento, a ultimate cura tudo.",lg:"Quando alguém morre, a próxima habilidade de cada aliado fica de graça.",dc:2},
  mv:{t:"Explosão de dano no começo: começa a batalha INALVEJÁVEL por 2 turnos e é mais forte nos 5 primeiros turnos. Depois vai enfraquecendo.",lg:"Causa 20 de DANO DIRETO em todos os inimigos logo no início da batalha.",dc:1},
- tr:{t:"Caçador: depois de ativar HERANÇA, seus golpes ignoram ESQUIVA, INALVEJÁVEL, IMORTALIDADE e ANULADOR. A ultimate EXECUTA quem estiver com 50 de HP ou menos.",lg:"10 de DANO FIXO em todos os inimigos no começo de cada turno deles.",dc:2},
+ tr:{t:"Caçador: depois de ativar HERANÇA, seus golpes ignoram ESQUIVA, INALVEJÁVEL e LIMITADOR. A ultimate EXECUTA quem estiver com 35 de HP ou menos.",lg:"10 de DANO FIXO em todos os inimigos no começo de cada turno deles.",dc:2},
  rd:{t:"Dano em área com DANO PERFURANTE, que ignora armadura. O Scouter marca um inimigo e faz Raditz ignorar os debuffs dele.",lg:"Golpes que atingem 2 ou mais inimigos causam +15 de dano.",dc:1},
  ar:{t:"Controle: ATORDOA quem a ataca, remove buffs e PROVOCA. A ultimate executa quem ficar 3 turnos sem nenhum buff.",lg:"Todo debuff do time também aplica EXPOSIÇÃO.",dc:3},
  kf:{t:"Atrapalha o time inimigo: todo golpe dela aplica BLOQUEIO DE CURA. A ultimate apaga toda armadura e barreira do campo pelo resto da partida.",lg:"Aplica SOBRECARGA em todos os inimigos no início da batalha.",dc:2},
- za:{t:"Mestre dos debuffs: espalha SANGRAMENTO, ANTI-BUFF e PARALISIA e se cura sozinho. A ultimate transforma cada debuff do alvo em +50 de dano.",lg:"Todos os debuffs do time duram 1 turno a mais.",dc:2},
+ za:{t:"Mestre dos debuffs: espalha SANGRAMENTO, ANTI-BUFF e PARALISIA e se cura sozinho. A ultimate transforma cada debuff do alvo em +45 de dano.",lg:"No início de cada turno, cada aliado recupera 5 de HP por debuff no time inimigo.",dc:2},
  gg:{t:"Acumula RAJADAS DIVINAS nos inimigos e depois explode todas de uma vez. Com mais de 50 de HP, devolve os debuffs que recebe.",lg:"+1 de Essência por turno e limite de Essência 9 na partida.",dc:3},
  mg:{t:"Usa 2 habilidades por turno: a segunda sai de graça e fica mais forte (paralisa ou dá mais dano em todos).",lg:"Todas as habilidades do time custam 1 de Energia a menos.",dc:2},
  tu:{t:"Suporte resistente: cura, dá ARMADURA e BARREIRA, ATORDOA e revive uma vez com 75 de HP.",lg:"Golpes inimigos causam 10 de dano a menos.",dc:1},
- gd:{t:"Curandeiro de ataque: todo dano que causa cura ele e o aliado mais ferido. PURIFICA, dá IMUNIDADE, RAIVA e, na ultimate, ANULADOR a cada turno.",lg:"IMUNIDADE para todo o time nos 2 primeiros turnos.",dc:1},
+ gd:{t:"Curandeiro de ataque: todo dano que causa cura ele e o aliado mais ferido. PURIFICA, dá IMUNIDADE e RAIVA e, na ultimate, cura o time e dá 1 ANULADOR a cada aliado.",lg:"IMUNIDADE para todo o time nos 2 primeiros turnos.",dc:1},
  gi:{t:"Começa com ESQUIVA e protege os aliados com INALVEJÁVEL. Fica mais forte cada vez que alguém esquiva.",lg:"+35 de HP máximo para todo o time.",dc:3},
  ab:{t:"Dupla que troca entre Android 17 e 18. Ganha Energia e Essência quando é atacada, quebra armadura e se protege com muita BARREIRA.",lg:"Cada TROCA de um aliado dá +10 de dano permanente a ele.",dc:3},
- gbk:{t:"Dano altíssimo pagando com a própria vida. Aplica SANGRAMENTO (reduz o HP máximo) e tem uma ultimate que recupera tudo.",lg:"Uma vez por turno, um aliado pode trocar 20 de HP por +20 de dano.",dc:3},
- g2:{t:"Carrega o Golpe Explosivo com cada ataque até virar um golpe enorme. Revive uma vez com HP cheio.",lg:"Cada golpe de um aliado aumenta o dano dele em +5 permanente (até +25).",dc:1},
+ gbk:{t:"Dano altíssimo pagando com a própria vida. Aplica SANGRAMENTO (reduz o HP máximo) e tem uma habilidade de uso único que aumenta o HP máximo e recupera 70 de HP.",lg:"Uma vez por turno, um aliado pode trocar 20 de HP por +20 de dano.",dc:3},
+ g2:{t:"Carrega o Golpe Explosivo com cada ataque até virar um golpe enorme. Revive uma vez com HP cheio.",lg:"Cada golpe de um aliado aumenta o dano dele em +10 permanente (até +20).",dc:1},
  bj:{t:"Ladrão: rouba ARMADURA e BARREIRA, remove buffs e pode jogar golpes de alvo único em um aliado no lugar dele.",lg:"Cada aliado rouba 10 de ARMADURA ou BARREIRA de quem atinge.",dc:2},
  cl:{t:"Tanque que ganha ARMADURA a cada habilidade e divide com o time. Anula o turno inimigo inteiro com uma barreira invisível e marca todos com FINAL NOVA.",lg:"Os aliados ignoram o efeito do campo.",dc:2},
- bo:{t:"Tanque de time: cada habilidade usada vira um acúmulo de KARMA, e cada acúmulo dá REDUÇÃO DE DANO ao time inteiro. Não cura de frente — rouba vida, inclusive dos próprios aliados, e devolve o dano de quem foi PROVOCADO.",lg:"Todo o time começa a batalha com +10% de REDUÇÃO DE DANO.",dc:2}};
+ bo:{t:"Tanque de time: cada habilidade usada vira um acúmulo de KARMA, e cada acúmulo dá REDUÇÃO DE DANO ao time inteiro. Não cura de frente — rouba vida, inclusive dos próprios aliados, e devolve o dano de quem foi PROVOCADO.",lg:"Todo o time começa a batalha com 20% de REDUÇÃO DE DANO.",dc:2}};
 const CTR={
  bo:[["g2","DANO DIRETO do Kamehameha passa pela REDUÇÃO DE DANO e pela ARMADURA."],
   ["kir","Starburst Stream é DANO DIRETO: a redução não segura."],
   ["sak","Cura o time inteiro mais rápido do que a Absorção do Karma consegue roubar."],
   ["gbk","Paga as habilidades em HP: a PROVOCAÇÃO do Karma Desperto o obriga a se matar mais rápido."]],
  jw:[["kf","SOBRECARGA encarece as invocações, que já custam o turno inteiro para só dar bônus."],
-  ["tr","Ignora buff e remove o que o Beru e o Igris deixaram no time."],
+  ["tr","DANO ENERGIZADO atravessa a BARREIRA do Comando - Bellion."],
   ["sas","Enquanto o Rinnegan estiver em campo, o kit da sombra fica mais fácil de prever."],
   ["gg","Devolve o dano em área do Comando - Igris, que bate nos três de uma vez."]],
  beast:[["kf","Todo golpe dela aplica um debuff, o que trava a passiva de dano do Gohan Beast."],["za","Mantém debuffs nele o tempo todo e a passiva dele para de crescer."],["tr","Ignora o INALVEJÁVEL e o LIMITADOR que ele usa para se proteger."],["gg","Devolve a EXPOSIÇÃO para ele enquanto estiver com mais de 50 de HP."]],
  gu:[["kf","A ultimate dela apaga toda a ARMADURA do campo a cada turno."],["ab","Dança Violenta QUEBRA TODA A ARMADURA do alvo."],["bj","Truque Sujo rouba a armadura dele para o seu time."],["gbk","DANO PERFURANTE ignora a armadura que ele espalha."]],
- a17:[["black","Ira Divina QUEBRA TODA A BARREIRA e o DANO ENERGIZADO passa por ela."],["kf","Apaga as barreiras e o BLOQUEIO DE CURA trava a cura dele."],["tr","DANO ENERGIZADO atravessa a barreira e ainda bloqueia a cura."],["bj","Rouba a barreira do alvo para o próprio time."]],
+ a17:[["black","Ira Divina QUEBRA TODA A BARREIRA e o DANO ENERGIZADO passa por ela."],["kf","Apaga as barreiras e o BLOQUEIO DE CURA trava a cura dele."],["tr","DANO ENERGIZADO atravessa a barreira."],["bj","Rouba a barreira do alvo para o próprio time."]],
  black:[["tr","Ignora a IMORTALIDADE do Black."],["za","PARALISIA bloqueia a passiva dele."],["kf","BLOQUEIO DE CURA impede a cura total da ultimate."]],
- mv:[["gu","A ARMADURA do time segura os 4 primeiros turnos, quando ele é mais forte."],["a17","Muita BARREIRA aguenta o começo; depois ele enfraquece."],["gi","ESQUIVA e INALVEJÁVEL fazem ele desperdiçar os turnos fortes."]],
- tr:[["gd","Cura o time o tempo todo, mantendo todos acima dos 50 de HP da execução."],["a17","BARREIRA e cura mantêm o HP alto, longe da execução."],["cl","A barreira invisível anula a execução e o Saiyajin imundo anula o DANO PERFURANTE."]],
+ mv:[["gu","A ARMADURA do time segura os 5 primeiros turnos, quando ele é mais forte."],["a17","Muita BARREIRA aguenta o começo; depois ele enfraquece."],["gi","ESQUIVA e INALVEJÁVEL fazem ele desperdiçar os turnos fortes."]],
+ tr:[["gd","Cura o time o tempo todo, mantendo todos acima dos 35 de HP da execução."],["a17","BARREIRA e cura mantêm o HP alto, longe da execução."],["cl","A barreira invisível anula a execução e o Saiyajin imundo anula o DANO PERFURANTE."]],
  rd:[["cl","Saiyajin imundo anula o DANO PERFURANTE do Raditz."],["a17","BARREIRA segura o DANO PERFURANTE, que só ignora armadura."],["gi","ESQUIVA e INALVEJÁVEL desviam dos golpes dele."]],
  ar:[["gd","Dá IMUNIDADE e PURIFICA os atordoamentos dela."],["a17","PURIFICA e dá IMUNIDADE ao time inteiro."],["gg","Devolve os debuffs dela enquanto tiver mais de 50 de HP."],["gu","A ARMADURA de todo turno conta como buff e protege da Toon Force."]],
  kf:[["gg","Devolve o BLOQUEIO DE CURA e os outros debuffs para ela."],["rd","O Scouter faz Raditz ignorar os debuffs dela."],["gd","IMUNIDADE no início e PURIFICA durante a partida."]],
@@ -4659,10 +4726,10 @@ const CTR={
  gg:[["mv","Muito dano sem debuffs logo no começo: tira a vida dele abaixo de 50 antes que a passiva atrapalhe."],["g2","Dano puro sem debuffs, que a passiva dele não consegue devolver."],["ab","Golpes fortes sem depender de debuffs."]],
  mg:[["gg","Devolve a PARALISIA da Chuva de Energia."],["gu","ARMADURA para o time todo contra os golpes em área."],["a17","BARREIRA e PURIFICAR contra área e paralisia."]],
  tu:[["beast","DESTRUIÇÃO impede o Turles de reviver."],["za","PARALISIA bloqueia o revive dele."],["kf","Apaga a ARMADURA e a BARREIRA que ele dá e bloqueia a cura."]],
- gd:[["kf","BLOQUEIO DE CURA trava a cura que é a força dele."],["tr","Ignora o ANULADOR da ultimate e bloqueia a cura."],["za","Muitos debuffs ao mesmo tempo e PARALISIA."]],
+ gd:[["kf","BLOQUEIO DE CURA trava a cura que é a força dele."],["tr","Ignora o ANULADOR da ultimate."],["za","Muitos debuffs ao mesmo tempo e PARALISIA."]],
  gi:[["tr","Ignora ESQUIVA e INALVEJÁVEL."],["gg","Rajada Divina ignora INALVEJÁVEL e acerta todos."],["g2","Golpe Explosivo ignora ESQUIVA."]],
  ab:[["black","Ira Divina QUEBRA TODA A BARREIRA da dupla."],["kf","Apaga a barreira e trava a cura da Esfera Android."],["tr","DANO ENERGIZADO atravessa a barreira."]],
- gbk:[["cl","Saiyajin imundo anula o DANO PERFURANTE dele."],["a17","BARREIRA segura o DANO PERFURANTE e cura o time."],["kf","BLOQUEIO DE CURA trava a cura total da ultimate."]],
+ gbk:[["cl","Saiyajin imundo anula o DANO PERFURANTE dele."],["a17","BARREIRA segura o DANO PERFURANTE e cura o time."],["kf","BLOQUEIO DE CURA trava a cura do Eu ainda não terminei!."]],
  g2:[["beast","DESTRUIÇÃO impede o Gohan de reviver."],["za","PARALISIA bloqueia o revive."],["gi","ESQUIVA desvia dos golpes que carregam o Golpe Explosivo."]],
  bj:[["mg","Golpes em área não deixam o Boujack escolher quem toma o golpe."],["rd","Dano em área contra a passiva de trocar o alvo."],["mv","Golpe Relâmpago acerta todos de uma vez."]],
  cl:[["kf","Apaga a ARMADURA que o Cooler acumula."],["ab","QUEBRA TODA A ARMADURA do alvo."],["za","Debuffs que ele não consegue PURIFICAR."]]};
@@ -4715,8 +4782,8 @@ function chDetail(k,dt){const c=C[k];dt.innerHTML="";dt.scrollTop=0;
   sec("Habilidade de líder",IMG[k+"_b"]||IMG[k+"_f"],"Quando é o líder",null,c.ld.replace(/ ?\(ainda não implementado\)/,""));
   sec("Passiva",IMG[k+"_p"],c.ps.n,null,c.ps.t);
   {const R=skRot(k);skOrdF(k).forEach(i=>{const s=c.sk[i];sec(skRotTxt(R[i]),IMG[k+"_"+i],s.n,skCost(s)+" · "+skParC(k,i),skParT(k,i))})}}
-/* rótulo de cada habilidade na ficha, no padrão do Eren: primeiro as habilidades normais (Habilidade 1, 2, 3
-   e Ultimate), depois as substitutas, cada uma com o número da habilidade cujo lugar ela ocupa na barra.
+/* rótulo de cada habilidade na ficha, no padrão do Eren: cada habilidade (1, 2, 3 e Ultimate) seguida
+   da sua substituta (a211), com o número da habilidade cujo lugar ela ocupa na barra.
    Vale para quem se transforma (fm:1, inclusive a troca 17/18 da dupla de androides) e para quem troca
    uma habilidade por outra (rp: a substituta entra no lugar da habilidade logo antes dela no kit).
    Custo de Essência é ultimate. skRot devolve um item por índice do kit; skOrdF dá a ordem de exibição. */
@@ -4726,7 +4793,7 @@ function skRot(k){const S=C[k].sk||[],L=S.map(()=>null),alt=s=>s.fm===1||!!s.rp|
  const v1=[];S.forEach((s,i)=>{if(s.fm===1||(s.fm==null&&!s.rp))v1.push(i)});
  S.forEach((s,i)=>{if(!alt(s))return;if(s.idn===1){L[i]={i,hid:true,ult:false,rep:true,n:-1,o:1e9,o2:i};return}let b=-1;
   if(s.rp){b=i-1;while(b>=0&&alt(S[b]))b--}else{const p=v1.indexOf(i);b=p>=0&&p<base.length?base[p]:-1}
-  const q=b>=0?L[b]:null;L[i]={i,ult:ul(s),zn:!!s.zn,rep:true,n:q?q.n:0,o:base.length+(q?q.o:base.length),o2:i}});
+  const q=b>=0?L[b]:null;L[i]={i,ult:ul(s)||!!(s.pv&&q&&q.ult),zn:!!s.zn,rep:true,n:q?q.n:0,o:q?q.o:base.length,o2:i+1}});
  let ns=0;L.forEach(q=>{if(q.rep&&!q.n&&!q.ult)q.n=++ns});
  return L}
 function skOrdF(k){return skRot(k).filter(q=>!q.hid).sort((a,b)=>a.o-b.o||a.o2-b.o2).map(q=>q.i)}
@@ -4831,7 +4898,7 @@ const TUT=[
   "<div class='tside'>"+tImg("tt_vovo","Janela da previsão do turno")+"<div><p>O botão com a Vovó fica embaixo de <b>Encerrar turno</b> e também na janela de ordem.</p><ul><li>Mostra a vida, barreira e armadura de cada lutador depois do turno.</li><li>Diz qual habilidade causou cada mudança.</li><li>Teste ordens diferentes e compare.</li></ul><p>O turno do inimigo não entra na conta.</p></div></div>"},
  {g:"Jogando melhor",i:icHTML("ui_tt_lider","tti","")+"",n:"Líder e passiva",f:()=>tSum("Cada time tem <b>1 líder</b> fora de campo que dá um bônus ao time inteiro. Cada lutador também tem uma <b>passiva</b>, que funciona sozinha.")+
   "<ul><li>O líder <b>não luta</b>: ele só dá a <b>habilidade de líder</b> dele.</li><li>Se os dois times tiverem o <b>mesmo líder</b>, os dois bônus são anulados.</li><li>A <b>passiva</b> é o ícone redondo, o primeiro das habilidades. Ela não custa nada e não precisa ser clicada.</li><li>Quando a passiva acumula cargas, o número aparece no próprio ícone dela.</li><li>Uma passiva pode até colocar <b>mais um lutador em campo</b>: a <b>SOMBRA</b> do Jin Woo entra com as habilidades do inimigo derrotado, age sozinha, não tem vida e <b>não pode ser alvo</b> de nada. Ela divide o espaço dele na tela: a setinha <b>⇅</b> em cima do personagem troca qual dos dois você está vendo.</li></ul>"+tTip("Na aba <b>Personagens</b> do menu você vê o líder, a passiva e as habilidades de cada um com calma.")},
- {g:"Jogando melhor",i:icHTML("ui_tt_campo","tti","")+"",n:"Campos",f:()=>tSum("Cada batalha acontece num campo, e o campo muda uma regra para os dois times.")+"<div class='ttfd'>"+FDS.map(f=>"<div style=\"background-image:linear-gradient(90deg,#0b1f33ee 40%,#0b1f3388),url('"+IMG["fd_"+f.k]+"')\"><b>"+f.n+"</b><p>"+f.d+"</p></div>").join("")+"</div>"},
+ {g:"Jogando melhor",i:icHTML("ui_tt_campo","tti","")+"",n:"Campos",f:()=>tSum("Cada batalha acontece num campo, e o campo muda uma regra para os dois times. No Gráfico Ultra, o clima muda e o campo vai se quebrando conforme a luta anda: isso é só visual.")+"<div class='ttfd'>"+FDS.map(f=>"<div style=\"background-image:linear-gradient(90deg,#0b1f33ee 40%,#0b1f3388),url('"+IMG["fd_"+f.k]+"')\"><b>"+f.n+"</b><p>"+f.d+"</p></div>").join("")+"</div>"},
  {g:"Jogando melhor",i:"🎒",n:"Ecos",f:()=>tSum("Cada personagem equipa <b>5 Ecos</b>. O Eco não muda <i>o que</i> a habilidade faz na maioria das vezes — ele muda <i>o quanto</i>. Fica tudo em <b>Ecos</b>, no menu principal, que libera no <b>nível 5</b> da conta.")+"<h3>Tela 1: escolher o personagem</h3>"+tImg("tt_eco1","Tela de escolher o personagem, com as partes numeradas","","wide")+tLeg([["1","<b>Personagem escolhido</b>: nome, classes e a arte."],["2","<b>Atributos</b>: a soma de tudo o que ele tem equipado. O que está com um tracinho ainda não recebeu nada."],["3","<b>Botões</b>: Gerenciar Ecos, Equipar em lote (os Ecos recomendados de uma vez) e Desequipar tudo."],["4","<b>Filtros</b>: toque numa classe, ou em duas para ver quem tem as duas, e use a busca."],["5","<b>Personagens</b>: o número no canto mostra quantos Ecos ele já tem."],["6","<b>Confirmar</b> leva para a tela de equipar."]])+"<h3>Tela 2: equipar</h3>"+tImg("tt_eco2","Tela de equipar os Ecos, com as partes numeradas","","wide")+tLeg([["1","<b>Personagens</b> volta para a grade; <b>Ver habilidades</b> mostra o kit já com os Ecos somados."],["2","<b>Eco Despertado</b>: aprimora uma habilidade desse personagem."],["3","<b>Eco de Classe</b>: um efeito forte da classe dele."],["4","<b>Eco de Ritmo</b>: mexe em recarga, Energia e Essência."],["5","<b>Eco de Combate</b>: dois slots com números de dano, HP, armadura, barreira ou cura."],["6","<b>Lado</b>: Ofensivo ou Defensivo. Os 2 Ecos de Combate são sempre do mesmo lado."]])+"<h3>Os quatro tipos</h3><div class='ttips'>"+"<div><span><img src='"+(IMG["ui_eco"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Despertado</b><p>Aprimora <b>uma habilidade</b> desse personagem. Cada um tem três para escolher.</p></div>"+"<div><span><img src='"+(IMG["eco_ta3"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Classe</b><p>Três por classe. Quem tem duas classes vê os Ecos das duas.</p></div>"+"<div><span><img src='"+(IMG["eco_ut1"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Ritmo</b><p>Menos recarga, menos Essência, mais Energia ou a chance de não gastar nada.</p></div>"+"<div><span><img src='"+(IMG["eco_of1"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Combate</b><p><b>Ofensivo</b>: dano e HP máximo. <b>Defensivo</b>: armadura, barreira e cura.</p></div>"+"</div>"+"<h3>Escolhendo um Eco</h3><p>Toque num slot e as opções abrem <b>do lado dele</b>, na mesma tela, com <b>só os Ecos que servem</b> naquele slot e naquele personagem. <b>Segure o toque</b> numa opção (ou passe o mouse, no PC) para ler o que ela faz; toque para equipar. O <b>✕</b> deixa o slot vazio, e tocar fora fecha as opções.</p>"+tImg("tt_eco3","Opções do Eco de Classe abertas ao lado do slot","Passando o mouse numa opção, o efeito aparece por cima.")+tTip("Embaixo dos slots fica <b>Exibir descrições detalhadas dos Ecos</b>. Marcado, cada Eco mostra o efeito embaixo do nome; desmarcado, fica só o nome, com menos texto na tela. A escolha fica guardada.")+"<h3>As regras</h3><div class='tduo'><div class='tbox ki'><b>⚔️ Eco de Combate</b><ul><li>Escolha o lado: <b>Ofensivo</b> ou <b>Defensivo</b>.</li><li>Equipe <b>2 Ecos diferentes</b> desse lado: não dá para misturar lados nem repetir o mesmo.</li><li>Trocar de lado <b>limpa os 2 slots</b>.</li></ul></div><div class='tbox zk'><b>⚠️ Uma regra do time</b><ul><li>O <b>Eco de Classe</b> não acumula: se dois personagens do seu time levarem o mesmo, só vale o do primeiro.</li><li>No Draft é quem foi escolhido antes; no Treino é a ordem dos slots.</li><li>O <b>Despertado</b> nunca tem esse problema: ele é de um personagem só.</li></ul></div></div>"+"<h3>Veja o número mudar</h3><p>Em <b>Ver habilidades</b>, o dano, a cura, a barreira e a recarga aparecem <b>já somados</b>. O selo verde embaixo de cada habilidade mostra quanto veio dos Ecos. <b>Simular turno 1 a 3</b> serve para os Ecos que crescem a cada turno (como Fúria Crescente e Aura Protetora): do 3º turno em diante eles param de crescer.</p>"+"<h3>Montando os seus primeiros</h3><div class='tsteps'><div class='tstep'><i>1</i><div><b>Abra os Ecos</b><p>Menu → <b>Ecos</b> → toque no personagem que você mais usa → <b>Confirmar</b>.</p></div></div><div class='tstep'><i>2</i><div><b>Comece pelo lote</b><p><b>Equipar em lote</b> põe os Ecos recomendados de uma vez. Depois troque o que quiser, sem perder nada.</p></div></div><div class='tstep'><i>3</i><div><b>Escolha o lado do Combate</b><p><b>Ofensivo</b> se você gosta de atacar (Punho Pesado, Fúria Crescente), <b>Defensivo</b> se você costuma apanhar (Placa de Batalha, Escudo de Energia).</p></div></div><div class='tstep'><i>4</i><div><b>Confira as habilidades</b><p>Abra <b>Ver habilidades</b> e veja se o número que você queria subiu mesmo.</p></div></div></div>"+"<p class='tbig'>Os Ecos valem em <b>todos os modos</b>: Treino, Draft, contra o Bot e no Online — cada jogador leva os seus, e o bot monta os recomendados.</p>"},
  {g:"Jogando melhor",i:"⚔️",n:"Clash",f:()=>tSum("Quando uma ultimate de dano mira um inimigo que tem uma ultimate do mesmo tipo pronta, ele pode responder. As duas se chocam e só uma acerta.")+
  "<h3>Quando acontece</h3><ul><li>As duas ultimates causam dano e são do mesmo grupo: <b>corpo a corpo</b> ou <b>a distância</b>, e <b>um alvo</b> ou <b>em área</b>.</li>"+
@@ -4860,7 +4927,7 @@ const TUT=[
  "<h3>Fila Ranqueada Draft</h3><ul><li>Libera no <b>nível 10</b> da conta.</li><li>Partida com o draft completo: campo, bans, picks e ban final.</li></ul>"+
  "<h3>Como entrar</h3><ol><li>No menu, vá em <b>Jogar → Jogar Online</b>.</li><li>No lobby, escolha a fila e aperte <b>Encontrar Adversário</b>.</li><li>Quando aparecer <b>Partida encontrada</b>, aceite dentro do tempo.</li></ol>"+
  "<h3>Temporada</h3><p>Todo mundo começa no <b>Aprendiz V</b>. As duas filas seguem as mesmas datas de temporada. Em <b>Classificação</b>, no lobby, você escolhe de qual fila quer ver a tabela; o <b>Histórico</b> também separa as duas.</p>"},
-{g:"Modos de jogo",i:"🗼",n:"Modo PvE",f:()=>tSum("Desafios contra o bot, com recordes e recompensas. Fica em <b>Jogar → Modo PvE</b> e precisa da conta conectada.")+
+{g:"Modos de jogo",i:"🗼",n:"Modo PvE",f:()=>tSum("Desafios contra adversários do jogo, com recordes e recompensas. Fica em <b>Jogar → Modo PvE</b> e precisa da conta conectada.")+
  "<h3>Os modos</h3><ul>"+PVMS.map(m=>"<li><b>"+PVN[m]+"</b>: "+PVS[m]+"</li>").join("")+"</ul>"+
  "<p>As lutas do Modo PvE dão metade dos pontos de Maestria da fila ranqueada (veja em Maestria).</p>"},
 {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas do <b>Modo PvE</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
@@ -5046,7 +5113,7 @@ function tutPula(SL,T,i){for(let n=0;n<SL.length&&i<SL.length;n++){let k=-1;for(
 /* etapas 1 a 5: só responde o que o guia está destacando (e o próprio guia). Tocar em outro lugar não faz nada
    e a caixa do guia balança. Com a Vovó, o Clash ou o aviso de início na frente, o guia some e nada fica travado. */
 function tutTrava(e){try{if(!G.tutp||!(G.tutE>=1&&G.tutE<=5)||G.tutOk||G.scr!="p")return;
- const c=document.getElementById("coach");if(!c||c.style.visibility=="hidden"||CL||document.getElementById("clsh")||document.querySelector(".pvov"))return;
+ const c=document.getElementById("coach");if(!c||!c.offsetWidth||c.style.visibility=="hidden"||CL||document.getElementById("clsh")||document.querySelector(".pvov"))return;
  const t=e.target;if(!t||!t.closest||c.contains(t)||t.closest("#tutfim,#tutesc"))return;
  const S=tutSL()[(G.tutd||{}).si];if(!S)return;let L=[];try{L=[].concat(S.el?S.el():[]).filter(x=>x&&x.contains)}catch(x){}
  if((!S.btn||S.toca)&&L.some(x=>x.contains(t))){if(e.type=="pointerdown"&&S.btn&&Date.now()-((G.tutd||{})._kt||0)>800){const b=c.querySelector(".cgo");setTimeout(()=>{if(b&&b.isConnected)b.click()},0)}return}
@@ -5057,7 +5124,7 @@ const tutSL=()=>(G.tutp&&G.tutE&&ETP[G.tutE])?ETP[G.tutE].s:CSTEP;
 const tutCab=()=>(G.tutp&&G.tutE&&ETP[G.tutE])?"<small class='cet'>Etapa "+G.tutE+" de 6 · "+ETP[G.tutE].n+"</small>":"";
 function tutPlay(n){n=+n||0;if(!(n>=1&&n<=6))n=Math.min(6,tutFeitas()+1);const E=ETP[n];
  {const f=document.getElementById("tutfim");if(f)f.remove()}
- blvSet(0);G.bot=1;G.mode="t";G.fd="cell";G.tm=E.tm.map(t=>t.map(k=>C[k]||k=="none"?k:Object.keys(C).find(x=>!t.includes(x))));G.ann=0;G.intro=n==6?1:0;G._tutn=1;G.tutd={};G.tutE=n;G.tutOk=0;
+ G.bot=1;G.mode="t";G.fd="cell";G.tm=E.tm.map(t=>t.map(k=>C[k]||k=="none"?k:Object.keys(C).find(x=>!t.includes(x))));G.ann=0;G.intro=n==6?1:0;G._tutn=1;G.tutd={};G.tutE=n;G.tutOk=0;
  try{const oc=document.getElementById("och");if(oc&&!oc.classList.contains("min")&&CH.open){const mb=[...oc.querySelectorAll("button")].find(x=>x.textContent=="–");if(mb)mb.click()}}catch(e){}
  document.body.classList.remove("dm");newGame();G.tutE=n;
  try{if(E.ki!=null)G.ki[0]=E.ki;if(E.zk!=null)G.zk[0]=E.zk;if(E.zk1!=null)G.zk[1]=E.zk1;if(E.prep)E.prep()}catch(e){}
@@ -5124,7 +5191,7 @@ setInterval(()=>{try{if(G.tutp&&G.tutE&&G.scr=="p"&&!G.tutOk){if(CL)(G.tutd||(G.
  S("g2",3,{t:"Causa 10 de DANO DIRETO em um inimigo. IGNORA ESQUIVA. O custo de Essência dessa habilidade é reduzido em 3 se essa habilidade estiver causando 60 de DANO ou mais.",zr:u=>{let d=10+(u.gx||0);try{d+=dm0(u,C.g2.sk[3]).reduce((a,x)=>a+x.v,0)}catch(e){}return (d>=60?3:0)+(uq(u,"uq_g2_3")?1:0)}});
  // Goku SSJ Blue Kaioken
  S("gbk",2,{t:"Causa 25 de DANO PERFURANTE em um inimigo. Aplica 2 SANGRAMENTOS. Consome todos os SANGRAMENTOS aplicados no alvo, fazendo com que eles ativem.",
-  fn:(u,t)=>{const s0=t.st.find(y=>y.k=="SANG");add(t,"SANG",(s0?s0.t:0)+2);let sgN=0;const s=t.st.find(y=>y.k=="SANG");if(s){const n=Math.max(1,Math.min(s.t,20));sgN=n;if(t.c!="sak"){t.mx=Math.max(1,t.mx-10*n);t.hp=Math.min(t.hp,t.mx)}t.st=t.st.filter(y=>y!==s);log("Sangramento de "+C[t.c].n+" ativado: -"+10*n+" de HP máximo");if(t.hp<=0&&t.alive)die(t,u)}if(t.alive)hit(u,t,25+(uq(u,"uq_gbk_3")?Math.min(25,5*sgN):0),"p")}});
+  fn:(u,t)=>{const s0=t.st.find(y=>y.k=="SANG");add(t,"SANG",(s0?s0.t:0)+2);let sgN=0;const s=t.st.find(y=>y.k=="SANG");if(s){const n=Math.max(1,Math.min(s.t,20));sgN=n;if(t.c!="sak"||np(t)){t.mx=Math.max(1,t.mx-10*n);t.hp=Math.min(t.hp,t.mx)}t.st=t.st.filter(y=>y!==s);log("Sangramento de "+C[t.c].n+" ativado: -"+10*n+" de HP máximo");if(t.hp<=0&&t.alive)die(t,u)}if(t.alive)hit(u,t,25+(uq(u,"uq_gbk_3")?Math.min(25,5*sgN):0),"p")}});
  // Turles
  S("tu",3,{zk:4,t:"Causa 20 de DANO em um inimigo. Se este personagem possuir BARREIRA ou ARMADURA, essa habilidade causa DANO CRÍTICO.",fn:(u,t)=>hit(u,t,20,u.br>0||arm(u)>0?"c":"n")});
  // Zamasu Fundido
@@ -5144,6 +5211,37 @@ IMG.st_CARGA="media/b64/4e0c184b5c8d94e8.webp";
 /* ícone do CONTROLE: antes das notas do patch, que já usam a imagem */
 IMG.st_CTRL="media/b64/808d4ce6287de209.webp";
 const PATCH=[
+ {t:"Patch 0.0.10",d:"22/12/2026",nw:["kyoko","madara","itachi","pain","minato"],
+ nv:[{im:"st_HEMO",i:"🩸",hl:1,n:"Efeito novo: HEMORRAGIA",t:"<b>HEMORRAGIA</b> (debuff): no fim do turno do alvo, ele sofre 5 de DANO FIXO para cada Energia ou Essência que gastou nesse turno. Chega com a Kyoko Sakura e já está no Tutorial, em Buffs e debuffs."},
+  {im:"st_DILAC",i:"🩸",hl:1,n:"DILACERAÇÃO",t:"A <b>DILACERAÇÃO</b> não ignora mais a IMUNIDADE: quem está imune não recebe acúmulos."},
+  {im:"ui_pve_desafios",i:"⚔️",n:"Modo PvE",t:"Uma vitória podia não ser contada e encerrar a corrida. Isso foi corrigido em todos os modos. Na Torre de Ânima, na Sobrevivência e no Boss rush, se uma luta não passar na conferência, você repete a mesma luta com o progresso guardado, até 3 vezes por corrida."},
+  {im:"ui_news",i:"🔧",n:"Correções",t:"Problemas que mudavam o resultado das batalhas:",li:["<b>PARALISIA</b> agora também desliga a passiva do Trunks, da Sakura e do Kirito.","<b>ANTI-BUFF</b> agora impede a <b>ESQUIVA</b>, e <b>DRENAGEM DE ENERGIA</b> e <b>EXAUSTÃO</b> agora podem ser removidas e bloqueadas como os outros debuffs.","Os golpes do Trunks não ignoram mais <b>IMORTALIDADE</b> nem <b>ANULADOR</b>, que não estavam no texto da passiva dele.","A <b>SOMBRA</b> do Jin Woo não é mais derrotada por revide ou <b>REFLEXO</b>.","A Starburst Stream e a Flecha Chidori não são mais anuladas, como diz o texto delas.","O golpe que derrota um inimigo com <b>ALVO</b> agora espalha o dano.","O Eco Proteção não acumula mais <b>BARREIRA</b> sem limite.","No Clash, a mesma Energia ou Essência não vale mais em dois Clashes do mesmo turno, e o resultado mostrado sempre vale.","A lista de dano do Ataque do dragão! do Gohan SSJ2 mostra o número certo."]},
+  {i:"📖",n:"Ficha do personagem",t:"A habilidade substituta agora aparece ao lado da habilidade que ela troca."}],
+ cp:[{i:"ca1",ty:"b",ln:[["CRÍTICO garantido a cada 2 habilidades com dano","na próxima habilidade","em todas até o fim do turno seguinte, e fica guardado se você não usar"]]}],
+ ch:[
+  ["kyoko",{q:"<b>Personagem nova!</b> Kyoko Sakura chega como <b>Debuffer / Lutador</b> e traz um efeito novo, a <b>HEMORRAGIA</b> (debuff): no fim do turno do alvo, ele sofre 5 de DANO FIXO para cada Energia ou Essência que gastou nesse turno. A <b>Estocada da Lança!</b> causa 20 de DANO e aplica HEMORRAGIA por 3 turnos, a <b>Lança Segmentada!</b> espalha a HEMORRAGIA do alvo por todos os inimigos, e a <b>Cerca de Correntes!</b> aplica HEMORRAGIA e RESTRIÇÃO. Todas as habilidades dela IGNORAM INALVEJÁVEL. A cada 20 de DANO FIXO da HEMORRAGIA, a passiva <b>Nada se desperdiça</b> dá 1 de Essência. A ultimate <b>Hora de Pagar!</b> causa 25 de DANO para cada Energia guardada pelo time inimigo em quem está com HEMORRAGIA, e a HEMORRAGIA não pode mais ser removida. Como líder, os buffs do time inimigo duram só 1 turno. A HEMORRAGIA já está no Tutorial, em Buffs e debuffs.",
+   it:[]},"nw"],
+  ["madara",{q:"<b>Personagem novo!</b> Madara Uchiha chega como <b>Blaster / Lutador</b>. O <b>Uchiha Gaeshi!</b> devolve a primeira habilidade inimiga usada nele, inteira, para quem a usou, e é INVISÍVEL. O <b>Mokuton: Nascimento da Floresta!</b> causa 15 de DANO ENERGIZADO em todos os inimigos e dá 10 de BARREIRA por inimigo atingido, e o <b>Katon: Gōka Mekkyaku!</b> causa 25 de DANO ENERGIZADO no alvo e 10 nos outros. A passiva <b>Com ou sem Susano!?</b> dá +10 de DANO e 15% de REDUÇÃO DE DANO por aliado derrotado. A ultimate <b>Susano: Forma Completa!</b> invoca o SUSANO com 100 de HP, que recebe todo o dano no lugar dele e troca as três habilidades pelas do Susano; quando o SUSANO cai, o TENGAI SHINSEI causa 40 de DANO ENERGIZADO em todos os inimigos. Como líder, a mesma habilidade inimiga usada duas vezes no mesmo aliado é anulada na segunda.",
+   it:[]},"nw"],
+  ["itachi",{q:"<b>Personagem novo!</b> Itachi Uchiha chega como <b>Tanque / Lutador</b>. A passiva <b>Sacrifício</b> dá 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO permanentes, mas ele perde 5 de HP no início de cada turno e recebe metade da cura. A <b>Espada de Totsuka!</b> causa 25 de DANO e sela pelo resto da batalha a última habilidade que o inimigo usou, o <b>Espelho de Yata!</b> dá ANULADOR ao time e aumenta o HP máximo dele a cada habilidade anulada, e o <b>Tsukuyomi!</b> tira 1 turno dos buffs do alvo, aplica na hora todo o dano contínuo que ele está sofrendo e atordoa por 2 turnos. A ultimate <b>Izanami!</b> prende um inimigo na última habilidade que ele usou por 3 turnos. Como líder, o time inimigo só gera até 5 de Essência.",
+   it:[]},"nw"],
+  ["pain",{q:"<b>Personagem novo!</b> Pain chega como <b>Debuffer / Blaster</b>. A passiva <b>Os Seis Caminhos</b> transforma cada Energia roubada em 1 <b>CHAKRA ABSORVIDO</b> (máximo 4), que as habilidades dele gastam para ficar mais fortes. A <b>Absorção de Chakra!</b> aplica DRENAGEM DE ENERGIA em quem usou habilidade no turno anterior, o <b>Bansho Ten'in!</b> remove 2 buffs e rouba 1 de Energia por buff, e o <b>Chibaku Tensei!</b> causa 20 de DANO em todos os inimigos (+5 por CHAKRA gasto) e deixa o Pain ATORDOADO por 1 turno. A ultimate <b>Shinra Tensei!</b> causa 30 de DANO em todos, aplica BLOQUEIO DE ENERGIA por 2 turnos e dá 4 CHAKRA ABSORVIDO. Como líder, o time inimigo começa a batalha com 1 de Energia a menos.",
+   it:[]},"nw"],
+  ["minato",{q:"<b>Personagem novo!</b> Minato Namikaze chega como <b>Assassino / Carregador</b>. A passiva <b>Kunai do Raijin Voador</b> marca todos os inimigos no início da batalha: uma vez por turno, a primeira habilidade usada em um inimigo marcado não gasta a ação. A <b>Kunai de Três Pontas!</b> marca mais um inimigo e dá RAIVA; enquanto recarrega, vira o <b>Corte da Kunai!</b>, 20 de DANO que gera 1 de Essência. O <b>Rasengan!</b> causa 25 de DANO e consome a kunai para virar DANO DIRETO, e o <b>Flash Amarelo!</b> causa 15 de DANO em cada inimigo marcado e o deixa INALVEJÁVEL por 2 turnos. A ultimate <b>Shiki Fūjin!</b> liga um inimigo a ele pelo resto da batalha: o marcado sofre o mesmo dano e os mesmos debuffs, e cai junto se o Minato for derrotado. Depois ela vira o <b>Hiraishin: Rasengan Relâmpago!</b>, que consome todas as kunais e causa 20 de DANO, +5 por kunai já consumida. Como líder, todos os aliados têm ACELERAÇÃO no primeiro turno.",
+   it:[]},"nw"],
+  ["itachi",{q:"O selo da Espada de Totsuka! durava pouco, e o Izanami! só saía uma vez: passado o efeito, o inimigo voltava a jogar como antes. Agora o selo é definitivo, com uma habilidade por personagem, o Izanami! volta e custa menos, e o Espelho de Yata! também protege o Itachi e faz ele crescer como tanque.",
+   it:[{i:0,ln:[["Dano","20 de DANO","25 de DANO"],["Selo na última habilidade usada","3 turnos","resto da batalha"],["Habilidades seladas por personagem","sem limite","1"]]},{i:1,ln:[["ANULADOR","aliados, menos ele","ele e todos os aliados"],["HP máximo por habilidade anulada","não tinha","+10"]]},{i:2,ln:[["ATORDOAMENTO","1 turno","2 turnos"]]},{i:3,ln:[["Custo","4 de Essência","3 de Essência"],["Recarga","uso único","5"]]},
+    {i:0,n:"Eco Despertado II: Espada de Totsuka!",ln:[["Efeito","selo de 4 turnos","35 de DANO em vez de 25"]]},{i:1,n:"Eco Despertado III: Espelho de Yata!",ln:[["Efeito","também dá ANULADOR a si mesmo","+20 de HP máximo em vez de +10"]]}]},"b"],
+  ["madara",{q:"O inimigo via o reflexo ativo e bastava esperar 1 turno para atacar. Agora o Uchiha Gaeshi! e o Isō: Susano! são INVISÍVEIS: ninguém do outro time sabe quando a habilidade vai voltar.",
+   it:[{i:0,ln:[["Visível para o inimigo","sim","não, é INVISÍVEL"]]},{i:1,ln:[["Visível para o inimigo","sim","não, é INVISÍVEL"]]}]},"b"],
+  ["kyoko",{q:"Bastava ficar INALVEJÁVEL para escapar de quase todo o kit dela, e a passiva demorava a render. Agora todas as habilidades da Kyoko alcançam quem está INALVEJÁVEL, e a HEMORRAGIA paga em Essência, que leva direto ao Hora de Pagar!.",
+   it:[{i:"ps",ln:[["DANO FIXO para render","a cada 30","a cada 20"],["Recurso ganho","1 de Energia","1 de Essência"]]},{i:0,ln:[["INALVEJÁVEL","não acertava","IGNORA"]]},{i:2,ln:[["INALVEJÁVEL","não acertava","IGNORA"]]},{i:3,ln:[["INALVEJÁVEL","não acertava","IGNORA"]]}]},"b"],
+  ["hange",{q:"A Cortina de Fumaça! deixava o time inteiro com ESQUIVA por dois turnos seguidos, tempo demais sem poder ser acertado por habilidade de alvo único.",
+   it:[{i:2,ln:[["ESQUIVA","2 turnos","1 turno"]]}]},"n"],
+  ["mik",{q:"O Corte Profundo virou a habilidade de todo turno: bate mais e não tem recarga. Em troca, a Dança das Lâminas demora mais para voltar e a DILACERAÇÃO respeita a IMUNIDADE.",
+   it:[{i:0,ln:[["Dano","15 de DANO","20 de DANO"],["Recarga","1","sem recarga"]]},{i:2,ln:[["Recarga","3","4"]]},{i:"ps",ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["IMUNIDADE do alvo","ignorava","respeita"]]}]},"r"],
+  ["rb",{q:"A ARMADURA que o Reiner ganha com a Blindagem! de Soldado passou a ser o dano que a habilidade anulada causaria nele, com todos os bônus de quem usou.",
+   it:[{i:3,ln:[["ARMADURA por habilidade anulada","o primeiro número do texto dela","o dano que ela causaria no Reiner"]]}]},"r"]]},
  {t:"Patch 0.0.9",d:"16/12/2026",nw:["annie","rb","madoka","mami","homura","sayaka"],
  nv:[{i:"<img src='"+(IMG.st_DILAC||"")+"' alt='' style='width:26px;height:26px;border-radius:50%'>",hl:1,n:"DILACERAÇÃO",t:"A <b>DILACERAÇÃO</b> agora pode ser removida como qualquer outro debuff (PURIFICAÇÃO e outras remoções). A cura não tira mais acúmulos. Ela continua ignorando IMUNIDADE."}],
  cp:[{i:"df1",ty:"b",ln:[["ARMADURA no começo da batalha","+5","+10"]]},
@@ -5725,7 +5823,7 @@ Object.assign(IMG,{"co_aot":"media/f8bf0d9bbf4643d91e2231beb8a677c6.webp",
  "co_aot_c":"media/a7bd1de5799073449cf90b2e310a8d2c.webp"});
 Object.assign(IMG,{co_pmmm:"media/fa9bc6170b5736d615c590dc225129ac.webp",co_pmmm_c:"media/36d894031d7c0441e4770fc0543531c5.webp"});
 Object.assign(IMG,{co_aot2:"media/3ca526668dd1f137ab0cf3bc5be1f40e.webp",co_aot2_c:"media/0a92624ac1397137063744bda20ea433.webp"});
-const COLLAB=[{k:"pmmm",n:"Ânima × Puella Magi Madoka Magica",d:"17/12/2026",im:"co_pmmm",imc:"co_pmmm_c",h3:"Collab anunciada!",abre:1,tx:"A quinta collab do Projeto Ânima chega com um contrato: a garota mágica de rosa entra na arena com o arco na mão, e a Mami chega com os mosquetes.",ch:["Madoka Kaname","Mami Tomoe","Homura Akemi","Sayaka Miki"],sb:"Madoka Kaname e Mami Tomoe já estão jogáveis: a Lux☆Magica e a Lei dos Ciclos! da Madoka, e os MOSQUETES e o Tiro Finale! da Mami. Em comemoração, o <b>Connect</b> é o novo tema dos menus, o <b>Sis puella magica!</b> toca no draft e o <b>Holly Quintet</b> nas batalhas."},{k:"aot2",n:"Ânima × Attack on Titan · Parte 2",d:"05/12/2026",im:"co_aot2",imc:"co_aot2_c",h3:"Parte 2 da collab anunciada!",abre:1,tx:"A collab com Attack on Titan continua: Reiner e Bertholdt, Armin, Annie, Zeke e Hange estão a caminho do Projeto Ânima.",ch:["Reiner Braun e Bertholdt Hoover","Armin Arlert","Annie Leonhart","Zeke Yeager","Hange Zoë"],sb:"Reiner e Bertholdt, Annie Leonhart, Zeke Yeager, Armin Arlert e Hange Zoë já estão jogáveis! Levi Ackerman, Eren Yeager e Mikasa Ackerman continuam na arena. Toque em cada nome para ver o anúncio."},{k:"aot",n:"Ânima × Attack on Titan",d:"22/11/2026",im:"co_aot",imc:"co_aot_c",tx:"A quarta collab do Projeto Ânima vem de além das muralhas: a Tropa de Exploração entra na arena, e quem abre o caminho é o Soldado Mais Forte da Humanidade.",ch:["Levi Ackerman","Eren Yeager","Mikasa Ackerman"],sb:"Levi Ackerman, Eren Yeager e Mikasa Ackerman já estão jogáveis: o Corte Giratório e o “Não está se divertindo!?” do Levi, o Titã de Ataque e o Tatakae! do Eren, e a Dança das Lâminas e o Se Eu Vencer, Eu Vivo da Mikasa. Em comemoração, o <b>Shinzou wo Sasageyo</b> é o novo tema do menu e o <b>The Rumbling</b> toca nas batalhas."},{k:"sl",n:"Ânima × Solo Leveling",d:"14/11/2026",im:"co_sl",imc:"co_sl_c",tx:"A terceira collab do Projeto Ânima vem das Masmorras: o Caçador de Rank E que virou o Monarca das Sombras está a caminho.",ch:["Jin Woo"],sb:"Jin Woo já está jogável, com as invocações de Igris, Beru e Bellion, o Monarca das Sombras e a Mutilação."},{k:"sao",n:"Ânima × Sword Art Online",d:"14/11/2026",im:"co_sao",imc:"co_sao_c",tx:"Collab surpresa! O espadachim de preto saiu de Aincrad direto para o Projeto Ânima, com as duas espadas na mão.",ch:["Kirito"],sb:"Kirito já está jogável, com Empunhadura Dupla, a Pedra Divina do Retorno da Alma e o Starburst Stream."},{k:"dbxn",n:"Ânima × Naruto Shippuden",d:"08/11/2026",im:"co_dbxn",imc:"co_dbxn_c",tx:"Anunciada a primeira grande collab do Projeto Ânima! Quatro ninjas da saga Naruto estão a caminho para enfrentar os guerreiros de Dragon Ball.",ch:["Sasuke Uchiha","Sakura Haruno","Naruto Uzumaki","Otsutsuki Boruto"],sb:"Sakura Haruno, Sasuke Uchiha e Naruto Uzumaki já estão jogáveis, e Boruto chega em breve. Em comemoração, o <b>Blue Bird</b> é o novo tema do menu."}];
+const COLLAB=[{k:"pmmm",n:"Ânima × Puella Magi Madoka Magica",d:"17/12/2026",im:"co_pmmm",imc:"co_pmmm_c",h3:"Collab anunciada!",abre:1,tx:"A quinta collab do Projeto Ânima chega com um contrato: a garota mágica de rosa entra na arena com o arco na mão, e a Mami chega com os mosquetes.",ch:["Madoka Kaname","Mami Tomoe","Homura Akemi","Sayaka Miki","Kyoko Sakura"],sb:"Madoka Kaname, Mami Tomoe, Homura Akemi, Sayaka Miki e Kyoko Sakura já estão jogáveis. Toque em cada nome para ver o anúncio. Em comemoração, o <b>Connect</b> é o novo tema dos menus, o <b>Sis puella magica!</b> toca no draft e o <b>Holly Quintet</b> nas batalhas."},{k:"aot2",n:"Ânima × Attack on Titan · Parte 2",d:"05/12/2026",im:"co_aot2",imc:"co_aot2_c",h3:"Parte 2 da collab anunciada!",abre:1,tx:"A collab com Attack on Titan continua: Reiner e Bertholdt, Armin, Annie, Zeke e Hange estão a caminho do Projeto Ânima.",ch:["Reiner Braun e Bertholdt Hoover","Armin Arlert","Annie Leonhart","Zeke Yeager","Hange Zoë"],sb:"Reiner e Bertholdt, Annie Leonhart, Zeke Yeager, Armin Arlert e Hange Zoë já estão jogáveis! Levi Ackerman, Eren Yeager e Mikasa Ackerman continuam na arena. Toque em cada nome para ver o anúncio."},{k:"aot",n:"Ânima × Attack on Titan",d:"22/11/2026",im:"co_aot",imc:"co_aot_c",tx:"A quarta collab do Projeto Ânima vem de além das muralhas: a Tropa de Exploração entra na arena, e quem abre o caminho é o Soldado Mais Forte da Humanidade.",ch:["Levi Ackerman","Eren Yeager","Mikasa Ackerman"],sb:"Levi Ackerman, Eren Yeager e Mikasa Ackerman já estão jogáveis: o Corte Giratório e o “Não está se divertindo!?” do Levi, o Titã de Ataque e o Tatakae! do Eren, e a Dança das Lâminas e o Se Eu Vencer, Eu Vivo da Mikasa. Em comemoração, o <b>Shinzou wo Sasageyo</b> é o novo tema do menu e o <b>The Rumbling</b> toca nas batalhas."},{k:"sl",n:"Ânima × Solo Leveling",d:"14/11/2026",im:"co_sl",imc:"co_sl_c",tx:"A terceira collab do Projeto Ânima vem das Masmorras: o Caçador de Rank E que virou o Monarca das Sombras está a caminho.",ch:["Jin Woo"],sb:"Jin Woo já está jogável, com as invocações de Igris, Beru e Bellion, o Monarca das Sombras e a Mutilação."},{k:"sao",n:"Ânima × Sword Art Online",d:"14/11/2026",im:"co_sao",imc:"co_sao_c",tx:"Collab surpresa! O espadachim de preto saiu de Aincrad direto para o Projeto Ânima, com as duas espadas na mão.",ch:["Kirito"],sb:"Kirito já está jogável, com Empunhadura Dupla, a Pedra Divina do Retorno da Alma e o Starburst Stream."},{k:"dbxn",n:"Ânima × Naruto Shippuden",d:"08/11/2026",im:"co_dbxn",imc:"co_dbxn_c",tx:"Anunciada a primeira grande collab do Projeto Ânima! Quatro ninjas da saga Naruto estão a caminho para enfrentar os guerreiros de Dragon Ball.",ch:["Sasuke Uchiha","Sakura Haruno","Naruto Uzumaki","Otsutsuki Boruto"],sb:"Sakura Haruno, Sasuke Uchiha, Naruto Uzumaki e Otsutsuki Boruto já estão jogáveis. Em comemoração, o <b>Blue Bird</b> é o novo tema do menu."}];
 IMG.ui_ivbg="media/b64/179afc3ff9b85392.webp";
 IMG.ui_news="media/b64/e83e8fab749c37bb.webp";IMG.tz_jw_c="media/b64/9f16ae9e4a0cc2c9.webp";
 /* collab: nome anunciado -> personagem ja jogavel, para o banner nunca ficar preso em "em breve" */
@@ -5935,11 +6033,11 @@ const syOf=p=>SYOFF?[]:((p&&p.sy)||[]);
 const nwD=s=>{const m=/(\d+)\/(\d+)\/(\d+)/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0};
 function nwItems(){const L={pers:[],bal:[],ev:[]};
  TEASE.forEach(t=>L.pers.push({ty:"sn",k:t.k,t,id:"sn_"+t.k,d:t.d||PATCH[0].d,tag:"Em breve",tc:"sn",h:"Em breve: "+t.n+(t.co?" · "+t.co:""),img:IMG[t.imc||t.im],bny:t.bny,baked:!!t.imc,sub:t.tx}));
- PATCH.forEach(p=>(p.nw||[]).forEach(k=>{if(C[k])L.pers.push({ty:"nw",k,p,id:"nw_"+k,d:p.d,tag:"Novo personagem",tc:"nw",h:shn(k)+" chegou ao Projeto Ânima!",img:IMG[k+"_h"]||IMG[k+"_s"]||IMG[k+"_f"],bny:BNY[k],sub:clsFmt(C[k].cl)+" · "+p.t})}));
+ PATCH.forEach(p=>(p.nw||[]).forEach(k=>{if(C[k])L.pers.push({ty:"nw",k,p,id:"nw_"+k,d:p.d,tag:"Novo personagem",tc:"nw",h:shn(k)+(/ e | \+ /.test(shn(k))?" chegaram":" chegou")+" ao Projeto Ânima!",img:IMG[k+"_h"]||IMG[k+"_s"]||IMG[k+"_f"],bny:BNY[k],sub:clsFmt(C[k].cl)+" · "+p.t})}));
  PATCH.forEach((p,pi)=>{const E=p.ch.filter((x,i,a)=>C[x[0]]&&a.findIndex(y=>y[0]===x[0])===i);if(!E.length&&!syOf(p).length)return;
   L.bal.push({ty:"bal",ps:[p],id:"bal_"+p.t,d:p.d,tag:"Balanceamento",tc:"bal",h:p.t+(E.length?" · "+E.length+" "+(E.length>1?"personagens":"personagem"):" · Sistema"),faces:E.map(x=>x[0]),pt:p.t,last:pi==0,sub:E.length?E.slice(0,4).map(x=>shn(x[0])).join(", ")+(E.length>4?" e mais "+(E.length-4):""):"Mudanças nas regras do jogo"})});
- COLLAB.forEach(c=>{const it={ty:"co",k:c.k,c,id:"co_"+c.k,d:c.d,tag:"Collab",tc:"co",h:"Anunciada: collab "+c.n,img:IMG[c.imc],sub:(()=>{const f=c.ch.filter(x=>!coRel(x)).map(x=>x.split(" ")[0]);
-   if(!f.length)return c.ch.map(x=>x.split(" ")[0]).join(", ").replace(/, ([^,]*)$/," e $1")+(c.ch.length>1?" já estão jogáveis":" já está jogável");
+ COLLAB.forEach(c=>{const it={ty:"co",k:c.k,c,id:"co_"+c.k,d:c.d,tag:"Collab",tc:"co",h:"Anunciada: collab "+c.n,img:IMG[c.imc],sub:(()=>{const pn1=x=>x=="Jin Woo"?x:/^Otsutsuki/.test(x)?"Boruto":x.split(" ")[0],f=c.ch.filter(x=>!coRel(x)).map(pn1);
+   if(!f.length)return c.ch.map(pn1).join(", ").replace(/, ([^,]*)$/," e $1")+(c.ch.length>1?" já estão jogáveis":" já está jogável");
    return f.join(", ").replace(/, ([^,]*)$/," e $1")+(f.length>1?" chegam em breve":" chega em breve")})()};L.ev.push(it);L.pers.push(it)});
  FEAT.forEach(f=>L.ev.push({ty:"ft",k:f.k,f,id:"ft_"+f.k,d:f.d||PATCH[0].d,tag:"Novidade",tc:"ft",h:f.n+(f.sb?" · "+f.sb:""),img:IMG[f.im],sub:f.h}));
  Object.values(L).forEach(a=>a.sort((x,y)=>nwD(y.d)-nwD(x.d)||(y.ty=="co")-(x.ty=="co")));return L}
@@ -5951,7 +6049,7 @@ function nwPending(){try{if(localStorage.getItem("za_nwoff")===new Date().toDate
    vertical e o banner e uma faixa: o ponto certo muda de arte para arte, entao
    nao existe valor unico que sirva para todos (a Sakura some com 30%, o Mini
    Goku so mostra cabelo com 22%). Valor = posicao vertical do CSS. */
-const BNY={sayaka:"38%",homura:"14%",mami:"16%",madoka:"20%",rb:"10%",annie:"18%",zeke:"25%",armin:"6%",mik:"12%",eren:"22%",lv:"18%",a17:"24%",ab:"22%",ar:"40%",beast:"12%",bj:"6%",black:"22%",bo:"22%",
+const BNY={minato:"17%",kyoko:"25%",itachi:"38%",pain:"12%",madara:"36%",sayaka:"38%",homura:"14%",mami:"16%",madoka:"20%",rb:"10%",annie:"18%",zeke:"25%",armin:"6%",mik:"12%",eren:"22%",lv:"18%",a17:"24%",ab:"22%",ar:"40%",beast:"12%",bj:"6%",black:"22%",bo:"22%",
  cl:"16%",g2:"12%",gbk:"40%",gd:"10%",gg:"10%",gi:"10%",gu:"6%",
  jw:"14%",kf:"12%",kir:"30%",mg:"30%",mv:"30%",nar:"22%",rd:"4%",
  sak:"14%",sas:"30%",tr:"12%",tu:"22%",za:"22%"};
@@ -6126,7 +6224,7 @@ const CAP=[
 {i:"as1",c:"sp",g:"as",n:"Lâmina Certeira",t:"Todo acerto seu é CRÍTICO, mas suas habilidades causam −5 de DANO."},
 {i:"as2",c:"sp",g:"as",n:"Tudo ou Nada",t:"+5 de DANO em todas as habilidades e −10 de HP máximo."},
 {i:"as3",c:"sp",g:"as",n:"Golpe Final",t:"Inimigo com 10 de HP ou menos é executado e sofre DESTRUIÇÃO."},
-{i:"ca1",c:"sp",g:"ca",n:"Ciclo de Carga",t:"A cada 2 habilidades suas que causem dano, a próxima tem CRÍTICO garantido."},
+{i:"ca1",c:"sp",g:"ca",n:"Ciclo de Carga",t:"A cada 2 habilidades suas que causem dano, todas as suas habilidades têm CRÍTICO garantido até o fim do turno seguinte. Se você não usar, o CRÍTICO fica guardado."},
 {i:"ca2",c:"sp",g:"ca",n:"Preparo Total",t:"Começa a batalha com 2 turnos de IMUNIDADE, que não pode ser removida."},
 {i:"ca3",c:"sp",g:"ca",n:"Caça ao Ferido",t:"+5 de DANO em todas as habilidades contra inimigos com 45 de HP ou menos."},
 {i:"bl1",c:"sp",g:"bl",n:"Reserva Profunda",t:"No começo da batalha, sua equipe recebe +1 de Energia."},
@@ -6164,11 +6262,11 @@ const CAP=[
 {i:"uq_beast_3",c:"un",ck:"beast",sk:3,rm:"III",n:"Makankosappo Beast!!",t:"Se o alvo estiver com EXPOSIÇÃO, causa +15 de DANO."},
 {i:"uq_gu_1",c:"un",ck:"gu",sk:1,rm:"I",n:"Não me faça perder tempo",t:"Também concede 10 de ARMADURA por 1 turno a si mesmo."},
 {i:"uq_gu_2",c:"un",ck:"gu",sk:2,rm:"II",n:"Explosão Acelerada!",t:"Se o alvo estiver sob o efeito de PROVOCAÇÃO, causa 40 de DANO DIRETO (em vez de 30)."},
-{i:"uq_gu_3",c:"un",ck:"gu",sk:3,rm:"III",n:"Sem Truques!",t:"O REFLEXO dura +1 turno (4 no total)."},
+{i:"uq_gu_3",c:"un",ck:"gu",sk:3,rm:"III",n:"Sem Truques!",t:"O REFLEXO dura +1 turno (3 no total)."},
 {i:"uq_black_1",c:"un",ck:"black",sk:0,rm:"I",n:"Espada Divina - Corte!",t:"Causa o dano por +1 turno (3 turnos no total)."},
 {i:"uq_black_2",c:"un",ck:"black",sk:1,rm:"II",n:"Espada Divina - Perfuração!",t:"Custa −1 de Energia. Nunca deixa o custo em 0."},
 {i:"uq_black_3",c:"un",ck:"black",sk:2,rm:"III",n:"Ira Divina!",t:"Também concede 20 de ARMADURA por 1 turno a si mesmo."},
-{i:"uq_mv_1",c:"un",ck:"mv",sk:"p",rm:"I",n:"O poder do SSJ3!",t:"A partir do 5º turno do time aliado, perde 5 de DANO por turno (em vez de 10)."},
+{i:"uq_mv_1",c:"un",ck:"mv",sk:"p",rm:"I",n:"O poder do SSJ3!",t:"A partir do 6º turno do time aliado, perde 5 de DANO por turno (em vez de 10)."},
 {i:"uq_mv_2",c:"un",ck:"mv",sk:1,rm:"II",n:"Só isso!?",t:"Dura +2 turnos do time aliado (6 no total)."},
 {i:"uq_mv_3",c:"un",ck:"mv",sk:3,rm:"III",n:"Super Galick Gun!",t:"Causa +10 de DANO para cada debuff removido por essa habilidade. (Máximo de +20)"},
 {i:"uq_mg_1",c:"un",ck:"mg",sk:0,rm:"I",n:"Impulso Veloz",t:"Também concede 25 de BARREIRA a si mesmo."},
@@ -6177,9 +6275,9 @@ const CAP=[
 {i:"uq_gg_1",c:"un",ck:"gg",sk:"p",rm:"I",n:"Brilho Irradiante",t:"O limite de HP atual passa de 50 para 30."},
 {i:"uq_gg_2",c:"un",ck:"gg",sk:1,rm:"II",n:"Purificação de Poeira Estelar!",t:"Os alvos mantêm 1 acúmulo de “RAJADA DIVINA” depois do uso."},
 {i:"uq_gg_3",c:"un",ck:"gg",sk:3,rm:"III",n:"Ultimate Kameha-meha!!!",t:"Se derrotar o inimigo, restaura toda a Essência gasta (em vez de metade)."},
-{i:"uq_ar_1",c:"un",ck:"ar",sk:0,rm:"I",n:"Pedra Hipersônica",t:"O máximo de DANO passa de 35 para 45."},
+{i:"uq_ar_1",c:"un",ck:"ar",sk:0,rm:"I",n:"Pedra Hipersônica",t:"O máximo de DANO passa de 30 para 40."},
 {i:"uq_ar_2",c:"un",ck:"ar",sk:1,rm:"II",n:"Cabeçada Hipersônica",t:"Também aplica ANTI-BUFF por 2 turnos."},
-{i:"uq_ar_3",c:"un",ck:"ar",sk:2,rm:"III",n:"Canhão Hipersônico",t:"Concede 35 de BARREIRA (em vez de 25) por inimigo PROVOCADO."},
+{i:"uq_ar_3",c:"un",ck:"ar",sk:2,rm:"III",n:"Canhão Hipersônico",t:"Concede 30 de BARREIRA (em vez de 20) por inimigo PROVOCADO."},
 {i:"uq_kf_1",c:"un",ck:"kf",sk:1,rm:"I",n:"Dispersão Energética!",t:"Se remover um buff, Kefla recupera 10 de HP. (Uma vez por turno)"},
 {i:"uq_kf_2",c:"un",ck:"kf",sk:2,rm:"II",n:"Impacto Veloz!",t:"A FRAGILIDADE dura +1 turno (3 no total)."},
 {i:"uq_kf_3",c:"un",ck:"kf",sk:4,rm:"III",n:"Você Não Conseguirá Desviar Nessa Distância!!",t:"Causa +10 de DANO."},
@@ -6194,13 +6292,13 @@ const CAP=[
 {i:"uq_rd_3",c:"un",ck:"rd",sk:3,rm:"III",n:"Retribuição Dupla!",t:"A RAIVA dura +1 turno (3 no total)."},
 {i:"uq_tr_1",c:"un",ck:"tr",sk:0,rm:"I",n:"Herança",t:"Também concede 15 de ARMADURA permanente a si mesmo."},
 {i:"uq_tr_2",c:"un",ck:"tr",sk:0,rm:"II",n:"Herança",t:"Já começa a batalha com HERANÇA ativa, mas sem os buffs de AURA e RAIVA."},
-{i:"uq_tr_3",c:"un",ck:"tr",sk:3,rm:"III",n:"Morra Freezaaaaa!!",t:"EXECUTA o alvo com 55 de HP ou menos (em vez de 50)."},
+{i:"uq_tr_3",c:"un",ck:"tr",sk:3,rm:"III",n:"Morra Freezaaaaa!!",t:"EXECUTA o alvo com 45 de HP ou menos (em vez de 35)."},
 {i:"uq_tu_1",c:"un",ck:"tu",sk:0,rm:"I",n:"Fruto da Árvore do Poder",t:"A cura aumenta em +10 (25 no total)."},
 {i:"uq_tu_2",c:"un",ck:"tu",sk:1,rm:"II",n:"Círculo da Morte!",t:"Também aplica BLOQUEIO DE ENERGIA por 1 turno."},
-{i:"uq_tu_3",c:"un",ck:"tu",sk:2,rm:"III",n:"Ajoelhe!",t:"Contra alvos ATORDOADOS, causa 35 de DANO (em vez de 25)."},
+{i:"uq_tu_3",c:"un",ck:"tu",sk:2,rm:"III",n:"Ajoelhe!",t:"Contra alvos ATORDOADOS, causa 30 de DANO (em vez de 20)."},
 {i:"uq_za_1",c:"un",ck:"za",sk:1,rm:"I",n:"Lâminas do Julgamento",t:"Também aplica FRAGILIDADE por 1 turno em todos os inimigos."},
 {i:"uq_za_2",c:"un",ck:"za",sk:2,rm:"II",n:"Punição Divina",t:"Também concede 15 de BARREIRA a si mesmo por 2 turnos."},
-{i:"uq_za_3",c:"un",ck:"za",sk:3,rm:"III",n:"Relâmpago Absoluto!!",t:"Cada debuff consumido causa +45 de DANO (em vez de +35)."},
+{i:"uq_za_3",c:"un",ck:"za",sk:3,rm:"III",n:"Relâmpago Absoluto!!",t:"Cada debuff consumido causa +55 de DANO (em vez de +45)."},
 {i:"uq_ab_1",c:"un",ck:"ab",sk:2,rm:"I",n:"Esfera Android",t:"Concede 75 de BARREIRA (em vez de 50)."},
 {i:"uq_ab_2",c:"un",ck:"ab",sk:5,rm:"II",n:"Violência Extrema!",t:"O máximo de DANO adicional passa de +30 para +45."},
 {i:"uq_ab_3",c:"un",ck:"ab",sk:6,rm:"III",n:"Troca",t:"Também PURIFICA 1 debuff do personagem que entra."},
@@ -6257,7 +6355,22 @@ const CAP=[
 {i:"uq_homura_3",c:"un",ck:"homura",sk:"p",rm:"III",n:"Escudo do Tempo",t:"Guarda 40 de HP por turno aliado (em vez de 20)."},
 {i:"uq_sayaka_1",c:"un",ck:"sayaka",sk:0,rm:"I",n:"Corte de Sabre!",t:"Concede REFLEXO a si mesma por 1 turno."},
 {i:"uq_sayaka_2",c:"un",ck:"sayaka",sk:0,rm:"II",n:"Corte de Sabre!",t:"Aumenta o dano em +10."},
-{i:"uq_sayaka_3",c:"un",ck:"sayaka",sk:1,rm:"III",n:"Chuva de Espadas!",t:"Concede 1 ANULADOR a si mesma."}
+{i:"uq_sayaka_3",c:"un",ck:"sayaka",sk:1,rm:"III",n:"Chuva de Espadas!",t:"Concede 1 ANULADOR a si mesma."},
+{i:"uq_madara_1",c:"un",ck:"madara",sk:"p",rm:"I",n:"Com ou sem Susano!?",t:"Aumenta em +5% a REDUÇÃO DE DANO."},
+{i:"uq_madara_2",c:"un",ck:"madara",sk:3,rm:"II",n:"Susano: Corte Absoluto!",t:"Recupera 15 de HP."},
+{i:"uq_madara_3",c:"un",ck:"madara",sk:6,rm:"III",n:"Susano: Forma Completa!",t:"O SUSANO tem 130 de HP."},
+{i:"uq_kyoko_1",c:"un",ck:"kyoko",sk:0,rm:"I",n:"Estocada da Lança!",t:"Causa 30 de DANO (em vez de 20)."},
+{i:"uq_kyoko_2",c:"un",ck:"kyoko",sk:1,rm:"II",n:"Lança Segmentada!",t:"A HEMORRAGIA espalhada dura +1 turno nos outros inimigos."},
+{i:"uq_kyoko_3",c:"un",ck:"kyoko",sk:"p",rm:"III",n:"Nada se desperdiça",t:"Sempre que a HEMORRAGIA causar dano, recupera 5 de HP."},
+{i:"uq_itachi_1",c:"un",ck:"itachi",sk:2,rm:"I",n:"Tsukuyomi!",t:"O dano contínuo consumido por essa habilidade é aumentado em 50%."},
+{i:"uq_itachi_2",c:"un",ck:"itachi",sk:0,rm:"II",n:"Espada de Totsuka!",t:"Causa 35 de DANO (em vez de 25)."},
+{i:"uq_itachi_3",c:"un",ck:"itachi",sk:1,rm:"III",n:"Espelho de Yata!",t:"O HP máximo aumenta em +20 (em vez de +10)."},
+{i:"uq_pain_1",c:"un",ck:"pain",sk:"p",rm:"I",n:"Os Seis Caminhos",t:"Aumenta o limite de CHAKRA ABSORVIDO em +1."},
+{i:"uq_pain_2",c:"un",ck:"pain",sk:1,rm:"II",n:"Bansho Ten'in!",t:"Aplica em +1 inimigo."},
+{i:"uq_pain_3",c:"un",ck:"pain",sk:2,rm:"III",n:"Chibaku Tensei!",t:"Causa +10 de DANO para cada CHAKRA ABSORVIDO gasto."},
+{i:"uq_minato_1",c:"un",ck:"minato",sk:"p",rm:"I",n:"Kunai do Raijin Voador",t:"No início da batalha, cada inimigo recebe 1 KUNAI DO RAIJIN VOADOR a mais (2 no total)."},
+{i:"uq_minato_2",c:"un",ck:"minato",sk:5,rm:"II",n:"Hiraishin: Rasengan Relâmpago!",t:"Os inimigos que ficarem com 30 de HP ou menos depois dessa habilidade recebem ATORDOAMENTO por 1 turno."},
+{i:"uq_minato_3",c:"un",ck:"minato",sk:3,rm:"III",n:"Flash Amarelo!",t:"Causa +5 de DANO."}
 ];
 const CAPM={};CAP.forEach(x=>CAPM[x.i]=x); const CAPT=5;/* Ecos de "a cada turno seu" acumulam no maximo 5 turnos (0.0.9) */
 /* valor de cada Eco de Combate (um de cada: os 2 slots nao repetem o mesmo Eco) */
@@ -6376,12 +6489,12 @@ function capTurn(me,s){
  let e=0;
  me.forEach(u=>{if(!u.cp)return;e+=cpn(u,"ut2");
   const rg=ecoV("df5")*cpn(u,"df5");if(rg&&u.alive){u.hpf=(u.hpf||0)+rg;const wh=Math.floor(u.hpf+1e-9);if(wh){u.hpf-=wh;heal(u,wh)}}
-  if((u.cacr||0)>0)u.cacr--;
+  if((u.cacr||0)>0&&(u.cacr>=2||u.cacU))u.cacr--;u.cacU=0;
   if(cpn(u,"bl3"))u.blt=(u.blt||0)+2;
   if(cpn(u,"su3")&&u.alive)ally(u).forEach(x=>heal(x,5));
   if(cpn(u,"ta3")&&u.alive){const t=ally(u).sort((a,b)=>a.hp-b.hp)[0];
     if(t){/* 15 de barreira e 15 de armadura por 1 turno: a nova substitui a anterior */
-     G.u.filter(x=>x.s==u.s).forEach(x=>{x.st=x.st.filter(y=>!y.c3)});
+     G.u.filter(x=>x.s==u.s).forEach(x=>{brNorm(x);x.st.forEach(y=>{if(y.c3&&y.k=="BRS")x.br=Math.max(0,x.br-(y.v||0))});x.st=x.st.filter(y=>!y.c3)});
      gvBr(t,15,1);gvArm(t,15,1);t.st.filter(y=>(y.k=="ARM"||y.k=="BRS")&&y.t<=1&&!y.c3).forEach(y=>y.c3=1);
      if(!G.sim)why(t,"Proteção (Eco)",IMG.st_BRS,0)}}
   if((u.cpt||0)>=CAPT)return;u.cpt=(u.cpt||0)+1;
@@ -6423,7 +6536,7 @@ function capShare(tg,sr,d){
  /* quem esta protegido nao puxa o dano do aliado */
  if(has(T,"INV")||has(T,"ANUL")){if(!G.sim)log(C[T.c].n+" não puxou o dano do aliado: está protegido");return d}
  let mv=Math.floor(d*ELOPCT);if(mv<1)return d;
- if(has(T,"LIM"))mv=Math.min(mv,25);
+ if(has(T,"LIM")){mv=Math.min(mv,Math.max(0,25-(T.rec||0)));if(mv<1)return d}
  G.cds=1;if(PVDMC)pvDmConta(sr,T,Math.min(mv,Math.max(0,T.hp)));T.rec+=mv;T.hp-=mv;if(!G.sim)sx(T,"tk",mv,null);
  if(T.hp<=0&&T.alive){if(has(T,"IMORT"))T.hp=1;else if(sakLd(T)){}else if(capSave(T))T.hp=1;else die(T,sr)}
  G.cds=0;
@@ -6432,7 +6545,7 @@ function capShare(tg,sr,d){
 function capSkill(u,k){
  if(!u.cp)return;
  if(!G.ldd&&cpn(u,"su2")){let n=0,p=0;ally(u).forEach(x=>{const db=x.st.filter(y=>DB.includes(y.k)&&!y.nr);let c=0;for(let i=0;i<2&&db[i];i++){rm(x,db[i].k);c++}if(c){n++;p+=c}heal(x,c?25:15)});log("Mãos de Cura: "+(n?"até 25":"15")+" de HP na equipe"+(n?" e "+p+" debuff(s) purificado(s) de "+n+" aliado(s)":""))}
- if(G.ldd&&cpn(u,"ca1")){u.cac=(u.cac||0)+1;if(u.cac>=2){u.cac=0;u.cacr=2;log(C[u.c].n+": próximo turno com CRÍTICO garantido (Eco: Ciclo de Carga)")}}
+ if(G.ldd&&cpn(u,"ca1")){u.cac=(u.cac||0)+1;if(u.cac>=2){u.cac=0;u.cacr=2;log(C[u.c].n+": CRÍTICO garantido até o fim do próximo turno (Eco: Ciclo de Carga)")}}
 }
 function capBuff(u,SB){
  if(!u.cp)return;
@@ -6764,7 +6877,7 @@ const CAPREC={
  gu:{aw:"uq_gu_2",cl:"ta3",rt:"ut1",lado:"df",cb:["df2","df1"],w:"Armadura e Proteção: ele segura a linha de frente e ainda cobre o aliado com menos HP."},
  a17:{aw:"uq_a17_3",cl:"ta3",rt:"ut1",lado:"df",cb:["df3","df4"],w:"Barreira ao máximo: ela vira cura na passiva e dano no Canhão."},
  black:{aw:"uq_black_1",cl:"lu2",rt:"ut3",lado:"of",cb:["of2","of1"],w:"Dano crescente: quanto mais a luta dura, mais forte ele fica."},
- mv:{aw:"uq_mv_1",cl:"as2",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano imediato: a força dele cai depois do 4º turno, então é agora."},
+ mv:{aw:"uq_mv_1",cl:"as2",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano imediato: a força dele cai depois do 5º turno, então é agora."},
  tr:{aw:"uq_tr_2",cl:"as3",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano e execução: ele existe para terminar o inimigo ferido."},
  rd:{aw:"uq_rd_3",cl:"bl2",rt:"ut1",lado:"of",cb:["of2","of1"],w:"Dano em área crescente: as habilidades dele pegam o time inteiro."},
  ar:{aw:"uq_ar_1",cl:"de3",rt:"ut1",lado:"df",cb:["df3","df4"],w:"Barreira e debuff longo: ela ganha barreira provocando e trava o inimigo."},
@@ -6782,14 +6895,14 @@ const CAPREC={
  cl:{aw:"uq_cl_3",cl:"ta3",rt:"ut3",lado:"of",cb:["of5","of1"],w:"Dano fixo e armadura: a Final Nova bate em todo mundo todo turno."},
  sak:{aw:"uq_sak_1",cl:"su2",rt:"ut1",lado:"df",cb:["df5","df3"],w:"Cura: as habilidades dela que não causam dano disparam Mãos de Cura."},
  sas:{aw:"uq_sas_3",cl:"ca1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano alto em um alvo: com crítico garantido os números dele explodem."},
- nar:{aw:"uq_nar_1",cl:"de3",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano fixo somado: compensa os −5 dos Clones das Sombras."},
+ nar:{aw:"uq_nar_1",cl:"de3",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano fixo somado: compensa os −10 dos Clones das Sombras."},
  jw:{aw:"uq_jw_1",cl:"bl1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"As invocações são de uso único e custam o turno inteiro: o que decide a partida dele é sair dessa fila rápido. A Reserva Profunda paga uma invocação já no primeiro turno, e o Eco Despertado entrega o Igris de graça."},
  bo:{aw:"uq_bo_3",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Ele protege o time com os acúmulos de KARMA, e cada habilidade usada é um acúmulo: recarga curta vale mais que dano. O Elo de Dor dá o HP que ele gasta pagando as habilidades, e o Eco Despertado impede que a ultimate derrube a REDUÇÃO DE DANO de todo mundo."},
  rb:{aw:"uq_rb_3",cl:"ta2",rt:"ut4",lado:"df",cb:["df1","df3"],w:"A Blindagem! vira ARMADURA a cada habilidade anulada, e o Eco Despertado faz essa ARMADURA durar mais um turno, o que alimenta a Blindagem! de Guerreiro. Essência Pura ajuda a pagar as TROCAS antes da ultimate."},
  annie:{aw:"uq_annie_2",cl:"lu3",rt:"ut1",lado:"df",cb:["df1","df3"],w:"Ela quer que o time seja alvo: cada golpe no time vira revide e dano extra. ARMADURA e BARREIRA no começo seguram os primeiros golpes enquanto o bônus sobe, e o Eco Despertado da Técnica de Luta deixa quem bateu nela ATORDOADO."},
  zeke:{aw:"uq_zeke_1",cl:"de1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Debuff em todo golpe: depois do Vamos fazer um massacre!, cada golpe deixa um debuff, então o Toque Tóxico dispara sempre, e o Eco do Arremesso de Pedra! faz cada debuff do alvo valer +10 de DANO."},
  armin:{aw:"uq_armin_1",cl:"de1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Debuff em área: o Sou o novo comandante aqui! e a ultimate aplicam debuff em todos os inimigos, então o Toque Tóxico dispara em cada um, e o Eco do Eu tenho um plano! deixa cada buff do Armin valer +15 de DANO."},
- hange:{aw:"uq_hange_1",cl:"de1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Bombas em todo golpe: cada habilidade que acerta aplica CARGA EXPLOSIVA, então o Toque Tóxico dispara sempre, e o Eco do Canhão de Trovão! deixa cada detonação 10 mais forte por carga."},
+ hange:{aw:"uq_hange_1",cl:"bl2",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Bombas em todo golpe: cada habilidade que acerta aplica CARGA EXPLOSIVA, a Dispersão espalha 5 de DANO DIRETO nos outros inimigos, e o Eco do Canhão de Trovão! deixa cada detonação 10 mais forte por carga."},
  mik:{aw:"uq_mik_2",cl:"de1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Acúmulos rápidos: as três habilidades básicas aplicam debuff, então o Toque Tóxico dispara em todas, e o Eco do Corte Profundo leva a DILACERAÇÃO ao máximo mais cedo."},
  eren:{aw:"uq_eren_1",cl:"ta1",rt:"ut1",lado:"df",cb:["df5","df1"],w:"Vida e defesa: ele precisa aguentar até ser alvo de 3 habilidades inimigas para virar titã, e o Elo de Dor dá 40 de HP a mais para segurar esse tempo."},
  lv:{aw:"uq_lv_1",cl:"ca1",rt:"ut1",lado:"of",cb:["of1","of2"],w:"Dano e recarga: tr\u00eas habilidades dele j\u00e1 passam pelas defesas, ent\u00e3o o que falta \u00e9 bater r\u00e1pido o bastante para come\u00e7ar a somar os abates."},
@@ -6860,15 +6973,15 @@ function capMan(ck,done){
  draw();
 }
 
-function add(u,k,t,v){if(u&&t>1&&t<50&&G.lead&&G.lead[u.s]=="armin"&&typeof arDeb=="function"&&arDeb(k))t--;if(PVDMC&&k=="SANG"&&u&&G.su&&G.su.s!==u.s)try{PVDMC.sg.set(u,G.su)}catch(e){}
+function add(u,k,t,v){t=kyLdT(u,k,t);if(u&&t>1&&t<50&&G.lead&&G.lead[u.s]=="armin"&&typeof arDeb=="function"&&arDeb(k))t--;if(PVDMC&&k=="SANG"&&u&&G.su&&G.su.s!==u.s)try{PVDMC.sg.set(u,G.su)}catch(e){}
  if(DB.includes(k)&&!G.sacn&&u&&u.st){const y=u.st.find(z=>z.k=="SACN"),E=y&&G.u[y.v];
   if(E&&E!==u&&E.alive){G.sacn=1;try{add(E,k,t,v)}finally{G.sacn=0}
    log("Sacrifício Nobre: "+(NM[k]||k)+" foi para "+C[E.c].n+" no lugar de "+C[u.c].n);try{pst(E,"sacn")}catch(e){}
    if(E.alive){const g=heal(E,25);if(g)log(C[E.c].n+" recuperou "+g+" de HP (Sacrifício Nobre)")}return}}
  const S=G.su;
  if(S&&S!==u&&S.cp&&DB.includes(k)&&S.s!=u.s){const n=cpn(S,"de3");if(n)t=t+n}
- add0(u,k,t,v);
- const st=u.st.find(x=>x.k==k);
+ const _mo=u.c=="minato"&&DB.includes(k)?u.st.find(x=>x.k==k):null,_mv=_mo?_mo.v:0;add0(u,k,t,v);
+ const st=u.st.find(x=>x.k==k);if(st&&u.c=="minato"&&DB.includes(k)&&(st!==_mo||st.v!==_mv))try{mnDeb(u,k,t,v)}catch(e){}
  if(!st){rvxBloq(u,k);mkFlush(u);return}
  if(k=="DILAC"){/* 0.0.9: removível como os outros debuffs */if(st.by==null&&S&&S.s!=u.s)st.by=G.u.indexOf(S)}
  
@@ -6900,7 +7013,7 @@ Object.assign(GL,{BYAKUGOU:"Selo de chakra guardado da Sakura. Cada acúmulo pod
 SKI.REGEN=["sak_3","sak",3];
 const sakSt=u=>Math.max(0,Math.min(uq(u,"uq_sak_1")?5:4,u.byk||0));
 function sakUse(u){
- if(!u||u.c!="sak"||sakSt(u)<1)return 0;
+ if(!u||u.c!="sak"||np(u)||sakSt(u)<1)return 0;
  if(!(u.bya||(G.bot&&u.s==1)))return 0;
  u.byk=sakSt(u)-1;u.bya=0;pst(u,"byu");
  log(C.sak.n+" usou Byakugou ("+u.byk+" acúmulo(s) restante(s))");
@@ -6932,7 +7045,7 @@ C.sak={n:"Sakura Haruno (N)",cl:"Suporte / Lutador",
   fn:u=>ally(u).forEach(x=>{heal(x,25);add(x,"REGEN",5,25)})}]};
 ROS.push("sak");
 RES.sak={t:"Curandeira que bate forte: cura o time por 5 turnos, PURIFICA e dá IMORTALIDADE. Guarda acúmulos de Byakugou para deixar as habilidades mais fortes.",lg:"Cada aliado sobrevive uma vez a um golpe fatal e volta com 75 de HP.",dc:2};
-CTR.sak=[["bj","Rouba e remove buffs: tira a IMORTALIDADE e a CURA CONTÍNUA do time dela."],["ar","Toon Force executa quem fica 3 turnos sem buff, e curar não impede isso."],["za","Enche o time de debuffs mais rápido do que ela consegue PURIFICAR."],["beast","Dano alto num alvo só passa por cima da cura de 20 por turno."]];
+CTR.sak=[["bj","Rouba e remove buffs: tira a IMORTALIDADE e a CURA CONTÍNUA do time dela."],["ar","Toon Force executa quem fica 3 turnos sem buff, e curar não impede isso."],["za","Enche o time de debuffs mais rápido do que ela consegue PURIFICAR."],["beast","Dano alto num alvo só passa por cima da cura de 25 por turno."]];
 
 
 Object.assign(IMG,{"sas_f": "media/b64/67d2b117376b00ba.webp", "sas_f2": "media/b64/a4db7d1884e4a265.webp", "sas_s": "media/b64/b34859af04b30abb.webp", "sas_p": "media/b64/c06bcfc608f75b76.webp", "sas_0": "media/b64/3dcd74209c1c40bd.webp", "sas_1": "media/b64/d259e7a0e6c35b6b.webp", "sas_2": "media/b64/2e1419fe3b6d508a.webp", "sas_3": "media/b64/6d62ec916c00c93c.webp", "sas_4": "media/b64/acb40863168a3f9b.webp", "sas_5": "media/b64/c8c5d77eb7b25421.webp", "sas_6": "media/b64/24815fb6c9f746ef.webp", "sas_b": "media/b64/7eb980b2ad5a228e.webp", "sas_h": "media/7f8d20805f28374657848140f0fc8829.webp"});
@@ -6985,7 +7098,7 @@ C.sas={n:"Sasuke Uchiha (N)",cl:"Carregador / Assassino",
  {n:"Chibaku Tensei",ki:2,cd:4,fm:0,cl:"Debuff",tg:"e",
   t:"Aplica ATORDOAMENTO em um inimigo por 2 turnos e deixa o alvo com MARCA DO CHIBAKU TENSEI por 3 turnos. (Não pode ser removida) Enquanto o alvo estiver com a MARCA DO CHIBAKU TENSEI, ENTON: IKAZUCHI e CHIDORI ÔNIX usados nele atingem todos os inimigos.",
   fn:(u,t)=>{add(t,"ATORD",2);add(t,"CHIB",3);const y=t.st.find(z=>z.k=="CHIB");if(y)y.nr=1}},
- {n:"Flecha Chidori",zk:2,cd:4,fm:1,cl:"A Distância",tg:"e",zr:u=>uq(u,"uq_sas_2")?1:0,
+ {n:"Flecha Chidori",zk:2,cd:4,fm:1,nan:1,cl:"A Distância",tg:"e",zr:u=>uq(u,"uq_sas_2")?1:0,
   t:"QUEBRA TODA A ARMADURA e TODA A BARREIRA do alvo e depois causa 50 de DANO. Essa habilidade não pode ser anulada nem refletida.",
   fn:(u,t)=>{if(!has(t,"PARM")){t.ar=0;t.st=t.st.filter(y=>y.k!="ARM")}t.br=0;t.st=t.st.filter(y=>y.k!="BRS");G.nan=1;try{hit(u,t,50)}finally{G.nan=0}}},
  {n:"Susano Perfeito",ki:0,cd:99,ult:1,cl:"Buff",tg:"S",
@@ -7040,7 +7153,7 @@ IMG.kir_f2=IMG.kir_f;
 
 /* Kirito: as duas espadas se substituem; cada troca barateia a habilidade que entra */
 function kirSw(u){u.swc=(u.swc||0)+1;u.dw=1;u.fm=u.fm?0:1;pst(u,"sw");
- const a=u.crc||0;u.crc=Math.min(100,a+25);if(u.crc!=a&&!G.sim)log(C.kir.n+": +25% de chance de CRÍTICO (Empunhadura Dupla) — agora "+u.crc+"%")}
+ const a=u.crc||0;if(!np(u))u.crc=Math.min(100,a+25);if(u.crc!=a&&!G.sim)log(C.kir.n+": +25% de chance de CRÍTICO (Empunhadura Dupla) — agora "+u.crc+"%")}
 /* Troca!: quando a anulação acontece, o aliado passa a gastar -1 de Energia */
 function trocHit(tg){if(!tg.trk){tg.trk=1;log(C[tg.c].n+" trocou de posição: as habilidades custam −1 de Energia")}
  else log(C[tg.c].n+" trocou de posição e anulou a habilidade");
@@ -7082,7 +7195,7 @@ C.kir={n:"Kirito (SAO)",cl:"Assassino / Suporte",
   fn:(u,t)=>{if(uq(u,"uq_kir_2")){const p=pur(t,99);if(p)log("Pedra Divina PURIFICOU "+p+" debuff(s) de "+C[t.c].n)}
    add(t,"REVV",999);const y=t.st.find(z=>z.k=="REVV");if(y)y.nr=1;
    log(C[t.c].n+" recebeu REVIVER da Pedra Divina do Retorno da Alma")}},
- {n:"Starburst Stream",zk:1,cd:0,cl:"Corpo a Corpo, Debuff",tg:"e",iiq:"uq_kir_3",
+ {n:"Starburst Stream",zk:1,cd:0,nan:1,cl:"Corpo a Corpo, Debuff",tg:"e",iiq:"uq_kir_3",
   t:"Causa 20 de DANO DIRETO em um inimigo e aplica DESTRUIÇÃO. Cada uso de “ESPADA ELUCIDATOR” e de “ESPADA DARK REPULSER” na batalha aumenta o DANO em +15. Essa habilidade não pode ser anulada.",
   dm:u=>(u.swc?[{v:15*u.swc,src:"Espadas usadas: "+u.swc}]:[]),
   fn:(u,t)=>{const ig=uq(u,"uq_kir_3");G.nan=1;if(ig)G.ie=1;
@@ -7115,7 +7228,7 @@ C.jw={n:"Jin Woo (SL)",cl:"Blaster / Assassino",
  {n:"Comando - Beru",ki:2,cd:3,cl:"Buff",tg:"S",rp:1,
   mos:u=>!!u.jwBe,rq:u=>!!u.jwBe,
   t:"PURIFICA 2 debuffs e cura 20 de HP de todos os aliados.",
-  fn:u=>{ally(u).forEach(a=>{let n=0;a.st=a.st.filter(y=>(n<2&&deb(y))?(n++,false):true);
+  fn:u=>{ally(u).forEach(a=>{let n=0;a.st=a.st.filter(y=>(n<2&&deb(y)&&!y.nr)?(n++,false):true);
    pst(a,"cura",heal(a,20))});log("Comando - Beru: 20 de HP e 2 debuffs limpos na equipe")}},
  {n:"Invocar - Bellion",ki:2,cd:99,cl:"Debuff",tg:"E",
   mos:u=>!u.jwBl,rq:u=>!u.jwBl,
@@ -7265,8 +7378,8 @@ C.lv={n:"Levi Ackerman (AoT)",cl:"Carregador / Lutador",
    log("N\u00e3o est\u00e1 se divertindo!?: "+(gi?"DANO DIRETO (alvo sob CORTE GIRAT\u00d3RIO)":"DANO normal")+" e DESTRUI\u00c7\u00c3O no alvo")}}
  ]};
 ROS.push("lv");
-RES.lv={t:"Lutador que n\u00e3o come\u00e7a forte: tr\u00eas das quatro habilidades s\u00e3o DANO DIRETO, que passa por REDU\u00c7\u00c3O DE DANO, ARMADURA e barra de defesa. Cada inimigo finalizado deixa o Levi +5 de DANO e +10% de REDU\u00c7\u00c3O DE DANO para sempre, e o <b>Corte Girat\u00f3rio</b> marca o alvo para a ultimate de uso \u00fanico.",lg:"Cada abate do time passa a gerar +1 de Energia por turno pelo resto da batalha.",dc:2};
-CTR.lv=[["beast","LIMITADOR trava o dano em 25 por turno: a ultimate de uso \u00fanico perde metade e n\u00e3o tem segunda chance."],["tr","Passa pelo INALVEJ\u00c1VEL do Corte Girat\u00f3rio e tira a RAIVA e a REDU\u00c7\u00c3O DE DANO que ele acumula."],["kf","SOBRECARGA encarece tudo, e a ultimate de uso \u00fanico pode nunca sair."],["sak","Cura o time inteiro e nega os abates de que a passiva do Levi depende para crescer."]];
+RES.lv={t:"Lutador que n\u00e3o come\u00e7a forte: duas das tr\u00eas habilidades b\u00e1sicas s\u00e3o DANO DIRETO, que passa por REDU\u00c7\u00c3O DE DANO, ARMADURA e BARREIRA. Cada inimigo finalizado deixa o Levi +5 de DANO e +10% de REDU\u00c7\u00c3O DE DANO para sempre, e o <b>Corte Girat\u00f3rio</b> marca o alvo para a ultimate de uso \u00fanico.",lg:"Cada abate do time passa a gerar +1 de Energia por turno pelo resto da batalha.",dc:2};
+CTR.lv=[["beast","LIMITADOR trava o dano em 25 por turno: a ultimate de uso \u00fanico perde metade e n\u00e3o tem segunda chance."],["tr","Passa pelo INALVEJ\u00c1VEL do Corte Girat\u00f3rio."],["kf","SOBRECARGA encarece tudo, e a ultimate de uso \u00fanico pode nunca sair."],["sak","Cura o time inteiro e nega os abates de que a passiva do Levi depende para crescer."]];
 /* ===== fim do Levi Ackerman ===== */
 
 /* ===== Eren Yeager (AoT) - collab Ânima x Attack on Titan ===== */
@@ -7362,7 +7475,7 @@ const DILMAX=6,DILDANO=5;
 DB.push("DILAC","RESTR");
 Object.assign(NM,{DILAC:"Dilaceração",RESTR:"Restrição"});
 Object.assign(SI,{DILAC:["🩸",1,"DILACERAÇÃO"],RESTR:["⛓️",1,"RESTRIÇÃO"]});
-Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 6). Dura até o fim da batalha ou até ser removida. Ignora IMUNIDADE.",
+Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 6). Dura até o fim da batalha ou até ser removida.",
  "RESTRIÇÃO":"Não pode usar habilidades que não causam dano."});
 Object.assign(SV,{DILAC:-10,RESTR:-14});
 /* ===== fim do Eren Yeager ===== */
@@ -7396,9 +7509,9 @@ C.mik={n:"Mikasa Ackerman (AoT)",cl:"Carregador / Debuffer",
  ld:"Sempre que um inimigo receber um debuff, sofre 3 de DANO FIXO. Cada acúmulo e cada renovação de um debuff contam.",
  ps:{n:"Eu sou extremamente forte",t:"A DILACERAÇÃO causa +1 de DANO FIXO por acúmulo para cada turno que o alvo passou com o efeito. (Máximo de +5) O bônus vale também para o dano consumido por Se Eu Vencer, Eu Vivo, e zera quando os acúmulos são consumidos."},
  sk:[
- {n:"Corte Profundo",ki:1,cd:1,cl:"Corpo a Corpo",tg:"e",
-  t:"Causa 15 de DANO em um inimigo e aplica 1 acúmulo de DILACERAÇÃO. Reduz em 1 a recarga de todas as outras habilidades, exceto Se Eu Vencer, Eu Vivo.",
-  fn:(u,t)=>{hit(u,t,15);if(t&&t.alive)add(t,"DILAC",99,uq(u,"uq_mik_2")?2:1);
+ {n:"Corte Profundo",ki:1,cd:0,cl:"Corpo a Corpo",tg:"e",
+  t:"Causa 20 de DANO em um inimigo e aplica 1 acúmulo de DILACERAÇÃO. Reduz em 1 a recarga de todas as outras habilidades, exceto Se Eu Vencer, Eu Vivo.",
+  fn:(u,t)=>{hit(u,t,20);if(t&&t.alive)add(t,"DILAC",99,uq(u,"uq_mik_2")?2:1);
    u.cd=u.cd.map((c,i)=>i===0||i===3||c>=50?c:Math.max(0,c-1))}},
  {n:"Este Mundo é Cruel",ki:1,cd:4,cl:"Debuff",tg:"e",
   t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 2 acúmulos de DILACERAÇÃO. Concede a si mesmo ESQUIVA por 3 turnos. (Não pode ser removido)",
@@ -7607,7 +7720,7 @@ C.zeke={n:"Zeke Yeager (AoT)",cl:"Lutador / Debuffer",
   fn:(u,t)=>{add(t,"CTRL",uq(u,"uq_zeke_2")?2:1)}},
  {n:"Plano de Eutanásia!",zk:3,cd:99,zn:1,cl:"Zona, Debuff",tg:"S",
   t:"Aplica BLOQUEIO DE CURA em todos os personagens. (Não pode ser removido) Nenhum personagem pode reviver. O efeito acaba se este personagem for derrotado.",
-  fn:u=>{G.zs[u.s]=1;G.zeZ={s:u.s,u:G.u.indexOf(u)};G.ar=1;
+  fn:u=>{G.zs[u.s]=1;G.zeZ={s:u.s,u:G.u.indexOf(u)};u.zeC=1;G.ar=1;
    G.u.filter(x=>x.alive&&!semCorpo(x)).forEach(x=>{add(x,"BCURA",999);const y=x.st.find(z=>z.k=="BCURA");if(y&&y.t>=999)y.zz=1});
    if(!G.sim)log("Plano de Eutanásia!: ninguém se cura nem revive enquanto "+shn(u.c)+" estiver em campo")}},
  {n:"Sangue Eldiano!",zk:5,cd:99,cl:"Debuff",tg:"e",
@@ -7716,9 +7829,13 @@ function rbTroca(u){if(!np(u)){const o=G.ar;G.ar=1;
   G.ar=o}
  swap(u)}
 /* Blindagem! (Soldado): a habilidade inimiga vai para ele e é anulada; ARMADURA igual ao dano dela */
+/* a205: dano que a habilidade anulada causaria no Reiner (simulada contra ele, sem sorte; nada fica gravado) */
+function rbDano(u,k,a,R){const S=snap(),Gs={sim:G.sim,ie:G.ie,nan:G.nan,su:G.su,ar:G.ar,dd:G.dd},Rn=Math.random,C0=CLMED;let v=0;
+ try{Math.random=()=>.999;G.sim=1;G.ie=1;G.nan=1;G.su=u;CLMED={u,t:R,d:0};const a2=Object.assign({},a||{},{u,t:R,ts:[R]});k.fn(u,k.tg=="2"?[R]:R,a2);v=Math.max(0,Math.round(CLMED.d))}
+ catch(e){v=0}finally{CLMED=C0;Math.random=Rn;rs(S);Object.assign(G,Gs)}return v}
 function rbBlinda(u,k,a){const tt=tgu(k,u);if(!(tt=="e"||tt=="E"||tt=="2")||G.ctlU===u)return false;
  const R=G.u.find(x=>x.c=="rb"&&x.s!=u.s&&x.alive&&has(x,"RBBL"));if(!R)return false;
- const m=/(\d+) de DANO/.exec(String(k.t||"")),v=m?(+m[1]+(u.bn||0)):0;
+ const v=rbDano(u,k,a,R);
  if(v>0)gvArm(R,v,uq(R,"uq_rb_3")?3:2);pst(R,"bl");if(v>0)pst(R,"bla",v);
  if(!G.sim)log("Blindagem!: "+k.n+" foi para "+shn(R.c)+" e foi anulada"+(v>0?" (+"+v+" de ARMADURA)":""));return true}
 /* Vapor Escaldante!: quem está marcado e atinge o Reiner/Bertholdt recebe DRENAGEM DE ENERGIA */
@@ -7773,7 +7890,7 @@ const mdSag=x=>G.rep.some(r=>r.t===x&&r.u&&r.u.c=="madoka"&&r.i===1&&r.n>0);
 function mdDepois(u,k){if(!u||!k||!u.alive)return;const M=G.u.find(x=>x.c=="madoka"&&x.alive&&x.s==u.s&&!np(x));if(!M)return;u.br+=15;const c=heal(u,15);pst(M,"sv");if(c)pst(M,"svc",c)}
 /* Lei dos Ciclos!: a própria Madoka (Despertar) ou um aliado derrotado (Reviver) */
 const mdAlvos=u=>[u].concat(G.u.filter(x=>x.s==u.s&&!x.alive&&!x.sb&&x!==u&&!semRev(x)));
-function mdRevive(t){t.alive=true;t.hp=t.mx;t.st=[];t.br=0;t.free=0;t.rvt=G.t;t.mdRvT=G.t;if(t.al&&t.al.mx)t.al.hp=t.al.mx;add(t,"INV",1)}
+function mdRevive(t){if(t.jwFs){t.jwFs=0;t.jwUsou=1}t.alive=true;t.hp=t.mx;t.st=[];t.br=0;t.free=0;t.rvt=G.t;t.mdRvT=G.t;if(t.al&&t.al.mx)t.al.hp=t.al.mx;add(t,"INV",1)}
 C.madoka={n:"Madoka Kaname (MM)",cl:"Suporte / Carregador",
  ld:"Aumenta todos os efeitos de cura dos aliados em +15.",
  ps:{n:"Salvation",t:"Sempre que um aliado, incluindo a si mesma, usar uma habilidade, recebe 15 de BARREIRA e restaura 15 de HP."},
@@ -7818,9 +7935,9 @@ function mmFim(s){G.u.filter(x=>x.c=="mami"&&x.s==s&&x.alive&&!np(x)).forEach(x=
 function mmDepois(u){if(u&&u.mmL)u.mmL=0}
 /* hit: +20 do líder na próxima habilidade e o respingo do ALVO */
 {const h0=hit;hit=function(sr,tg,b,ty,nb){
- if(sr&&G.rn&&!G.mmSp&&sr.mmL&&G.su===sr&&G.lead&&G.lead[sr.s]=="mami"&&tg&&tg.s!=sr.s&&typeof b=="number")b+=20;
- const hp0=tg?tg.hp:0,br0=tg?tg.br:0,ar0=tg?(tg.ar||0):0,r=h0.call(this,sr,tg,b,ty,nb);
- try{if(!G.mmSp&&sr&&tg&&tg.s!=sr.s&&has(tg,"MMALVO")){const d=Math.max(0,hp0-Math.max(0,tg.hp))+Math.max(0,br0-tg.br)+Math.max(0,ar0-(tg.ar||0)),m=Math.floor(d/2);
+ if(!nb&&sr&&G.rn&&!G.mmSp&&sr.mmL&&G.su===sr&&G.lead&&G.lead[sr.s]=="mami"&&tg&&tg.s!=sr.s&&typeof b=="number")b+=20;
+ const al0=!!(tg&&has(tg,"MMALVO")),hp0=tg?tg.hp:0,br0=tg?tg.br:0,ar0=tg?(tg.ar||0):0,r=h0.call(this,sr,tg,b,ty,nb);
+ try{if(!G.mmSp&&sr&&tg&&tg.s!=sr.s&&al0){const d=Math.max(0,hp0-Math.max(0,tg.hp))+Math.max(0,br0-tg.br)+Math.max(0,ar0-(tg.ar||0)),m=Math.floor(d/2);
   const O=G.u.filter(x=>x.s==tg.s&&x.alive&&x!==tg&&!semCorpo(x));
   if(m>0&&O.length){const o=O[Math.floor(grnd()*O.length)];G.mmSp=1;try{h0.call(this,sr,o,m,"d",1)}finally{G.mmSp=0}if(!G.sim)log("ALVO: "+shn(o.c)+" recebeu "+m+" de dano (metade do golpe em "+shn(tg.c)+")")}}}catch(e){G.mmSp=0}
  return r}}
@@ -7949,6 +8066,304 @@ RES.sayaka={t:"Assassina que se cura atacando: cada cura dá um acúmulo de <b>D
 CTR.sayaka=[["zeke","O Plano de Eutanásia! aplica BLOQUEIO DE CURA: sem cura, a Sayaka não ganha DESESPERO."],["kf","As habilidades da Kefla aplicam BLOQUEIO DE CURA e seguram os acúmulos de DESESPERO."]];
 /* ===== fim da Sayaka Miki ===== */
 
+/* ===== Madara Uchiha (N) (18/12) ===== */
+Object.assign(IMG,{"madara_f":"media/b64/4aff41f61c71466c.webp","madara_f2":"media/b64/dc28858965c2021b.webp","madara_p":"media/b64/57f56b3921390306.webp","madara_0":"media/b64/0d71f65ddf7a0b4a.webp","madara_1":"media/b64/698335f2afa33474.webp",
+ "madara_2":"media/b64/4b0a3a38eb345319.webp","madara_3":"media/b64/01bfe4b63dd9595b.webp","madara_4":"media/b64/b9c53537dc9d3ea7.webp","madara_5":"media/b64/0a29e44dc13c7531.webp","madara_6":"media/b64/9e44e54c482aa7f7.webp","madara_7":"media/b64/c080eb1447189e2d.webp","madara_s":"media/b64/a9ae75b4182ca931.webp","madara_b":"media/b64/35fe8ac3cc7a0827.webp","madara_h":"media/129c3b8e3aaef2b48fca3c4b98a4ecfc.webp"});
+BF.push("MDGA","MDIS","MDSU");
+Object.assign(NM,{MDGA:"Uchiha Gaeshi!",MDIS:"Isō: Susano!",MDSU:"Susano"});
+Object.assign(SI,{MDGA:["🪞",0,"MARCA DO UCHIHA GAESHI"],MDIS:["🪞",0,"MARCA DO ISŌ: SUSANO"],MDSU:["🛡️",0,"SUSANO"]});
+SKI.MDGA=["madara_0","madara",0];SKI.MDIS=["madara_1","madara",1];SKI.MDSU=["madara_6","madara",6];
+/* o bot pesa o reflexo como pesa o REFLEXO e a INVENCIBILIDADE; o HP do SUSANO entra como vida extra no ev() */
+Object.assign(SV,{MDGA:16,MDIS:22});
+/* habilidade que não pode ser anulada (nem refletida) passa pelo líder e pelo reflexo */
+const mdrNan=k=>!!k&&(/G\.nan=1/.test(String(k.fn))||/não pode ser anulada/.test(k.t||""));
+/* antes da jogada inimiga, para cada alvo: reflexo (Uchiha Gaeshi! / Isō: Susano!) ou anulação do líder.
+   Devolve true quando o alvo fica fora da jogada (entra na lista de anulados, com o estado guardado). */
+function mdrAntes(u,k,a,x){if(!u||!k||!x||x.s==u.s||!x.alive||G.nan||mdrNan(k))return false;
+ if(x.c=="madara"&&!G.bp&&(has(x,"MDIS")||has(x,"MDGA"))){if(!has(x,"MDIS"))rm(x,"MDGA");G.nul.push(x);G.mdrQ.push(x);
+  pst(x,"refl");if(!G.sim)log((has(x,"MDIS")?"Isō: Susano!":"Uchiha Gaeshi!")+": "+shn(x.c)+" devolveu "+k.n+" para "+shn(u.c));return true}
+ if(!(G.lead&&G.lead[x.s]=="madara"))return false;
+ const key="|"+(a&&a.i!=null?a.i:C[u.c].sk.indexOf(k))+":"+G.u.indexOf(x)+"|",r=u.mdrL||"";
+ if(r.includes(key)){u.mdrL=r.replace(key,"");G.nul.push(x);const M=G.u.find(m=>m.c=="madara"&&m.s==x.s);if(M)pst(M,"ldn");
+  if(!G.sim)log("Líder Madara Uchiha: "+k.n+" de "+shn(u.c)+" foi anulada em "+shn(x.c)+" (mesma habilidade no mesmo aliado)");return true}
+ u.mdrL=r+key;return false}
+/* reflexo: na jogada, quem usou entra no lugar de cada Madara que refletiu (o alvo, a lista de alvos e foes()).
+   A habilidade roda uma vez só, então os efeitos em si mesmo de quem usou não se repetem. */
+const mdrTroca=(u,x)=>{const Q=G.mdrQ||[];return Array.isArray(x)?[...new Set(x.map(y=>Q.includes(y)?u:y))]:(Q.includes(x)?u:x)};
+function mdrFo(u,L){return (G.mdrRf&&G.mdrRf===u&&G.mdrQ&&G.mdrQ.length)?mdrTroca(u,L).filter(x=>x.alive):L}
+/* Com ou sem Susano!?: cada aliado derrotado vira um acúmulo */
+function mdrQueda(u){if(!u||u.sb)return;G.u.filter(m=>m.c=="madara"&&m.s==u.s&&m!==u&&m.alive&&!np(m)).forEach(m=>{m.mdK=(m.mdK||0)+1;pst(m,"acu");
+ if(!G.sim)log("Com ou sem Susano!?: "+shn(m.c)+" tem "+m.mdK+" acúmulo(s) (+"+10*m.mdK+" de DANO e "+mdrRd(m)+"% de REDUÇÃO DE DANO)")})}
+const mdrRd=m=>(15+(uq(m,"uq_madara_1")?5:0))*(m.mdK||0);
+/* SUSANO: recebe o dano que iria para o Madara; o que passar do HP dele vai para o Madara */
+function mdrSuAbs(tg,d){if(!tg||tg.c!="madara"||!(tg.mdSu>0)||!(d>0))return d;const a=Math.min(d,tg.mdSu);tg.mdSu-=a;pst(tg,"suabs",a);
+ const y=tg.st.find(z=>z.k=="MDSU");if(y)y.v=tg.mdSu;
+ if(tg.mdSu<=0){tg.mdSu=0;tg.fm=0;tg.mdTg=1;tg.st=tg.st.filter(z=>z.k!="MDSU");if(!G.sim)log("O SUSANO de "+shn(tg.c)+" foi destruído: as habilidades voltaram ao normal")}
+ else if(!G.sim)log("SUSANO segurou "+a+" de dano ("+tg.mdSu+" de HP restante)");return d-a}
+/* TENGAI SHINSEI: logo depois da jogada que destruiu o SUSANO */
+function mdrTengai(){G.u.forEach(m=>{if(m.c!="madara"||!m.mdTg)return;m.mdTg=0;if(!m.alive)return;
+ const o={su:G.su,ar:G.ar,nul:G.nul,ic:G.ic,cl:G.cl,ski:G.ski,cp:G.cp};G.su=m;G.ar=1;G.nul=[];G.cp=[];G.ic=IMG.madara_7;G.cl="A Distância";G.ski=7;
+ try{if(!G.sim)log("TENGAI SHINSEI: "+shn(m.c)+" derrubou um meteoro em todos os inimigos");pst(m,"tg");foes(m).forEach(t=>{if(t.alive)hit(m,t,40,"e")})}
+ finally{Object.assign(G,o)}})}
+C.madara={n:"Madara Uchiha (N)",cl:"Blaster / Lutador",
+ ld:"Quando um inimigo usa uma habilidade em um aliado, a próxima vez que ele usar essa mesma habilidade no mesmo aliado é anulada.",
+ ps:{n:"Com ou sem Susano!?",t:"Para cada aliado derrotado em batalha recebe +10 de DANO em todas as suas habilidades e 15% de REDUÇÃO DE DANO."},
+ sk:[
+ {n:"Uchiha Gaeshi!",iv:1,ki:1,cd:3,fm:0,cl:"Buff",tg:"S",
+  t:"Durante 1 turno, a primeira habilidade inimiga usada nele é devolvida inteira para quem a usou, com dano e efeitos. Essa habilidade é INVISÍVEL.\nEssa habilidade é substituída por “ISŌ: SUSANO!” enquanto o SUSANO existir.",
+  fn:u=>{add(u,"MDGA",1);{const y=u.st.find(z=>z.k=="MDGA");if(y)y.iv=u.s}if(!G.sim)log("Uchiha Gaeshi!: a primeira habilidade inimiga usada em "+shn(u.c)+" volta para quem a usou")}},
+ {n:"Isō: Susano!",iv:1,ki:1,cd:3,fm:1,cl:"Buff",tg:"S",
+  t:"Durante 1 turno, todas as habilidades inimigas usadas nele são devolvidas inteiras para quem as usou, com dano e efeitos. Essa habilidade é INVISÍVEL.",
+  fn:u=>{add(u,"MDIS",1);{const y=u.st.find(z=>z.k=="MDIS");if(y)y.iv=u.s}if(!G.sim)log("Isō: Susano!: as habilidades inimigas usadas em "+shn(u.c)+" voltam para quem as usou")}},
+ {n:"Mokuton: Nascimento da Floresta!",ki:2,cd:3,fm:0,cl:"A Distância",tg:"E",
+  t:"Causa 15 de DANO ENERGIZADO em todos os inimigos. Recebe 10 de BARREIRA por 2 turnos para cada inimigo atingido.\nEssa habilidade é substituída por “SUSANO: CORTE ABSOLUTO!” enquanto o SUSANO existir.",
+  fn:u=>{let n=0;foes(u).forEach(t=>{if(!t.alive)return;const r=hit(u,t,15,"e");if(r&&(r.d||0)+(r.a||0)>0)n++});
+   if(n&&u.alive){gvBr(u,10*n,2);pst(u,"brm",10*n);if(!G.sim)log("Mokuton: "+shn(u.c)+" recebeu "+10*n+" de BARREIRA ("+n+" inimigo(s) atingido(s))")}}},
+ {n:"Susano: Corte Absoluto!",ki:2,cd:3,fm:1,cl:"Corpo a Corpo, Buff",tg:"e",
+  t:"Causa 30 de DANO ENERGIZADO em um inimigo. Concede a si mesmo 20 de BARREIRA e 20 de ARMADURA por 2 turnos.",
+  fn:(u,t)=>{hit(u,t,30,"e");if(u.alive){gvBr(u,20,2);gvArm(u,20,2);if(uq(u,"uq_madara_2")){const g=heal(u,15);if(g&&!G.sim)log(shn(u.c)+" recuperou "+g+" de HP (Eco: Susano: Corte Absoluto!)")}}}},
+ {n:"Katon: Gōka Mekkyaku!",ki:2,cd:2,fm:0,cl:"A Distância",tg:"e",
+  t:"Causa 25 de DANO ENERGIZADO em um inimigo e 10 de DANO ENERGIZADO em todos os outros.\nEssa habilidade é substituída por “SUSANO: DANÇA DAS LÂMINAS GÊMEAS!” enquanto o SUSANO existir.",
+  fn:(u,t)=>{hit(u,t,25,"e");const o=G.ar;G.ar=1;try{foes(u).forEach(x=>{if(x!==t&&x.alive)hit(u,x,10,"e")})}finally{G.ar=o}}},
+ {n:"Susano: Dança das Lâminas Gêmeas!",ki:2,cd:2,fm:1,cl:"A Distância",tg:"E",
+  t:"Causa 25 de DANO ENERGIZADO em todos os inimigos.",
+  fn:u=>foes(u).forEach(t=>{if(t.alive)hit(u,t,25,"e")})},
+ {n:"Susano: Forma Completa!",zk:5,cd:99,fm:0,cl:"Buff",tg:"S",
+  t:"Invoca o SUSANO com 100 de HP próprio. Enquanto o SUSANO existir, todo dano que este personagem receberia vai para o SUSANO, e as habilidades são substituídas pelas do Susano. Quando o SUSANO é destruído, as habilidades voltam ao normal e ativa o TENGAI SHINSEI.\nTENGAI SHINSEI: causa 40 de DANO ENERGIZADO em todos os inimigos.\nEssa habilidade é substituída por “TENGAI SHINSEI” enquanto o SUSANO existir. (Uso único)",
+  fn:u=>{const hp=uq(u,"uq_madara_3")?130:100;u.mdSu=hp;u.mdSuMx=hp;u.mdSuU=1;u.fm=1;u.st=u.st.filter(z=>z.k!="MDSU");u.st.push({k:"MDSU",t:999,v:hp,nr:1,f:u.s===G.cur?1:0});pst(u,"sus");
+   if(!G.sim)log("Susano: Forma Completa!: "+shn(u.c)+" invocou o SUSANO com "+hp+" de HP")}},
+ /* dono 18/12 23h43: depois da ultimate, o TENGAI SHINSEI fica no lugar dela como passiva */
+ {n:"Tengai Shinsei",fm:1,pv:1,cd:0,cl:"Passiva",tg:"S",
+  t:"Quando o SUSANO é destruído, causa 40 de DANO ENERGIZADO em todos os inimigos.",fn:()=>0}
+ ]};
+ROS.push("madara");
+Object.assign(GL,{"SUSANO":"Invocação do Madara com HP próprio. Todo dano que iria para ele vai para o SUSANO; quando o SUSANO é destruído, as habilidades voltam ao normal e ativa o TENGAI SHINSEI.",
+ "TENGAI SHINSEI":"Causa 40 de DANO ENERGIZADO em todos os inimigos quando o SUSANO do Madara é destruído.",
+ "MARCA DO UCHIHA GAESHI":"A primeira habilidade inimiga usada no marcado volta inteira para quem a usou, com dano e efeitos.",
+ "MARCA DO ISŌ: SUSANO":"Todas as habilidades inimigas usadas no marcado voltam inteiras para quem as usou, com dano e efeitos."});
+RES.madara={t:"Lutador que pune quem insiste: o <b>Uchiha Gaeshi!</b> devolve a habilidade inimiga inteira para quem a usou, e cada aliado derrotado dá +10 de DANO e 15% de REDUÇÃO DE DANO. A ultimate invoca o <b>SUSANO</b>, que segura todo o dano no lugar dele, troca as habilidades pelas do Susano e, quando cai, solta o <b>TENGAI SHINSEI</b> em todos os inimigos.",lg:"A mesma habilidade inimiga usada duas vezes no mesmo aliado é anulada na segunda.",dc:3};
+CTR.madara=[["sas","Enquanto ele estiver vivo, o Madara não usa habilidade INVISÍVEL: o Uchiha Gaeshi! e o Isō: Susano! ficam bloqueados."],["kir","A Starburst Stream não pode ser anulada nem devolvida."]];
+/* ===== fim do Madara Uchiha ===== */
+
+/* ===== Kyoko Sakura (MM) (21/12) ===== */
+/* ganchos comuns da leva de 21/12: cada personagem pendura funções aqui */
+const K3={usa:[],ini:[],fim:[],bloq:[],start:[]};
+function k3Usa(u,k,a){u.lsk=a&&a.i!=null?a.i:C[u.c].sk.indexOf(k);u.lsT=G.t;let g=0;try{g=(ck(u,k,a)||0)+(cz(u,k,a)||0)}catch(e){}u.kyG=(u.kyG||0)+g;K3.usa.forEach(f=>{try{f(u,k,a)}catch(e){console.error(e)}})}
+function k3Inicio(s){K3.ini.forEach(f=>{try{f(s)}catch(e){console.error(e)}})}
+function k3Fim(s){K3.fim.forEach(f=>{try{f(s)}catch(e){console.error(e)}});G.u.forEach(x=>{if(x.s==s)x.kyG=0})}
+function k3Bloq(u,i){return K3.bloq.some(f=>{try{return f(u,i)}catch(e){return false}})}
+function k3Start(){K3.start.forEach(f=>{try{f()}catch(e){console.error(e)}})}
+Object.assign(IMG,{"kyoko_f":"media/b64/2a2e18db89d35eb1.webp","kyoko_p":"media/b64/47ba96cf7b5b4ff4.webp","kyoko_0":"media/b64/79f38f2cd2d3ba85.webp","kyoko_1":"media/b64/b403f147adf661af.webp","kyoko_2":"media/b64/c66aae76ebfecbbc.webp","kyoko_3":"media/b64/cacb5cd7482a7290.webp",
+ "kyoko_s":"media/b64/6cda58fdee54cff8.webp","kyoko_b":"media/b64/ffc2041ee1049abd.webp","kyoko_h":"media/485be75004f2ee0c3304462aa48e87d8.webp"});
+DB.push("HEMO");
+Object.assign(NM,{HEMO:"Hemorragia"});
+Object.assign(SI,{HEMO:["🩸",1,"HEMORRAGIA"]});
+IMG.st_HEMO="media/b64/8c072e117233b21a.webp";/* ícone do dono, 21/12 */
+Object.assign(SV,{HEMO:-10});
+Object.assign(GL,{"HEMORRAGIA":"No fim do turno do alvo, ele sofre 5 de DANO FIXO para cada Energia ou Essência que gastou nesse turno."});
+/* líder Kyoko: buffs do time inimigo duram só 1 turno */
+const kyLdT=(u,k,t)=>(u&&t>1&&t<50&&G.lead&&G.lead[1-u.s]=="kyoko"&&(k=="ARM"||k=="BRS"||BF.includes(k)))?1:t;
+/* aplica HEMORRAGIA da Kyoko u em t; depois do Hora de Pagar! ela não pode ser removida */
+function kyHemo(u,t,n){if(!t||!t.alive||n<=0)return;add(t,"HEMO",n,G.u.indexOf(u));const y=t.st.find(z=>z.k=="HEMO");if(y){y.v=G.u.indexOf(u);if(u.kyNr)y.nr=1}}
+/* fim do turno do alvo: 5 de DANO FIXO por Energia ou Essência gasta */
+K3.fim.push(s=>{G.u.filter(x=>x.s==s&&x.alive).forEach(x=>{const y=x.st.find(z=>z.k=="HEMO"),n=x.kyG||0;if(!y||!n)return;
+ const K=G.u[y.v],src=K||G.u.find(z=>z.s!=x.s&&z.alive)||x;const o={su:G.su,ar:G.ar,nul:G.nul,ic:G.ic,cp:G.cp,ski:G.ski};
+ G.su=src;G.ar=0;G.nul=[];G.cp=[];G.ic=IMG.kyoko_p;G.ski=null;let r;try{PVDMQ=K||null;r=hit(src,x,5*n,"f",1)}finally{Object.assign(G,o)}
+ const d=(r&&r.d)||0;log(shn(x.c)+" sofreu "+d+" de DANO FIXO da HEMORRAGIA ("+n+" de Energia/Essência gasta"+(n>1?"s":"")+")");
+ if(K&&K.c=="kyoko"){pst(K,"hemo",d);if(d>0&&!np(K)){K.kyAc=(K.kyAc||0)+d;while(K.kyAc>=20){K.kyAc-=20;K.kyP=(K.kyP||0)+1}
+  if(uq(K,"uq_kyoko_3")&&K.alive){const g=heal(K,5);if(g)log(shn(K.c)+" recuperou "+g+" de HP (Eco: Nada se desperdiça)")}}}})});
+/* Nada se desperdiça: a Essência guardada entra no início do turno do time da Kyoko */
+K3.ini.push(s=>{G.u.filter(x=>x.c=="kyoko"&&x.s==s&&x.alive&&x.kyP>0).forEach(x=>{const n=x.kyP;x.kyP=0;G.zk[s]+=n;pst(x,"kz",n);
+ log("Nada se desperdiça: "+shn(x.c)+" gerou +"+n+" de Essência")})});
+C.kyoko={n:"Kyoko Sakura (MM)",cl:"Debuffer / Lutador",
+ ld:"Todos os buffs do time inimigo duram somente 1 turno.",
+ ps:{n:"Nada se desperdiça",t:"A cada 20 de DANO FIXO causado pela HEMORRAGIA, ganha 1 de Essência no início do turno aliado."},
+ sk:[
+ {n:"Estocada da Lança!",ki:1,cd:1,cl:"Corpo a Corpo, Debuff",tg:"e",ii:1,
+  t:"Causa 20 de DANO em um inimigo e aplica HEMORRAGIA por 3 turnos. IGNORA INALVEJÁVEL.",
+  dm:u=>uq(u,"uq_kyoko_1")?[{v:10,src:"Eco Despertado: Estocada da Lança!"}]:[],
+  fn:(u,t)=>{hit(u,t,uq(u,"uq_kyoko_1")?30:20);kyHemo(u,t,3)}},
+ {n:"Lança Segmentada!",ki:2,cd:3,cl:"Corpo a Corpo, Debuff",tg:"e",ii:1,
+  t:"Causa 15 de DANO em um inimigo. IGNORA INALVEJÁVEL.\nSe o alvo dessa habilidade estiver sofrendo HEMORRAGIA, espalha o efeito em todos os inimigos pelo mesmo número de turnos restantes no alvo.",
+  fn:(u,t)=>{const y=t.st.find(z=>z.k=="HEMO"),n=y?y.t:0;hit(u,t,15);if(n>0){const e=uq(u,"uq_kyoko_2")?1:0;let c=0;
+   G.u.filter(x=>x.s!=u.s&&x.alive&&x!==t).forEach(x=>{kyHemo(u,x,n+e);c++});if(c&&!G.sim)log("Lança Segmentada!: a HEMORRAGIA se espalhou por "+c+" inimigo(s) ("+(n+e)+" turno(s))")}}},
+ {n:"Cerca de Correntes!",ki:2,cd:4,cl:"Debuff",tg:"e",ii:1,
+  t:"Aplica HEMORRAGIA e RESTRIÇÃO em um inimigo por 2 turnos. IGNORA INALVEJÁVEL.",
+  fn:(u,t)=>{kyHemo(u,t,2);add(t,"RESTR",2)}},
+ {n:"Hora de Pagar!",zk:4,cd:3,cl:"Corpo a Corpo, Debuff",tg:"E",ii:1,
+  t:"Cada inimigo com HEMORRAGIA sofre 25 de DANO para cada Energia guardada. IGNORA INALVEJÁVEL.\nFaz com que os efeitos de HEMORRAGIA não possam ser removidos pelo resto da batalha.",
+  dpv:(u,s)=>{const E=G.ki[1-u.s]||0;return pvCada(u,C.kyoko.sk[3],G.u.filter(t=>t.s!=u.s&&t.alive).map(t=>({t,info:has(t,"HEMO")?E+" de Energia guardada × 25":"sem HEMORRAGIA",d:has(t,"HEMO")?25*E+(E?(s||0):0):0})),"Energia guardada do time inimigo")},
+  fn:u=>{const E=G.ki[1-u.s]||0;const F=mdrFo(u,has(u,"CTRL")?ctlAlv(u):G.u.filter(x=>x.s!=u.s&&x.alive&&!semCorpo(x))).filter(t=>has(t,"HEMO"));G.ar=F.length>1;if(E>0)F.forEach(t=>hit(u,t,25*E));
+   u.kyNr=1;G.u.forEach(x=>{const y=x.st.find(z=>z.k=="HEMO"&&z.v==G.u.indexOf(u));if(y)y.nr=1});
+   if(!G.sim)log("Hora de Pagar!: "+F.length+" inimigo(s) com HEMORRAGIA, "+E+" de Energia guardada; a HEMORRAGIA não pode mais ser removida")}}
+ ]};
+ROS.push("kyoko");
+RES.kyoko={t:"Pune quem gasta: a <b>HEMORRAGIA</b> causa 5 de DANO FIXO por Energia ou Essência que o alvo gastar no turno, e a cada 20 desse dano a Kyoko ganha 1 de Essência. A <b>Lança Segmentada!</b> espalha a HEMORRAGIA pelo time inimigo e o <b>Hora de Pagar!</b> cobra 25 de DANO por Energia que eles guardaram.",lg:"Os buffs do time inimigo duram só 1 turno.",dc:3};
+CTR.kyoko=[["a17","PURIFICA e dá IMUNIDADE ao time: a HEMORRAGIA sai ou nem entra."],["gbk","Paga as habilidades com HP: quase não gasta Energia, então a HEMORRAGIA quase não causa dano."]];CTR.tu.push(["kyoko","Com ela de líder, os buffs do Fruto da Árvore do Poder duram só 1 turno."]);
+/* ===== fim da Kyoko Sakura ===== */
+
+/* ===== Itachi Uchiha (N) (21/12) ===== */
+Object.assign(IMG,{"itachi_f":"media/b64/868c04c21e9e8852.webp","itachi_p":"media/b64/9f7f1378ea55f053.webp","itachi_0":"media/b64/ae4c527e53138bea.webp","itachi_1":"media/b64/f1bcba8448f82d76.webp","itachi_2":"media/b64/f68174e951acc8a4.webp","itachi_3":"media/b64/bd0c6f019195b71c.webp",
+ "itachi_s":"media/b64/01e9d9c275009331.webp","itachi_b":"media/b64/af391ab5a54ec624.webp","itachi_h":"media/f17c283618646d60141ed842b5a0fad2.webp"});
+DB.push("ITSEL","IZAN");
+Object.assign(NM,{ITSEL:"Espada de Totsuka!",IZAN:"Izanami!"});
+Object.assign(SI,{ITSEL:["🗡️",1,"MARCA DA ESPADA DE TOTSUKA"],IZAN:["🐦‍⬛",1,"MARCA DO IZANAMI"]});
+SKI.ITSEL=["itachi_0","itachi",0];SKI.IZAN=["itachi_3","itachi",3];
+Object.assign(SV,{ITSEL:-16,IZAN:-24});
+Object.assign(GL,{"MARCA DA ESPADA DE TOTSUKA":"A habilidade selada não pode ser usada pelo resto da batalha.",
+ "MARCA DO IZANAMI":"O marcado só pode usar a última habilidade que usou no turno anterior."});
+/* habilidade selada (Totsuka) e loop (Izanami) */
+K3.bloq.push((u,i)=>{for(const y of u.st){if(y.k=="ITSEL"&&y.v===i)return true;if(y.k=="IZAN"&&y.v!==i)return true}return false});
+/* Sacrifício: ARMADURA, BARREIRA e REDUÇÃO DE DANO permanentes desde o começo */
+K3.start.push(()=>G.u.filter(x=>x.c=="itachi").forEach(x=>{if(x.itOk)return;x.itOk=1;x.st.push({k:"ARM",t:999,v:20,nr:1,it:1});x.br+=20;x.itBr=1}));
+/* Sacrifício: perde 5 de HP no início de cada turno aliado */
+K3.ini.push(s=>G.u.filter(x=>x.c=="itachi"&&x.s==s&&x.alive).forEach(x=>{x.hp-=5;pst(x,"sac",5);log("Sacrifício: "+shn(x.c)+" perdeu 5 de HP");if(x.hp<=0){x.hp=0;die(x,x)}}));
+/* Tsukuyomi!: dano contínuo que ainda falta no alvo, por fonte */
+function itDot(t){const L=[];G.rep.forEach(r=>{if(r.t===t&&r.u)L.push({src:r.u,d:((r.v||15)+(r.kg||0))*(r.fx?1:Math.max(1,r.n||1)),ty:r.ty||"e",r})});
+ t.st.forEach(y=>{if(y.k=="DILAC"){const n=Math.max(1,Math.min(DILMAX,y.v||1));L.push({src:G.u[y.by]||null,d:(DILDANO+dilBon(t,y))*n,ty:"f",y})}
+  else if(y.k=="FNOVA")L.push({src:G.u[y.src]||null,d:y.v||0,ty:"f",y})});return L}
+C.itachi={n:"Itachi Uchiha (N)",cl:"Tanque / Lutador",
+ ld:"Diminui o limite de Essência do time inimigo para 5.",
+ ps:{n:"Sacrifício",t:"Começa a batalha com 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO permanentes. Não podem ser removidos, roubados ou anulados. No início de cada turno aliado, perde 5 de HP. Os efeitos de cura recebidos são reduzidos pela metade."},
+ sk:[
+ {n:"Espada de Totsuka!",ki:2,cd:3,cl:"Corpo a Corpo, Debuff",tg:"e",
+  t:"Causa 25 de DANO em um inimigo e sela a última habilidade que ele usou, fazendo com que ela não possa ser usada pelo resto da batalha.\nSomente uma habilidade pode ser selada por personagem: usada em um alvo que já tem uma habilidade selada, só causa o dano.",
+  fn:(u,t)=>{hit(u,t,uq(u,"uq_itachi_2")?35:25);if(t.alive&&!has(t,"ITSEL")&&t.lsk!=null&&C[t.c].sk[t.lsk]){add(t,"ITSEL",999,t.lsk);if(has(t,"ITSEL")){pst(u,"sel");if(!G.sim)log("Espada de Totsuka!: "+C[t.c].sk[t.lsk].n+" de "+shn(t.c)+" foi selada pelo resto da batalha")}}}},
+ {n:"Espelho de Yata!",ki:1,cd:3,cl:"Buff",tg:"S",
+  t:"Concede ANULADOR a si mesmo e a todos os aliados.\nSempre que um ANULADOR dessa habilidade anular uma habilidade, aumenta o próprio HP máximo em +10.",
+  fn:u=>{const i=G.u.indexOf(u);ally(u).forEach(x=>{add(x,"ANUL",1);const y=x.st.find(z=>z.k=="ANUL");if(y)y.yt=i})}},
+ {n:"Tsukuyomi!",ki:2,cd:4,cl:"Debuff",tg:"e",
+  t:"Diminui a duração de todos os buffs de um inimigo em 1 turno.\nSe o alvo estiver sofrendo qualquer habilidade, efeito ou debuff que causa dano contínuo, ele é consumido e aplica todo o dano de forma instantânea.\nAplica ATORDOAMENTO por 2 turnos.",
+  dpv:(u,s)=>{const t=G.sel&&G.sel.t;const m=uq(u,"uq_itachi_1")?1.5:1;return pvCada(u,C.itachi.sk[2],G.u.filter(x=>x.s!=u.s&&x.alive).map(x=>{const d=itDot(x).reduce((a,o)=>a+o.d,0);return{t:x,info:d?"dano contínuo que falta"+(m>1?" (+50%)":""):"sem dano contínuo",d:Math.floor(d*m)}}),"Consumido na hora, de quem aplicou")},
+  fn:(u,t)=>{let nb=0;t.st.forEach(y=>{if(!y.nr&&y.t<50&&(y.k=="ARM"||y.k=="BRS"||isb(y))){y.t--;nb++;if(y.k=="BRS"&&y.t<=0)t.br=Math.max(0,t.br-y.v)}});t.st=t.st.filter(y=>y.t>0);
+   const L=itDot(t),m=uq(u,"uq_itachi_1")?1.5:1;let tot=0;
+   if(L.length){G.rep=G.rep.filter(r=>!L.some(o=>o.r===r));t.st=t.st.filter(y=>!L.some(o=>o.y===y));
+    const o={su:G.su,ar:G.ar,nul:G.nul,cp:G.cp};try{L.forEach(q=>{const src=q.src&&q.src.s!=t.s?q.src:u;G.su=src;G.ar=0;G.nul=[];G.cp=[];const r=hit(src,t,Math.floor(q.d*m),q.ty,1);tot+=(r&&r.d)||0})}finally{Object.assign(G,o)}
+    pst(u,"tsu",tot);if(!G.sim)log("Tsukuyomi!: "+L.length+" efeito(s) de dano contínuo consumido(s) em "+shn(t.c)+" ("+tot+" de dano na hora)")}
+   if(t.alive)add(t,"ATORD",2);if(nb&&!G.sim)log("Tsukuyomi!: os buffs de "+shn(t.c)+" perderam 1 turno")}},
+ {n:"Izanami!",zk:3,cd:5,cl:"Debuff",tg:"e",
+  t:"Prende um inimigo em um loop por 3 turnos, fazendo com que ele só possa usar a última habilidade que usou no turno anterior.\nSe a habilidade estiver em tempo de recarga, o alvo não usa nada.",
+  fn:(u,t)=>{const i=(t.lsT===G.t-1&&t.lsk!=null)?t.lsk:-1;add(t,"IZAN",3,i);const y=t.st.find(z=>z.k=="IZAN");if(y){y.v=i;if(!G.sim)log("Izanami!: "+shn(t.c)+" ficou preso no loop"+(i>=0?" (só pode usar "+C[t.c].sk[i].n+")":" (não usou habilidade no turno anterior: nenhuma liberada)"))}}}
+ ]};
+ROS.push("itachi");
+RES.itachi={t:"Tanque que nasce com 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO, mas perde 5 de HP por turno e recebe metade da cura. A <b>Espada de Totsuka!</b> sela uma habilidade do inimigo pelo resto da batalha, o <b>Espelho de Yata!</b> protege o time e aumenta o HP máximo dele, o <b>Tsukuyomi!</b> antecipa todo o dano contínuo e atordoa, e o <b>Izanami!</b> prende o alvo na mesma habilidade.",lg:"O time inimigo só gera até 5 de Essência na partida.",dc:3};
+CTR.itachi=[["g2","DANO DIRETO do Kamehameha passa pela ARMADURA, pela BARREIRA e pela REDUÇÃO DE DANO."],["lv","Corte Giratório e Manobra Tridimensional são DANO DIRETO: passam pelas defesas da passiva."]];CTR.gg.push(["itachi","Com o Itachi de líder, a Essência do time do Gogeta para em 5."]);
+/* ===== fim do Itachi Uchiha ===== */
+
+/* ===== Pain (N) (21/12) ===== */
+Object.assign(IMG,{"pain_f":"media/b64/dc721185ed61f278.webp","pain_p":"media/b64/42aaee5e631645c0.webp","pain_0":"media/b64/c49925e309591734.webp","pain_1":"media/b64/abd3e3d0237f31ae.webp","pain_2":"media/b64/287ba0077517fd7f.webp","pain_3":"media/b64/26a9147b33de3956.webp",
+ "pain_s":"media/b64/171912f4c0742a93.webp","pain_b":"media/b64/b815ca6626e27ed5.webp","pain_h":"media/833be9016be41e5402df901590ea2497.webp"});
+Object.assign(GL,{"CHAKRA ABSORVIDO":"Recurso do Pain: cada Energia que ele rouba vira 1 CHAKRA ABSORVIDO (máximo 4). Algumas habilidades dele gastam CHAKRA ABSORVIDO para ficar mais fortes."});
+const pnMax=u=>4+(uq(u,"uq_pain_1")?1:0);
+function pnGanha(u,n){if(!u||n<=0)return 0;const a=u.pnC||0;u.pnC=Math.min(pnMax(u),a+n);const g=u.pnC-a;if(g){pst(u,"chk",g);if(!G.sim)log(shn(u.c)+" ganhou "+g+" CHAKRA ABSORVIDO ("+u.pnC+"/"+pnMax(u)+")")}return g}
+function pnGasta(u,n){const g=Math.max(0,Math.min(n,u.pnC||0));if(g){u.pnC-=g;pst(u,"chkg",g);if(!G.sim)log(shn(u.c)+" gastou "+g+" CHAKRA ABSORVIDO")}return g}
+/* Os Seis Caminhos: Energia roubada pela DRENAGEM DE ENERGIA do Pain */
+function pnDren(x){const y=x.st.find(z=>z.k=="DREN"&&z.v=="pain");if(!y)return;const P=G.u.find(q=>q.c=="pain"&&q.s!=x.s&&q.alive);if(P&&!np(P))pnGanha(P,1)}
+/* líder Pain: o time inimigo começa com 1 de Energia a menos */
+K3.ini.push(s=>{if(G.tc[s]==1&&G.lead&&G.lead[1-s]=="pain"&&G.ki[s]>0){G.ki[s]--;log("Líder Pain: o time inimigo começou com 1 de Energia a menos")}});
+C.pain={n:"Pain (N)",cl:"Debuffer / Blaster",
+ ld:"O time inimigo começa a batalha com 1 de Energia a menos.",
+ ps:{n:"Os Seis Caminhos",t:"Toda Energia que rouba também vira 1 CHAKRA ABSORVIDO (máximo de 4)."},
+ sk:[
+ {n:"Absorção de Chakra!",ki:1,cd:1,cl:"Corpo a Corpo",tg:"e",
+  t:"Causa 10 de DANO em um inimigo.\nSe o alvo usou uma habilidade no turno anterior, aplica DRENAGEM DE ENERGIA por 1 turno.\nGastar CHAKRA ABSORVIDO aumenta em +1 o número de turnos de DRENAGEM DE ENERGIA.",
+  fn:(u,t)=>{hit(u,t,10);if(t.alive&&t.lsT===G.t-1){const c=pnGasta(u,1);add(t,"DREN",1+c,"pain");const y=t.st.find(z=>z.k=="DREN");if(y)y.v="pain"}}},
+ {n:"Bansho Ten'in!",ki:2,cd:3,cl:"Debuff",tg:"e",
+  t:"Remove 2 buffs de um inimigo e rouba 1 de Energia para cada buff removido.\nGastar CHAKRA ABSORVIDO aumenta em +1 a quantidade de buffs removidos do alvo.",
+  fn:(u,t)=>{const n=2+pnGasta(u,1),T=[t];if(uq(u,"uq_pain_2")){const o=G.u.filter(x=>x.s!=u.s&&x.alive&&x!==t);if(o.length)T.push(o[Math.floor(grnd()*o.length)])}
+   let rb=0;T.forEach(x=>{const L=x.st.filter(bf).sort((a,b)=>(SV[b.k]||0)-(SV[a.k]||0)).slice(0,n);if(!L.length)return;x.st=x.st.filter(y=>!L.includes(y));
+    L.forEach(()=>{if(G.ki[x.s]>0){G.ki[x.s]--;G.ki[u.s]=Math.min(KIMAX,G.ki[u.s]+1);rb++}});if(!G.sim)log("Bansho Ten'in!: "+shn(x.c)+" perdeu "+L.length+" buff(s)")});
+   if(rb){pst(u,"rb",rb);if(!G.sim)log("Bansho Ten'in!: "+shn(u.c)+" roubou "+rb+" de Energia");if(!np(u))pnGanha(u,rb)}}},
+ {n:"Chibaku Tensei!",ki:2,cd:4,cl:"A Distância",tg:"E",
+  t:"Causa 20 de DANO em todos os inimigos.\nGastar CHAKRA ABSORVIDO aumenta em +5 o DANO para cada um gasto.\nFica ATORDOADO por 1 turno.",
+  dm:u=>u.pnC?[{v:(uq(u,"uq_pain_3")?10:5)*u.pnC,src:"CHAKRA ABSORVIDO: "+u.pnC+" (todos são gastos)"}]:[],
+  fn:u=>{const c=pnGasta(u,u.pnC||0),d=20+c*(uq(u,"uq_pain_3")?10:5),F=foes(u);G.ar=F.length>1;F.forEach(t=>hit(u,t,d));if(u.alive){add(u,"ATORD",1);if(!G.sim)log(shn(u.c)+" ficou ATORDOADO pelo Chibaku Tensei!")}}},
+ {n:"Shinra Tensei!",zk:4,cd:99,cl:"A Distância, Debuff",tg:"E",
+  t:"Causa 30 de DANO em todos os inimigos e aplica BLOQUEIO DE ENERGIA por 2 turnos. Ganha 4 CHAKRA ABSORVIDO. (Uso único)",
+  fn:u=>{const F=foes(u);G.ar=F.length>1;F.forEach(t=>{hit(u,t,30);if(t.alive)add(t,"BKI",2)});pnGanha(u,4)}}
+ ]};
+ROS.push("pain");
+RES.pain={t:"Rouba Energia e transforma o roubo em <b>CHAKRA ABSORVIDO</b>, que deixa as habilidades dele mais fortes: a <b>Absorção de Chakra!</b> drena quem acabou de agir, o <b>Bansho Ten'in!</b> arranca buffs e rouba 1 de Energia por buff, e o <b>Chibaku Tensei!</b> gasta todo o CHAKRA em dano em todos. O <b>Shinra Tensei!</b> trava a Energia do time inimigo.",lg:"O time inimigo começa a batalha com 1 de Energia a menos.",dc:3};
+CTR.pain=[["a17","PURIFICA e dá IMUNIDADE ao time: a DRENAGEM DE ENERGIA e o BLOQUEIO DE ENERGIA somem ou nem entram."]];CTR.tu.push(["pain","Os buffs dele viram Energia para o Pain no Bansho Ten'in!."]);
+/* ===== fim do Pain ===== */
+
+/* ===== Minato Namikaze (N) (21/12) ===== */
+Object.assign(IMG,{"minato_f":"media/b64/d91844594c56a812.webp","minato_p":"media/b64/28095df93ebbb151.webp","minato_0":"media/b64/a283909e5dfcf31f.webp","minato_1":"media/b64/4024cb2272eedc44.webp","minato_2":"media/b64/f68029848592e152.webp","minato_3":"media/b64/454e5d8eb422e31f.webp",
+ "minato_4":"media/b64/883ae2af53d6be9e.webp","minato_5":"media/b64/d50162f553647f9a.webp","minato_s":"media/b64/c39e15487710c7bf.webp","minato_b":"media/b64/823d128066873665.webp","minato_h":"media/4654a6176a2f5b1be5615a8dcea12d78.webp"});
+DB.push("MNSHK");
+Object.assign(NM,{MNKU:"Kunai do Raijin Voador",MNSHK:"Shiki Fūjin!"});
+Object.assign(SI,{MNKU:["🔱",1,"KUNAI DO RAIJIN VOADOR"],MNSHK:["👹",1,"MARCA DO SHIKI FŪJIN"]});
+SKI.MNKU=["minato_p","minato","p"];SKI.MNSHK=["minato_4","minato",4];
+Object.assign(SV,{MNKU:-5,MNSHK:-22});
+Object.assign(GL,{"KUNAI DO RAIJIN VOADOR":"Marca do Minato. Uma vez por turno, a primeira habilidade dele usada em um inimigo marcado não gasta a ação (exceto ULTIMATE). Dura até ser consumida e não pode ser removida nem anulada.",
+ "MARCA DO SHIKI FŪJIN":"Sofre o mesmo dano e recebe os mesmos debuffs que o Minato. Quando o marcado recupera HP, o Minato recupera a mesma quantidade. Se o Minato for derrotado, o marcado também é, e ambos sofrem DESTRUIÇÃO."});
+/* kunais: acumulam em v; nada tira, só o Minato consome */
+const mnTem=t=>{const y=t&&t.st.find(z=>z.k=="MNKU");return y?y.v:0};
+function mnMarca(t,n){if(!t||!t.alive||!(n>0))return;const y=t.st.find(z=>z.k=="MNKU");if(y)y.v+=n;else t.st.push({k:"MNKU",t:999,v:n,nr:1,f:t.s===G.cur?1:0});try{mkFlush(t)}catch(e){}}
+function mnConsome(u,t,n){if(G.nul&&G.nul.includes(t))return 0;const y=t.st.find(z=>z.k=="MNKU");if(!y)return 0;const g=Math.min(n,y.v);y.v-=g;if(y.v<=0)t.st=t.st.filter(z=>z!==y);
+ u.mnC=(u.mnC||0)+g;pst(u,"kun",g);if(!G.sim)log(shn(u.c)+" consumiu "+g+" KUNAI DO RAIJIN VOADOR de "+shn(t.c));return g}
+const mnBon=n=>Math.min(30,5*n);
+/* passiva: 1 ação a mais se já há na fila uma habilidade (não ultimate) em inimigo com a kunai */
+const mnAlvos=a=>{const k=C[a.u.c].sk[a.i];return a.ts?a.ts:a.t?[a.t]:k.tg=="E"?foes(a.u):[]};
+function mnLivre(u){if(!u||u.c!="minato"||np(u))return 0;return G.q.some(a=>a.u===u&&!C.minato.sk[a.i].ult&&!C.minato.sk[a.i].zk&&mnAlvos(a).some(x=>x&&x.s!=u.s&&mnTem(x)))?1:0}
+/* quantas jogadas o bot tenta com cada personagem no turno */
+const mnVez=x=>{const n=(has(x,"ACEL")?2:1)+(x.c=="minato"&&!np(x)&&G.u.some(y=>y.s!=x.s&&y.alive&&mnTem(y))?1:0)+(x.c=="rb"&&x.rbUlt?1:0);return Array(n).fill(x)};
+K3.start.push(()=>G.u.filter(x=>x.c=="minato").forEach(x=>G.u.filter(y=>y.s!=x.s).forEach(y=>mnMarca(y,uq(x,"uq_minato_1")?2:1))));
+/* líder: ACELERAÇÃO no primeiro turno do time */
+K3.ini.push(s=>{if(G.tc[s]!=1||!G.lead||G.lead[s]!="minato")return;G.u.filter(x=>x.s==s&&x.alive).forEach(x=>{add(x,"ACEL",1);const y=x.st.find(z=>z.k=="ACEL");if(y&&!y.nr)y.f=0});log("Líder Minato Namikaze: todos os aliados com ACELERAÇÃO neste turno")});
+/* Shiki Fūjin!: quem está ligado ao Minato M */
+const mnLig=M=>{const i=G.u.indexOf(M);return G.u.filter(x=>x!==M&&x.alive&&x.st.some(y=>y.k=="MNSHK"&&y.v===i))};
+function mnDano(M,d){if(G.mnL||!(d>0)||!M.alive)return;const L=mnLig(M);if(!L.length)return;
+ const o={su:G.su,ar:G.ar,nul:G.nul,ic:G.ic,cp:G.cp,ski:G.ski,nan:G.nan,ldd:G.ldd};G.mnL=1;
+ try{L.forEach(t=>{G.su=M;G.ar=0;G.nul=[];G.cp=[];G.nan=1;G.ic=IMG.minato_4;G.ski=4;PVDMQ=M;const r=hit(M,t,d,"f",1);pst(M,"shk",(r&&r.d)||0);if(!G.sim)log("Shiki Fūjin!: "+shn(t.c)+" sofreu o mesmo dano ("+((r&&r.d)||0)+")")})}finally{Object.assign(G,o);G.mnL=0}}
+function mnDeb(M,k,t,v){if(G.mnL||k=="MNSHK")return;const L=mnLig(M);if(!L.length)return;G.mnL=1;
+ try{L.forEach(x=>{let w=v;if(k=="ITSEL"||k=="IZAN"){if(x.lsk==null||(k=="ITSEL"&&has(x,"ITSEL")))return;w=x.lsk}add(x,k,t,w);if(x.st.some(y=>y.k==k)){pst(M,"shd");if(!G.sim)log("Shiki Fūjin!: "+shn(x.c)+" recebeu o mesmo debuff ("+(NM[k]||k)+")")}})}finally{G.mnL=0}}
+function mnCura(x,g){if(G.mnL||!(g>0))return;const y=x.st.find(z=>z.k=="MNSHK"),M=y&&G.u[y.v];if(!M||M===x||!M.alive)return;G.mnL=1;
+ try{const r=heal(M,g);if(r){pst(M,"shc",r);if(!G.sim)log("Shiki Fūjin!: "+shn(M.c)+" recuperou "+r+" de HP junto com "+shn(x.c))}}finally{G.mnL=0}}
+/* derrota do Minato: DESTRUIÇÃO nele e o marcado cai junto */
+function mnDestr(M){if(M.c=="minato"&&mnLig(M).length&&!has(M,"DESTR"))M.st.push({k:"DESTR",t:999,nr:1})}
+function mnQueda(M){if(!M||M.c!="minato")return;mnLig(M).forEach(t=>{const o=G.dst;G.dst=1;try{if(!has(t,"DESTR"))t.st.push({k:"DESTR",t:999,nr:1});t.hp=0;const k=die(t,M);
+ if(k){pst(M,"shq");if(!G.sim){sx(M,"kill",1,-1);log("Shiki Fūjin!: "+shn(t.c)+" foi derrotado junto com "+shn(M.c)+" (DESTRUIÇÃO)")}}else if(t.alive&&!t.jwFs&&t.hp<=0)t.hp=1}finally{G.dst=o}})}
+C.minato={n:"Minato Namikaze (N)",cl:"Assassino / Carregador",
+ ld:"Concede ACELERAÇÃO a todos os aliados no primeiro turno da batalha.",
+ ps:{n:"Kunai do Raijin Voador",t:"No início da batalha, marca todos os inimigos com uma KUNAI DO RAIJIN VOADOR, que dura até ser consumida. (Não pode ser removida nem anulada)\nUma vez por turno, a primeira habilidade usada em um inimigo com KUNAI DO RAIJIN VOADOR não gasta a ação, e ele pode usar outra habilidade em seguida. (Exceto ULTIMATE)"},
+ sk:[
+ {n:"Kunai de Três Pontas!",ki:0,cd:4,cl:"A Distância, Buff",tg:"e",mos:u=>!(u.cd[0]>0),
+  t:"Marca um inimigo com uma KUNAI DO RAIJIN VOADOR e concede RAIVA a si mesmo por 1 turno.\nEnquanto estiver em recarga, essa habilidade é substituída por “CORTE DA KUNAI!”.",
+  fn:(u,t)=>{if(!(G.nul&&G.nul.includes(t))){mnMarca(t,1);if(!G.sim)log("Kunai de Três Pontas!: "+shn(t.c)+" recebeu uma KUNAI DO RAIJIN VOADOR")}add(u,"RAIVA",1)}},
+ {n:"Corte da Kunai!",ki:1,cd:1,cl:"A Distância",tg:"e",rp:1,mos:u=>u.cd[0]>0,rq:u=>u.cd[0]>0,
+  t:"Causa 20 de DANO em um inimigo e gera 1 de Essência. (A Essência gerada por essa habilidade não conta para o limite de Essência da partida)",
+  fn:(u,t)=>{hit(u,t,20);G.zk[u.s]++;pst(u,"ess");if(!G.sim)log("Corte da Kunai!: "+shn(u.c)+" gerou 1 de Essência")}},
+ {n:"Rasengan!",ki:2,cd:2,cl:"Corpo a Corpo",tg:"e",
+  t:"Causa 25 de DANO em um inimigo. Se o alvo tiver KUNAI DO RAIJIN VOADOR, consome a kunai e o dano vira DANO DIRETO.",
+  fn:(u,t)=>{const c=mnConsome(u,t,1);hit(u,t,25,c?"d":"n")}},
+ {n:"Flash Amarelo!",ki:2,cd:4,cl:"A Distância, Buff",tg:"E",
+  t:"Causa 15 de DANO em cada inimigo com KUNAI DO RAIJIN VOADOR, sem consumir as kunais. Concede INALVEJÁVEL a si mesmo por 2 turnos.",
+  dm:u=>uq(u,"uq_minato_3")?[{v:5,src:"Eco Despertado: Flash Amarelo!"}]:[],
+  dpv:(u,s)=>pvCada(u,C.minato.sk[3],G.u.filter(t=>t.s!=u.s&&t.alive).map(t=>({t,info:mnTem(t)?"com KUNAI DO RAIJIN VOADOR":"sem kunai",d:mnTem(t)?15+(s||0):0})),"Só atinge quem tem a kunai"),
+  fn:u=>{const F=foes(u).filter(t=>mnTem(t)),d=uq(u,"uq_minato_3")?20:15;G.ar=F.length>1?1:0;F.forEach(t=>hit(u,t,d));if(u.alive)add(u,"INV",2)}},
+ {n:"Shiki Fūjin!",ult:1,kz:()=>0,z0:1,cd:99,cl:"Debuff",tg:"e",mos:u=>!u.mnSf,rq:u=>!u.mnSf,
+  t:"Marca um inimigo pelo resto da batalha. (Não pode ser removido) Sempre que este personagem sofrer dano ou receber um debuff, o inimigo marcado também sofre o mesmo dano ou recebe o mesmo debuff. Sempre que o inimigo marcado recuperar HP, este personagem também recupera a mesma quantidade. Se este personagem for derrotado, o inimigo marcado também é derrotado, e ambos sofrem DESTRUIÇÃO.\nEssa habilidade é substituída por “HIRAISHIN: RASENGAN RELÂMPAGO!” permanentemente. (Uso único)",
+  fn:(u,t)=>{u.mnSf=1;const i=G.u.indexOf(u);add(t,"MNSHK",999,i);const y=t.st.find(z=>z.k=="MNSHK");if(y){y.v=i;y.nr=1;y.t=999;if(!G.sim)log("Shiki Fūjin!: "+shn(t.c)+" está ligado a "+shn(u.c)+" até o fim da batalha")}else if(!G.sim)log("Shiki Fūjin!: a marca não pegou em "+shn(t.c))}},
+ {n:"Hiraishin: Rasengan Relâmpago!",zk:3,cd:5,cl:"Corpo a Corpo, Buff",tg:"E",rp:1,mos:u=>!!u.mnSf,rq:u=>!!u.mnSf,
+  t:"Consome todas as KUNAIS DO RAIJIN VOADOR e causa 20 de DANO em cada inimigo que tinha uma, +5 para cada kunai que este personagem já consumiu nesta batalha. (Máximo de +30) Nos inimigos com metade do HP ou menos, o dano vira DANO DIRETO. Concede ESQUIVA e IMUNIDADE a si mesmo por 2 turnos.",
+  dm:u=>{const n=(u.mnC||0)+foes(u).reduce((a,t)=>a+mnTem(t),0);return n?[{v:mnBon(n),src:"Kunais consumidas: "+(u.mnC||0)+" + "+(n-(u.mnC||0))+" em campo (máximo de +30)"}]:[]},
+  dpv:(u,s)=>pvCada(u,C.minato.sk[5],G.u.filter(t=>t.s!=u.s&&t.alive).map(t=>({t,info:mnTem(t)?(t.hp<=t.mx/2?"com kunai, DANO DIRETO":"com kunai"):"sem kunai",d:mnTem(t)?20+(s||0):0})),"Só atinge quem tem a kunai"),
+  fn:u=>{const F=foes(u).filter(t=>mnTem(t)&&!(G.nul&&G.nul.includes(t)));F.forEach(t=>mnConsome(u,t,99));const d=20+mnBon(u.mnC||0);G.ar=F.length>1?1:0;
+   F.forEach(t=>{hit(u,t,d,t.hp<=t.mx/2?"d":"n");if(uq(u,"uq_minato_2")&&t.alive&&t.hp<=30)add(t,"ATORD",1)});if(u.alive){add(u,"ESQ",2);add(u,"IMUN",2)}}}
+ ]};
+ROS.push("minato");
+RES.minato={t:"Começa com uma <b>KUNAI DO RAIJIN VOADOR</b> em cada inimigo: uma vez por turno, a primeira habilidade em quem está marcado não gasta a ação. O <b>Rasengan!</b> consome a kunai para causar DANO DIRETO e o <b>Flash Amarelo!</b> atinge todos os marcados e o deixa INALVEJÁVEL. O <b>Shiki Fūjin!</b> liga a vida de um inimigo à dele e abre o <b>Hiraishin: Rasengan Relâmpago!</b>, que consome todas as kunais de uma vez.",lg:"Todos os aliados começam com ACELERAÇÃO: duas habilidades cada no primeiro turno.",dc:3};
+CTR.minato=[["tr","Ignora o INALVEJÁVEL do Flash Amarelo! e a ESQUIVA do Hiraishin."],["gg","Rajada Divina! ignora INALVEJÁVEL e acerta todos."]];CTR.tu.push(["minato","O Shiki Fūjin! derrota com DESTRUIÇÃO: o Turles não revive."]);CTR.ab.push(["minato","O DANO DIRETO do Rasengan! ignora a BARREIRA."]);
+/* ===== fim do Minato Namikaze ===== */
+
+/* dono 21/12: a Kyoko vem antes do Madara, do Itachi e do Pain */
+{const a=ROS.indexOf("kyoko"),b=ROS.indexOf("madara");if(a>b&&b>=0){ROS.splice(a,1);ROS.splice(b,0,"kyoko")}}
+
+
+
+
+
 
 
 
@@ -8050,7 +8465,7 @@ SKI.TROC=["kir_2","kir",2];/* a Troca usa a arte da propria habilidade; o REVIVE
 GL["REVIVER"]="Quando o personagem for derrotado, ele volta à batalha com o HP completo. DESTRUIÇÃO impede.";
 GL["TROCA DE POSIÇÃO"]="Durante o efeito, as habilidades e os efeitos usados no personagem são anulados.";
 RES.kir={t:"Assassino que corta pelos dois lados: alterna Elucidator e Dark Repulser sem recarga, salva um aliado com a Troca!, garante um retorno com a Pedra Divina e fecha com o Starburst Stream, que cresce a cada espada usada.",lg:"A cada habilidade usada, o aliado acumula +20% de chance de CRÍTICO.",dc:2};
-CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder do Kirito."],["kf","SOBRECARGA encarece as espadas e atrapalha a troca sem recarga."],["za","Aplica DESTRUIÇÃO e tira o REVIVER da Pedra Divina."],["gg","Devolve os debuffs e sobrevive bem ao Starburst Stream."]];
+CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder do Kirito."],["kf","SOBRECARGA encarece as espadas e atrapalha a troca sem recarga."],["za","A Punição Divina aplica PARALISIA: trocar de espada deixa de dar chance de CRÍTICO."],["gg","Devolve os debuffs e sobrevive bem ao Starburst Stream."]];
 
 
 /* ===== Rebalanceamento 0.4.0 (20/11/2026) =====
@@ -8113,7 +8528,7 @@ CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder d
   fn:(u,t)=>hit(u,t,40+((uq(u,"uq_bj_1")&&arm(t)<=0&&t.br<=0)?10:0))});
  /* Trunks do Futuro, 41,0%: a execucao quase nunca alcancava. */
  S("tr",3,{t:"EXECUTA o alvo caso ele esteja com 35 de HP ou menos. Ao EXECUTAR o alvo com esta habilidade, restaura toda a Ess\u00eancia gasta e concede a si mesmo ANULADOR.",
-  fn:(u,t,a)=>{if(t.hp<=(uq(u,"uq_tr_3")?45:35)){if(die(t,u)){log(C[t.c].n+" foi executado");G.zk[u.s]+=cz(u,C.tr.sk[3],a);add(u,"ANUL",99)}}}});
+  fn:(u,t,a)=>{if(t.hp<=(uq(u,"uq_tr_3")?45:35)){if(has(t,"IMORT")){t.hp=1;rvxEv(t,"imort")}else if(die(t,u)){log(C[t.c].n+" foi executado");G.zk[u.s]+=cz(u,C.tr.sk[3],a);add(u,"ANUL",99)}}}});
  /* Goku SSJ Blue Kaioken, 43,8%: o kit custava vida demais. */
  S("gbk",0,{hc:15,t:"Causa 30 de DANO PERFURANTE em um inimigo. Aplica SANGRAMENTO por 2 turnos. Consome 15 de HP."});
  S("gbk",1,{hc:20,t:"Concede a si mesmo RAIVA por 2 turnos. Se algum inimigo estiver sendo afetado por SANGRAMENTO ganha INALVEJ\u00c1VEL por 2 turnos. Consome 20 de HP."});
@@ -8236,7 +8651,7 @@ CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder d
  S("gi",4,{zk:2});
  /* gbk 46,1% de media: devolvido no dano, que vale igual em todos os campos */
  S("gbk",2,{t:"Causa 30 de DANO PERFURANTE em um inimigo. Aplica 2 SANGRAMENTOS. Consome todos os SANGRAMENTOS aplicados no alvo, fazendo com que eles ativem.",
-  fn:(u,t)=>{const s0=t.st.find(y=>y.k=="SANG");add(t,"SANG",(s0?s0.t:0)+2);let sgN=0;const s=t.st.find(y=>y.k=="SANG");if(s){const n=Math.max(1,Math.min(s.t,20));sgN=n;if(t.c!="sak"){t.mx=Math.max(1,t.mx-10*n);t.hp=Math.min(t.hp,t.mx)}t.st=t.st.filter(y=>y!==s);log("Sangramento de "+C[t.c].n+" ativado: -"+10*n+" de HP m\u00e1ximo");if(t.hp<=0&&t.alive)die(t,u)}if(t.alive)hit(u,t,30+(uq(u,"uq_gbk_3")?Math.min(25,5*sgN):0),"p")}});
+  fn:(u,t)=>{const s0=t.st.find(y=>y.k=="SANG");add(t,"SANG",(s0?s0.t:0)+2);let sgN=0;const s=t.st.find(y=>y.k=="SANG");if(s){const n=Math.max(1,Math.min(s.t,20));sgN=n;if(t.c!="sak"||np(t)){t.mx=Math.max(1,t.mx-10*n);t.hp=Math.min(t.hp,t.mx)}t.st=t.st.filter(y=>y!==s);log("Sangramento de "+C[t.c].n+" ativado: -"+10*n+" de HP m\u00e1ximo");if(t.hp<=0&&t.alive)die(t,u)}if(t.alive)hit(u,t,30+(uq(u,"uq_gbk_3")?Math.min(25,5*sgN):0),"p")}});
  /* za 46,1%: 39,6% na Arena do Cell, onde nada cobre o dano baixo */
  S("za",2,{t:"Causa 25 de DANO em todos os inimigos. Aplica PARALISIA por 2 turnos. Estende a dura\u00e7\u00e3o dos debuffs em +1 turno.",
   tg:"E",fn:u=>{G.ar=1;foes(u).forEach(t=>{hit(u,t,25);t.st.forEach(y=>{if(deb(y)&&y.t<99)y.t++});add(t,"PARAL",2)});if(uq(u,"uq_za_2"))gvBr(u,15,2)}});
@@ -8344,7 +8759,7 @@ CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder d
   fn:(u,t)=>narT(u,t).forEach(x=>{hit(u,x,40+(x.hld?15:0));add(x,"BCURA",2)})});
  /* --- nerfs --- */
  /* g2 52,6%: a de recarga 3, nao a basica. */
- S("g2",1,{t:"Causa 15 de DANO em um inimigo. O dano dessa habilidade aumenta em +5 para cada 10 de HP que o alvo tenha perdido. Cada vez que causar dano com essa habilidade, aumenta em +10 o dano de “GOLPE EXPLOSIVO”.",
+ S("g2",1,{t:"Causa 15 de DANO em um inimigo. O dano dessa habilidade aumenta em +5 para cada 10 de HP que o alvo tenha perdido. Cada vez que causar dano com essa habilidade, aumenta em +10 o dano de “GOLPE EXPLOSIVO”.",dpv:(u,b)=>hpLostPv(u,C.g2.sk[1],15,b),
   fn:(u,t)=>{const lost=Math.max(0,t.mx-t.hp),r=hit(u,t,15+5*Math.floor(lost/10));if(r.d>0)g2gx(u,10)}});
  /* gd 52,6%: a cura da ultimate. */
  S("gd",3,{t:"Todo aliado que estiver com menos de 100 de HP máximo volta a ter 100 de HP máximo. Todos os aliados recuperam 25 de HP e recebem 1 ANULADOR.",
@@ -8397,7 +8812,7 @@ CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder d
   fn:(u,t)=>sasHit(u,t,x=>35+(uq(u,"uq_sas_1")?15:10)*Math.floor(Math.max(0,x.mx-100)/25))});
  /* --- Jin Woo --- */
  S("jw",3,{t:"PURIFICA 2 debuffs e cura 25 de HP de todos os aliados.",
-  fn:u=>{ally(u).forEach(a=>{let n=0;a.st=a.st.filter(y=>(n<2&&deb(y))?(n++,false):true);pst(a,"cura",heal(a,25))});log("Comando - Beru: 25 de HP e 2 debuffs limpos na equipe")}});
+  fn:u=>{ally(u).forEach(a=>{let n=0;a.st=a.st.filter(y=>(n<2&&deb(y)&&!y.nr)?(n++,false):true);pst(a,"cura",heal(a,25))});log("Comando - Beru: 25 de HP e 2 debuffs limpos na equipe")}});
  S("jw",5,{t:"Causa 15 de DANO em um inimigo e aplica SOBRECARGA por 1 turno. Concede 15 de BARREIRA e 15 de ARMADURA a todos os aliados por 1 turno.",
   fn:(u,t)=>{hit(u,t,15);add(t,"SOBR",1);ally(u).forEach(a=>{a.br+=15;a.st.push({k:"ARM",t:1,v:15})});log("Comando - Bellion: 15 de barreira e 15 de armadura para a equipe")}});
  S("jw",6,{t:"Causa 15 de DANO DIRETO em um inimigo, e mais 10 de DANO para cada invocação ativa (Igris, Beru e Bellion).",
@@ -8526,13 +8941,13 @@ function bjTiraRd(t){const v0=redSrc(t).reduce((a,x)=>a+x.v,0);t.st=t.st.filter(
  S("mik",1,{t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 2 acúmulos de DILACERAÇÃO. Concede a si mesmo ESQUIVA por 1 turno. (Não pode ser removido)",
   fn:(u,t)=>{if(!t)return;add(t,"RESTR",uq(u,"uq_mik_1")?3:2);if(t.alive)add(t,"DILAC",99,2);
    if(u.alive){add(u,"ESQ",1);const e=u.st.find(z=>z.k=="ESQ");if(e)e.nr=1}}});
- S("mik",2,{ki:2,cd:3});
+ S("mik",2,{ki:2,cd:4});
  /* Hange */
  S("hange",0,{t:"Causa 10 de DANO em todos os inimigos.",fn:u=>{foes(u).filter(x=>x.alive).forEach(x=>{const r=hgAcerta(u,x,10);if(r.ok&&x.alive&&!np(u))hgCarga(x,1,u)})}});
  S("hange",1,{t:"Causa 5 de DANO em todos os inimigos e detona a CARGA EXPLOSIVA de cada um antes de deixar uma nova.",
   fn:u=>{const ex=uq(u,"uq_hange_1")?10:0;const A=foes(u).filter(x=>x.alive).filter(x=>hgAcerta(u,x,5).ok);A.forEach(x=>{if(!x.alive)return;hgDetona(x,ex,u);if(x.alive)hgCarga(x,1,u)})}});
- S("hange",2,{t:"Concede ESQUIVA por 2 turnos a todos os aliados. Sempre que um aliado ESQUIVAR de uma habilidade aplica CARGA EXPLOSIVA por 2 turnos em quem a usou.",
-  fn:u=>{const d=uq(u,"uq_hange_2")?3:2,i=G.u.indexOf(u);ally(u).forEach(a=>{add(a,"ESQ",d);add(a,"HGFUM",d);const y=a.st.find(z=>z.k=="HGFUM");if(y)y.v=i})}});
+ S("hange",2,{t:"Concede ESQUIVA por 1 turno a todos os aliados. Sempre que um aliado ESQUIVAR de uma habilidade aplica CARGA EXPLOSIVA por 2 turnos em quem a usou.",
+  fn:u=>{const d=uq(u,"uq_hange_2")?2:1,i=G.u.indexOf(u);ally(u).forEach(a=>{add(a,"ESQ",d);add(a,"HGFUM",d);const y=a.st.find(z=>z.k=="HGFUM");if(y)y.v=i})}});
  RES.hange.t=RES.hange.t.replace("dá ESQUIVA e RAIVA ao time","dá ESQUIVA ao time");
  /* Jin Woo */
  S("jw",0,{ki:2});S("jw",2,{ki:2});
@@ -8888,8 +9303,9 @@ async function csBotSrv(n){n=n||0;
 /* fim da partida da Casual: a mesma conta da ranqueada, com a tabela, o estado e o servidor da Casual */
 function csFimPartida(){try{if(G.sim||G.win==null)return;let m=null,eu=0;
  if(G.online){const d=(typeof O!="undefined"&&O.d)||null;
+  if(d&&d.cs&&!CSPVP)try{const x=JSON.parse(ls("za_cspvp")||"null");if(x&&x.sala===O.code)CSPVP=x}catch(e){}
   if(!d||!d.cs||!CSPVP||CSPVP.sala!==O.code)return;
-  eu=(G.me===0||G.me===1)?G.me:((O.seat===0||O.seat===1)?O.seat:null);if(eu==null)return;m=CSPVP;CSPVP=null}
+  eu=(G.me===0||G.me===1)?G.me:((O.seat===0||O.seat===1)?O.seat:null);if(eu==null)return;m=CSPVP;CSPVP=null;try{ls("za_cspvp",null)}catch(e){}}
  else{if(!G.csm||!G.csm.id||G.rkm)return;m=G.csm}
  rkCom("cs",()=>{if(m.feito||rkJaFoi(m.id))return;m.feito=1;
   if(G.win===2){if(m.bot&&!G.online&&rkSrv()&&O.db){const fe=rkRpc("rk_bot_empate");(async()=>{try{if(REC)recGuarda(m.id)}catch(e){}
@@ -10280,7 +10696,7 @@ function csAchou(r){CSQ.on=0;clearInterval(CSQ.poll);clearInterval(CSQ.tick);cle
  /* a83: o servidor novo manda o id da partida e o posto do rival na Casual; o resultado vai para cs_resultado */
  CSPVP=null;if(r&&typeof r.partida=="string"){const v=r.rival||{},st=rkCom("cs",rkLoad);
   CSPVP={id:r.partida,sala:r.sala,bot:0,oppNome:v.nome||"Adversário",oppMmr:+v.mmr||RKCFG_CS.mmr0,oppRank:+v.rank||null,oppDiv:+v.div||null,
-   oppPc:(v.pc==null?null:+v.pc),sea:st.sea,mmrAnt:st.mmr}}
+   oppPc:(v.pc==null?null:+v.pc),sea:st.sea,mmrAnt:st.mmr};try{ls("za_cspvp",JSON.stringify(CSPVP))}catch(e){}}
  try{sfx("achou")}catch(e){}
  const nome=(r.rival&&r.rival.nome)||"Adversário";
  csAceiteIni({bot:0,nome,sala:r.sala})}
@@ -10408,7 +10824,7 @@ async function csComecaBot(nome){const t=csTimeLer();
   oppRank:op.rank||null,oppDiv:op.div||null,oppPc:(op.pc!=null?op.pc:null),sv:(sv&&Number.isInteger(sv.sv))?sv.sv:null};
  botRecAnota(op.id,"cs");   /* a85 */
  if(!csTimeOk(t))return startDraft();          /* não deveria acontecer: a busca só começa com o time pronto */
- const b=csBotTime(),fd=csCampo();await csCampoPronto(fd);
+ const b=csBotTime(),fd=csCampo();bGrava(b);await csCampoPronto(fd);
  G.tm=[t.slice(),b];G.ann=t[0]===b[0]?1:0;G.dsnapN=null;G.intro=1;
  const k=G.fd;G.fd=fd;if(G.csm.sv!=null)G.curF=G.csm.sv&1;try{newGame()}finally{G.fd=k;G.curF=null}}
 /* sala da Fila Ranqueada Rápida: cada jogador publica o próprio time; o líder da sala abre a batalha quando os dois chegam */
@@ -10796,13 +11212,13 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
  const go=sub=>{MSUB=sub;MSEL=0;showMenu()},leave=f=>()=>{MSUB=null;MSEL=0;f()};
  const IT=MSUB=="play"?[["Jogar Offline","Sozinho ou com alguém no mesmo aparelho: Modo Draft e Modo Treino.",()=>go("off"),4,"off"],
   ["Jogar Online","O lobby da arena: entre na Fila Ranqueada Rápida, na Fila Ranqueada Draft valendo rank, ou crie uma sala para jogar com um amigo.",leave(showLobby),7,"gl"],
-  ["Modo PvE","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"ui_pve_desafios"],
+  ["Modo PvE","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas.",()=>go("dsf"),2,"ui_pve_desafios"],
   ["Voltar","Voltar ao menu principal.",()=>go(null),3,"bk"]]
  :MSUB=="off"?[["Modo Draft","Partida competitiva: votação e sorteio do campo, pré-líderes às cegas, bans, picks em dupla e ban final.",leave(()=>mmVs("Modo Draft",startDraft)),4,"dr"],
   ["Modo Treino","Monte os dois times como quiser, escolha o campo e teste combinações.",leave(()=>mmVs("Modo Treino",()=>{G.mode="t";G.scr="b";build()})),1,"tr"],
   ["Voltar","Voltar para a escolha de modo.",()=>go("play"),3,"bk"]]
  :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,PVIC[m]]).concat([["Voltar","Voltar para Jogar.",()=>{MSUB="play";MSEL=2;showMenu()},3,"bk"]])
- :[["Jogar","Escolha como quer jogar: offline no seu aparelho, online na arena ou no Modo PvE contra o bot.",()=>go("play"),4,"jg"],
+ :[["Jogar","Escolha como quer jogar: offline no seu aparelho, online na arena ou no Modo PvE.",()=>go("play"),4,"jg"],
   ["Notícias","Novos personagens, o que vem por aí, balanceamentos e eventos.",()=>nwOpen(),0,"nw"],["Personagens","Conheça todos os lutadores: habilidades, passivas e habilidades de líder.",showChars,2,"pe"],
   (ctLiberado("ecos")?["Ecos","Equipe Ecos nos seus personagens e deixe o time mais forte.",showInv,1,"iv"]:["Ecos","Desbloqueia no nível 5. Você ganha EXP de conta em toda partida, em qualquer modo.",()=>zToast("Desbloqueia no nível 5"),1,"iv"]),
   ["Patch de Balanceamento","Todas as mudanças nos personagens e nas regras do jogo, da mais nova para a mais antiga.",showPatch,6,"pa"],
@@ -10885,20 +11301,19 @@ function dFoto(X){try{if(!X||!X.bans)return null;
   bans:[((X.bans||[])[0]||[]).slice(),((X.bans||[])[1]||[]).slice()],
   fb:[(X.fb||[])[0]||null,(X.fb||[])[1]||null],lban:[(X.lban||[])[0]||null,(X.lban||[])[1]||null],
   lead:(X.lead||[]).slice(),nb:X.nb}}catch(e){return null}}
-function dBattle(){if(!D)return;G.tm=[0,1].map(t=>[D.lead[t]||"none"].concat(D.act[t]));G.ann=D.ann;const k=G.fd;G.fd=D.fd;
+function dBattle(){if(!D)return;G.tm=[0,1].map(t=>[D.lead[t]||"none"].concat(D.act[t]));G.ann=D.ann;const k=G.fd;G.fd=D.fd;if(G.bot)bGrava(G.tm[1]);
  /* foto do draft: o D some logo abaixo e o historico precisa dela no fim da partida */
  G.dsnapN=dFoto(D);
  D=null;dClear();G.intro=1;
  /* ranqueada contra bot aberta pelo servidor: quem comeca vem do sorteio de la (o servidor confere) */
  const svc=(!G.online&&rkEmJogo()&&G.rkm&&Number.isInteger(G.rkm.sv))?(G.rkm.sv&1):null;if(svc!=null)G.curF=svc;
  try{newGame()}finally{if(svc!=null)G.curF=null}G.fd=k}
-function botPre(){if(bOn())return bChoose(D,1,ROS.slice(),blv());return ROS.slice().sort((a,b)=>nz(LRV,b)-nz(LRV,a)).slice(0,3)}
-function botBan(){if(bOn())return bChoose(D,1,dOpts(),blv());return dOpts().sort((a,b)=>nz(DRV,b)-nz(DRV,a))[0]}
-function botPick(){if(bOn())return bChoose(D,1,dOpts(),blv());const mine=D.picks[1],mc=mine.map(k=>cls(k)[0]),sup=mine.some(k=>cls(k).some(c=>c=="Tanque"||c=="Suporte"));
- return dOpts().map(k=>{let v=nz(DRV,k);if(!mc.includes(cls(k)[0]))v+=1;if(!sup&&cls(k).some(c=>c=="Tanque"||c=="Suporte"))v+=1.5;return[k,v]}).sort((a,b)=>b[1]-a[1])[0][0]}
-function botLead(){if(bOn())return bChoose(D,1,D.pl.slice(),blv());return D.pl.slice().sort((a,b)=>nz(LRV,b)-nz(LRV,a))[0]}
-function botFban(s){if(bOn()){const op=D.picks[1-s].concat(D.lead[1-s]?[D.lead[1-s]]:[]);const X=Object.assign({},D,{ph:"fban"});return bChoose(X,s,op,blv())}const o=1-s,l=D.lead[o];if(l&&(LRV[l]||5)>=8&&Math.random()<.4)return l;return D.picks[o].slice().sort((a,b)=>nz(DRV,b)-nz(DRV,a))[0]}
-function botNewLead(t){if(bOn()){const X=Object.assign({},D,{ph:"newlead"});return bChoose(X,t,D.picks[t].slice(),blv())}const v=k=>(LRV[k]||5)-(DRV[k]||5)*.6;return D.picks[t].slice().sort((a,b)=>v(b)-v(a))[0]}
+function botPre(){return bChoose(D,1,ROS.slice(),blv())}
+function botBan(){return bChoose(D,1,dOpts(),blv())}
+function botPick(){return bChoose(D,1,dOpts(),blv())}
+function botLead(){return bChoose(D,1,D.pl.slice(),blv())}
+function botFban(s){return bChoose(Object.assign({},D,{ph:"fban"}),s,D.picks[1-s].concat(D.lead[1-s]?[D.lead[1-s]]:[]),blv())}
+function botNewLead(t){return bChoose(Object.assign({},D,{ph:"newlead"}),t,D.picks[t].slice(),blv())}
 function dToggle(k){if(D&&D.spec)return;sfx("sel");if(need()==1)D.sel=[k];else{const i=D.sel.indexOf(k);if(i>=0)D.sel.splice(i,1);else if(D.sel.length<need())D.sel.push(k)}dRender()}
 function dStatus(){const w=dn(D.who);switch(D.ph){case"fvote":return w+" escolhe 2 campos às cegas";case"field":return D.rolled?"Campo sorteado · o draft começa em seguida":"Sorteando o campo de batalha";case"pre":return w+" escolhe 3 pré-líderes às cegas";case"prerev":return"Pré-líderes revelados";
  case"seq":{const st=D.seq[D.si],p=D.seq[D.si-1];return st.t=="ban"?"Ban · vez de "+w:"Pick "+(p&&p.t=="pick"&&p.s==st.s?2:1)+" de 2 · vez de "+w}
@@ -11206,7 +11621,7 @@ async function oVolta(){try{
 }catch(e){O.voltando=0}}
 /* apaga a partida guardada: um lugar so, para nunca sobrar meia informacao */
 /* a partida guardada ja terminou: nao ha para onde voltar */
-function txAcabou(d){try{return !!(d&&d.st&&/"win":\s*[01]\b/.test(d.st))}catch(e){return 0}}
+function txAcabou(d){try{return !!(d&&d.st&&/"win":\s*[012]\b/.test(d.st))}catch(e){return 0}}
 function roomEsquece(){try{ls("za_room",null);ls("za_room_seat",null)}catch(e){}try{sessionStorage.removeItem("za_room_t");sessionStorage.removeItem("za_room_seat_t")}catch(e){}try{reconBarra(0)}catch(e){}}
 /* a partida em andamento fica guardada tambem na aba: se o navegador perder a gravacao ao recarregar, a volta ainda acha a sala */
 function roomCod(){const c=ls("za_room");if(c)return c;try{return sessionStorage.getItem("za_room_t")||null}catch(e){return null}}
@@ -11449,7 +11864,9 @@ function oApply(){const d=O.d;if(!d)return;if(O.eaSeen===undefined)O.eaSeen=d.ea
  if(!O.inRoom&&d.ph=="lobby"&&!O.claiming&&!O.left){O.claiming=1;oClaimSlot().finally(()=>{O.claiming=0})}
  if(oIsHost()&&d.ph=="lobby"&&!O.busy){const all=d.p0&&d.p1&&d.lr0&&d.lr1;if(all&&!d.cd){O.busy=1;O.ref.update({cd:Date.now()+3600}).then(oAfterWrite,()=>{O.busy=0})}else if(!all&&d.cd){O.busy=1;O.ref.update({cd:0}).then(oAfterWrite,()=>{O.busy=0})}}
  if(d.ph=="battle"&&d.st&&(O.seat!=null||O.inRoom)&&!(O.seat==null&&O.specOut&&O.specOut===d.gid)){if(d.gid===G.gid&&(d.seq||0)===(G.seq||0)&&!O.bst&&d.st)O.bst=d.st;
-  if(d.gid!==G.gid||(d.seq||0)>(G.seq||0)){const nw=d.gid!==G.gid;
+  /* a200: outra versão com o mesmo número da que este aparelho enviou: confere a da sala a partir do estado anterior */
+  if(d.gid===G.gid&&(d.seq||0)===(G.seq||0)&&O.bst&&d.st!==O.bst&&O.meuUlt&&d.pv===O.meuUlt.pv&&(G.seq||0)===O.meuUlt.pv+1&&O.meuUlt.base){O.bst=O.meuUlt.base;G.seq=O.meuUlt.pv;if(O.retry&&O.retry.seq===d.seq){O.retry=null;O.err="";O.sending=0}}
+  if(d.gid!==G.gid||(d.seq||0)>(G.seq||0)){const nw=d.gid!==G.gid;if(nw)G.pve=null;
    /* reconectou com a partida ja andada: a apresentacao dos times sai da frente */
    if(!nw&&G.inOn)try{inEnd()}catch(e){}
    /* a jogada do adversario so vale se for possivel: refaz o turno aqui e compara */
@@ -11506,7 +11923,7 @@ async function oClaim2(){try{await O.ref.update({p1:O.pid});ss("za_seat_"+O.code
 function oPickSeat(s){O.seat=s;O.ask=null;ss("za_seat_"+O.code,String(s));oApply();oRender()}
 async function oBack(){try{await O.ref.update({ph:"lobby",r0:false,r1:false,lr0:false,lr1:false,cd:0,note:""})}catch(e){O.err="Não foi possível voltar à sala.";render()}}
 async function oPush(){if(!G.online||!O.ref)return;const body={st:ser(),seq:(G.seq||0)+1,pv:(G.seq||0),ac:OAC?JSON.stringify(OAC):"",at:Date.now()};OAC=null;O.meuUlt={base:O.bst,st:body.st,ac:body.ac,pv:body.pv};G.seq=body.seq;O.bst=body.st;O.retry=body;O.sending=1;render();
- try{await O.ref.update(body);O.retry=null;O.err=""}catch(e){O.err="A jogada não foi enviada ("+(e&&e.code||"erro")+"). Toque em Reenviar."}O.sending=0;render()}
+ try{await O.ref.update(body);O.retry=null;O.err=""}catch(e){if(O.retry===body)O.err="A jogada não foi enviada ("+(e&&e.code||"erro")+"). Toque em Reenviar."}O.sending=0;render()}
 async function oResend(){if(!O.retry)return;O.sending=1;render();try{await O.ref.update(O.retry);O.retry=null;O.err=""}catch(e){O.err="Ainda não foi possível enviar. Verifique a conexão e tente de novo."}O.sending=0;render()}
 function oConcede(){if(!G.online||G.win!=null)return;oAcMarca("rend",G.me);if(EVS.on)EVS.rend=G.me;mtQuit=1;G.win=1-G.me;G.q=[];G.sel=null;log(pn(G.me)+" se rendeu");oPush()}
 /* ===== Relógio do turno: 60s, e menos a cada turno que o jogador deixa passar ===== */
@@ -11557,7 +11974,7 @@ function tEstoura(){try{
  tFalta(s);
  log((s===tEu()?"Você":pn(s))+" demorou demais: o turno passou"+(n?" com "+n+" habilidade"+(n>1?"s":"")+" já escolhida"+(n>1?"s":""):" sem jogar"));
  try{zToast(s===tEu()?"Tempo esgotado: o turno passou.":"O tempo de "+pn(s)+" acabou.")}catch(e){}
- G.cl="";_endTurn();if(!G.online){recDepois();rtGuarda()}oPush()
+ G.cl="";_endTurn();if(CL){TMR.clT=G.gid+"|"+G.t;return}/* a200: o Clash abriu; a jogada sai quando ele acabar */if(!G.online){recDepois();rtGuarda()}oPush()
 }catch(e){}}
 if(typeof setInterval=="function")setInterval(()=>{try{tCheca()}catch(e){}},250);
 let LVL="",LVT=0,LVK="";
@@ -11582,7 +11999,7 @@ const _newGameR=newGame;newGame=function(){if(!G._pveNovo)G.pve=null;G._pveNovo=
  G.cl="";
  if(recVale()){G.rsOff=1;G.gid=recNovoId();G.afk=[0,0];G.porTempo=0}else if(!G.online)G.rsOff=0;
  rtTira();const r=_newGameR.apply(this,arguments);try{recIni(fd)}catch(e){REC=null}setTimeout(()=>{try{rtGuarda()}catch(e){}},60);return r};
-const _endTurn=endTurn;endTurn=function(){if(G.online&&(G.cur!==G.me||O.sending||O.retry))return;if(G.scr=="p"&&G.win==null&&!RFZ&&clAntes())return;if(G.online){oAcMarca("t",G.me);tZera(G.cur)}else recMarca("t");G.cl="";const w=G.win;_endTurn();if(!G.online){recDepois();rtGuarda()}if(G.online&&(G.win!==w||G.scr=="p"))oPush()};
+const _endTurn=endTurn;endTurn=function(){if(G.online&&(G.cur!==G.me||O.sending||O.retry))return;if(G.scr=="p"&&G.win==null&&!RFZ&&clAntes())return;const tmp=TMR.clT&&TMR.clT===G.gid+"|"+G.t;TMR.clT="";if(tmp){if(G.online)oAcMarca("tempo",G.me);else recMarca("tempo")}else if(G.online){oAcMarca("t",G.me);tZera(G.cur)}else{recMarca("t");tZera(G.cur)}G.cl="";const w=G.win;_endTurn();if(!G.online){recDepois();rtGuarda()}if(G.online&&(G.win!==w||G.scr=="p"))oPush()};
 
 /* ===== Partida contra bot conferida no servidor =====
    O aparelho grava como a partida comecou (o estado e o que foi usado para monta-lo) e cada jogada
@@ -11605,7 +12022,7 @@ function recRend(L){if(REC&&!G.online)REC.t.push({k:"rend",by:L})}
 function recGuarda(id){if(!REC||!id)return;
  const pk={id,v:String(window.ZA_VER||"dev"),par:REC.par,ini:REC.ini,t:REC.t.map(x=>({k:x.k,by:x.by,q:x.q,pre:x.pre})),at:Date.now()};REC=null;
  try{let a=JSON.parse(ls(RECQ)||"[]");if(!Array.isArray(a))a=[];a=a.filter(x=>x&&x.id!==id&&Date.now()-(x.at||0)<7*864e5);a.push(pk);
-  while(a.length>12)a.shift();ls(RECQ,JSON.stringify(a))}catch(e){}}
+  while(a.length>30)a.shift();for(;;){const j=JSON.stringify(a);try{localStorage.setItem(RECQ,j);break}catch(e){if(a.length<=1){ls(RECQ,j);break}a.shift()}}}catch(e){}}
 function recLer(id){try{const a=JSON.parse(ls(RECQ)||"[]");return(Array.isArray(a)?a:[]).find(x=>x&&x.id===id)||null}catch(e){return null}}
 function recTira(id){try{const a=JSON.parse(ls(RECQ)||"[]");ls(RECQ,JSON.stringify((Array.isArray(a)?a:[]).filter(x=>x&&x.id!==id)))}catch(e){}}
 /* manda para o servidor conferir. Sem resposta (rede): erro, e quem chamou tenta de novo depois.
@@ -11632,7 +12049,7 @@ function rtGuarda(){try{if(G.pve||!recVale()||G.win!=null||G.scr!="p"||!REC||!RE
 function rtValida(x){if(!x||!x.cx||!x.rec||!x.rec.st||!Array.isArray(x.rec.t))return 0;
  if(x.v!==String(window.ZA_VER||"dev"))return 0;
  const idade=Date.now()-(+x.ini||0);if(!(idade>=0))return 0;
- if(x.cx.rkm&&x.cx.rkm.id){if(idade>RTMIN*60000)return 0}else if(idade>RTHORAS*3600000)return 0;
+ if((x.cx.rkm&&x.cx.rkm.id)||(x.cx.csm&&x.cx.csm.id)){if(idade>RTMIN*60000)return 0}else if(idade>RTHORAS*3600000)return 0;
  /* a conta nao e conferida aqui: ao abrir, a sessao ainda nao carregou. O servidor recusa partida de outra conta. */
  return 1}
 function rtRetoma(){const x=rtLer();if(!x)return 0;
@@ -11694,7 +12111,8 @@ function oAcMarca(k,by){try{OAC={k,by,q:k=="rend"?[]:oAcQ(),pre:k=="rend"?null:o
 /* referencia a um personagem dentro de um efeito: {"__u":n} e n sao o mesmo personagem */
 const oCanon=v=>JSON.stringify(v==null?null:v).replace(/\{"__u":(-?\d+)\}/g,"$1");
 function oDifere(A,B){const L=[];
- ["t","cur","win","ki","zk","zg","tc","afk","sbcd","lvki","cpsv","kz","zs","zd","dr","lead","cf","rs","porTempo"].forEach(k=>{if(JSON.stringify(A[k]==null?null:A[k])!==JSON.stringify(B[k]==null?null:B[k]))L.push(k)});
+ ["t","cur","win","ki","zk","zg","tc","afk","sbcd","lvki","cpsv","kz","zs","zd","dr","lead","cf","rs","porTempo","tDano","kzu","zdu","zkLT"].forEach(k=>{if(JSON.stringify(A[k]==null?null:A[k])!==JSON.stringify(B[k]==null?null:B[k]))L.push(k)});
+ ["zeZ","rep"].forEach(k=>{if(oCanon(A[k])!==oCanon(B[k]))L.push(k)});
  const ua=A.u||[],ub=B.u||[];if(ua.length!==ub.length)L.push("u.n");
  ua.forEach((x,i)=>{const y=ub[i]||{};new Set(Object.keys(x).concat(Object.keys(y))).forEach(k=>{if(OVSKIPU[k])return;
   if(oCanon(x[k])!==oCanon(y[k]))L.push("u"+i+"."+k)})});
@@ -11836,7 +12254,7 @@ function pveInicio(s,k0){const P=G.pve;if(!P)return;const m=P.mods||{};
 /* conferência no servidor: a jogada do bot tem de ser a que o cérebro dele faria naquele estado */
 function pveConfBot(st,a){try{des(st);Object.assign(G,{bot:1,online:0,mode:"d",rsOff:1,sim:0,bp:0});G.q=[];G.sel=null;pveBotPensa();
   const q=JSON.stringify(oAcQ()),pre=JSON.stringify(oAcPreDe(st));G.q=[];
-  return (q===JSON.stringify(a.q==null?[]:a.q)&&pre===JSON.stringify(a.pre==null?null:a.pre))?"":"jogada do bot diferente"}catch(e){return "erro no bot: "+String(e&&e.message||e).slice(0,60)}}
+  return (q===JSON.stringify((a.q==null?[]:a.q).map(x=>{if(!x||typeof x!="object"||!("cl" in x))return x;const y=Object.assign({},x);delete y.cl;return y}))&&pre===JSON.stringify(a.pre==null?null:a.pre))?"":"jogada do bot diferente"}catch(e){return "erro no bot: "+String(e&&e.message||e).slice(0,60)}}
 /* o que fica para a próxima luta (Torre, Sobrevivência, Boss rush): tirado do estado final refeito no servidor */
 function pveFimEst(){return{u:G.u.filter(x=>x.s===0&&!x.sb).map(x=>({c:x.c,hp:Math.max(0,x.hp|0),mx:x.mx|0,v:x.alive?1:0})),ki:G.ki[0]|0,zk:G.zk[0]|0,tc:G.tc[0]|0,t:G.t|0}}
 /* por personagem (Desafios do mês): eliminações duplas/triplas feitas por ele (mk; tri = só triplas), se ele caiu,
@@ -11851,34 +12269,34 @@ const PVE={hub:null,fim:null,em:0,erro:""};
 const pvOn=()=>cqOn()||!!PVE.dm;
 const PVN={torre:"Torre de Ânima",sobre:"Sobrevivência",boss:"Boss rush",mut:"Mutador da semana",dia:"Desafio do dia",sorteio:"Sorteio total",espelho:"Modo Espelho"};
 const PVD={
- torre:"15 andares seguidos contra times de bots. Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba. Chefes nos andares 5, 10 e 15, com HP extra e modificadores em cada personagem; checkpoint no 5 e no 10.",
- sobre:"Fila sem fim de bots, cada um mais difícil que o anterior, sempre com o mesmo time. A cada 5 bots vencidos, os personagens de pé recuperam 15% do HP máximo.",
+ torre:"15 andares seguidos contra times adversários. Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba. Chefes nos andares 5, 10 e 15, com HP extra e modificadores em cada personagem; checkpoint no 5 e no 10.",
+ sobre:"Fila sem fim de adversários, cada um mais difícil que o anterior, sempre com o mesmo time. A cada 5 adversários vencidos, os personagens de pé recuperam 15% do HP máximo.",
  boss:"Os 5 times especiais em sequência, sem pausa, cada um com o seu modificador. Um time só, montado antes, e o HP não volta entre as lutas.",
- mut:"Uma regra nova toda segunda-feira (Brasília), igual para todos, contra o bot no nível Extremo. Vale o menor número de turnos seus para vencer.",
- dia:"Um time fixo contra um time fixo de bot, iguais para todos, com uma meta do dia. A primeira tentativa do dia vale EXP; as outras são só para jogar.",
- sorteio:"Os dois times são sorteados na hora e você joga contra o bot no nível Extremo. Dá para sortear de novo uma vez antes de aceitar.",
- espelho:"O bot joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo."};
+ mut:"Uma regra nova toda segunda-feira (Brasília), igual para todos, contra o adversário no nível Extremo. Vale o menor número de turnos seus para vencer.",
+ dia:"Um time fixo contra um time adversário fixo, iguais para todos, com uma meta do dia. A primeira tentativa do dia vale EXP; as outras são só para jogar.",
+ sorteio:"Os dois times são sorteados na hora e você joga contra o adversário no nível Extremo. Dá para sortear de novo uma vez antes de aceitar.",
+ espelho:"O adversário joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo."};
 const PVMS=["torre","sobre","boss","mut","dia","sorteio","espelho"];
-const PVS={torre:"Suba os 15 andares; cada andar é uma luta nova. Chefes no 5, no 10 e no 15.",sobre:"Quantos bots seguidos o seu time aguenta?",
+const PVS={torre:"Suba os 15 andares; cada andar é uma luta nova. Chefes no 5, no 10 e no 15.",sobre:"Quantos adversários seguidos o seu time aguenta?",
  boss:"Os 5 chefes em sequência, cada um com o seu modificador.",mut:"Uma regra nova toda segunda-feira, igual para todos, com ranking.",
- dia:"Os mesmos times para todos, uma meta por dia e sequência de dias.",sorteio:"Os dois times sorteados na hora, contra o bot no Extremo.",
- espelho:"O bot joga com o seu time e o seu líder."};
+ dia:"Os mesmos times para todos, uma meta por dia e sequência de dias.",sorteio:"Os dois times sorteados na hora, contra o adversário no Extremo.",
+ espelho:"O adversário joga com o seu time e o seu líder."};
 const PVC={
  torre:["Monte o time uma vez: líder e 3 personagens. Ele vale até o fim da subida.","Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba.",
   "São 15 andares: 1 a 4 no nível Médio, 6 a 9 no Difícil, 11 a 14 no Extremo.",
   "Chefes no andar 5 (3 personagens, +50 de HP, 1 modificador cada), no 10 (2 personagens, +100 de HP, 2 modificadores cada) e no 15 (1 personagem, +200 de HP, imune a debuffs, 3 modificadores). Os chefes mudam a cada subida.",
   "Checkpoint no andar 5 e no 10: se o time cair, dá para recomeçar dele com o time recuperado, uma vez por dia.","O recorde é o andar mais alto da temporada; quem zera fica com o menor número de turnos."],
- sobre:["Fila sem fim de bots com o mesmo time, sem recuperar entre as lutas.","Bots 1 a 3 no Médio, 4 a 7 no Difícil, 8 em diante no Extremo.",
-  "A cada 5 bots vencidos, quem está de pé recupera 15% do HP máximo.","Do bot 11 em diante, o bot ganha REDUÇÃO DE DANO: +5% a cada 5 bots, até 30%.","O recorde é o número de bots vencidos."],
+ sobre:["Fila sem fim de adversários com o mesmo time, sem recuperar entre as lutas.","Adversários 1 a 3 no Médio, 4 a 7 no Difícil, 8 em diante no Extremo.",
+  "A cada 5 adversários vencidos, quem está de pé recupera 15% do HP máximo.","Do adversário 11 em diante, o adversário ganha REDUÇÃO DE DANO: +5% a cada 5 adversários, até 30%.","O recorde é o número de adversários vencidos."],
  boss:["Os 5 chefes em ordem: Guerreiros Z, Deuses do Universo, Vila da Folha, Tropa de Exploração e Convidados.","Cada chefe tem um modificador, mostrado antes da luta. Todos no Extremo.",
   "Um time só, montado antes. Ao vencer um chefe, quem está de pé recupera 50% do HP máximo; quem caiu fica fora.",
   "Antes do primeiro chefe e depois de cada chefe vencido, escolha 1 melhoria entre 3 (dá para sortear de novo 1 vez). Ela vale até o fim da corrida.","O recorde é o menor total de turnos para vencer os 5."],
- mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O bot joga no Extremo.",
+ mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O adversário joga no Extremo.",
   "Pode jogar quantas vezes quiser: o seu recorde é o menor número de turnos para vencer.","Quem vence ganha o título Mestre do Mutador e entra no ranking da semana, na ordem de chegada."],
- dia:["Um time seu e um time do bot, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O bot joga no Difícil.",
+ dia:["Um time seu e um time adversário, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O adversário joga no Difícil.",
   "A primeira tentativa do dia vale EXP; as outras são só para jogar.","Vencer dias seguidos forma uma sequência, com bônus em 3, 7, 14 e 30 dias. Uma falta por semana não quebra a sequência."],
- sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O bot joga no Extremo. A primeira vitória do dia vale EXP."],
- espelho:["Você monta o time e o bot joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O bot joga no Extremo.","A primeira vitória do dia vale EXP."]};
+ sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O adversário joga no Extremo. A primeira vitória do dia vale EXP."],
+ espelho:["Você monta o time e o adversário joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O adversário joga no Extremo.","A primeira vitória do dia vale EXP."]};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad"};
 Object.assign(IMG,{ui_pve_desafios:"media/c72e14f3e242af224294ed217f035141.png",ui_pve_torre:"media/e866479c8eac965be16ce9c5ad82cc14.png",ui_pve_sobrevivencia:"media/9519867a163eb2de00068875c3f3894d.png",ui_pve_boss_rush:"media/fdfd5c1c05282e499dba80d7f517d942.png",ui_pve_mutadores:"media/78eee7eaea5ddb876c45dbe22a4c59b3.png",ui_pve_desafio_do_dia:"media/fa38c2c1fff91e7bac810a2cc2e99824.png",ui_pve_sorteio_total:"media/3f417b3ddec81a5a36a693974c3c679f.png",ui_pve_espelho:"media/2d729bd9f5ee98f0c02524fea9b90f60.png",ui_pve_desafios_por_personagem:"media/a708741d88bb35948b48cf6f4be4bc28.png",ui_pvp_honra:"media/418a9d0a7e816e1e03d8267f93e6bc40.png",ui_pvp_serie_de_promocao:"media/6bf87d7ce773d20b60183c161089c168.png",ui_pvp_ranking_por_personagem:"media/481c3ca3bbb7f5dcadcd8bdfaace8bc9.png",ui_pvp_inatividade:"media/081887fc1038152b79f55cbf0fe102e7.png",ui_pvp_conquistas:"media/93183f995ca4a0dc8aedb28f0b6fc02f.png",ui_pvp_missoes_semanais:"media/f7d60b732e764fc518f5f560d0bc13eb.png",ui_pvp_recompensa_de_temporada:"media/c374f30bdd3aee57f90a990085772212.png"});
 const PVIC={torre:"ui_pve_torre",sobre:"ui_pve_sobrevivencia",boss:"ui_pve_boss_rush",mut:"ui_pve_mutadores",dia:"ui_pve_desafio_do_dia",sorteio:"ui_pve_sorteio_total",espelho:"ui_pve_espelho",pers:"ui_pve_desafios_por_personagem"};
@@ -11929,7 +12347,7 @@ function pvUpLista(up){const ks=Object.keys(up||{}).filter(k=>PVUP[k]&&up[k]>0);
 function pvModsTxt(L){const o=[],m=(L&&L.mods)||{};if(!L)return o;Object.keys(PVMOD).forEach(k=>{if(m[k]>0)o.push([PVMOD[k][0],PVMOD[k][1](m[k])])});
  if(L.mut&&PVREG[L.mut])o.push([PVREG[L.mut],(L.mnome||"Mutador")+(L.mdescr?": "+L.mdescr:"")]);if(L.qr)o.push(["ui_coroa","Sem modificador (Quebra-regra)"]);
  pvBmTxt(L).forEach(([k,ms])=>o.push([PVBM[ms[0]]?PVBM[ms[0]][0]:"ui_dmg",shn(k)+": "+ms.map(x=>PVBM[x][1]+" ("+PVBM[x][2]+")").join(", ")]));return o}
-/* dentro da luta: o modificador fica embaixo do nome do bot e as melhorias embaixo do seu */
+/* dentro da luta: o modificador fica embaixo do nome do adversário e as melhorias embaixo do seu */
 function pveChips(s){const P=G.pve;if(!P)return "";let t="";
  if(s===1){const md=pvModsTxt(P);if(md.length)t="<span class='pvchip' data-pv='1'>"+pvIc(md[0][0],"pvchi")+"<b>"+escH(md.length>1?md.length+" modificadores":(P.mut&&PVREG[P.mut]?(P.mnome||"Mutador"):md[0][1]))+"</b></span>"}
  else{const ks=Object.keys(P.up||{}).filter(k=>PVUP[k]&&P.up[k]>0);if(ks.length)t="<span class='pvchip pvchu' data-pv='0'>"+pvIc("ui_pve_boss_rush","pvchi")+"<b>"+ks.length+" melhoria"+(ks.length>1?"s":"")+"</b></span>"}
@@ -11943,7 +12361,7 @@ function pvEscolheUp(D,done){const old=document.getElementById("surc");if(old)ol
  const pinta=()=>{b.innerHTML="";b.append(pvTopo("boss"),mk("div","cqbadge","Boss rush"),mk("div","surt","Escolha uma melhoria"),
    mk("p","surp",(of.n?"Chefe "+of.n+" de 5 vencido. ":"Antes do primeiro chefe. ")+"A melhoria vale até o fim da corrida."));
   const g=mk("div","dsfupg");(of.ops||[]).forEach(k=>{const d=PVUP[k];if(!d)return;const n=+up[k]||0;
-   const e=mk("button","dsfupc",pvIc(d[0],"dsfupi")+"<b>"+escH(d[1])+"</b><span>"+escH(d[2])+"</span>"+(n?"<small>Você já tem "+n+"×</small>":"")+"<em>"+((PVUPMAX[k]||1)>1?"acumula":k==="sf"?"uso único":"")+"</em>");
+   const e=mk("button","dsfupc",pvIc(d[0],"dsfupi")+"<b>"+escH(d[1])+"</b><span>"+escH(d[2])+"</span>"+(n?"<small>Você já tem "+n+"×</small>":"")+"<em>"+((PVUPMAX[k]||1)>1?"acumula":"")+"</em>");
    e.disabled=!!ocup;e.onclick=()=>escolhe(k);g.append(e)});b.append(g);
   const bt=mk("div","qobt"),rr=mk("button","",of.rr?"Já sorteou nesta fase":"Sortear de novo (1×)"),dp=mk("button","","Escolher depois");
   rr.disabled=!!of.rr||!!ocup;rr.onclick=sorteia;dp.onclick=()=>{ov.remove();try{if(G.scr==="pve")showDesafios("boss")}catch(e){}};bt.append(rr,dp);b.append(bt)};
@@ -11994,11 +12412,11 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
   else{jogar("Nova subida",()=>pvEscolhe("torre",null,t=>pvLuta("torre",{time:t})),"lam-g");
    if(T.ck_pode)jogar("Recomeçar do andar "+(T.ck+1),()=>pvLuta("torre",{checkpoint:true}));else if(T.ck)info="<p class='dsfst'>Checkpoint do andar "+T.ck+" já usado hoje.</p>"}
   pr=fnum(pvVal("torre_andar"))+" de EXP por andar e "+fnum(pvVal("torre_chefe"))+" por chefe · títulos ao vencer os andares 5, 10 e 15 e baú ao zerar"}
- else if(m==="sobre"){const S=H.sobre;rec=S.rec?"Recorde: <b>"+fnum(S.rec)+" bots</b>":"Ainda sem recorde";
-  if(S.corrida){info="<p class='dsfst'>Corrida em andamento: <b>"+fnum(S.corrida.n)+" bots vencidos</b></p>"+pvTime([S.corrida.time[0]].concat(S.corrida.vivos),S.corrida.car&&S.corrida.car.hp);
+ else if(m==="sobre"){const S=H.sobre;rec=S.rec?"Recorde: <b>"+fnum(S.rec)+" adversários</b>":"Ainda sem recorde";
+  if(S.corrida){info="<p class='dsfst'>Corrida em andamento: <b>"+fnum(S.corrida.n)+" adversários vencidos</b></p>"+pvTime([S.corrida.time[0]].concat(S.corrida.vivos),S.corrida.car&&S.corrida.car.hp);
    jogar("Continuar",()=>pvLuta("sobre",{}),"lam-g");jogar("Encerrar corrida",()=>pvEncerra("sobre",repinta))}
   else jogar("Começar",()=>pvEscolhe("sobre",null,t=>pvLuta("sobre",{time:t})),"lam-g");
-  pr=fnum(pvVal("sobre_bot"))+" de EXP por bot · títulos em 10, 25 e 50 bots"}
+  pr=fnum(pvVal("sobre_bot"))+" de EXP por adversário · títulos em 10, 25 e 50 adversários"}
  else if(m==="boss"){const B=H.boss;rec=B.rec?"Recorde: <b>"+fnum(B.rec)+" turnos</b> para zerar":"Ainda sem recorde";
   info="<div class='dsfchefes'>"+(B.chefes||[]).map((x,i)=>"<span class='"+(B.corrida&&i<B.corrida.n?"ok":"")+"' title='"+escH(x.nome+": "+x.mnome)+"'>"+pvFace(x.time[1])+"<small>"+escH(x.nome)+"</small></span>").join("")+"</div>";
   if(B.corrida){info+="<p class='dsfst'>Em andamento: <b>"+B.corrida.n+" de 5</b> · "+fnum(B.corrida.turnos)+" turnos</p>";jogar("Continuar",()=>pvBossSegue(),"lam-g");jogar("Desistir",()=>pvEncerra("boss",repinta))}
@@ -12006,12 +12424,12 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
   pr=fnum(pvVal("boss_luta"))+" de EXP por chefe e "+fnum(pvVal("boss_zerar"))+" ao zerar · título ao zerar"}
  else if(m==="mut"){const M=H.mut;rec=M.rec!=null?"Seu recorde da semana: <b>"+fnum(M.rec)+" turnos</b>":"Ainda sem vitória nesta semana";
   info="<div class='dsfreg'>"+pvIc(PVREG[M.regra]||"ui_coroa","dsfmi")+"<span><b>"+escH(M.nome)+"</b><br>"+escH(M.descr)+"</span></div>"
-   +"<p class='dsfst'>"+(M.regra==="campo"?"Campo da semana: <b>"+escH(pvCampo(M.campo))+"</b>":"Campo sorteado a cada luta")+" · bot "+pvBlv(4)+"</p>"+pvTime(M.time_bot);
+   +"<p class='dsfst'>"+(M.regra==="campo"?"Campo da semana: <b>"+escH(pvCampo(M.campo))+"</b>":"Campo sorteado a cada luta")+" · adversário "+pvBlv(4)+"</p>"+pvTime(M.time_bot);
   jogar(M.ganhou?"Melhorar o recorde":"Jogar",()=>pvEscolhe("mut",M.regra,t=>pvLuta("mut",{time:t})),"lam-g");
   pr=(M.ganhou?"EXP da semana já recebida":fnum(pvVal("mut_vitoria"))+" de EXP na primeira vitória da semana")+" · título Mestre do Mutador ao vencer"}
  else if(m==="dia"){const D=H.dia,sq=D.seq||{};rec="Sequência: <b>"+fnum(sq.n||0)+" dia"+((sq.n||0)===1?"":"s")+"</b>"+(sq.melhor?" · melhor "+fnum(sq.melhor):"")+(sq.folga?" · dia de folga disponível nesta semana":"");
   info="<p class='dsfst'>Meta: <b>"+escH((D.meta&&D.meta.texto)||"")+"</b></p><div class='dsfvs'>"+pvTime(D.time_jog)+"<i>VS</i>"+pvTime(D.time_bot)+"</div>"
-   +"<p class='dsfst'>Campo: "+escH(pvCampo(D.campo))+" · bot "+pvBlv(3)+" · "+(D.tent?D.tent+" tentativa"+(D.tent>1?"s":"")+" hoje":"nenhuma tentativa hoje")+"</p>";
+   +"<p class='dsfst'>Campo: "+escH(pvCampo(D.campo))+" · adversário "+pvBlv(3)+" · "+(D.tent?D.tent+" tentativa"+(D.tent>1?"s":"")+" hoje":"nenhuma tentativa hoje")+"</p>";
   jogar(D.tent?"Jogar de novo (sem recompensa)":"Jogar",()=>pvLuta("dia",{}),"lam-g");
   pr="Primeira tentativa do dia: "+fnum(pvVal("dia_meta"))+" de EXP com a meta ("+fnum(pvVal("dia_vitoria"))+" só com a vitória) · bônus nas sequências de 3, 7, 14 e 30 dias · títulos em 7 e 30"}
  else if(m==="sorteio"){const S=H.sorteio;rec=S.premio?"Recompensa de hoje já recebida":"Recompensa de hoje disponível";
@@ -12022,6 +12440,7 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
  else if(m==="espelho"){const E=H.espelho;rec=E.premio?"Recompensa de hoje já recebida":"Recompensa de hoje disponível";
   jogar("Montar o time",()=>pvEscolhe("espelho",null,t=>pvLuta("espelho",{time:t})),"lam-g");pr=fnum(pvVal("espelho"))+" de EXP na primeira vitória do dia"}
  if(H.ranking!==false&&PVRKD[m])jogar("Ranking",()=>pvRank(m));
+ if(repinta&&repinta.dados)return{rec,pr,bt};
  const X=H.xp||{};
  c.innerHTML="<div class='dsfban'><div class='dsfbg' style=\"background-image:url('"+(IMG["fd_"+cp]||"")+"')\"></div>"+pvIc(ic,"dsfbi")
   +"<div class='dsfbx'><small>Modo PvE</small><b>"+PVN[m]+"</b><p class='dsfd'>"+PVD[m]+"</p>"
@@ -12039,7 +12458,7 @@ function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="sur
   if(regra==="um_anime"){const u=T.find(x=>x);if(u&&cqUni(u)!==cqUni(k))return false}return true};
  if(T.some(k=>k&&!(()=>{const t=T;T=T.map(x=>x===k?null:x);const p=pode(k);T=t;return p})()))T=[null,null,null,null];
  b.append(pvTopo(m),mk("div","cqbadge",PVN[m]),mk("div","surt","Monte o seu time"));
- const nota=regra==="sem_tanque"?"Mutador da semana: nenhum Tanque.":regra==="um_anime"?"Mutador da semana: os 4 do time do mesmo anime.":m==="espelho"?"O bot vai jogar com este mesmo time e o mesmo líder.":"O time vale até o fim da corrida.";
+ const nota=regra==="sem_tanque"?"Mutador da semana: nenhum Tanque.":regra==="um_anime"?"Mutador da semana: os 4 do time do mesmo anime.":m==="espelho"?"O adversário vai jogar com este mesmo time e o mesmo líder.":"O time vale até o fim da corrida.";
  b.append(mk("p","surp",nota));
  const sl=mk("div","dsfslots"),gr=mk("div","dsfgrade"),bt=mk("div","qobt");
  const pinta=()=>{sl.innerHTML="";["Líder","Personagem 1","Personagem 2","Personagem 3"].forEach((n,i)=>{const k=T[i];const e=mk("button","dsfslot"+(k?"":" e"),(k?"<img src='"+IMG[k+"_f"]+"' alt=''>":"")+"<small>"+n+(k?"<br><b>"+escH(shn(k))+"</b>":"")+"</small>");
@@ -12057,16 +12476,18 @@ async function pvLuta(m,args){if(!pvOn())return zToast("Entre com a sua conta pa
  try{  for(let i=0;i<40&&PVE.fim&&PVE.fim.st==="conf";i++)await new Promise(z=>setTimeout(z,500));
   if(PVE.fim&&PVE.fim.st==="conf")return zToast("Ainda conferindo a última luta. Tente de novo em instantes.");
   await pvReenvia();
+  /* sem a conferência, o servidor contaria a luta anterior como derrota; passados 10 min, deixa seguir para não travar o modo */
+  if(pvFila().some(id=>{const k=recLer(id);return k&&Date.now()-(k.at||0)<6e5}))return zToast("A última luta ainda não foi conferida. Confira a conexão e tente de novo.");
   const r=await pvRpc("pve_inicia",{p_modo:m,p_args:args||{}});
   if(r&&!r.ok&&r.motivo==="melhoria"){setTimeout(()=>{try{pvBossSegue()}catch(e){}},0);return}if(!r||!r.ok){zToast(pvErro(r));if(r&&r.motivo==="sem_corrida"){PVE.hub=null;if(G.scr==="pve")showDesafios()}return}pvPre(r.luta,r)}
  finally{PVE.ab=0}}
 /* recorde da Torre: andar × 10000; quem zerou soma 9999 − turnos (o servidor grava assim) */
 function pvTorreRec(v){v=+v||0;if(v<10000)return{a:v,t:null};const a=Math.floor(v/10000);return{a,t:a>=15?9999-v%10000:null}}
 function pvTorreRecTx(v){const r=pvTorreRec(v);return r.t!=null?"zerada em "+fnum(r.t)+" turnos":"andar "+fnum(r.a)}
-function pvRodada(L){const m=L.modo;return m==="torre"?"Andar "+L.rodada+" de 15":m==="sobre"?"Bot "+L.rodada:m==="boss"?"Chefe "+L.rodada+" de 5":m==="dia"?"Tentativa "+L.rodada:m==="mut"?"Semana de "+escH(L.semana||""):""}
+function pvRodada(L){const m=L.modo;return m==="torre"?"Andar "+L.rodada+" de 15":m==="sobre"?"Adversário "+L.rodada:m==="boss"?"Chefe "+L.rodada+" de 5":m==="dia"?"Tentativa "+L.rodada:m==="mut"?"Semana de "+escH(L.semana||""):""}
 function pvPre(L,r){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpre");
  b.append(pvTopo(L.modo),mk("div","cqbadge",PVN[L.modo]),mk("div","surt",pvRodada(L)+(L.chefe?"<br><small>"+escH(L.chefe)+"</small>":"")));
- b.append(mk("p","surp","Nível do bot: "+pvBlv(L.blv)+" · Campo: <b>"+escH(pvCampo(L.campo))+"</b> · "+(L.cur===0?"Você começa":"O bot começa")));
+ b.append(mk("p","surp","Nível do adversário: "+pvBlv(L.blv)+" · Campo: <b>"+escH(pvCampo(L.campo))+"</b> · "+(L.cur===0?"Você começa":"O adversário começa")));
  if(L.modo==="boss"||L.chefe)bossPre();
  const md=pvMods(L);if(md)b.append(mk("div","dsfmodbox","<small>"+(L.mut?"Regra da semana":"Modificador")+"</small>"+md));
  {const uh=pvUpLista(L.up);if(uh)b.append(mk("div","dsfmodbox","<small>Suas melhorias</small>"+uh))}
@@ -12083,7 +12504,7 @@ function pvComeca(L){PVE.fim=null;G.pve=JSON.parse(JSON.stringify(L));G._pveNovo
   G.fd=L.campo;G.curF=L.cur;PVDMC={d:{},sg:new WeakMap()};PVDMQ=null;try{newGame()}finally{G.curF=null}}
 
 function pvFila(){try{const a=JSON.parse(localStorage.getItem("za_pveq")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function pvFilaGrava(a){try{localStorage.setItem("za_pveq",JSON.stringify(a.slice(-8)))}catch(e){}}
+function pvFilaGrava(a){try{localStorage.setItem("za_pveq",JSON.stringify(a.slice(-30)))}catch(e){}}
 function pveFimLuta(id){try{pvDmFecha(id)}catch(e){}PVE.fim={id,st:"conf",r:null};const xp0=ctLer().xp;pvFilaGrava(pvFila().filter(x=>x!==id).concat([id]));
  (async()=>{let r=null;for(let i=0;i<4&&!r;i++){try{r=await recConfere(id)}catch(e){r=null;await new Promise(z=>setTimeout(z,2500*(i+1)))}}
   try{if(r&&r.pve&&r.pve.prog){prgAplica(r.pve.prog);
@@ -12096,9 +12517,10 @@ async function pvReenvia(){if(PVE.env)return;PVE.env=1;
  try{for(const id of pvFila()){if(PVE.fim&&PVE.fim.id===id&&PVE.fim.st==="conf")continue;
   if(!recLer(id)){pvFilaGrava(pvFila().filter(x=>x!==id));continue}try{const r=await recConfere(id);if(r)pvFilaGrava(pvFila().filter(x=>x!==id))}catch(e){}}}
  finally{PVE.env=0}}
+function pvInvTx(p){const c=p.corrida;return(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.")+(!c?"":c.fim?(c.modo==="torre"?" A subida acabou.":" A corrida acabou."):" O seu progresso está guardado: você pode repetir a luta.")}
 function pveFimTxt(){const F=PVE.fim;if(!F)return "";if(F.st==="conf")return "Conferindo a luta no servidor…";if(F.st==="erro")return "Sem resposta do servidor. A luta fica guardada e é conferida quando a conexão voltar.";
  const p=F.r&&F.r.pve;if(!p)return F.r&&F.r.ok===false?"A luta não passou na conferência do servidor e não valeu.":"";
- if(p.estado==="invalida")return p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.";
+ if(p.estado==="invalida")return pvInvTx(p);
  return pvResumo(p,1)}
 function pveBotoesFim(){return[["Continuar",pveDepois,"go"]]}
 function pveDepois(){const F=PVE.fim;endClose();showDesafios();if(F&&F.r&&F.r.pve&&!F.visto){F.visto=1;setTimeout(()=>pvResultado(F.r.pve),250)}}
@@ -12267,7 +12689,7 @@ function pvResultado(p,_n){if(!p)return;
  if(C2){const n=C2.n||0,em=rn&&contaRec?"Novo recorde":"";
   if(m==="torre"){F.push([n+" / 15","andares vencidos",em]);S.push([n+" de 15 andares"])}
   else if(m==="boss"){F.push([n+" / 5","chefes derrotados",em]);S.push([n+" de 5 chefes"])}
-  else{F.push([fnum(n),n===1?"bot vencido":"bots vencidos",em]);S.push([fnum(n)+(n===1?" bot":" bots")+" numa corrida"])}}
+  else{F.push([fnum(n),n===1?"adversário vencido":"adversários vencidos",em]);S.push([fnum(n)+(n===1?" adversário":" adversários")+" numa corrida"])}}
  {const tz=zer?C2.turnos:p.turnos;if(tz>0){F.push([fnum(tz),zer?"turnos para zerar":tz===1?"turno":"turnos",rn&&!contaRec?"Novo recorde":""]);S.push([fnum(tz)+(tz===1?" turno":" turnos")])}}
  if(C2&&C2.modo==="boss"&&v&&!C2.fim)F.push([(50+25*Math.min(3,(C2.up&&C2.up.fol)||0))+"%","do HP máximo recuperado"]);
  if(x.ganho>0)F.unshift(["+"+fnum(x.ganho),"de EXP de conta"]);
@@ -12275,20 +12697,21 @@ function pvResultado(p,_n){if(!p)return;
  if(p.meta&&p.meta.cumpriu)S.push(["Meta do dia cumprida"]);
  if(p.seq&&p.seq.novo)S.push(["Sequência de "+fnum(p.seq.n)+(p.seq.n===1?" dia":" dias"),"cNovo"]);
  /* o resto em texto */
- if(p.estado==="invalida")N.push(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.");
+ if(p.estado==="invalida")N.push(pvInvTx(p));
  if(x.ganho>0&&x.pedido>x.ganho)N.push("O resto da EXP passou do limite do Modo PvE.");else if(!(x.ganho>0)&&x.pedido>0)N.push("Limite de EXP do Modo PvE alcançado: a luta valeu só para recorde e título.");
- if(Rc&&!rn){const rv=Rc.valor,u=m==="torre"&&!zer?["andar","andares"]:m==="sobre"?["bot","bots"]:["turno","turnos"];N.push("Recorde: "+fnum(rv)+" "+u[rv===1?0:1])}
+ if(Rc&&!rn){const rv=Rc.valor,u=m==="torre"&&!zer?["andar","andares"]:m==="sobre"?["adversário","adversários"]:["turno","turnos"];N.push("Recorde: "+fnum(rv)+" "+u[rv===1?0:1])}
  if(p.meta)N.push("Meta do dia ("+escH(p.meta.texto)+"): "+(p.meta.cumpriu?"<b>cumprida</b>":"não cumprida")+(p.premiada===false?" · tentativa sem recompensa":""));
  if(p.seq&&p.seq.novo)N.push("Sequência: <b>"+fnum(p.seq.n)+" dia"+(p.seq.n===1?"":"s")+"</b>"+(p.seq.folga?" (usou o dia de folga da semana)":""));
  ((p.pm&&p.pm.novas)||[]).forEach(z=>N.push("Desafio do mês concluído: "+escH(z.txt)+" · <b>+"+fnum(z.mx)+" de Maestria</b>"));
- if(C2&&C2.fim&&!v)N.push(C2.modo==="torre"?"O time caiu: a subida acabou."+(C2.ck_pode?" Dá para recomeçar do andar "+(C2.ck+1)+" uma vez hoje.":""):"O time caiu: a corrida acabou.");
+ if(C2&&C2.fim&&!v)N.push(p.estado==="invalida"?(C2.ck_pode?"Dá para recomeçar do andar "+(C2.ck+1)+" uma vez hoje.":""):C2.modo==="torre"?"O time caiu: a subida acabou."+(C2.ck_pode?" Dá para recomeçar do andar "+(C2.ck+1)+" uma vez hoje.":""):"O time caiu: a corrida acabou.");
  /* botões de hoje */
  const B=[];
- if(C2&&!C2.fim&&v){const esc=C2.modo==="boss"&&C2.of&&!C2.of.esc;B.push([esc?"Escolher melhoria":C2.modo==="torre"?"Próximo andar":C2.modo==="sobre"?"Próximo bot":"Próximo chefe",()=>{if(esc)pvEscolheUp(C2,()=>pvLuta("boss",{}));else pvLuta(C2.modo,{})}])}
+ if(C2&&!C2.fim&&v){const esc=C2.modo==="boss"&&C2.of&&!C2.of.esc;B.push([esc?"Escolher melhoria":C2.modo==="torre"?"Próximo andar":C2.modo==="sobre"?"Próximo adversário":"Próximo chefe",()=>{if(esc)pvEscolheUp(C2,()=>pvLuta("boss",{}));else pvLuta(C2.modo,{})}])}
+ if(C2&&!C2.fim&&p.estado==="invalida")B.push(["Repetir a luta",()=>pvLuta(C2.modo,{})]);
  if(C2&&C2.modo==="torre"&&C2.ck_pode)B.push(["Recomeçar do andar "+(C2.ck+1),()=>pvLuta("torre",{checkpoint:true})]);
  const titulo=zer?(m==="torre"?"Torre zerada!":(PVN[m]||"Modo PvE")+" zerado!"):rn?"Novo recorde!":t1.length?"Moldura e borda liberadas!":v?"Vitória!":t;
  cerAbre({titulo,badge:PVN[m]||"Modo PvE",icone:IMG[PVIC[m]]||IMG.ui_pve_desafios||"",cor:CERCOR[m],selos:S,itens:I,semFesta:!v,
-  res:{titulo:t+(m==="torre"?" · andar "+p.rodada:m==="sobre"?" · bot "+p.rodada:m==="boss"?" · chefe "+p.rodada+" de 5":""),feitos:F,
+  res:{titulo:t+(m==="torre"?" · andar "+p.rodada:m==="sobre"?" · adversário "+p.rodada:m==="boss"?" · chefe "+p.rodada+" de 5":""),feitos:F,
    barras:x.teto_dia?[["EXP do Modo PvE hoje",x.hoje||0,x.teto_dia],["EXP do Modo PvE na semana",x.semana||0,x.teto_semana]]:null,
    etapas:TB?TB.etapas:[],time:TB?TB.time:null,nota:N.filter(Boolean),botoes:B},
   aoFechar:()=>{const g=document.querySelector(".dsfcorpo");if(g)showDesafios();if(p.pm&&p.pm.completo)try{pmConfere(1)}catch(e){}}});
@@ -12297,13 +12720,13 @@ function pvResultado(p,_n){if(!p)return;
 function cerT1(o){const it=[{tipo:"mo",id:o.id,nome:o.nome,t1:1},{tipo:"bo",id:o.id,nome:o.nome,t1:1}];
  cerAbre({titulo:"Moldura e borda liberadas!",badge:o.badge,icone:o.icone||"",rk:o.rk,cor:o.cor,selos:o.selos,itens:it,
   res:{titulo:o.tit,nota:o.nota},aoFechar:o.aoFechar})}
-const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem venceu 25 bots numa corrida","nesta temporada"],
+const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem venceu 25 adversários numa corrida","nesta temporada"],
  boss:["Quem zerou os 5 chefes","nesta temporada"],mut:["Quem venceu o mutador","nesta semana"],dia:["Quem cumpriu a meta","hoje"],
  sorteio:["Quem venceu no Sorteio total","hoje"],espelho:["Quem venceu no Espelho","hoje"],pm:["Quem completou todos os Desafios por personagem","neste mês"]};
-/* os 15 bots do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
+/* os 15 adversários do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
 function pvRkBots(){try{const B=rkPopBase().L,t=rkPopTickAgora(),o=(a,b)=>a.ent-b.ent||b.hab-a.hab||a.i-b.i;
  /* so quem ja entrou na ranqueada desta temporada, por ordem de chegada (os 15 primeiros sao os de sempre);
-    depois, os adversarios da Fila Ranqueada Rápida: todo bot dos rankings e alguem que joga no PvP */
+    depois, os adversarios da Fila Ranqueada Rápida: todo adversário dos rankings e alguem que joga no PvP */
  const E=B.filter(x=>x.ent<=t).sort(o).map(x=>x.nome),v=new Set(E.map(n=>n.toLowerCase()));
  return E.concat(CSBOTN.filter(n=>!v.has(n.toLowerCase())))}catch(e){return []}}
 /* o time de quem completou: lider (borda dourada) e os 3 personagens */
@@ -12334,14 +12757,14 @@ async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});co
 
 function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySelector(".pfbot");if(!bt)return;
  const pinta=H=>{if(!H||!bt.isConnected)return;const o=bt.querySelector(".dsfpf");if(o)o.remove();
-  const L=[];if(H.torre.rec){const r=pvTorreRec(H.torre.rec);L.push(["ui_pve_torre","Torre de Ânima",(r.t!=null?"Zerada em "+fnum(r.t)+" turnos":"Andar "+fnum(r.a))+" nesta temporada"])}if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
+  const L=[];if(H.torre.rec){const r=pvTorreRec(H.torre.rec);L.push(["ui_pve_torre","Torre de Ânima",(r.t!=null?"Zerada em "+fnum(r.t)+" turnos":"Andar "+fnum(r.a))+" nesta temporada"])}if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" adversários"]);
   if(H.boss.rec)L.push(["ui_pve_boss_rush","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["ui_pve_mutadores","Mutador da semana",fnum(H.mut.rec)+" turnos"]);
   if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_pve_desafio_do_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
   if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes do Modo PvE"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
 
 const PVREGN={meia_energia:"Energia escassa",campo:"Campo fixo",um_anime:"Um anime só",sem_tanque:"Sem tanques",meio_hp:"Meia vida",recarga:"Recarga lenta",dano20:"Fúria"};
-const PVXPN={torre_andar:"Torre: por andar",torre_chefe:"Torre: por chefe",sobre_bot:"Sobrevivência: por bot",boss_luta:"Boss rush: por chefe",boss_zerar:"Boss rush: ao zerar",
+const PVXPN={torre_andar:"Torre: por andar",torre_chefe:"Torre: por chefe",sobre_bot:"Sobrevivência: por adversário",boss_luta:"Boss rush: por chefe",boss_zerar:"Boss rush: ao zerar",
  mut_vitoria:"Mutador: 1ª vitória da semana",dia_meta:"Desafio do dia: vitória com a meta",dia_vitoria:"Desafio do dia: só a vitória",sorteio:"Sorteio total (1 vez por dia)",
  espelho:"Espelho (1 vez por dia)",seq3:"Sequência de 3 dias",seq7:"Sequência de 7 dias",seq14:"Sequência de 14 dias",seq30:"Sequência de 30 dias"};
 function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
@@ -12477,7 +12900,7 @@ function pmPainel(){const t=mk("div","rktop pmpan");
   const ag=()=>{if(PM.em)return setTimeout(ag,300);if(PM.d){if(G.scr=="lb"&&LBM=="pm")showLobby()}else pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm")showLobby()})};ag();return t}
  if(Date.now()-PM.at>20000&&!PM.em)pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm"&&PM.at)showLobby()});
  const pc=D.total?Math.round(100*D.feitos/D.total):0;
- t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas do Modo PvE, contra o bot no nível Extremo e no PvP.</p></div>"
+ t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas do Modo PvE, contra adversários no nível Extremo e no PvP.</p></div>"
   +"<div class='pmcont'><b>"+D.feitos+"/"+D.total+"</b><small>desafios</small></div>"));
  t.append(mk("div","pmbarra","<div class='cqbar'><i style='width:"+pc+"%'></i></div><span>Vira em <b class='pmfalta'>"+pmFalta(D)+"</b> (dia 1, 0h de Brasília)</span><span>Cada desafio: <b>+"+fnum(D.bonus)+"</b> de Maestria do personagem</span>"));
  if(D.aviso)t.append(mk("p","pmaviso","Faltam "+pmDias(D)+" para a virada. O progresso não passa para o mês seguinte."));
@@ -12495,7 +12918,7 @@ function pmPers(k){const D=PM.d;const p=D&&(D.pers||[]).find(x=>x.k===k);if(!p||
  const n=p.des.filter(d=>d.feito).length;
  b.append(pvTopo("pers"),mk("div","cqbadge","Destaque de "+escH(D.nome_mes)),mk("div","surt",escH(C[k]?C[k].n:p.nome||k)));
  b.append(mk("div","pmpgi",(IMG[k+"_s"]||IMG[k+"_f"]?"<img src='"+(IMG[k+"_s"]||IMG[k+"_f"])+"' alt=''>":"")+"<div><small>"+escH((p.papeis||[]).join(" / "))+"</small><b>"+n+" de 3 desafios</b>"
-  +"<p>Contam nas lutas do Modo PvE, contra o bot no nível Extremo e no PvP, com "+escH(shn(k))+" no time.</p>"
+  +"<p>Contam nas lutas do Modo PvE, contra adversários no nível Extremo e no PvP, com "+escH(shn(k))+" no time.</p>"
   +"<p>Cada desafio concluído dá <b>+"+fnum(D.bonus)+"</b> de Maestria de "+escH(shn(k))+", uma vez neste mês.</p></div>"));
  b.append(mk("div","pmpgd",pmDesHTML(p,"pmdlg")));
  b.append(mk("p","surp","Os desafios valem até a virada do mês (faltam "+pmFalta(D)+"). Completar os "+D.total+" do mês libera o título e a moldura do mês."));
@@ -12633,7 +13056,7 @@ Object.assign(IMG,{pfc_t1_1:"media/0e949477af9d2fa0debd5554c7daf493.webp",pfc_t1
 const T1={rk:null,pv:null,atRk:0,atPv:0,emRk:0,emPv:0,off:0,demo:null,av:{}};
 try{const v=JSON.parse(localStorage.getItem("za_t1rk")||"null");if(v&&typeof v=="object")T1.rk=v}catch(e){}
 const T1PV=[["torre","Torre","pfm_t1_pve_torre","torre",n=>"Chegue ao andar "+n+" da Torre"],
- ["sobre","Sobrevivência","pfm_t1_pve_sobrevivencia","sobre",n=>"Vença "+n+" bots numa corrida da Sobrevivência"],
+ ["sobre","Sobrevivência","pfm_t1_pve_sobrevivencia","sobre",n=>"Vença "+n+" adversários numa corrida da Sobrevivência"],
  ["boss","Boss rush","pfm_t1_pve_boss_rush","boss",()=>"Zere o Boss rush"],
  ["mut","Mutadores","pfm_t1_pve_mutadores","mut",n=>"Vença o mutador em "+n+" semanas diferentes"],
  ["dia","Desafio do dia","pfm_t1_pve_desafio_do_dia","dia",n=>"Cumpra a meta do Desafio do dia em "+n+" dias (não precisam ser seguidos)"],
@@ -12883,15 +13306,7 @@ const OBOT="BOT";
 function oBotSeat(d){d=d||O.d;return!d?-1:d.p0===OBOT?0:d.p1===OBOT?1:-1}
 async function oAddBot(){const d=O.d;if(!d||!oIsHost()||O.busy)return;const me=O.pid;let k=!d.p1?"p1":!d.p0?"p0":d.p1!==me?"p1":"p0";const up={};if(d[k]){const f=["s0","s1","s2","s3","s4","s5"].find(x=>!d[x]);if(!f){O.err="A sala está cheia: libere um lugar de espectador para o jogador que vai sair da vaga.";return oRender()}up[f]=d[k]}const lv=blvGet();O.busy=1;try{await O.ref.update({...up,["lr0"]:false,["lr1"]:false,[k]:OBOT,["lr"+k[1]]:true,["cg"+k[1]]:1,cd:0,blv:lv,mem:oMemJunta(Object.assign({},d,up,{[k]:OBOT}),OBOT,{n:"Bot 🤖 ("+BLVN[lv]+")"})});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível adicionar o bot.";oRender()}}
 async function oRemoveBot(){const d=O.d,s=oBotSeat(d);if(!d||!oIsHost()||O.busy||s<0)return;O.busy=1;try{await O.ref.update({["p"+s]:null,["lr"+s]:false,cd:0});oAfterWrite()}catch(e){O.busy=0;oRender()}}
-function oBotChoice(R,s){const op=oOpts(R,s);if(!op.length)return null;if(blv()>=3){const c=bChoose(R,s,op,blv());if(c!=null&&(!Array.isArray(c)||c.length))return c}const by=(m,a)=>a.slice().sort((x,y)=>nz(m,y)-nz(m,x));
- switch(R.ph){case"fvote":return op.sort(()=>Math.random()-.5).slice(0,2);
-  case"pre":return by(LRV,op).slice(0,npre(R));
-  case"lead":return by(LRV,op)[0];
-  case"seq":{const st=R.seq[R.si];if(st.t=="ban")return by(DRV,op)[0];const mine=R.picks[s]||[],mc=mine.map(k=>cls(k)[0]),sup=mine.some(k=>cls(k).some(c=>c=="Tanque"||c=="Suporte"));
-   return op.map(k=>{let v=nz(DRV,k);if(!mc.includes(cls(k)[0]))v+=1;if(!sup&&cls(k).some(c=>c=="Tanque"||c=="Suporte"))v+=1.5;return[k,v]}).sort((a,b)=>b[1]-a[1])[0][0]}
-  case"fban":{const o=1-s,l=R.lead[o];if(l&&(LRV[l]||5)>=8&&Math.random()<.4&&op.includes(l))return l;return by(DRV,(R.picks[o]||[]).filter(k=>op.includes(k)))[0]||op[0]}
-  case"newlead":{const v=k=>(LRV[k]||5)-(DRV[k]||5)*.6;return op.slice().sort((a,b)=>v(b)-v(a))[0]}}
- return oRandFor(R,s)}
+function oBotChoice(R,s){const op=oOpts(R,s);if(!op.length)return null;const c=bChoose(R,s,op,blv());return c!=null&&(!Array.isArray(c)||c.length)?c:oRandFor(R,s)}
 function oBotTick(){const d=O.d;if(!d||!O.ref||!oIsHost()||O.busy)return;const bs=oBotSeat(d);if(bs<0)return;
  if(d.ph=="lobby"){if(!d["lr"+bs]){O.busy=1;O.ref.update({["lr"+bs]:true}).then(oAfterWrite,()=>{O.busy=0})}return}
  if(d.ph=="battle"){if(G.win!=null&&d["rm"+(1-bs)]&&!d["rm"+bs]){O.busy=1;O.ref.update({["rm"+bs]:true}).then(oAfterWrite,()=>{O.busy=0})}return}
@@ -13789,12 +14204,16 @@ const _dStatus=dStatus;dStatus=function(){if(!D||!D.on)return _dStatus();if(D.sp
 const ch2=s=>C[s.u.c].sk[s.i];
 
 /* decisão do dono (04/12): efeitos completos por padrão no celular e no pc. Só o jogador liga o modo leve,
-   na opção "Modo desempenho" (Configurações > Imagem ou no botão Som, dentro ou fora da partida).
-   A escolha fica em za_fx ("leve" ou "completo"); o za_perf antigo era gravado sozinho pela medida automática e não vale mais. */
-window.LITE=false;try{window.LITE=localStorage.getItem("za_fx")==="leve"}catch(e){}if(LITE&&document.body)document.body.classList.add("lite");
-/* liga ou desliga o modo leve (opção do jogador) */
-function fxLeve(v){window.LITE=!!v;document.body.classList.toggle("lite",!!v);try{localStorage.setItem("za_fx",v?"leve":"completo")}catch(e){}
- document.querySelectorAll("input[data-pf]").forEach(x=>x.checked=!!v);try{zfxSync()}catch(e){}}
+   na opção "Gráfico" (Configurações > Imagem ou no botão Som, dentro ou fora da partida).
+   A escolha fica em za_fx ("leve", "medio" ou "ultra"; "completo", de antes de 22/12, vale como o padrão, ultra); o za_perf antigo era gravado sozinho pela medida automática e não vale mais. */
+window.LITE=GFX==="leve";if(LITE&&document.body)document.body.classList.add("lite");
+/* Gráfico: Leve, Médio e Ultra (padrão). O Ultra usa WebGPU (a222) e volta para as do Médio quando o aparelho não aguenta */
+function gfxPinta(w){w.querySelectorAll("button").forEach(b=>{const on=b.dataset.v===GFX;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});let d=GFXN[GFX];if(GFX==="ultra")try{d=UL.diz()}catch(e){}/* antes de o Ultra carregar */w.querySelector("p").textContent=d}
+function gfxSet(v){const era=window.GFX;window.GFX=v;if(v==="ultra")try{UL.zera();ULP.gid=null;AR.lento=0;AR.ruim={};localStorage.removeItem("ul_ar")}catch(e){}window.LITE=v==="leve";document.body.classList.toggle("lite",LITE);try{localStorage.setItem("za_fx",v)}catch(e){}
+ document.querySelectorAll(".gfxr").forEach(gfxPinta);try{if((era==="ultra")!==(v==="ultra")){ULP.gid=null;["kf","gi","zk","sy"].forEach(k=>{if(ZFX.at[k])zfxTira(k)});}if(v==="ultra")ulPrepara();ulConfere()}catch(e){}try{zfxSync()}catch(e){}}
+function gfxRow(){const r=mk("div","gfxr"),w=mk("div","vscope gfxb");w.setAttribute("role","group");w.setAttribute("aria-label","Gráfico");
+ [["leve","Leve"],["medio","Médio"],["ultra","Ultra"]].forEach(([v,n])=>{const b=mk("button","vsc",n);b.type="button";b.dataset.v=v;b.onclick=e=>{e.preventDefault();e.stopPropagation();gfxSet(v)};w.append(b)});
+ r.append(w,mk("p","cfgnote",""));gfxPinta(r);return r}
 (function(){if(typeof Blob=="undefined"||typeof URL=="undefined"||!URL.createObjectURL)return;try{for(const k in IMG){const v=IMG[k];if(typeof v!="string"||v.slice(0,5)!="data:")continue;const c=v.indexOf(","),mt=v.slice(5,v.indexOf(";")),bin=atob(v.slice(c+1)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:mt}))}}catch(e){}})();
 G.tm=[0,1].map(()=>Object.keys(C).sort(()=>Math.random()-.5).slice(0,4));
 try{temaAplica(temaLer())}catch(e){}
@@ -16665,9 +17084,11 @@ var UFXON=(()=>{try{return localStorage.getItem("za_ufx")!=="0"}catch(e){return 
 if(typeof CanvasRenderingContext2D!="undefined"){const _di=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im){if(im&&im instanceof HTMLImageElement&&im.complete&&!im.naturalWidth)return;return _di.apply(this,arguments)}}
 var UFXS={on:0,vid:null,q:null,raf:0,fim:null,tap:null,rs:null};
 var UFXA=[];/* ultimates executadas pelo motor: {u, c, n, sg, cod} */
-var UFXTXT=new Set(["POW!"]);
+var UFXTXT=new Set(["POW!","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"]);
 var UFXMED={"auraFogo": "media/abf7a6475d923b61eb1d2dfc15e6c009.webp", "auraRoxa": "media/82e1d384addfa371e58fa617e7e0d1b5.webp", "escudo": "media/02a18a1880067ca8797bf82045b7276a.webp", "escudoRoxo": "media/3e66593b402c7dd8d280685f64c02f5d.webp", "fogo": "media/2ad469e5e53910f454cee5330e7cb47d.webp", "foot": "media/b1bb43928a5f7c65e1f94f5a13874eab.svg", "spirit": "media/4ff29bd967513a642d35199f40569154.webp", "erent": "media/146b891cd30fc6929c139a8a74f94c96.webp"};
 var UFXCOD={"sayaka|Concerto da Bruxa!":"okU","homura|Linha do Tempo Final!":"hoE","annie|Grito da Titã Fêmea!":"annieU","rb|Explosão da Transformação!":"rbU","mami|Tiro Finale!":"mamiU","za|Relâmpago Absoluto!!": "za3", "hange|Dediquem seus corações!": "hange3", "sas|Susano Perfeito": "sas6", "nar|Kuramaaaaa!!!": "nar6", "armin|Titã Colossal!": "armin3", "eren|Tatakae!": "eren3", "eren|Fúria Descontrolada": "eren7", "lv|Não está se divertindo!?": "lv3", "mik|Se Eu Vencer, Eu Vivo": "mik3", "zeke|Sangue Eldiano!": "zeke5", "black|Kamehameha Rose!": "black3", "gbk|Eu ainda não terminei!": "gbk3", "g2|Golpe Explosivo!": "g23", "bj|Explosão Galáctica!!": "bj3", "cl|Final Nova": "cl4", "a17|Canhão de Energia!": "a173", "beast|Makankosappo Beast!!": "beast3", "gu|Sem Truques!": "gu3", "mv|Super Galick Gun!": "mv3", "mg|Kaaa...Meee...Haaa...Meee...": "mg3", "gg|Ultimate Kameha-meha!!!": "gg3", "ar|Toon Force": "ar3", "kf|Você Não Conseguirá Desviar Nessa Distância!!": "kf4", "gd|Esperança de um Amanhã": "gd3", "gi|Jamais irei te perdoar!": "gi4", "rd|Retribuição Dupla!": "rd3", "tr|Morra Freezaaaaa!!": "tr3", "ab|Violência Extrema!": "ab5", "sak|Cura de Katsuyu!": "sak3", "bo|Karma Rasengan": "bo3", "kir|Starburst Stream": "kir4", "jw|Mutilação": "jw6", "tu|Explosão Meteoro!": "tu4"};/* personagem|nome da ultimate → código do catálogo da prévia */
+/* a191: o SUSANO do Madara (catálogo e nome da ultimate; a lista ULTN é montada logo abaixo) */
+try{UFXCAT.madara6=Object.assign({},UFXCAT.sas6,{code:"madara6",key:"madara",actor:"Madara Uchiha",face:"madara_f",title:"Susano: Forma Completa!",status:"Forma Completa",tag:"MU",effect:"Susano: Forma Completa"});UFXCOD["madara|Susano: Forma Completa!"]="madara6"}catch(e){}
 var ULTN=[];/* ultimates sem vídeo: só quadro e animação */
 function ufxCod(c,n){return UFXCOD[c+"|"+n]||null}
 function ufxOk(){return UFXON&&G.scr=="p"&&!G.sim&&document.body.classList.contains("bt")}
@@ -16732,7 +17153,7 @@ function ufxCena(d,a,al){const Ws=innerWidth,Hs=innerHeight,cl=p=>({x:Math.min(W
  return {m,Wv,Hv,s,Ws,Hs,rot,mir,A:V(A),B:V(B),team:team.map(V),foes:foes.map(V)}}
 /* duração de cada uma: até o último quadro em que a animação ainda desenha algo (medido), mais 0,15 s */
 var UFXFIM={"sayT":3.7,"hoE":4.1,"okU":5,"annieU":3.5,"rbU":4.1,"mdR":4.6,"mdD":4.6,"mamiU":4.1,"za3":2.7,"hange3":2.85,"sas6":2.85,"nar6":2.85,"armin3":2.5,"eren3":2.4,"eren7":3.5,"lv3":3.5,"mik3":2.65,"zeke5":2.45,"black3":3.5,"gbk3":3.5,"g23":2.4,"bj3":2.2,"cl4":2.5,"a173":2.1,"beast3":3.5,"gu3":2.5,"mv3":2.3,"mg3":3.5,"gg3":2.25,"ar3":2.3,"kf4":3.5,"gd3":2.15,"gi4":3.5,"rd3":2.25,"tr3":4.1,"ab5":2.85,"sak3":3.5,"bo3":3.8,"kir4":4.25,"jw6":3.05,"tu4":3.85,"tuR":4.15,"g2R":4.35};
-function ufxDur(d){return UFXFIM[d.code]||(d.rev||d.batch!=null||d.tag=="TU1"||d.tag=="TR1"||d.tag=="K1"?4.4:d.tag=="J3"?3:AnimaFX.duration)}
+function ufxDur(d){return CXFIM[d.code]||UFXFIM[d.code]||(d.rev||d.batch!=null||d.tag=="TU1"||d.tag=="TR1"||d.tag=="K1"?4.4:d.tag=="J3"?3:AnimaFX.duration)}
 /* parâmetros que mudam o desenho: vêm do estado da partida */
 function ufxPar(cod,a){const u=G.u[a.u]||{},o={};
  if(cod=="jw6")o.power=(u.jwIg?1:0)+(u.jwBe?1:0)+(u.jwBl?1:0);
@@ -18168,7 +18589,2923 @@ c.save();zone();c.restore()}
 return {frame}})();
 return {draw:(c,t)=>Z.frame(t,0,0,false,c)}})();
 
+/* ===== a186: efeitos do arquivo do dono "Anima-Colecao-Completa" (18/12) no lugar dos antigos: ultimates (aqui), zonas e status (a187).
+   Só a camada de efeitos (modo "Só efeitos" do arquivo). Cada molde desenha num espaço de 960x540; esse espaço vai para a cena real:
+   - com alvo: quem usa no lugar de quem usa no molde e o alvo principal no lugar do alvo; estica no eixo entre os dois para chegar nele,
+     e na largura fica no tamanho dos efeitos antigos (q, medido);
+   - em si mesmo ou no time: o centro do efeito vai para quem usa, no tamanho dos antigos (K, medido).
+   Em todos, as posições de quem usa, do alvo, dos inimigos e dos aliados no molde são trocadas pelas posições reais (OV),
+   para cada golpe cair em quem foi atingido de verdade. ===== */
+const ColecaoFX=(()=>{
+const CXMOLDES={
+0:()=>{
+const namesFX=['Pisada Colossal','Lâminas Cruzadas','Rugido','Ponto Cego','Lanças de Trovão'],actors=['Armin Arlert','Eren · Humano','Eren · Titã','Levi Ackerman','Hange Zoë'],times=[5,5,5,5,5];
+const urls={"blade":5,"smoke1":6,"city":7,"smoke2":8,"smoke0":9,"spear":10,"foot":11};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.08,2.56,2.24,2.68,3.02][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=[G,mint,fire,C,G][n],sh=h<0?0:(n===0?19:n===2?16:9)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),T=OV?OV.T:pt(681,271),S=OV?OV.S:pt(201,287),en=OV?OV.en:[pt(577,292),pt(721,239),pt(862,305)],al=OV?[OV.al[0],OV.al[2]]:[pt(92,192),pt(101,369)],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{if(n===0||n===4||n===2)en.forEach(p=>mark(p,'#ffa292'));else mark(T,D);if(n===2||n===4)al.forEach(p=>mark(p,C));if(n!==4||t<3.6)mark(S,mint)});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);word(actors[n].toUpperCase(),pt(480,246),22,col);word(namesFX[n].toUpperCase(),pt(480,288),48,white)})}
+if(t<.7){c.restore();return}
+if(n===0){
+let foot=pt(705,393),q=t-2.08,fall=sq((t-1.39)/.69),lift=soft((q-1.04)/.84),Y=393-526*(1-fall)-596*lift,X=705+64*(1-fall)+54*lift;
+let shadow=gate(t,.78,3.96,.61),w=448+38*(1-fall),bounce=h>0?Math.exp(-h*12)*sin(h*21):0;
+glow(foot,356,'#010104',shadow,.23);circ(foot,'#0a0208',216*shadow,.22,.43*shadow);
+each(18,i=>{let v=sat((t-.79-r(i)*.51)/.85);if(v>0&&v<1){let p=pt(490+r(i)*432,414-35*sin(PI*v));space(p,t*3+i,1,1,()=>shape([[-5,0],[0,-6],[5,-2],[2,4]],'#69382a',sin(v*PI)))}})
+if(Y>-25){
+let p=pt(X,Y+6*bounce);shine(p,226,fire,.38);c.save();c.translate(p.x,p.y);c.rotate(-.065*(1-fall)+.14*lift);c.scale(1+.035*bounce,1-.047*bounce);
+c.drawImage(art.foot,-w/2,-w*580/300+14,w,w*580/300);c.restore();
+add(()=>{glow(off(p,-153,-128),134,fire,.36);glow(off(p,148,-224),91,G,.21);glow(off(p,-54,-5),178,hot,.49,.19)})}
+if(q>=0){
+each(16,(i,s)=>{let a=s*tau,R=(226+r(i)*219)*ease(q/.36);
+let ar=fracture(foot,off(foot,R*cos(a),R*.27*sin(a)),i+41,5,.5);
+ar=ar.map(p=>pt(p.x,393+(p.y-393)*.68));
+line(ar,K,5,gate(q,0,2.87,.13));rays(ar,fire,1.7,1-soft(q/1.44))});
+each(3,i=>{let v=(q-i*.085)/.84;if(v>0&&v<1){arc(foot,690*ease(v),G,9*(1-v),.2,.74*(1-v));arc(foot,710*ease(v),white,2,.2,1-v)}});
+burst(pt(671,399),q,1.13);burst(pt(827,372),q,.66);burst(pt(536,395),q,.74);
+for(let d of [-1,1]){let v=ease(q/1.05);smoke(pt(688+d*(115+149*v),403),q,1.02,22)}
+en.forEach((p,i)=>{let l=q-.088*(2-i);smoke(off(p,0,103),l,.62,12);if(l>0){flash(off(p,0,59),108,fire,1-ease(l/.5));sparks(p,l,132,25,G)}
+label('−40',off(p,0,-61),G,2.08,3.34,36);label('SOBRECARGA',off(p,0,-15),G,2.41,3.94,19)});
+label('SOBRECARGA  •  2 TURNOS',pt(480,472),G,3.04)
+}}
+if(n===1){
+let f=gate(t,.72,2.9,.34),v=soft((t-1.22)/1.11);
+for(let d of [-1,1]){
+let b=d*(1.09-.43*v),p=pt(201+480*v,271+d*(63+108*sin(v*PI)-63*v)),anchor=pt(817,270-d*246);
+alpha(f,()=>{line([p,anchor],ice,1,.79);let ar=[];each(43,(i,s)=>{let w=max(0,v-.62*(1-s));ar.push(pt(201+480*w,271+d*(63+108*sin(w*PI)-63*w)))});rays(ar,mint,3);sprite('blade',p,288*(1-.18*v),-b);flash(polar(p,-b,112),33,mint)});
+cut(T,d*.77,t-(d===1?2.19:2.45),mint,231)}
+burst(T,h,.85);wave(T,h,202,mint);
+label('DANO = HP PERDIDO',off(T,0,108),white,2.72,4.18);
+zap(pt(99,-23),S,87,gate(t,3.23,4.01,.19),gold);smoke(off(S,0,53),t-3.47,.93);label('TITÃ DE ATAQUE',off(S,0,116),mint,3.69)
+}
+if(n===2){
+let a=pt(316,258),charge=gate(t,.76,2.52,.33);
+shine(a,236,fire,charge);each(94,(i,s)=>{let b=tau*s+t*.56,R=41+(r(i)*363)*(1-soft((t-1)/1.19));edge(polar(a,b,R+14),polar(a,b,R),2.1,fire,charge)});
+for(let i=0;i<3;i++)zap(pt(100+i*201,-10),a,13+i,gate(t,1.12+.21*i,2.36,.31),fire);
+if(h>0){burst(off(a,0,138),h,1.33);smoke(off(a,0,118),h,1.36);flash(a,287,fire,1-ease(h/.78));
+each(5,(i,s)=>{let v=(h-.099*i)/1.23;if(v<=0||v>=1)return;
+let R=ease(v)*739;each(3,j=>{let ar=[];each(115,(l,k)=>ar.push(polar(a,tau*k,R*(1+.016*sin(k*63+j+t*6)+.008*sin(k*143+i)))));rays(ar,i%2?C:fire,2.2,(1-v)*.45)});arc(a,R,ice,4*(1-v),.32,.5*(1-v))});
+each(32,(i,s)=>{let b=s*tau,p=polar(a,b,692*ease(h/1.44));edge(p,polar(p,b,-125),2,G,1-ease(h/1.28))});
+[...en,...al].forEach((p,i)=>{let q=h-gap(p,a)/1090;burst(p,q,i===1?.68:.31);label(i===1?'−50':'−25 DIRETO',off(p,0,i===1?-63:52),i===1?G:ice,2.36+gap(p,a)/1090,4.81,i===1?34:21)});
+label('IMPACTO EM TODO O CAMPO',pt(480,475),G,3.36)
+}}
+if(n===3){
+let track=v=>{let j=sat(v);return j<.56?pt(201+628*ease(j/.56),286-178*sin(j/.56*PI)-126*j):polar(T,(j-.56)*14-.36,158*(1-soft((j-.76)/.24)))};
+let v=sat((t-1)/1.68),b=track(v);
+alpha(gate(t,.74,2.89,.21),()=>{
+let anchor=pt(773,34);line([anchor,b],ice,1);glint(anchor,16,C);
+for(let d of [-1,1]){let ar=[];each(66,(i,s)=>ar.push(off(track(v-(1-s)*.38),0,d*9)));rays(ar,C,3);let a=d*1.29+v*14;sprite('blade',off(b,0,d*16),165,a);flash(polar(b,a,77),41,C)}
+shine(b,115,C,.76);sparks(b,(t-.92)%1,68,11,C)});
+alpha(gate(t,1.99,2.42,.16),()=>{glint(pt(844,211),62,C);edge(pt(854,182),pt(788,318),3,ice)});
+for(let j=0;j<3;j++)cut(T,-.46+j*.29,t-2.56-j*.061,C,219,1.08);
+burst(T,h,.78);label('−45  •  DESTRUIÇÃO',off(T,0,93),ice,2.86);
+label('−30% DE DANO RECEBIDO',off(S,0,72),mint,3.14);label('3 TURNOS',off(S,0,105),white,3.29,4.92,19);
+}
+if(n===4){
+en.forEach((p,i)=>{
+for(let d of [-1,1]){
+let k=t-1.47-i*.187-(d+1)*.288,q=off(p,d*24,0),b=1.12+.18*d,v=sq((k+.65)/.65),L=162,Q=polar(q,b,-L*.43-566*(1-v));
+alpha(gate(k,-.66,3.02-(t-k)+.12,.107),()=>{
+let e=polar(Q,b,-72);rays([polar(e,b,-194*(1-v)),e],G,6);flash(e,47,fire,1-v);sprite('spear',Q,L,b);
+if(k>=0){glow(q,40,D,.69+.28*sin(t*19));glint(q,16+7*cos(t*19),G)}});
+if(k>0)sparks(q,k,84,12,G)
+}
+label('CARGA ×2',off(p,0,56),G,2.07+i*.187,3.08,21);
+let q=h-i*.122;burst(p,q,.83);burst(off(p,0,99),q,.61);smoke(off(p,0,64),q,.69,10);wave(p,q,161,fire);
+label('−20',off(p,0,-48),G,3.24+i*.122,4.84,32)
+});
+for(let p of al){shine(p,108,C,gate(t,3.28,4.78,.37));label('+30 BARREIRA',off(p,31,43),C,3.43,4.93,21)}
+if(t>3.58){sparks(S,t-3.58,107,34,fire,2);smoke(S,t-3.58,.51,7)}
+label('HANGE  •  DESTRUIÇÃO',pt(312,307),G,3.81,4.96,21);
+label('ALIADOS  •  IMUNIDADE POR 2 TURNOS',pt(480,470),ice,3.65)
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+1:()=>{
+const namesFX=['Espiral Potara','Coroa de Espinhos','Perfuração Total','Supernova','Kaioken ×10'],actors=['Kefla SSJ2','Goku Black Rosé','Gohan Beast','Mini Goku SSJ4','Goku Blue'],times=[5,5,5,5,5];
+const urls={"b4":17,"b1":18,"smoke1":6,"b3":19,"city":20,"b0":21,"smoke2":8,"smoke0":9,"b2":22};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.62,2.68,2.58,2.81,2.42][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=['#87ff32','#ff3b99','#459aff','#18c5ff','#ff1745'][n],sh=h<0?0:(n===0?19:n===2?16:9)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{for(let team of [al,en])team.forEach((p,i)=>{
+let friend=team===al,active=friend?i===1:n!==4&&(n!==2||i===1);
+alpha(active?1:.32,()=>{mark(p,friend?mint:'#ffa292')})
+})});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);sprite("b"+n,pt(290,270),339,0,1);rect(0,204,960,132,K,.12);word(actors[n].toUpperCase(),pt(652,246),22,col);word(namesFX[n].toUpperCase(),pt(652,288),40,white)})}
+if(t<.7){c.restore();return}
+const pink='#ff1667',blue='#156bff',purple='#9816fa',q=soft((t-.74)/1.2),live=1-soft((h-.14)/.57),B=T;
+function trail(f,k,w,v,count=66){
+if(v<.003)return;let l=[];each(count,i=>l.push(f(i/(count-1))));rays(l,k,w,v)}
+function orb(p,R,k){
+if(R<.2)return;shine(p,3.8*R,k,.58);circ(p,k,R,1,.85);
+add(()=>{glow(p,R*1.3,white,.94);arc(p,R,white,1.6);each(7,i=>arc(p,R*(.86+.1*sin(i+t*9)),white,1.3,.62,.69,i+t*4,i+3+t*4,i+t))});
+glint(off(p,-R*.54,-R*.55),.4*R,k)}
+function particles(p,R,k,v){
+add(()=>each(105,i=>{let z=(r(i)+t*.91)%1,b=i*2.4+z,y=polar(p,b,R*(1-z));edge(polar(y,b,35*(1-z)),y,1.55,k,v*sin(z*PI))}))}
+function beam(a,b,k,w,v){
+if(v<.01)return;
+let d=angle(a,b)+PI/2;
+c.save();c.lineCap='butt';rays([a,b],k,w,v);c.restore();each(8,i=>trail(s=>polar(lerp(a,b,s),d,w*(r(i)-.5)*1.6*sin(PI*s)+3*sin(s*22-t*27+i)),k,1.7,v*.57,32));
+add(()=>glow(lerp(a,b,.5),370,k,.24*v,.23))}
+if(n===0){
+let k='#acff21',m='#ff0236',go=sq((t-1.88)/.74),x=lerp(S,B,go);
+for(let j of [-1,1]){
+let color=j>0?k:m;
+function coil(s){let b=12*s-t*9;return off(lerp(S,B,s),j*16*cos(b),j*(56+46*s)*sin(b))}
+let a=coil(0);
+alpha(live,()=>{orb(a,39*q,color);particles(a,140,color,q);trail(s=>coil(s*go),color,24*q,go>.001?1:0);if(go>0)orb(coil(go),25*q,color)})
+}
+if(go>0)beam(S,x,k,13,live);
+each(3,(i,s)=>{let p=en[i],f=soft((h+.19)/.19);if(f>0){let a=lerp(S,B,min(go,.52));beam(a,lerp(a,p,f),i%2?k:m,14,live*f);ring(p,h,142,i%2?k:m,1,.8)}})
+}
+if(n===1||n===3){
+const rose=n===1,deep=rose?'#8708cc':'#024dff',rim=rose?'#ff0089':'#00cafa',light=rose?'#ff99db':'#a6ffff';
+const d=h+.43,load=soft((t-.78)/1.29),push=soft((d+.19)/.19),travel=sat(d/.43)**1.45,
+expand=ease(h/.42),tail=soft((h-.74)/.34),power=1-soft((h-.72)/.53),
+origin=pt(S.x-68*load+108*push,S.y+27*load-27*push),end=lerp(origin,B,travel),
+p=lerp(origin,end,tail),L=gap(p,end),size=(rose?49:60)*load*(1-.32*gate(d,-.29,.03,.13))*(1+.038*sin(t*27)),
+impact=gate(h,0,1.52,.28);
+function plasma(a,R,ratio=1){
+if(R<.5)return;
+glow(a,R*2.8,deep,.85,ratio);glow(a,R*1.96,rim,.85,ratio);
+let g=c.createRadialGradient(0,0,0,0,0,R);
+for(let [f,k] of [[0,white],[.64,'#ffffff'],[.78,light],[.92,rim],[1,deep]])g.addColorStop(f,k);
+space(a,0,1,ratio,()=>{circ(O,g,R);arc(O,R*.98,light,1.5);each(5,i=>{let b=t*4+i*1.27;arc(O,R*(1.02+.09*r(i)),i%2?light:rim,1.5,1,.93,b,b+.48+r(i))})})
+}
+if(!pure)rect(0,0,960,540,'#030019',.36*load*power);
+let charge=load*(1-soft(d/.18));
+alpha(charge,()=>{
+particles(origin,258,rim,1);each(10,(i,s)=>{let a=t*.39+s*tau;edge(polar(origin,a,90+130*r(i)+30*sin(t*10+i)),origin,3+r(i)*6,light,.88)});
+each(3,i=>{let v=(t*1.42+i/3)%1;arc(origin,175*(1-v)+20,light,1,1,v*.75)});
+shine(origin,230,rim,.58);plasma(origin,size);flash(origin,132,light,.54)
+})
+if(d>0&&power>0){
+let R=(rose?34:47)*(.74+.26*ease(d/.26))*(1+.05*sin(42*t))*power;
+let bend=s=>R*(.78+.28*s+(rose?.66:1.32)*s**3*(.42+expand)+.035*sin(17*s-41*t));
+let pos=(s,f)=>off(lerp(p,end,s),0,bend(s)*f);
+alpha(power,()=>{
+shine(end,305,rim,.72);glow(lerp(p,end,.53),510,deep,.54,.42);
+add(()=>glow(pt(462,414),470,rim,.44,.22));
+each(44,i=>{let x=(r(i)+t*(1.5+r(i)))%1,y=(1+1.9*r(i+28))*(i%2?1:-1);edge(pos(x,y),off(pos(x,y),-r(i+49)*178,0),1.6,light,.65)});
+if(rose)each(13,(i,s)=>{let b=tau*s+t*.42,u=off(B,136*cos(b),155*sin(b)),e=polar(u,b,expand*(48+84*r(i)));
+poly([polar(u,b+1.57,21),e,polar(u,b-1.57,21)],deep,expand);edge(u,e,10,rim,expand)});
+let H=(65+travel*12+expand*(rose?101:114)),Y=.94+expand*(rose?.15:.1);
+plasma(end,H,Y);
+for(let [w,k,v] of [[1.86,deep,.14],[1.45,deep,.46],[1.23,deep,.97],[1.13,rim,1],[.94,light,1],[.76,'#ffffff',1]]){
+let l=[],j=[];each(61,i=>{let s=i/60;l.push(pos(s,w));j.unshift(pos(s,-w))});poly(l.concat(j),k,v)}
+each(27,i=>{let x=(r(i)+t*2.32)%1,y=(.74+r(i+71)*.69)*(i%2?1:-1);edge(pos(max(0,x-.29),y),pos(x,y),1.4,light,sin(x*PI))});
+plasma(p,59*(1-tail),1.16);
+if(rose)for(let side of [-1,1]){
+let ar=fracture(pos(0,side*1.3),pos(1,side*1.3),Math.floor(t*14)+side,5,.14);rays(ar,rim,2,.98)}
+each(3,i=>{let x=(t*1.63+i/3)%1;arc(pos(x,0),bend(x)*1.67,light,2,.22,sin(PI*x),0,tau,PI/2)})
+})
+ring(origin,d,186,light,.33,.53,PI/2);flash(origin,276,light,gate(d,0,.29,.07))
+}
+if(h>0){
+let z=gate(h,.57,1.53,.27);shine(B,347,rim,z);flash(B,285,light,z*.77);
+each(2,i=>wave(B,(h-.66-i*.12)/.66,295+i*29,rim))
+each(32,(i,s)=>{let a=tau*s+.12;edge(polar(B,a,85),polar(B,a,115+ease(h/.8)*(93+111*r(i))),i%3?1:4,light,impact*.49)})
+if(rose)each(3,i=>sparks(en[i],h-.6,172,26,rim));else sparks(B,h-.66,347,128,C)
+}
+}
+if(n===2){
+let go=sq((t-2.1)/.48),tip=lerp(S,T,go);
+alpha(live,()=>{orb(S,29*q,blue);particles(S,201,pink,q);each(4,i=>{let a=i*1.57+t*3;zap(polar(S,a,108*q),S,i+Math.floor(t*12),.54*q,i%2?blue:pink)})});
+if(go>0){
+let end=off(tip,335*ease(h/.21),-11*ease(h/.21));beam(S,end,blue,32,live);
+for(let j of [-1,1])trail(s=>off(lerp(S,end,s),0,j*30*sin(s*gap(S,end)/15-t*24)),j>0?pink:C,6,live,145);
+each(6,i=>{let p=lerp(S,end,(i/6+t*1.5)%1);arc(p,40,ice,1.6,.28,live,0,tau,PI/2)})
+if(h>0)for(let j of [-1,1])edge(T,off(T,327,j*145*ease(h/.3)),14,C,live)
+}}
+if(n===4){
+let a=gate(t,.75,4.69,.59),v=gate(t,1.86,4.4,.46);
+for(let j of [1,0]){
+let k=j?'#fe002e':'#00ccff',z=j?v:a,R=j?77:44;
+alpha(z,()=>{shine(S,2.35*R,k,.48);arc(off(S,0,72),1.23*R,k,3,.21);
+each(39,(i,s)=>{let b=i*2.4,x=cos(b)*R,y=sin(b)*14,f=(r(i)+t*1.8)%1,H=R*(1.3+r(i+32));
+trail(l=>off(S,x*(1-.32*l*l)+8*l*sin(t*13+i+l*5),y+63-H*l-39*f),k,3+6*(1-f),.154*sin(f*PI),15)});
+motes(S,R,k,1,32)})}
+wave(S,h/.66,194,pink);ring(off(S,0,77),h,290,D,.21,.88);flash(S,110,ice,gate(h,0,.51,.1));label('KAIOKEN ×10',off(S,0,-143),white,2.39,4.46,29);label('+50 HP MÁXIMO',off(S,0,118),mint,2.67)
+}else{
+let targets=n===2?[T]:en;
+targets.forEach((p,i)=>{
+let k=n===0&&i!==1?pink:col;
+flash(p,182,k,gate(h,0,.62,.08));shine(p,170,k,gate(h,0,.91,.16));sparks(p,h,225,44,k);wave(p,h/.76,n===2?200:114,k);
+smoke(off(p,0,82),h-((n===1||n===3)?.83:.22),.56,8);
+label('−'+[30,20,35,40][n],off(p,0,-41),white,hit+((n===1||n===3)?1.03:.45),4.79,36);
+if(!n){label('ATORDOAMENTO · 2T',p,G,3.35,4.92,16);label('BLOQUEIO DE CURA · 1T',off(p,0,26),mint,3.51,4.92,15)}
+})
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+2:()=>{
+const namesFX=['Rasengan Gigante','Susano Perfeito','Nove Caudas','Flor de Cerejeira','Clarão Prateado'],actors=['Boruto Ōtsutsuki','Sasuke Uchiha','Naruto Uzumaki','Sakura Haruno','Goku UI'],times=[5,5,5,5,5];
+const urls={"escudoRoxo":28,"b4":29,"auraRoxa":30,"b1":31,"spirit":32,"smoke1":6,"b3":33,"city":20,"b0":34,"smoke2":8,"auraFogo":35,"smoke0":9,"b2":36};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.61,2.84,2.86,2.48,2.49][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=[C,'#b777ff',gold,'#ffa8cf',ice][n],sh=h<0?0:(n===0?13:n===3?0:7)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{for(let team of [al,en])team.forEach((p,i)=>{
+let friend=team===al,active=friend?(i===1||n===3):n===0||n===4&&i===1;
+alpha(active?1:.32,()=>{mark(p,friend?mint:'#ffa292')})
+})});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);sprite("b"+n,pt(290,270),339,0,1);rect(0,204,960,132,K,.12);word(actors[n].toUpperCase(),pt(652,246),22,col);word(namesFX[n].toUpperCase(),pt(652,288),40,white)})}
+if(t<.7){c.restore();return}
+const pink='#ff1667',blue='#156bff',purple='#9816fa',q=soft((t-.74)/1.2),live=1-soft((h-.14)/.57),B=T;
+function trail(f,k,w,v,count=66){
+if(v<.003)return;let l=[];each(count,i=>l.push(f(i/(count-1))));rays(l,k,w,v)}
+function orb(p,R,k){
+if(R<.2)return;shine(p,3.8*R,k,.58);circ(p,k,R,1,.85);
+add(()=>{glow(p,R*1.3,white,.94);arc(p,R,white,1.6);each(7,i=>arc(p,R*(.86+.1*sin(i+t*9)),white,1.3,.62,.69,i+t*4,i+3+t*4,i+t))});
+glint(off(p,-R*.54,-R*.55),.4*R,k)}
+function particles(p,R,k,v){
+add(()=>each(105,i=>{let z=(r(i)+t*.91)%1,b=i*2.4+z,y=polar(p,b,R*(1-z));edge(polar(y,b,35*(1-z)),y,1.55,k,v*sin(z*PI))}))}
+function beam(a,b,k,w,v){
+if(v<.01)return;
+let d=angle(a,b)+PI/2;
+c.save();c.lineCap='butt';rays([a,b],k,w,v);c.restore();each(8,i=>trail(s=>polar(lerp(a,b,s),d,w*(r(i)-.5)*1.6*sin(PI*s)+3*sin(s*22-t*27+i)),k,1.7,v*.57,32));
+add(()=>glow(lerp(a,b,.5),370,k,.24*v,.23))}
+function sheet(name,p,w,h,opacity=1){
+ const im=art[name];if(!im||h<0)return;
+ const fire=name==='fogo',tall=name.startsWith('aura'),n=fire?28:20,fh=im.height/(fire?4:3),fw=im.width/8,H=w*(tall?25/14:1),u=h*(fire?36:23);
+ if(fire&&u>=28)return;
+ const i=Math.floor(u),f=u-i;
+ for(let j=0;j<2;j++){let a=(i+j)%n;if(fire&&i+j>=28)continue;
+ alpha((j?f:1-f)*opacity,()=>c.drawImage(im,(a%8)*fw,Math.floor(a/8)*fh,fw,fh,p.x-w/2,p.y-H*(tall?.935:.5),w,H))}
+}
+function ribbon(f,w,k,m,v){
+if(v<.003)return;
+let a=[],b=[],l=[];each(36,i=>{let s=i/35,p=f(s),d=angle(p,f(s+.001))+PI/2,R=w*Math.pow(max(0,sin(s*PI)),.75)*(1.27-.67*s);a.push(polar(p,d,R));b.unshift(polar(p,d,-R));l.push(p)});
+poly(a.concat(b),k,v*.88);line(a,m,1.65,v);rays(l,m,w*.34,v*.76)
+}
+const floorGlow=(p,k,v)=>add(()=>glow(off(p,0,103),192,k,v,.19));
+if(n===0){
+let flight=sq((t-1.97)/.64),a=off(S,70,-74),path=s=>off(lerp(a,T,s),0,-81*sin(s*PI)),p=path(flight),z=1-soft((h-.19)/.59),R=(7+85*q+95*ease(h/.32))*z;
+alpha(gate(t,.74,2.59,.19),()=>{each(3,(i,s)=>{let b=t*3+s*tau,d=polar(S,b,74*(1-flight));space(d,b,1,1,()=>{poly([pt(0,-15),pt(10,0),pt(0,15),pt(-10,0)],blue);glint(O,16,C)})});particles(p,181,C,q)})
+if(flight>0)each(5,i=>trail(x=>off(path(max(0,flight-x*.56)),0,sin(13*x+t*11+i*1.26)*42*x*sin(x*PI)),i%2?blue:C,3,gate(h,-.6,.08,.23)))
+if(R>1)alpha(z,()=>{
+shine(p,R*2.28,blue,.8);circ(p,'#0734b4',R,1,.92);glow(p,R*1.25,C,1);arc(p,R,ice,2);
+each(32,i=>{let b=i*2.4+t*(i%2?1:-1)*3;
+arc(p,R*(.35+.68*r(i)),i%3?C:white,1+r(i+3)*2,.22+.6*r(i+5),.78,t*11+i,t*11+i+4,b)});
+add(()=>{glow(p,R*.79,white,.95);each(6,i=>arc(p,R*(1.02+r(i)*.12),ice,1,.94,.76,i-t*9,i+1.8-t*9,i))});
+each(3,i=>trail(s=>polar(p,s*12+t*10+i*2.095,s*R),ice,2,.85))
+})
+wave(T,h/.85,276,C);flash(T,215,ice,gate(h,0,.46,.11))
+en.forEach((e,i)=>{
+let d=h-.28,b=soft(d/.99),f=s=>off(lerp(e,S,s),0,(i-1)*107*sin(PI*s)+33*sin(s*tau));
+sparks(e,h,144,31,ice);ring(e,h,128,C);flash(e,104,C,gate(h,0,.55,.12));
+alpha(gate(d,0,1.14,.13),()=>{trail(x=>f(max(0,b-x*.41)),mint,4,.93);orb(f(b),12,mint)});
+label('−35 HP',off(e,0,-46),ice,3.02,4.57,26)
+})
+label('−3 KARMA',off(S,0,68),C,2.18,3.36);flash(S,174,mint,gate(h,1.05,1.81,.2));label('+105 HP',off(S,0,-64),mint,3.82,4.98,30)
+}
+if(n===1){
+let v=gate(t,.74,3.49,.57),g=soft((t-.95)/1.02),a=off(S,0,-60*g);
+shine(S,222,purple,v*.73);floorGlow(S,purple,.71*v);
+sheet('auraRoxa',off(S,0,93),172,t,.78*v);
+for(let j of [-1,1]){
+each(7,i=>{let z=soft((t-1.11-i*.066)/.66),d=off(a,32*j,23+i*10),p=off(d,j*(110-8*i)*z,(-98+13*i+5*sin(t*5+i))*z);
+let pts=[d,p,off(p,-29*j,35),off(p,-17*j,33),off(d,0,17)];
+poly(pts,i%2?'#5326ba':'#852ce0',z*v);line(pts,'#d59bff',1.3,z*v);rays([d,p],col,3,z*v*.8)})
+each(4,i=>{let z=soft((t-.92-i*.132)/.48),p=off(S,0,-11+i*19);let ar=[off(p,j*(114-53*z),-18),off(p,j*47,0),off(p,6*j,7)];line(ar,'#35117e',15,z*v);rays(ar,col,5,z*v)})
+}
+alpha(g*v,()=>{glow(a,112,purple,.82);c.save();path([[-47,-46],[-31,-33],[-33,-50],[-13,-42],[0,-57],[8,-41],[30,-52],[27,-37],[49,-50],[39,-21],[52,-28],[33,6],[43,19],[22,21],[24,34],[0,43],[-27,37],[-22,22],[-46,21],[-31,7],[-49,-19],[-40,-18]].map(([x,y])=>off(a,x,y)));c.closePath();c.clip();sprite('spirit',a,115);c.restore();for(let j of [-1,1])flash(off(a,j*11,8),16,gold,.76);motes(a,151,col,.7,30)})
+wave(S,h/.73,168,col);flash(S,180,col,gate(h,0,.53,.09));sheet('escudoRoxo',S,176,h,gate(h,0,1.92,.28));
+label('SUSANO PERFEITO',off(S,0,-115),col,3.24);label('+30 BARREIRA',off(S,225,-23),ice,3.07);label('+30 ARMADURA',off(S,225,17),G,3.22);label('PERMANENTES',off(S,225,56),white,3.43,4.92,18)
+}
+if(n===2){
+let z=gate(t,.72,3.62,.41),V=soft((h+.04)/.66);
+shine(S,216,fire,z*.6);floorGlow(S,fire,z*.79);
+for(let i=-4;i<=4;i++){
+let g=soft((t-.79-abs(i)*.114)/.91),a=-PI/2+i*.495*(.49+.51*g),L=(i<0?min(165,222+13*i):231-abs(i)*9)*g*(1-V),p=off(S,0,41);
+let f=s=>polar(polar(p,a,L*s),a+1.57,(16*sin(7*s-t*5+i)*s+25*s*s*cos(i*2+t*3))*g);
+ribbon(f,23,'#ff4d00','#ffb51e',z*g);ribbon(f,12,'#ff9e10','#fff69a',z*g);glow(f(.93),36,fire,z*g*.67)
+}
+sheet('auraFogo',off(S,0,87),137,t,.92*z);motes(S,165,gold,z);wave(S,h/.68,204,gold);flash(S,268,gold,gate(h,0,.6,.12));
+let z2=gate(h,.12,2,.26);alpha(z2,()=>{arc(S,66,gold,2);arc(S,74,fire,2);each(9,(i,s)=>{let p=polar(S,t*.85+s*tau,68);circ(p,'#331008',7);arc(p,7,gold,1.5)});trail(s=>polar(S,s*11+t,s*52),gold,5,1)})
+label('MODO KURAMA',off(S,0,-106),gold,3.41);label('HP RESTAURADO',off(S,220,-15),mint,3.1);label('CLONES DESFEITOS',off(S,220,21),G,3.36,4.95,21)
+}
+if(n===3){
+function petal(p,b,w,k){space(p,b,w,w,()=>{c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-1,-.48,-.58,-1.48,-.09,-1.08);c.bezierCurveTo(.48,-1.56,1,-.58,0,0);c.fillStyle=k;c.fill();line([O,pt(-.05,-.84)],'#fff9ef',.036,.8)})}
+let v=gate(t,.76,4.74,.55),a=off(S,0,-48);shine(S,171,mint,v*.51);
+alpha(v,()=>{space(a,PI/4,1,1,()=>{rect(-12,-12,24,24,'#7c1bab');rect(-7,-7,14,14,'#faa2ff')});flash(a,35,col,1)})
+al.forEach((e,i)=>{
+let d=h-.12*abs(i-1),x=soft((d+1.33)/1.33),f=s=>off(lerp(S,e,s),sin(PI*s)*(159+i*53),sin(tau*s)*49);
+alpha(gate(d,-1.32,.47,.28),()=>{trail(s=>f(x*s),mint,5,.84);orb(f(x),13,mint);each(12,j=>petal(f(x*j/12),t*5+j,10,col))});
+let y=gate(d,-.07,1.88,.44);alpha(y,()=>{shine(e,114,mint,.57);each(5,(j,s)=>petal(e,t*.43+s*tau,42*y,j%2?'#ff9fb9':'#ffcedc'));glint(e,21,white);ring(e,d,103,mint,1,1.2);
+each(28,(j,s)=>{let p=off(e,124*sin(j*5+t*2),((s+t*.46)%1-.5)*172);petal(p,t*3+j,(5+8*r(j))*(.75+.25*sin(j+t*8)),col)})});
+label('+25 HP / TURNO',off(e,181,-11),mint,2.89+.12*i,4.9,23);label('5 TURNOS',off(e,181,21),col,3.07+.12*i,4.9,18)
+})
+}
+if(n===4){
+let v=gate(t,.74,4.62,.55);
+shine(S,145,blue,.59*v);sheet('auraRoxa',off(S,0,65),101,t,.48*v);
+add(()=>each(41,i=>{let b=(r(i)+t*1.43)%1,p=off(S,64*cos(i*2.4)+10*sin(t*8+i),65-172*b);edge(p,off(p,6*sin(i),-42*b),1.55,ice,v*sin(PI*b))}))
+particles(S,165,ice,gate(t,.84,2.17,.46));
+let a=off(T,113,0),go=soft((h+.31)/.36),p=lerp(S,a,go);
+alpha(gate(h,-.32,.38,.12),()=>{
+each(29,i=>{let y=(r(i)-.5)*119;edge(off(p,-(68+510*r(i+6)),y),off(p,0,y*.88),1.3,ice,.7)});
+edge(lerp(S,p,.38),p,4,ice,.85);glint(p,47,ice)
+})
+flash(T,198,ice,gate(h,0,.48,.067));cut(T,-.22,h,ice,175,.64);ring(T,h,185,ice,.41,.74,PI/2);wave(T,h/.62,153,blue);
+let ret=soft((h-.28)/.25);alpha(gate(h,.28,.69,.1),()=>edge(a,lerp(a,S,ret),6,ice));
+label('−10 DE DANO FIXO',off(T,0,-64),white,2.98,4.94,23);label('A CADA FIM DE TURNO',off(T,0,65),ice,3.16,4.94,18);
+label('INALVEJÁVEL · 2 TURNOS',off(S,0,98),ice,3.04,4.92,22)
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+3:()=>{
+const namesFX=['Queda Super Saiyajin','Chuva de Ki','Relâmpago Absoluto','Último Pulso','A Mordida'],actors=['Trunks do Futuro','Androides 17 e 18','Zamasu Fundido','Gohan SSJ2','Turles'],times=[5,5,5,5,5];
+const urls={"b4":42,"b1":43,"smoke1":6,"b3":44,"city":20,"b0":45,"smoke2":8,"smoke0":9,"b2":46};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.57,3.14,2.63,2.72,2.69][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=[C,gold,'#e899ff',gold,'#ff7541'][n],sh=h<0?0:(n===0?13:n===3?0:7)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{for(let team of [al,en])team.forEach((p,i)=>{
+let friend=team===al,active=friend?i===1:n===1||n<3&&i===1;
+alpha(active?1:.32,()=>{mark(p,friend?(n>=3&&h<0?'#fe4c49':mint):'#ffa292')})
+})});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);sprite("b"+n,pt(290,270),339,0,1);rect(0,204,960,132,K,.12);word(actors[n].toUpperCase(),pt(652,246),22,col);word(namesFX[n].toUpperCase(),pt(652,288),40,white)})}
+if(t<.7){c.restore();return}
+const pink='#ff1667',blue='#156bff',purple='#9816fa',q=soft((t-.74)/1.2),live=1-soft((h-.14)/.57),B=T;
+function trail(f,k,w,v,count=66){
+if(v<.003)return;let l=[];each(count,i=>l.push(f(i/(count-1))));rays(l,k,w,v)}
+function orb(p,R,k){
+if(R<.2)return;shine(p,3.8*R,k,.58);circ(p,k,R,1,.85);
+add(()=>{glow(p,R*1.3,white,.94);arc(p,R,white,1.6);each(7,i=>arc(p,R*(.86+.1*sin(i+t*9)),white,1.3,.62,.69,i+t*4,i+3+t*4,i+t))});
+glint(off(p,-R*.54,-R*.55),.4*R,k)}
+function particles(p,R,k,v){
+add(()=>each(105,i=>{let z=(r(i)+t*.91)%1,b=i*2.4+z,y=polar(p,b,R*(1-z));edge(polar(y,b,35*(1-z)),y,1.55,k,v*sin(z*PI))}))}
+function beam(a,b,k,w,v){
+if(v<.01)return;
+let d=angle(a,b)+PI/2;
+c.save();c.lineCap='butt';rays([a,b],k,w,v);c.restore();each(8,i=>trail(s=>polar(lerp(a,b,s),d,w*(r(i)-.5)*1.6*sin(PI*s)+3*sin(s*22-t*27+i)),k,1.7,v*.57,32));
+add(()=>glow(lerp(a,b,.5),370,k,.24*v,.23))}
+const zero=O,seq=each,cyan=C;
+function chip(p,w,k){poly([pt(p.x-w,p.y),pt(p.x,p.y-w),pt(p.x+w,p.y),pt(p.x,p.y+w)],k)}
+ function sword(p,a,z,col,opacity){
+ alpha(opacity,()=>space(p,a,z,z,()=>{
+ glow(pt(55,0),112,col,.7,.26);
+ shape([[-40,-5],[5,-5],[5,5],[-40,5]],'#552441');for(let i=-38;i<0;i+=6)stroke([[i,-5],[i+4,5]],gold,2);
+ shape([[0,-9],[122,-8],[147,0],[122,8],[0,9]],'#7281b6');shape([[0,-8],[122,-7],[147,0],[0,1]],white);shape([[1,2],[147,0],[122,6],[0,8]],ice);
+ stroke([[2,-21],[-2,-13],[-2,13],[2,21]],gold,6);chip(zero,6,cyan);glint(pt(145,0),17+9*sin(t*19),col)
+ }))
+ }
+  function shot(a,b,u,w,col,hot){
+   if(u<0||u>1)return;
+   let theta=angle(a,b),p=lerp(a,b,.6*u+.4*u*u),len=min(gap(a,p),w*(8+6*u));
+   space(p,theta,1,1,()=>{
+    let O=pt(0,0);
+    glow(pt(-len*.32,0),len*.94,col,.47,.21);
+    for(let [l,k,hue,opacity] of [[1,1.32,col,.35],[.91,1,col,.96],[.76,.66,hot,.98],[.59,.41,white,1]]){
+     shape([[-len*l,0],[-w*1.2,-w*k],[0,-w*k],[w*.72,0],[0,w*k],[-w*1.2,w*k]],hue,opacity)
+    }
+    for(let j of [-1,1])edge(pt(-len*1.17,w*j*1.31),pt(-w,j*w*.86),w*.074,col,.82);
+    glow(O,w*3.5,col,.84);circ(O,col,w*1.13);circ(O,hot,w*.94);circ(O,white,w*.73)
+   })
+  }
+function fruit(p,R,bite=0,a=0){
+if(R<1)return;
+space(p,a,R/50,R/50,()=>{
+glow(zero,114,fire,.86);
+let cut=pt(-32,-32);
+function skin(){
+ c.beginPath();c.arc(0,0,47,0,tau);c.closePath();
+ if(bite){c.moveTo(cut.x+26,cut.y);c.arc(cut.x,cut.y,26,0,tau);c.closePath()}
+}
+let stem=[pt(3,-40),pt(21,-52),pt(29,-65)];line(stem,'#430e24',10);line(stem,fire,6);line(stem,gold,2);
+seq(17,(i,s)=>{let b=tau*s;if(bite&&b>3.3&&b<4.45)return;
+space(zero,b,1,1,()=>{shape([[39,-8],[52+r(i)*4,-3],[53,2],[39,8]],'#731027');shape([[40,-7],[52+r(i)*4,-3],[40,4]],'#fa3617')})});
+c.save();c.beginPath();c.arc(0,0,47,0,tau);c.clip();skin();c.clip('evenodd');
+let g=c.createRadialGradient(-16,-24,3,1,2,51);
+['#ff9842','#ff470c','#e51f0b','#8e1123','#440c22'].forEach((co,i)=>g.addColorStop(i/4,co));c.fillStyle=g;c.fillRect(-55,-55,110,110);
+seq(29,i=>{let b=polar(zero,i*2.4,Math.sqrt(i)*8.2);space(b,i*2.4+.6,.7+r(i)*.4,1,()=>{shape([[-7,-3],[5,-5],[8,1],[-3,6]],'#710d21',.7);shape([[-7,-3],[4,-8],[6,0],[-3,4]],'#ff4614');stroke([[-6,-3],[4,-8],[6,-5]],'#ff9f48',1.6)})});
+if(bite){circ(cut,'#ffb9ef',33);circ(cut,white,30)}
+c.restore()
+})}
+
+function heaven(t,U){
+ const A=S,s=1,I=1.86,options={};
+ const n=(options.value??90)/45,pink='#ff37e4',lilac='#d590ff',mint='#dbfff1';
+ const appear=soft(t/.74),fade=1-soft((U-.25)/.57),wide=ease((t-.18)/.84),wave=sin(4*t);
+ const X=A,Q=off(A,0,-appear*(107+4*wave)),source=off(Q,11*s,1);
+ const life=gate(t,0,I+.82,.38);
+ alpha(life,()=>{
+ c.fillStyle='#03071791';if(!pure)c.fillRect(0,0,960,540);
+ glow(X,356,'#391d64',.66);glow(off(X,0,110),315,'#13514e',.42,.48)
+ });
+ alpha(life*fade,()=>{
+ space(Q,0,s*(.08+.51*wide),.12+.85*appear,()=>{
+ const g=c.createLinearGradient(0,-52,0,274);
+ for(let [p,color] of [[0,'#cc98ff'],[.15,'#8645d8'],[.25,'#6932b8'],[.36,'#e5aaff'],[.68,'#fabfff'],[1,'#f9deff']])g.addColorStop(p,color);
+ for(let i=0;i<5;i++)glow(pt(0,70+i*44),116-i*15,lilac,.64,1.48);
+ for(let side of [-1,1])for(let i=0;i<10;i++)glow(pt(side*(33+i*24),24-i*2),92,i<6?'#9852ff':'#e3a4ff',.44,1.24);
+ const pathBody=()=>{
+ c.beginPath();c.moveTo(0,-46);
+ for(let side of [1,-1]){
+ let l=[[0,-46],[22,-46],[29,-25],[35,-9],[72,1],[92,-8],[128,-20],[159,-32],[202,-39],[252,-37],[270,-38],[258,-20],[249,-9],[258,-5],[246,4],[238,12],[249,12],[229,27],[211,43],[223,44],[189,65],[139,73],[101,68],[82,66],[67,72],[59,93],[38,140],[23,212],[14,249],[9,270],[0,292]];
+ let points=l.map(([x,y],i)=>pt(side*x,y+x/255*(7*sin(t*5+i*.5)+wave*9)));
+ if(side<0)points.reverse();
+ for(let i=1;i<points.length-1;i++){let a=points[i],b=points[i+1];c.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2)}
+ c.lineTo(0,side>0?292:-46)
+ }c.closePath()
+ };
+ pathBody();
+ for(const [w,o] of [[42,.055],[25,.11],[13,.16],[6,.18]]){c.lineWidth=w;c.strokeStyle='#ecbdff';alpha(o,()=>c.stroke())}
+ c.fillStyle=g;alpha(.89,()=>c.fill());
+ c.save();c.clip();
+ for(let j of [-1,1]){
+ for(let i=0;i<9;i++){
+ const u=i/8;
+ glow(pt(j*(76+u*161),55-u*u*80+wave*4),54,'#ffccff',.33,.64);
+ glow(pt(j*(86+u*141),1-u*30),57,'#d79bff',.38,.69)
+ }
+ for(let i=0;i<5;i++){
+ let f=(i*.2+t*.28)%1;
+ glow(pt(j*(31+f*218),9+22*sin(f*PI)-f*28),58,'#ffceff',.21*sin(f*PI),.23)
+ }}
+ glow(pt(0,13),82,'#481777',.93,.57);glow(pt(0,-2),34,'#421775',.87,1.32);
+ glow(pt(0,-32),41,'#d2a3ff',.73,.69);
+ glow(pt(0,171),60,'#fff2ff',.5,2.2);
+ c.restore();
+ });
+ const halo=off(X,0,76+4*wave),a=wave*.078;
+ for(const [w,o] of [[19,.12],[10,.26],[5,.77],[2.5,1]])arc(halo,66+wave*4,mint,w,.16,o,0,tau,a);
+ for(let i=0;i<34;i++){let u=(r(i)+t*.46)%1;glow(off(X,(r(100+i)-.5)*(34+135*u),116-u*260),r(i+5)*8+2,'#ffe7ff',sin(PI*u)*.75)}
+ });
+}
+function flame(p,R,k,v){
+if(v<=0)return;
+alpha(v,()=>{shine(p,R*2.6,k,.58);
+each(48,(i,s)=>{let b=s*tau,l=R*(.8+.19*sin(t*14+8*b)),a=polar(p,b,l),w=(r(i)+t*1.7)%1;
+edge(polar(p,b,l*.65),off(a,(a.x-p.x)*.31,-w*R*(.7+r(i))),R*.112,k,sin(PI*w)*.92)});
+each(45,i=>{let u=(r(i)+t*.91)%1,a=off(p,(r(i+4)-.5)*R*2,R*(1-2.8*u));edge(a,off(a,5,-24*r(i+8)),1.6,G,sin(PI*u))})})
+}
+if(n===0){
+let top=off(T,-122,-168),up=soft((t-1.21)/.72),drop=sq((h+.56)/.59);
+let f=x=>off(lerp(S,top,x),0,-59*sin(x*PI)),p=lerp(f(up),off(T,14,22),drop),v=gate(t,.72,2.85,.23);
+particles(S,151,gold,gate(t,.73,1.4,.21));ring(S,t-1.27,145,gold,.48);
+alpha(gate(t,1.25,2.16,.19),()=>{each(4,i=>trail(s=>off(f(max(0,up-s*.72)),0,s*sin(6*s+2*i)*47),i%2?fire:gold,4,.76))})
+flame(p,54,gold,v);
+alpha(gate(h,-.52,.24,.13),()=>each(72,i=>{let a=pt(r(i)*1060-88,((t*1.59+r(i+5))%1)*730-160);edge(a,off(a,81,134),2*r(i),i%3?gold:C,.54)}))
+let tilt=-.38-2.03*up+3.46*drop;
+if(drop>0)each(6,i=>{let a=max(0,drop-.047*(i+1));edge(lerp(top,T,a),polar(lerp(top,T,a),-2.41+3.46*a,139),10,C,.15*v)})
+sword(p,tilt,.96,C,v);
+cut(T,1.04,h+.045,C,237,1.56);flash(T,213,gold,gate(h,0,.47,.09));sparks(T,h,203,54,gold,1);ring(T,h,171,C,.43,.75,-.61);
+each(9,i=>{let u=soft((h-.36-i*.043)/.84);if(u>0&&u<1){let x=off(lerp(T,S,u),0,(r(i)-.81)*241*sin(PI*u));glint(x,18,gold);glow(x,43,fire,.62)}})
+wave(S,(h-1.04)/.73,124,gold);label('35 HP',off(T,0,61),G,.88,2.39,20);label('EXECUÇÃO',off(T,0,-67),'#ff9c81',2.84,4.64,28);label('ESSÊNCIA RESTAURADA',off(S,0,-76),G,3.58,4.97,21);label('ANULADOR',off(S,0,66),ice,3.81)
+}
+if(n===1){
+for(let j of [-1,1]){
+let a=off(S,35,j*34),k=j===1?gold:C;
+flash(a,87,k,gate(t,.73,1.86,.22));
+each(9,i=>shot(a,pt(240+35*i+j*90,-78),(t-.79-i*.081-j*.019)/.35,9+i%3,k,white))
+}
+each(48,i=>{
+let j=i%3,p=off(en[j],(r(i+43)-.5)*212,(r(i+9)-.5)*109),a=off(p,-(.26+.52*r(i+14))*(p.y+81),-p.y-81),end=1.67+.031*i+.12*r(i),d=t-end,k=i%2?C:'#ffaf20';
+if(d<0)shot(a,p,1+d/((p.y+81)/1090),5+6*r(i+1),k,white);
+else if(d<.42){flash(p,69,k,gate(d,0,.33,.05));sparks(p,d,61,8,k);ring(p,d,38,k,.55,.32)}
+});
+en.forEach((p,i)=>{
+let d=h-.077*i;
+shot(off(p,-205,-p.y-100),p,1+d/.49,18,gold,ice);
+burst(p,d,.41);smoke(off(p,0,37),d-.11,.47,7);ring(p,d,139,gold,.86,.63);
+label('−40',off(p,0,-41),G,3.53+.077*i,4.93,32)
+});label('ENERGIA ILIMITADA  +30',off(S,0,86),ice,1.88,3.83,19)
+}
+if(n===2){
+heaven(t-.76,h);
+let a=off(S,7,-113),k='#ff27ca',u=sq((h+.35)/.35),b=lerp(a,T,u),z=gate(h,-.36,.89,.19);
+if(!pure)mark(S,mint);
+each(2,i=>{
+let p=off(T,38*(2*i-1),-56),v=gate(t,.84,1.95,.18),d=soft((t-1.36-i*.14)/.66);
+alpha(v,()=>{chip(p,18,k);chip(p,14,'#350b42');line([off(p,-5,-5),off(p,5,5)],white,2);line([off(p,-5,5),off(p,5,-5)],white,2)});
+alpha(gate(t,1.31,2.26,.15),()=>{let f=s=>off(lerp(p,a,s),0,(i?108:-105)*sin(PI*s));trail(s=>f(max(0,d-s*.37)),purple,3,.8);glint(f(d),18,k)})})
+orb(a,23*gate(t,1.66,3.23,.44),k);
+if(z>0){
+let seed=Math.floor(t*12),l=fracture(a,b,251,5,.38);
+rays(l,purple,23,z*.58);rays(l,k,10,z);
+each(13,i=>{let start=l[2*i+3],tip=off(start,r(i)*105,(i%2?-1:1)*(46+116*r(i+52))),f=fracture(start,tip,seed+i,5,.52);
+rays(f,k,1.65,z*.8);rays(fracture(f[17],off(tip,32,-26),seed+22,4,.46),col,.85,.8*z)});
+flash(b,145,k,z)
+}
+wave(T,h/.8,170,k);sparks(T,h,188,58,col);shine(T,165,purple,gate(h,0,1,.21));
+label('2 DEBUFFS CONSUMIDOS',off(T,0,66),col,1.53,2.59,19);label('−90',off(T,0,-57),white,3.26,4.87,34);label('2 × 45 DE DANO',off(T,0,62),col,3.42,4.87,19)
+}
+if(n>=3){
+let g=n===3,k=g?gold:fire,v=gate(h,-.08,2.21,.33),rise=soft(h/.51),a=off(S,0,78);
+
+label('0 HP',off(a,0,29),'#ff8261',.75,hit+.13,20)
+if(g){
+each(2,i=>{
+let d=t-.81-i*.86,v=gate(d,0,.87,.13);
+if(v>0){let k=i?gold:C;
+let f=s=>{let x=489*s-159,b=x-462*(d-.33);return off(S,x,abs(b)<38?sin(b*.143)*92*(1-abs(b)/38):0)};
+trail(f,k,6,v,172);glint(f((159+462*(d-.33))/489),27*v,k);ring(S,d-.28,134+i*47,k,1,.62)}
+})
+each(3,i=>wave(S,(h-.14*i)/.85,138+41*i,gold));
+flame(S,83,gold,v);each(2,i=>{let x=i?1:-1,b=Math.floor(t*11);zap(off(S,35*x,-111),off(S,74*x,62),b+81*i,.37*v,C)})
+}else{
+let pos=off(S,86*(1-ease((t-.73)/.87))+44*soft((t-1.82)/.69),-116+29*soft((t-1.87)/.66));
+let z=gate(t,.74,2.67,.27);
+alpha(z,()=>fruit(pos,53+3*sin(t*7),t>=1.73,-.14*soft((t-1.73)/.31)));
+sparks(off(pos,-25,-24),t-1.73,69,25,fire,2);
+alpha(gate(t,1.72,2.86,.2),()=>each(27,(i,s)=>{let d=(s+t*1.61)%1,p=off(lerp(pos,S,d),sin(PI*d)*47*sin(i*2.4),0);glint(p,11*sin(d*PI),i%2?fire:C)}))
+each(5,i=>ring(S,h-.08*i,114+26*i,C,.25,.73,-.21+i*.09));
+flame(S,79,fire,v);motes(S,110,C,v,38)
+}
+flash(S,204,k,.73*gate(h,0,.45,.1));sparks(S,h,183,51,k);shine(a,173,k,v*.43);
+if(!pure){rect(a.x-54,a.y,108,9,'#282130');rect(a.x-53,a.y+1,106*rise,7,mint)}
+let m=off(S,296,-14);label('REVIVEU · 100% HP',off(m,0,-27),mint,3.01,4.96,26);
+label(g?'IMUNE A DEBUFFS':'EFEITOS DO FRUTO ×2',off(m,0,17),g?ice:G,3.34,4.96,23);
+label(g?'PERMANENTE · IRREMOVÍVEL':'ATÉ O FIM DA BATALHA',off(m,0,52),white,3.51,4.96,17)
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+4:()=>{
+const namesFX=['Duelo no 74º andar','Autoridade do Governante','Voo entre Cabos','Vínculo de Sangue','À Queima-Roupa'],actors=['Kirito','Jin Woo','Mikasa Ackerman','Zeke Yeager','Turles'],times=[5,5,5,5,5];
+const urls={"mik_f":52,"blade":5,"b4":42,"b1":53,"smoke1":6,"b3":54,"town":7,"city":20,"b0":55,"zeke_f":56,"smoke2":8,"smoke0":9,"b2":57};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[3.46,2.86,2.54,2.09,2.65][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=[C,'#ab7bff','#ff4865','#ed344b','#d990ff'][n],sh=h<0?0:(n===0?13:n===3?0:7)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(n===2||n===3?art.town:art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{for(let team of [al,en])team.forEach((p,i)=>{
+let friend=team===al,active=friend?i===1:n===2||n===3||i===1;
+alpha(active?1:.32,()=>{mark(p,friend?mint:'#ffa292')})
+})});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);if(n===2||n===3){sprite(n===2?"mik_f":"zeke_f",pt(217,270),124);sprite("b"+n,pt(347,270),124)}else sprite("b"+n,pt(290,270),339,0,1);rect(0,204,960,132,K,.12);word(actors[n].toUpperCase(),pt(652,246),22,col);word(namesFX[n].toUpperCase(),pt(652,288),n===1?32:39,white)})}
+if(t<.7){c.restore();return}
+const pink='#ff1667',blue='#156bff',purple='#9816fa',q=soft((t-.74)/1.2),live=1-soft((h-.14)/.57),B=T;
+function trail(f,k,w,v,count=66){
+if(v<.003)return;let l=[];each(count,i=>l.push(f(i/(count-1))));rays(l,k,w,v)}
+function orb(p,R,k){
+if(R<.2)return;shine(p,3.8*R,k,.58);circ(p,k,R,1,.85);
+add(()=>{glow(p,R*1.3,white,.94);arc(p,R,white,1.6);each(7,i=>arc(p,R*(.86+.1*sin(i+t*9)),white,1.3,.62,.69,i+t*4,i+3+t*4,i+t))});
+glint(off(p,-R*.54,-R*.55),.4*R,k)}
+function particles(p,R,k,v){
+add(()=>each(105,i=>{let z=(r(i)+t*.91)%1,b=i*2.4+z,y=polar(p,b,R*(1-z));edge(polar(y,b,35*(1-z)),y,1.55,k,v*sin(z*PI))}))}
+function beam(a,b,k,w,v){
+if(v<.01)return;
+let d=angle(a,b)+PI/2;
+c.save();c.lineCap='butt';rays([a,b],k,w,v);c.restore();each(8,i=>trail(s=>polar(lerp(a,b,s),d,w*(r(i)-.5)*1.6*sin(PI*s)+3*sin(s*22-t*27+i)),k,1.7,v*.57,32));
+add(()=>glow(lerp(a,b,.5),370,k,.24*v,.23))}
+const zero=O,seq=each,cyan=C;
+function chip(p,w,k){poly([pt(p.x-w,p.y),pt(p.x,p.y-w),pt(p.x+w,p.y),pt(p.x,p.y+w)],k)}
+ function runes(p,R,col,phase){
+ space(p,phase,1,1,()=>{
+ for(let j=0;j<24;j++){
+ const a=j*PI/12;
+ line([polar(zero,a,R),polar(zero,a,R+(j%3?7:14))],col,j%3?1.6:3,.87);
+ if(j%3===0)chip(polar(zero,a,R+26),4,col,a)}
+ arc(zero,R,col,2);arc(zero,R+17,col,2,1,.55)
+ })
+ }
+ function pillar(p,z,R,col){
+ if(z<=0||z>1)return;
+ let w=R*ease(z/.19)*(1-soft((z-.62)/.38)),L=790*ease(z/.23);
+ glow(p,w*2,col,.96,5);
+ for(let j=0;j<3;j++){
+ let f=w*(1-j*.116),a=[];
+ for(let side of [-1,1])for(let i=0;i<=32;i++){
+ let u=side<0?i/32:1-i/32;
+ a.push(off(p,side*f*(.92+.16*u+.047*sin(i*47+t*31+j)), -L*u))
+ }
+ poly(a,[col,'#e4bcff',white][j],j?.98:.64)
+ }
+ for(let i=0;i<58;i++){let u=(t*(.8+r(i))+r(i+32))%1,x=(r(i+5)-.5)*w*2.28;
+ edge(off(p,x,-u*L),off(p,x,-u*L-40-r(i)*199),r(i)*2.8,i%3?pale:dark,.65);
+ let b=off(p,(r(i+81)-.5)*w*2.34,1);
+ poly([off(b,-12,0),off(b,2,-w*r(i)*.37),off(b,15,0)],dark,.94)}
+ circ(p,dark,w*1.16,.051);ring(p,z,260,col,.17,.84)
+ }
+const pale='#fbe6ff',dark='#251033',crimson='#ff2142',violet='#8542ff',teal='#74ffff';
+function sliver(p,a,d,k,L,w=1){
+if(d<=0||d>.56)return;
+let f=ease(d/.13),z=soft((d-.08)/.48),tip=polar(p,a,(2*f-1)*L),root=polar(p,a,(2*z-1)*L);
+edge(root,tip,13*(1-z)*w,k);rays([root,tip],k,2*w,1-z);flash(tip,73*w,k,1-z);
+each(12,i=>{let b=polar(p,a,L*(r(i)*1.6-.8)),q=polar(b,a+(i%2?1:-1)*1.57,(17+r(i+33)*69)*ease(d/.45));edge(lerp(b,q,.7),q,1.7,k,1-z)})
+}
+if(n===0){
+const beats=[.18,.39,.58,.76,1,1.12,1.44,1.6,1.75,1.9,2.04,2.17,2.28,2.38,2.48].map(x=>x+.72),angles=[.07,3.07,-.9,3.91,.81,-.81,1.6,-.2,3.7,-.96,.48,2.88,1.1,3.33,-.43];
+for(let j of [-1,1]){let p=off(S,54*j,64-130*ease((t-.71)/.65));flash(p,75,j===1?cyan:blue,gate(t,.7,1.38,.17))}
+let count=beats.filter(x=>x<=t).length+(h>=0?1:0);
+if(!pure)alpha(gate(t,.87,4.17,.21),()=>{
+word(String(count).padStart(2,'0'),pt(457,249),67,h>=0?G:white);word('C O M B O',pt(457,301),19,ice);
+each(16,i=>chip(pt(352+i*14,331),4.5,i<count?h>=0?G:C:'#39334b'))})
+beats.forEach((b,i)=>{
+let d=t-b,a=angles[i],p=off(T,0,44*r(i)-22),k=i%2?C:'#456aff';
+sliver(p,a,d,k,121+23*r(i+2));
+if(d>0&&d<.48)space(p,a,1,1,()=>{let u=gate(d,.055,.48,.09);edge(pt(-68,0),pt(68,0),4,crimson,u);each(16,j=>line([pt(-43+j*6,-3),pt(-41+j*6,4)],crimson,1,u))})
+});
+particles(T,186,ice,gate(h,-.4,0,.17));sliver(T,-.41,h,C,244,2.3);
+flash(T,265,C,gate(h,0,.54,.08));sparks(T,h,182,51,ice,2);
+label('−50 DIRETO',off(T,0,-62),ice,3.85,4.95,28);label('DESTRUIÇÃO',off(T,0,61),'#ffad98',3.97)
+}
+if(n===1){
+let v=gate(t,.78,3.27,.36),pull=soft((t-2.21)/.65);
+alpha(v,()=>{
+glow(T,270,violet,.39);circ(T,K,103,1,.78);glow(T,87,purple,.47);
+runes(T,81*(1-pull)+17,cyan,t*1.58);runes(T,122*(1-pull)+13,col,-t*.62);
+each(46,i=>{
+let u=soft((t-.8-r(i)*.56)/.93),p=lerp(S,polar(T,i*2.4+t*1.9,(83+r(i)*99)*(1-pull)),u);
+chip(off(p,0,sin(u*PI)*128*(r(i+6)-.5)),r(i+3)*5+1,i%2?col:C)});
+each(6,i=>{
+let b=i*PI/3+t*2.44,x=soft((t-.93-i*.064)/.53),g=soft((t-2.27-i*.05)/.34),R=124-113*g;
+let f=s=>off(lerp(S,polar(T,b-s*1.33,R),x),0,100*sin(PI*x)*sin(b));
+trail(s=>f(s),i%2?blue:purple,4,.5*x);
+space(f(0),b,.94,.94,()=>{
+let k=i%2?cyan:'#cc7aff';glow(O,63,k,.76);
+shape([[35,-2],[18,-5],[4,-17],[-21,-12],[-49,3],[-18,0],[6,8],[12,15],[18,5],[35,2]],k);
+shape([[-46,2],[-14,-8],[12,-6],[1,1]],K);stroke([[-46,2],[-19,0],[12,7]],white,2);glint(pt(4,0),11,k)
+})})})
+each(5,i=>sliver(T,i*.62,t-2.48-.078*i,i%2?col:C,127,.71));
+shine(T,243,purple,gate(h,0,.78,.18));ring(T,h,212,col,.25);sparks(T,h,156,46,col,2);flash(T,163,cyan,gate(h,0,.35,.07));
+label('3 INVOCAÇÕES',off(S,0,70),col,1.19,3.14,21);label('−40 DIRETO',off(T,0,-65),ice,3.38,4.92,29)
+}
+if(n===2){
+let route=[S,pt(541,73),off(en[0],28,3),pt(650,201),off(en[1],28,0),pt(895,357),off(en[2],9,0),pt(561,355),S],times=[.87,1.46,1.88,2.22,2.54,2.87,3.2,3.63,4.25];
+function loc(d){
+let i=0;while(i<7&&d>times[i+1])i++;
+let a=route[max(0,i-1)],b=route[i],e=route[i+1],f=route[min(i+2,8)],s=sat((d-times[i])/(times[i+1]-times[i]));
+let m=k=>.5*(2*b[k]+(-a[k]+e[k])*s+(2*a[k]-5*b[k]+4*e[k]-f[k])*s*s+(-a[k]+3*b[k]-3*e[k]+f[k])*s*s*s);
+return pt(m('x'),m('y'))}
+let p=loc(t),v=gate(t,.83,4.39,.19),ang=angle(loc(t-.017),loc(t+.017));
+alpha(v,()=>{
+for(let j of [-1,1]){
+let anchor=j>0?pt(926,45):pt(461,23);line([p,anchor],K,3);line([p,anchor],ice,1.25);glint(anchor,14,C);
+trail(s=>off(loc(t-s*.36),0,j*8+sin(8*s)*s*13),j>0?col:ice,j>0?6:1.6,.8);
+sprite('blade',polar(p,ang+j*1.2,30),81,ang+j*.87)
+}
+glow(p,80,ice,.57);glint(p,20,white);
+each(12,i=>sprite('smoke'+i%3,off(loc(t-i*.025),0,-2*i),22+i*6,i,.31*(1-i/12)))})
+en.forEach((p,i)=>{let b=1.88+.66*i,d=t-b;
+cut(p,i===1?-.94:.89,d,ice,118,.71);sliver(p,i===1?.63:-.58,d+.06,col,109,.7);sparks(p,d,91,17,G,1);
+label('DILACERAÇÃO ×4',off(p,0,51),col,.79,b,17);
+label('−40',off(p,0,-40),white,b+.27,4.85,28);label('+2 DE RECARGA',off(p,0,42),G,b+.45,4.92,19)})
+}
+if(n===3){
+function blood(p,s){space(p,0,s,s,()=>{
+glow(O,95,crimson,.74);c.beginPath();c.moveTo(0,-32);c.bezierCurveTo(5,-14,36,11,11,24);c.bezierCurveTo(-17,39,-35,11,0,-32);
+let l=c.createRadialGradient(-7,0,0,0,6,27);l.addColorStop(0,'#ff9b70');l.addColorStop(.48,'#e8142c');l.addColorStop(1,'#480520');c.fillStyle=l;c.fill();
+arc(pt(0,7),13,white,2,1,.8,2.45,3.5)})}
+let f=x=>off(lerp(S,T,x),0,-111*sin(x*PI)),s=soft((t-1.05)/1.04);
+alpha(gate(t,.72,2.36,.27),()=>{trail(x=>f(max(0,s-.53*x)),crimson,7,.8);blood(f(s),.96)})
+wave(T,h/.75,102,crimson);
+alpha(gate(t,1,4.67,.27),()=>{blood(T,.68);label('EXAUSTÃO + SOBRECARGA',off(T,-198,0),G,2.19,4.67,19)})
+for(let j of [-1,1]){
+let e=en[j+1],g=soft((h-.12)/.91),w=gate(h,.09,2.31,.38);
+alpha(w,()=>{
+for(let b of [-1,1]){
+let path=x=>off(lerp(T,e,x),b*47*sin(x*PI)*cos(3*PI*x-t*4),0);
+trail(x=>path(x*g),b>0?crimson:'#fd9a57',3,.81);
+each(11,i=>{let x=(i/11+t*.81)%1;circ(path(g*x),white,1.8)})}
+blood(off(lerp(T,e,g),0,0),.84);glint(off(e,18,5),14*g,G)})
+ring(e,h-1.03,86,col,.94,.62);sparks(e,h-1.03,109,27,col,3);
+label('DEBUFFS COPIADOS',off(e,-199,-13),ice,3.25,4.89,21);label('2 TURNOS',off(e,-199,16),G,3.43,4.89,18)
+}}
+if(n===4){
+let start=off(S,62,-8),g=soft((h+1.13)/.66),a=lerp(start,off(T,-60,-12),g),p=lerp(a,T,soft((h+.28)/.51)),d=soft((h+.23)/.52),R=(32+18*g+103*d)*q,v=gate(t,.72,3.14,.34);
+particles(start,155,col,gate(t,.7,1.8,.26));alpha(v,()=>{
+if(g<1)edge(lerp(start,p,.47),p,17,purple);
+shine(p,R*2.94,purple,.69);circ(p,'#6922cc',R);glow(p,R*1.23,'#ff76ec');circ(p,white,R*.73);
+each(16,i=>{let b=(i-7.5)*.177;edge(off(a,-18,0),polar(a,b,R*1.43),R*.077,col)});
+each(6,i=>arc(p,R*(1.05+.09*sin(t*6+i)),i%2?ice:col,2.5,1,.9,t*6+i,t*6+i+.95))
+})
+let base=off(T,0,76);pillar(base,(h-.2)/1.18,103,purple);sparks(base,h-.19,204,58,col,1);smoke(base,h-.25,.88,15);ring(base,h-.26,208,col,.19);flash(T,193,col,gate(h,0,.49,.09));
+label('−45',off(T,0,-55),white,3.93,4.96,36)
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+5:()=>{
+const namesFX=['Explosão Interna','Órbita Galáctica','Núcleo Incandescente','Três Barreiras','Véu do Potencial'],actors=['Gohan SSJ2','Boujack','Cooler Forma Final','Android 17','Gohan Ultimate'],times=[5,5,5,5,5];
+const urls={"sun":63,"b4":64,"b1":65,"smoke1":6,"b3":66,"city":20,"b0":44,"smoke2":8,"smoke0":9,"b2":67};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.61,3.04,2.72,2.93,2.59][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=[gold,'#22ffb1','#ff6322','#4aff87','#61baff'][n],sh=h<0?0:(n===0?13:n===1?17:n===4?0:8)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{for(let team of [al,en])team.forEach((p,i)=>{
+let friend=team===al,active=friend?n>=3||i===1:n===1||n===2||n!==4&&i===1;
+alpha(active?1:.32,()=>{mark(p,friend?mint:'#ffa292')})
+})});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);sprite("b"+n,pt(290,270),339,0,1);rect(0,204,960,132,K,.12);word(actors[n].toUpperCase(),pt(652,246),22,col);word(namesFX[n].toUpperCase(),pt(652,288),n===1?32:39,white)})}
+if(t<.7){c.restore();return}
+const pink='#ff1667',blue='#156bff',purple='#9816fa',q=soft((t-.74)/1.2),live=1-soft((h-.14)/.57),B=T;
+function trail(f,k,w,v,count=66){
+if(v<.003)return;let l=[];each(count,i=>l.push(f(i/(count-1))));rays(l,k,w,v)}
+function orb(p,R,k){
+if(R<.2)return;shine(p,3.8*R,k,.58);circ(p,k,R,1,.85);
+add(()=>{glow(p,R*1.3,white,.94);arc(p,R,white,1.6);each(7,i=>arc(p,R*(.86+.1*sin(i+t*9)),white,1.3,.62,.69,i+t*4,i+3+t*4,i+t))});
+glint(off(p,-R*.54,-R*.55),.4*R,k)}
+function particles(p,R,k,v){
+add(()=>each(105,i=>{let z=(r(i)+t*.91)%1,b=i*2.4+z,y=polar(p,b,R*(1-z));edge(polar(y,b,35*(1-z)),y,1.55,k,v*sin(z*PI))}))}
+function beam(a,b,k,w,v){
+if(v<.01)return;
+let d=angle(a,b)+PI/2;
+c.save();c.lineCap='butt';rays([a,b],k,w,v);c.restore();each(8,i=>trail(s=>polar(lerp(a,b,s),d,w*(r(i)-.5)*1.6*sin(PI*s)+3*sin(s*22-t*27+i)),k,1.7,v*.57,32));
+add(()=>glow(lerp(a,b,.5),370,k,.24*v,.23))}
+const zero=O,seq=each,cyan=C;
+function chip(p,w,k){poly([pt(p.x-w,p.y),pt(p.x,p.y-w),pt(p.x+w,p.y),pt(p.x,p.y+w)],k)}
+function shield(p,R,k,v,hex=false){
+if(v<=0||R<1)return;
+alpha(v,()=>{let grad=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+for(let [x,l] of [[0,'06'],[.65,'15'],[.88,'42'],[.98,'ba'],[1,'ff']])grad.addColorStop(x,k+l);
+circ(p,grad,R);arc(p,R,k,2);arc(p,R+3,white,1,.999,.61);
+if(hex){
+c.save();c.beginPath();c.arc(p.x,p.y,R,0,tau);c.clip();
+for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
+let a=off(p,i*23.4,(j+(i%2)*.5)*27),ar=[];each(7,m=>ar.push(polar(a,m*PI/3,15.56)));line(ar,k,1,.26+.18*sin(t*6+i+j));if(abs(j+i-6*((t*.8)%1)+3)<.72)poly(ar,k,.18)
+}c.restore()}
+each(3,i=>{let b=t*2.7+i*2.094;arc(p,R+1,ice,2,1,.96,b,b+.71);glint(polar(p,b,R),10,k)});
+add(()=>glow(off(p,0,R+5),R*1.53,k,.49,.16))})
+}
+if(n===0){
+let z=gate(t,.73,2.79,.3),close=soft((t-1.22)/1.31),R=140-116*close;
+particles(S,146,gold,gate(t,.74,1.62,.24));
+alpha(gate(t,.82,1.51,.17),()=>{let x=soft((t-.82)/.56);edge(lerp(S,T,x*.7),lerp(S,T,x),10,G);glint(lerp(S,T,x),26,gold)})
+alpha(z,()=>{
+shine(T,204,gold,.39);circ(T,'#28132a',R*.89,1,.65);
+each(7,i=>{let b=i*tau/7+t*3+close*4;
+let f=s=>polar(T,b+s*2.7,R*(1-.83*s)+8*sin(s*PI));trail(f,i%2?C:gold,2,.63,33);glint(f(0),15,i%2?ice:G)});
+each(5,i=>{let a=5.35*i;let ar=fracture(T,polar(T,a,R*.83),i+7,4,.58);rays(ar,gold,1.7,close)});
+orb(T,7+11*close,gold);
+each(3,i=>{let b=i*2.094+t*1.4;zap(polar(T,b,R),polar(T,b+.91,R),i+Math.floor(t*11),.12,C)})
+})
+if(h>=0){
+each(25,(i,s)=>{let b=tau*s+.13,a=polar(T,b,ease(h/.43)*(81+112*r(i)));edge(lerp(T,a,soft((h-.09)/.45)),a,9*(1-soft(h/.68)),i%3?gold:C)});
+wave(T,h/.81,183,C);ring(T,h,237,gold,.21,.78,-.41);flash(T,268,gold,gate(h,0,.43,.08));sparks(T,h,187,64,G,1);smoke(off(T,0,60),h-.16,.6,8)
+}
+label('IGNORA ESQUIVA',off(T,0,-76),ice,2.97);label('−10 DIRETO',off(T,0,65),gold,3.12,4.89,28)
+}
+if(n===1){
+let lime='#64ff20',emerald='#00cf46',lemon='#d6ff66',g=soft((t-.74)/.82),travel=soft((t-1.43)/1.26),join=soft((t-2.13)/.59),compress=soft((t-2.73)/.29),d=(54+85*g)*(1-join),x=228+146*g+408*travel,y=270+5*travel;
+let R=g*(111+45*join-45*compress+2*sin(t*14)+144*ease(h/.27)),mid=pt(x,y),v=1-soft(h/.38);
+if(!pure)rect(0,0,960,540,'#040b12',.47*g*v)
+if(R>1&&v>0)alpha(v,()=>{
+let centers=[off(mid,0,-d),off(mid,0,d)];
+add(()=>{glow(pt(x,467),354*g,emerald,.72,.21);glow(mid,430*g,emerald,.27)});
+for(let j=0;j<2;j++){
+let p=centers[j],s=j?1:-1;
+glow(p,R*1.97,emerald,.93);glow(p,R*1.51,lime,.64);
+alpha((1-join)*g,()=>{
+each(58,i=>{let u=(r(i)+t*.85)%1,b=tau*r(i+74)+t*s*.57,a=polar(p,b,R+u*88);edge(a,polar(a,b,-28*u),2.4,lime,sin(PI*u))});
+each(13,i=>{let a=off(p,-R*.53,(r(i)-.5)*1.64*R);edge(off(a,-(65+167*r(i+4))*travel,0),a,2,lemon,travel)})
+})
+}
+let stops=[[0,[255,255,212]],[.36,[211,255,95]],[.68,[87,255,7]],[.88,[3,222,34]],[.955,[0,140,43]],[1,[167,255,78]]];
+for(let i=70;i>=1;i--){
+let f=i/70,k=1;while(stops[k][0]<f)k++;
+let [a,A]=stops[k-1],[b,B]=stops[k],shade='rgb('+A.map((l,j)=>Math.round(mix(l,B[j],(f-a)/(b-a)))).join(',')+')';
+centers.forEach(p=>circ(p,shade,R*f))
+}
+centers.forEach((p,j)=>{
+let s=j?1:-1;alpha(j?1-join:1,()=>{
+for(let i=0;i<17;i++){
+let b=i*2.4+s*t*(1+r(i)*2.6),l=R*(.95+r(i)*.15);
+arc(p,l,i%3?lemon:white,1.2+r(i)*2,1,.76,b,b+.27+r(i)*.85)
+}
+each(10,i=>arc(p,R*(.65+.28*r(i)),white,2,.51,.27,t*3+i,t*3+i+1.64,i+s*t))
+glow(off(p,-R*.21,-R*.25),R*.78,white,.57);glint(off(p,-R*.55,-R*.53),R*.22,ice)
+})
+})
+flash(mid,163,lemon,gate(t,2.22,2.76,.18));particles(mid,203,lemon,compress);shine(mid,236,lemon,compress*.47)
+})
+if(h>=0){
+let z=gate(h,0,.93,.09);
+flash(T,380,lemon,gate(h,0,.58,.06));shine(T,410,lime,z*.73);
+each(57,(i,s)=>{let b=tau*s+.035*r(i),L=(147+280*r(i))*ease(h/.58);
+edge(polar(T,b,L*soft(h/.77)),polar(T,b,L),z*(2+11*r(i+75)),i%2?lime:white,z)});
+each(2,i=>wave(T,(h-i*.1)/.74,333+60*i,emerald));
+sparks(T,h,353,105,lime);ring(T,h,459,lime,.25,.91,-.12)
+}
+en.forEach(p=>{
+flash(p,112,lime,gate(h,.09,.55,.09));smoke(off(p,0,49),h-.19,.5,9);sparks(p,h-.13,150,36,lime,1);
+label('−45',off(p,0,-42),white,3.63,4.96,28);label('EXAUSTÃO · 2 TURNOS',off(p,0,40),mint,3.76,4.96,17)
+})
+}
+if(n===2){
+let g=soft((t-.73)/.98),a=pt(578,114),drop=sq((h+.84)/.84),p=off(lerp(a,T,drop),0,-65*sin(PI*drop)),R=g*(72+22*drop+98*ease(h/.34)),v=gate(t,.72,3.66,.43);
+alpha(v,()=>{
+shine(p,2.75*R,fire,.89);glow(p,2.07*R,purple,.32);particles(p,181,fire,1-drop);
+if(drop>0)each(6,i=>trail(s=>off(p,-181*s*drop,-229*s*drop+sin(s*7+i)*s*55),i%2?purple:fire,4,.72,32))
+sprite('sun',p,2*R,t*.63);
+arc(p,R,white,2);arc(p,R*1.03,fire,4);
+each(21,i=>{let b=i*2.4+t*.67;trail(s=>polar(p,b+.43*s,R*(1+.15*sin(s*PI)*(1+sin(i+t*6)))),i%4?fire:G,1.8,.89,13)})
+})
+if(h>0){
+each(15,(i,s)=>{let ar=fracture(T,polar(T,tau*s,(128+96*r(i))*ease(h/.32)),i*8,5,.39);rays(ar,i%3?gold:purple,3,gate(h,0,.98,.13))})
+wave(T,h/.93,285,fire);flash(T,236,G,gate(h,0,.37,.09));sparks(T,h,246,78,fire,1)}
+en.forEach((e,i)=>{let d=h-.12*abs(i-1);ring(e,d,122,fire,.45);smoke(off(e,0,42),d-.18,.56,7);
+alpha(gate(d,.67,2.2,.3),()=>{glow(e,53,fire,.9);sprite('sun',e,33,t);arc(e,20,G,1)})
+label('−3 FIXO',off(e,0,-46),G,3.53,4.96,22);label('FINAL NOVA',off(e,0,39),white,3.65,4.96,18)})
+label('DANO NO INÍCIO DE CADA TURNO',pt(398,403),ice,3.51,4.96,20);label('+1 DE DANO POR HABILIDADE USADA',pt(398,436),G,3.68,4.96,20)
+}
+if(n===3){
+let a=pt(391,275),launch=sq((h+.44)/.44),b=lerp(a,T,launch),glowTime=gate(t,1.62,3.39,.42);
+al.forEach((e,i)=>{
+let d=t-1.47-i*.126,x=soft(d/.65);
+shield(e,61-17*x,col,gate(t,.73,4.21,.4),true);
+let f=s=>off(lerp(e,a,s),0,(i-1)*52*sin(PI*s));
+alpha(gate(d,0,.89,.18),()=>{trail(s=>f(max(0,x-s*.6)),col,6,.82);orb(f(x),14,'#beff4e')})
+label('20 DE BARREIRA',off(e,0,-84),mint,.89,1.89+i*.126,17);
+label('10 DE BARREIRA',off(e,0,-68),mint,2.01+i*.126,4.07,17)
+})
+alpha(glowTime,()=>{
+if(launch>0){beam(a,b,col,32,1);each(4,i=>{let x=(t*2+i*.25)%1;arc(lerp(a,b,x),39+11*x,ice,2,.27,.84,0,tau,PI/2)})}
+orb(a,51*soft((t-1.62)/.81),'#6aff46');orb(b,36*launch,col)
+})
+flash(T,182,mint,gate(h,0,.52,.09));sparks(T,h,190,46,col);ring(T,h,170,mint,.35,.72,PI/2);wave(T,h/.75,127,mint);
+label('10 + 10 + 10',off(a,0,99),ice,2.26,3.49,20);label('−30',off(T,0,-54),mint,3.38,4.93,34)
+}
+if(n===4){
+
+particles(S,122,G,gate(t,.74,2.02,.39));
+al.forEach((e,i)=>{
+let d=h-abs(i-1)*.19,x=soft((d+1.2)/1.17),k=i===1?ice:col;
+let f=s=>off(lerp(S,e,s),sin(s*PI)*(144+32*i),34*sin(s*tau));
+alpha(gate(d,-1.23,.36,.22),()=>{for(let j of [-1,1])trail(s=>off(f(s*x),0,15*j*sin(11*s*x)),j>0?gold:ice,3,.88);glint(f(x),22,white)})
+let z=gate(d,-.91,2.28,.46);alpha(z,()=>{
+each(3,j=>{let b=t*3.7+j*2.094;let g=s=>polar(e,b+3.9*s,112*(1-x)+64*s*x);
+trail(g,j===0?G:col,2.3,.78,36);glint(g(1),14,ice)})
+shield(e,62*x,col,.97);flash(e,121,ice,gate(d,0,.57,.16)*.48);ring(e,d,101,G,.95,.72);
+if(d>0)for(let j of [-1,1]){let b=off(e,j*28,0);line([off(b,-j*8,-13),off(b,j*6,0),off(b,-j*8,13)],G,3)}
+})
+label('REFLEXO · 2 TURNOS',off(e,209,-12),ice,2.88+abs(i-1)*.19,4.89,21);
+label('IRREMOVÍVEL',off(e,209,16),G,3.08+abs(i-1)*.19,4.89,16)
+})
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+6:()=>{
+const namesFX=['Espiral Real','Seis Estrelas','POW!','Sol Nascente','Dois Sóis'],actors=['Mini Vegeta SSJ3','Gogeta SSJ Blue','Arale','Goku SSJ Deus','Raditz'],times=[5,5,5,5,5];
+const urls={"sun":63,"b4":73,"b1":74,"smoke1":6,"b3":75,"city":20,"b0":76,"smoke2":8,"smoke0":9,"b2":77};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.58,2.68,2.35,2.63,2.86][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=['#c582ff',C,'#ff66cc','#ff5638','#b04dff'][n],sh=h<0?0:(n===0?13:n===3?0:8)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(!pure){
+c.save();c.translate(480+sh*cos(t*151),270+sh*sin(t*128));c.scale(1.05,1.05);c.drawImage(art.city,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.18+.49*u);glow(pt(375,0),445,'#ff9758',.17);
+each(84,i=>{let p=pt(r(i)*1020-25+t*6,540*r(i+2)-t*14);circ(p,G,1.5*r(i+50),1,r(i+91)*.6)});
+alpha(gate(t,.7,4.92,.19),()=>{for(let team of [al,en])team.forEach((p,i)=>{
+let friend=team===al,active=friend?n===3||i===1:n===2||n===4||n<2&&i===1;
+alpha(active?1:.32,()=>{mark(p,friend?mint:'#ffa292')})
+})});
+if(t<.7)alpha(gate(t,0,.7,.12),()=>{rect(0,204,960,132,grad(204,336,'#281c1d','#0a0e17','#141621'));for(let d of [-1,1])rect(0,270+d*65,960,1,col);glow(P,330,col,.16,.35);sprite("b"+n,pt(290,270),339,0,1);rect(0,204,960,132,K,.12);word(actors[n].toUpperCase(),pt(652,246),22,col);word(namesFX[n].toUpperCase(),pt(652,288),n===1?32:39,white)})}
+if(t<.7){c.restore();return}
+const pink='#ff1667',blue='#156bff',purple='#9816fa',q=soft((t-.74)/1.2),live=1-soft((h-.14)/.57),B=T;
+function trail(f,k,w,v,count=66){
+if(v<.003)return;let l=[];each(count,i=>l.push(f(i/(count-1))));rays(l,k,w,v)}
+function orb(p,R,k){
+if(R<.2)return;shine(p,3.8*R,k,.58);circ(p,k,R,1,.85);
+add(()=>{glow(p,R*1.3,white,.94);arc(p,R,white,1.6);each(7,i=>arc(p,R*(.86+.1*sin(i+t*9)),white,1.3,.62,.69,i+t*4,i+3+t*4,i+t))});
+glint(off(p,-R*.54,-R*.55),.4*R,k)}
+function particles(p,R,k,v){
+add(()=>each(105,i=>{let z=(r(i)+t*.91)%1,b=i*2.4+z,y=polar(p,b,R*(1-z));edge(polar(y,b,35*(1-z)),y,1.55,k,v*sin(z*PI))}))}
+function beam(a,b,k,w,v){
+if(v<.01)return;
+let d=angle(a,b)+PI/2;
+c.save();c.lineCap='butt';rays([a,b],k,w,v);c.restore();each(8,i=>trail(s=>polar(lerp(a,b,s),d,w*(r(i)-.5)*1.6*sin(PI*s)+3*sin(s*22-t*27+i)),k,1.7,v*.57,32));
+add(()=>glow(lerp(a,b,.5),370,k,.24*v,.23))}
+const zero=O,seq=each,cyan=C;
+function chip(p,w,k){poly([pt(p.x-w,p.y),pt(p.x,p.y-w),pt(p.x+w,p.y),pt(p.x,p.y+w)],k)}
+function shield(p,R,k,v,hex=false){
+if(v<=0||R<1)return;
+alpha(v,()=>{let grad=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+for(let [x,l] of [[0,'06'],[.65,'15'],[.88,'42'],[.98,'ba'],[1,'ff']])grad.addColorStop(x,k+l);
+circ(p,grad,R);arc(p,R,k,2);arc(p,R+3,white,1,.999,.61);
+if(hex){
+c.save();c.beginPath();c.arc(p.x,p.y,R,0,tau);c.clip();
+for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
+let a=off(p,i*23.4,(j+(i%2)*.5)*27),ar=[];each(7,m=>ar.push(polar(a,m*PI/3,15.56)));line(ar,k,1,.26+.18*sin(t*6+i+j));if(abs(j+i-6*((t*.8)%1)+3)<.72)poly(ar,k,.18)
+}c.restore()}
+each(3,i=>{let b=t*2.7+i*2.094;arc(p,R+1,ice,2,1,.96,b,b+.71);glint(polar(p,b,R),10,k)});
+add(()=>glow(off(p,0,R+5),R*1.53,k,.49,.16))})
+}
+if(n===1){
+const rose=false,deep=rose?'#8708cc':'#024dff',rim=rose?'#ff0089':'#00cafa',light=rose?'#ff99db':'#a6ffff';
+const d=h+.43,load=soft((t-.78)/1.29),push=soft((d+.19)/.19),travel=sat(d/.43)**1.45,
+expand=ease(h/.42),tail=soft((h-.74)/.34),power=1-soft((h-.72)/.53),
+origin=pt(S.x-68*load+108*push,S.y+27*load-27*push),end=lerp(origin,B,travel),
+p=lerp(origin,end,tail),L=gap(p,end),size=(rose?49:60)*load*(1-.32*gate(d,-.29,.03,.13))*(1+.038*sin(t*27)),
+impact=gate(h,0,1.52,.28);
+function plasma(a,R,ratio=1){
+if(R<.5)return;
+glow(a,R*2.8,deep,.85,ratio);glow(a,R*1.96,rim,.85,ratio);
+let g=c.createRadialGradient(0,0,0,0,0,R);
+for(let [f,k] of [[0,white],[.64,'#ffffff'],[.78,light],[.92,rim],[1,deep]])g.addColorStop(f,k);
+space(a,0,1,ratio,()=>{circ(O,g,R);arc(O,R*.98,light,1.5);each(5,i=>{let b=t*4+i*1.27;arc(O,R*(1.02+.09*r(i)),i%2?light:rim,1.5,1,.93,b,b+.48+r(i))})})
+}
+if(!pure)rect(0,0,960,540,'#030019',.36*load*power);
+each(6,(i,s)=>{
+let z=gate(t,.8+i*.132,2.32,.19),a=s*tau+t*1.74,b=polar(origin,a,(112+5*sin(i+t*4))*(1-soft((t-1.83)/.46)));
+alpha(z,()=>{glow(b,38,gold,.95);star(b,16,5,gold);glint(b,14,white)})})
+label('6 ESSÊNCIAS × 20',pt(448,400),G,1.61,2.68,23)
+let charge=load*(1-soft(d/.18));
+alpha(charge,()=>{
+particles(origin,258,rim,1);each(10,(i,s)=>{let a=t*.39+s*tau;edge(polar(origin,a,90+130*r(i)+30*sin(t*10+i)),origin,3+r(i)*6,light,.88)});
+each(3,i=>{let v=(t*1.42+i/3)%1;arc(origin,175*(1-v)+20,light,1,1,v*.75)});
+shine(origin,230,rim,.58);plasma(origin,size);flash(origin,132,light,.54)
+})
+if(d>0&&power>0){
+let R=(rose?34:47)*(.74+.26*ease(d/.26))*(1+.05*sin(42*t))*power;
+let bend=s=>R*(.78+.28*s+(rose?.66:.48)*s**3*(.42+expand)+.035*sin(17*s-41*t));
+let pos=(s,f)=>off(lerp(p,end,s),0,bend(s)*f);
+alpha(power,()=>{
+shine(end,305,rim,.72);glow(lerp(p,end,.53),510,deep,.54,.42);
+add(()=>glow(pt(462,414),470,rim,.44,.22));
+each(44,i=>{let x=(r(i)+t*(1.5+r(i)))%1,y=(1+1.9*r(i+28))*(i%2?1:-1);edge(pos(x,y),off(pos(x,y),-r(i+49)*178,0),1.6,light,.65)});
+if(rose)each(13,(i,s)=>{let b=tau*s+t*.42,u=off(B,136*cos(b),155*sin(b)),e=polar(u,b,expand*(48+84*r(i)));
+poly([polar(u,b+1.57,21),e,polar(u,b-1.57,21)],deep,expand);edge(u,e,10,rim,expand)});
+let H=(65+travel*12+expand*(rose?20:25)),Y=.94+expand*(rose?.15:.1);
+plasma(end,H,Y);
+for(let [w,k,v] of [[1.86,deep,.14],[1.45,deep,.46],[1.23,deep,.97],[1.13,rim,1],[.94,light,1],[.76,'#ffffff',1]]){
+let l=[],j=[];each(61,i=>{let s=i/60;l.push(pos(s,w));j.unshift(pos(s,-w))});poly(l.concat(j),k,v)}
+each(27,i=>{let x=(r(i)+t*2.32)%1,y=(.74+r(i+71)*.69)*(i%2?1:-1);edge(pos(max(0,x-.29),y),pos(x,y),1.4,light,sin(x*PI))});
+plasma(p,59*(1-tail),1.16);
+if(rose)for(let side of [-1,1]){
+let ar=fracture(pos(0,side*1.3),pos(1,side*1.3),Math.floor(t*14)+side,5,.14);rays(ar,rim,2,.98)}
+each(3,i=>{let x=(t*1.63+i/3)%1;arc(pos(x,0),bend(x)*1.67,light,2,.22,sin(PI*x),0,tau,PI/2)})
+})
+each(6,(i,s)=>{let x=(t*1.71+s)%1;let l=pos(x,1.42*cos(t*12+s*tau));alpha(power,()=>{star(l,12,5,gold);glint(l,14,G)})});ring(origin,d,186,light,.33,.53,PI/2);flash(origin,276,light,gate(d,0,.29,.07))
+}
+if(h>0){
+let z=gate(h,.57,1.53,.27);shine(B,216,rim,z);flash(B,164,light,z*.77);
+each(2,i=>wave(B,(h-.66-i*.12)/.66,136+i*16,rim))
+each(32,(i,s)=>{let a=tau*s+.12;edge(polar(B,a,85),polar(B,a,115+ease(h/.8)*(42+62*r(i))),i%3?1:4,light,impact*.49)})
+if(rose)each(3,i=>sparks(en[i],h-.6,172,26,rim));else sparks(B,h-.66,180,67,C)
+}
+}
+function star(p,R,N,k,rot=0,f=.48){
+let ar=[];each(2*N,(i,s)=>ar.push(polar(p,rot+s*tau-PI/2,R*(i%2?f:1))));poly(ar,k)
+}
+if(n===0){
+let a=off(S,67,-6),d=soft((t-1.88)/.7),b=lerp(a,T,d),v=gate(t,1.06,3.42,.37),rose='#ff7bf5';
+alpha(gate(t,.71,1.74,.2),()=>{
+each(6,(i,s)=>{let l=soft((t-.86)/.59),p=polar(S,s*tau+1.7*l,39+94*l);chip(p,10*(1-l),pink);edge(p,off(p,7,-68*l),3,mint)});
+ring(S,t-.87,111,mint,.92,.6);sparks(S,t-.85,121,27,mint,2)
+})
+label('PURIFICAÇÃO',off(S,0,84),mint,.91,2.06,21)
+alpha(v,()=>{
+particles(a,156,purple,1-d);shine(a,185,purple,.76);
+if(d>0){
+beam(a,b,purple,48,.92);beam(a,b,rose,17,.9);
+for(let j of [-1,1]){
+let f=s=>{let theta=23*s*d-t*16;return off(lerp(a,b,s),j*cos(theta)*13,j*sin(theta)*(38+17*s))};
+trail(f,j===1?rose:col,11,.88,96);
+each(9,(i,s)=>{let x=(s+t*1.4)%1;glint(f(x),10,ice)})
+}
+each(5,(i,s)=>{let x=(s+t*1.42)%1;arc(lerp(a,b,x),59+x*16,rose,2,.23,.9,0,tau,1.24)})
+}
+orb(a,44*q,purple);orb(b,65*d,purple)
+})
+if(h>0){
+flash(T,212,rose,gate(h,0,.52,.09));wave(T,h/.86,144,purple);sparks(T,h,188,66,col);
+each(7,i=>{let a=i*tau/7;let ar=fracture(T,polar(T,a,154*ease(h/.25)),i*17,5,.59);rays(ar,col,2,gate(h,0,.72,.12))})
+smoke(off(T,0,60),h-.24,.69,8)
+}
+label('−40',off(T,0,-65),white,3.31,4.9,34)
+}
+if(n===1){
+each(3,i=>{let d=soft((h-.75-i*.069)/.64),f=s=>off(lerp(T,S,s),0,(i-1)*148*sin(PI*s));
+if(d>0&&d<1){trail(s=>f(max(0,d-s*.23)),gold,3,.78);star(f(d),16,5,G);glint(f(d),14,white)}})
+label('−120',off(T,0,-59),ice,3.71,4.94,34);label('ALVO DERROTADO',off(T,0,59),G,3.86,4.92,19);label('+3 ESSÊNCIAS',off(S,0,74),G,4.06,4.97,25)
+}
+if(n===2){
+const lemon='#fff130',ink='#211333',v=gate(t,.75,2.58,.22),d=sq((h+.59)/.59),p=lerp(S,T,d);
+alpha(v,()=>{
+each(19,i=>{let a=polar(S,i*2.4+t*2,90+25*sin(t*6+i));star(a,6+4*sin(t*8+i),5,i%2?lemon:col,t+i)})
+each(7,i=>{let x=max(0,d-i*.073),q=lerp(S,T,x);arc(q,38+i*5,i%2?lemon:col,4,.24,1-i*.12,0,tau,1.57)})
+edge(S,p,26,pink);star(p,49,5,ink,t*4);star(p,43,5,lemon,t*4);glint(p,23,white)
+})
+if(h>0){
+each(48,i=>{let p=polar(T,2.4*i,ease(h/.64)*(110+265*r(i)));alpha(gate(h,0,.99,.21),()=>{star(p,6+11*r(i+5),5,i%2?col:lemon,t*4+i)})})
+ring(T,h,295,col,.83,.67)
+}
+en.forEach((e,i)=>{
+let u=h-.11*abs(i-1),s=gate(u,0,1.11,.15)*(1+.21*sin(14*u)*Math.exp(-u*2));
+if(u>0&&s>0)space(e,(i-1)*.14,1.29*s,.77*s,()=>{
+glow(O,144,pink,.74);
+for(let [R,k] of [[99,ink],[92,white],[85,pink],[72,lemon]])star(O,R,13,k,.12,.62)
+c.textAlign='center';c.textBaseline='middle';c.font='italic 900 40px sans-serif';c.lineWidth=6;c.strokeStyle=ink;c.strokeText('POW!',0,1);c.fillStyle=white;c.fillText('POW!',0,1)
+})
+alpha(gate(u,.89,2.61,.24),()=>{star(e,32,5,ink);star(e,28,5,col);star(e,17,5,lemon);glint(off(e,-12,-9),12,white)})
+label('MARCA IRREMOVÍVEL',off(e,-185,0),col,3.46+.11*abs(i-1),4.97,19)
+})
+label('SE FICAR 3 TURNOS SEM BUFF',pt(366,223),lemon,3.32,4.96,25);label('EXECUÇÃO',pt(366,270),white,3.57,4.96,33)
+}
+if(n===3){
+let rise=ease((t-.74)/1.73),a=pt(431,460-312*rise),z=gate(t,.73,3.94,.61),R=72*rise;
+alpha(z,()=>{
+if(!pure)rect(0,0,960,540,'#460b13',.21)
+shine(a,274,fire,.76);glow(a,330,col,.54);glow(a,533,gold,.46,.042);
+each(39,i=>{let b=t*.33+i*2.4;edge(polar(a,b,R*.75),polar(a,b,R*(1.5+2*r(i))),6+8*r(i+1),G,.33+.14*sin(i+t*6))})
+sprite('sun',a,2*R,t*.25);glow(a,R*1.09,gold,.54);arc(a,R,white,2.5);
+each(3,i=>{let b=(i/3+t*.69)%1;arc(a,R*(1+1.24*b),gold,2,1,1-b)})
+})
+al.forEach((e,i)=>{
+let j=h-.09*i,x=soft((j+.78)/.78),f=s=>off(lerp(a,e,s),-53*sin(s*PI),-53*sin(s*PI));
+alpha(gate(j,-.78,.62,.26),()=>{trail(s=>f(s*x),gold,7,.76);glint(f(x),27,G)})
+shield(e,58,G,gate(j,-.11,2.06,.31));wave(e,j/.71,91,gold);flash(e,114,G,gate(j,0,.5,.12));
+alpha(gate(j,0,2.06,.29),()=>{motes(e,81,G,.8,23);rect(e.x-17,e.y-5,34,10,mint);rect(e.x-5,e.y-17,10,34,mint)})
+let m=off(e,184,0);
+label('+25 HP',off(m,0,-28),mint,3.04+i*.09,4.96,26);label('+1 ANULADOR',off(m,0,8),ice,3.16+i*.09,4.96,19);label('HP MÁXIMO  80 → 100',off(m,0,38),G,3.25+i*.09,4.96,18)
+})
+}
+if(n===4){
+label('RAIVA · 2 TURNOS',off(S,0,0),G,1.11,2.54,20);
+each(2,i=>{
+let j=i?1:-1,a=off(S,60,86*j),k=i?'#ffcc06':'#a43aff',hot=i?'#fff99a':'#ff90ff',d=sq((h+.87)/.87),f=x=>off(lerp(a,T,x),0,j*(84*sin(x*PI)+77*x)),p=f(d),z=gate(t,.72,3.26,.31),R=soft((t-.74)/1.22)*(44+22*d+37*ease(h/.26));
+alpha(z,()=>{
+particles(a,134,k,1-d);shine(p,R*3.2,k,.76);
+if(d>0){
+each(5,m=>{trail(s=>off(f(max(0,d-min(d,.55)*s)),0,(m-2)*14*sin(PI*s)),m%2?k:hot,4,.69*ease(d/.24))})
+}
+circ(p,k,R);glow(p,R*1.47,hot);circ(p,hot,R*.68);glow(p,R,white,.86);
+each(23,m=>{let b=m*2.4+j*t*3;edge(polar(p,b,R*.7),polar(p,b,R*(1.02+.48*r(m))),5,k);arc(p,R*(1+.13*r(m)),white,1,.95,.6,b,b+.51,b)})
+})
+if(h>=0){let p=f(1);wave(p,h/.84,151,k);flash(p,213,hot,gate(h,0,.52,.12));sparks(p,h,195,48,k)}
+})
+en.forEach((p,i)=>{ring(p,h,127,G,.58);smoke(off(p,0,39),h-.19,.49,8);label('−30',off(p,0,-38),white,3.39,4.94,32)})
+}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+7:()=>{
+const namesFX=['Grito de Caça','Espiral de Fogo','Flecha da Vida','Asas do Desejo','Tiro Finale'],actors=['Titã Fêmea','Reiner e Bertold','Madoka','Madoka','Mami'],times=[5,5,5,5,5];
+const urls={"mint":83,"hall":84,"city":7,"pink":85,"musket":86,"divine":87};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let durationFX=times[n],hit=[2.9,1.97,3.18,3.18,3.54,3.28,4.02,1][n],h=t-hit,fire='#ff6515',mint='#31ffd4',pink='#fb78cd',vio='#9951ff',col=[G,fire,mint,pink,gold,C,vio,D][n],u=gate(t,.7,durationFX-.15,.47),sh=(n===1||n===0||n===4)&&h>=0?11*Math.exp(-h*7):0;
+function scene(){
+if(pure&&n!==7)return;
+c.save();c.translate(480+sh*sin(t*126),270+sh*cos(t*149));c.scale(1.04,1.04);c.drawImage(n<2?art.city:art.hall,-480,-270,960,540);c.restore();
+rect(0,0,960,540,K,.24+.4*u);
+add(()=>{glow(pt(484,83),393,col,.12,.82);each(75,i=>{let p=pt(r(i)*990+9*cos(t+i),r(i+37)*590-12*t);circ(p,col,r(i+6)*1.8,1,.32+.24*sin(i+t*3))})})
+}
+scene();
+if(n===2||n===3){
+if(!pure)alpha(gate(t,.72,4.99,.37),()=>{
+rect(0,0,960,540,grad(0,540,'#07041c','#201338','#081230','#06051c'),.91);
+add(()=>{each(85,i=>{let x=1000*r(i)-20;glow(pt(x,386-x*.31+125*(r(i+88)-.5)),55+120*r(i+43),i%2?'#4855eb':'#ed5caa',.072)});each(510,i=>{let x=1000*r(i)-20;circ(pt(x,r(i+55)*540),ice,.3+1.4*r(i+86),1,.58+.35*sin(t*2+i))})})
+})
+}
+
+const team=OV?OV.al:[123,275,427].map(y=>pt(178,y)),foes=OV?OV.en:team.map(p=>pt(782,p.y)),home=OV?OV.S:team[1],enemy=OV?OV.T:foes[1];
+function label(p,text,k,start,end=4.95,size=21){
+if(!pure)alpha(gate(t,start,end,.18),()=>{c.font=size+'px Strike';let w=c.measureText(text).width+24;rect(p.x-w/2,p.y-size*.74,w,size*1.48,K,.83);word(text,p,size,k)})
+}
+if(!pure)alpha(gate(t,.7,4.95,.24),()=>{
+for(let side of [team,foes])side.forEach((p,i)=>{
+let ally=side===team,hot=ally?n===0||i===1:n===0&&i===1||n===4&&i===1,k=ally?mint:'#ffa292';
+if(n===2&&ally&&i===2)return;
+alpha(hot?1:.34,()=>{glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)})
+})
+})
+if(!pure&&t<.7)alpha(gate(t,0,.7,.14),()=>{rect(0,208,960,124,grad(208,332,'#160e20f2','#090819','#160e20f2'));for(let d of [-1,1])rect(0,270+d*61,960,1,col);shine(P,273,col,.17);
+for(let j of [-1,1]){
+let p=off(P,285*j,0);if(n===4)sprite('musket',p,172,j<0?-.23:PI+.23);
+if(n===3||n===2){sprite(n===2?'mint':'pink',p,68);arc(p,46,G,1.4)}
+if(n===0)each(3,i=>arc(p,17+i*12,G,2,1,1,-1.24,1.24,j===1?PI:0));
+if(n===1){let ar=fracture(off(p,-j*33,-52),off(p,26*j,50),36,5,.55);rays(ar,gold,4)}
+}word(actors[n].toUpperCase(),pt(480,249),21,col);word(namesFX[n].toUpperCase(),pt(480,290),45,white)});
+if(t<.7){c.restore();return}
+if(n===0){
+let S=home,T=enemy;
+for(let j=0;j<4;j++)wave(S,(t-.86-j*.165)/1.12,434,G);
+for(let i=0;i<3;i++){
+let d=i-1,k=[ice,fire,G][i],a=team[i],v=soft((t-1.89-.14*(i===1))/(i===1?.87:.9)),b=lerp(a,T,v);b.y+=d*88*sin(PI*v);
+let z=gate(t,i===1?.78:1.24,3.08,.24);
+shine(b,138,k,z*.67);flash(b,55,k,z);if(d)space(b,d*-.38,1,1,()=>{for(let j of [-1,1])edge(pt(-62,9*j),pt(64,16*j),3,ice,z)});else wave(b,(t-2.06)/.89,152,fire);
+each(5,j=>{let ar=[];each(28,(l,s)=>{let y=sat(v-(1-s)*.52),p=lerp(a,T,y);p.y+=d*88*sin(PI*y)+sin(y*12+j)*6;ar.push(p)});rays(ar,k,1.7,z*.63)});
+let q=t-(i===1?2.9:2.788);if(q>0&&q<.65){let b1=PI*.3+d*1.1;rays([polar(T,b1,-168),T,polar(T,b1,185)],k,8,1-ease(q/.63))}
+}burst(T,h,.97);wave(T,h,293,fire);burst(off(T,0,76),h,.45);for(let j of [0,2]){let p=team[j];label(off(p,114,0),"ATAQUE CONJUNTO",G,1.35,2.22,17);wave(p,(t-1.22)/.66,75,G)}
+}
+if(n===1){
+c.save();c.translate(-211,-21);const f=pt(480,372),z=gate(t,.73,2.43,.34),surge=gate(t,1.72,2.38,.28);
+c.lineCap='round';c.lineJoin='round';
+if(!pure)rect(211,21,960,540,'#080713',z*.51);
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+function bolt(d,seed,start,life,X,thick){
+let u=(t-start)/life;if(u<0||u>1)return;
+let power=(.55+.45*gate(u,.15,.55,.16))*(1-soft((u-.47)/.53)),v=sat(u/.21);
+let foot=pt(480+d*(106-81*soft((start-1.28)/.6)),381);
+let ar=fracture(pt(X,-24),foot,seed,7,.508);
+ar=ar.map((p,i)=>off(p,2.7*sin(i*.29+35*t)*sin(i*PI/128),0));
+let cut=Math.round(v*128),core=ar.slice(0,cut+1);if(cut<1)return;
+let color=d<0?'#ff8023':'#ffb431';
+add(()=>{
+each(19,(j,s)=>{
+let k=4+Math.floor(113*r(seed+j)),w=sat((cut-k)/32);if(!w)return;
+let p=ar[k],side=j%3?d:-d,L=(44+175*r(seed+j*3))*(1-k/220);
+let b=fracture(p,off(p,side*L,L*(r(j+33)*1.14-.29)),seed+j*24,5,.65);
+let piece=b.slice(0,1+Math.round(w*32));line(piece,color,5,.12*power);line(piece,'#ffbe66',1.2,.85*power);line(piece,white,.54,.75*power);
+for(let q of [8,17,22])if(piece.length>q){let last=off(b[q],L*side*.32,L*(r(q+j)-.5)*.84);line(fracture(b[q],last,seed+q+j,3,.56),G,.76,.67*power)}
+});
+let sz=thick*(.38+.62*power);
+for(let [width,a] of [[61,.036],[31,.077],[16,.15],[8,.31],[4,.86]])line(core,color,sz*width,power*a);
+line(core,white,sz*2.2,power);
+for(let i=0;i<cut;i+=4){let q=core.slice(i,i+5);line(q,white,sz*(1+3*r(seed+i))*(1-i/280),power*.8);if(i%12===0)glow(q[0],55,color,power*.28)}
+glow(core[cut],68,G,power);
+if(v===1){glow(foot,166,color,power);glow(foot,227,G,power,.08);glow(off(foot,0,53),197,color,power*.64,.24);
+each(22,j=>{let p=off(foot,(r(j)-.5)*21,9+j*7);glow(p,22+r(j+11)*36,color,power*.67*(1-j/24),.19)})}
+})
+}
+if(z>0){
+for(let d of [-1,1]){
+let pathAt=s=>{let b=s*12.4-t*7+d*PI/2,R=50+(1-s)*157+sat(h)*335+sin(24*s+t*6)*12;return pt(480+R*cos(b),374-s*389+R*.21*sin(b))};
+let ar=[];each(111,(i,s)=>ar.push(pathAt(s*ease((t-.71)/1.2))));
+add(()=>{line(ar,fire,29,z*.07);line(ar,fire,10,z*.28);line(ar,gold,1.8,z*.48)});
+each(155,i=>{let s=(r(i)+t*.49)%1,p=pathAt(s),l=(6+20*r(i+51)),b=sin(26*s+4*t);if(s>ease((t-.71)/1.2))return;
+let q=off(p,(r(i+7)-.5)*l*2,b*11-r(i)*24);glow(q,l,i%4?'#ed4708':'#ff9a12',z*.44,1.34);add(()=>{glow(p,l,fire,z*.39);line([q,off(q,b*4,-11*r(i))],gold,1.3,z*.9)})})
+}
+}
+bolt(-1,42,.91,.63,256,1);bolt(1,57,1.12,.66,717,1.22);bolt(-1,22,1.44,.82,342,1.4);bolt(1,31,1.66,.68,676,1.53);
+bolt(1,97,1.88,.55,477,2.12);
+shine(f,292,fire,z*.58);burst(f,h,1.48);burst(off(f,0,-144),h,1.07);wave(f,h,583,G);
+if(h>0)each(74,i=>{let a=r(i)*tau,v=ease(h/(.56+r(i+38))),p=off(f,cos(a)*v*270*r(i+5),-v*344*r(i+9)+v*91*sin(a));glow(p,(49+r(i)*107)*v,i%3?'#ecbaa0':'#615462',.43*gate(h,.02,2.35,.75));add(()=>glow(p,114,fire,.48*(1-v)))})
+c.restore();
+if(h>0){let x=soft(h/.57);wave(off(home,91,0),h/.93,750,G);each(3,i=>{let p=foes[i];flash(p,112,fire,gate(h,.39,1,.17));sparks(p,h-.43,94,19,G,1)})}
+}
+function rose(p,w,a,k){
+if(w<.1)return;
+space(p,a,w,w,()=>{for(let j=0;j<3;j++)each(7,(i,s)=>space(O,s*tau+j*.48,1-j*.23,1-j*.23,()=>{
+c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-.73,-.6,-.38,-1.16,.06,-.91);c.bezierCurveTo(.62,-1,.49,-.38,0,0);c.fillStyle=grad(-1,.02,white,k,'#82143c');c.fill()}));circ(O,G,.16)})}
+function feather(p,a,L,W,k){
+if(L<1)return;
+space(p,a,L/200,W/36,()=>{
+let q=new Path2D('M0 0 Q36 -41 101 -29 Q163 -14 204 -41 Q165 3 116 6 Q48 6 0 0Z');
+c.fillStyle=grad(-38,7,white,'#fff8f3',k,'#b762aa');c.fill(q);c.strokeStyle='#fff7ee';c.lineWidth=1;c.stroke(q);
+c.beginPath();c.moveTo(1,0);c.bezierCurveTo(74,-32,131,3,199,-38);c.strokeStyle='#fffdea';c.lineWidth=1.6;c.stroke();
+})}
+if(n===2){
+let B=team[2],S=pt(285,268),z=gate(t,.76,3.38,.38),draw=soft((t-1.28)/1.12),v=soft((t-2.47)/.71),pull=draw*(1-ease((t-2.47)/.26)),x=293-126*pull;
+if(!pure){
+let y=455-28*soft(h/.46);
+alpha(gate(t,.75,5,.24),()=>{let p=pt(B.x,y),k=h<0?'#998cac':mint;glow(p,95,k,.37);circ(p,K,52);arc(p,50,k,2);arc(p,45,k,1);space(p,0,1,1,()=>{circ(pt(0,-13),k,13);let q=new Path2D('M-26 20Q-22 -5 0 1Q22 -5 26 20Q0 43 -26 20');c.fillStyle=k;c.fill(q)});word(h<0?'ALIADO CAÍDO':'REVIVEU',off(p,0,-69),21,k)})
+}
+c.save();c.translate(B.x,B.y);c.rotate(-.58);c.scale(-.72,.72);c.translate(-769,-268);
+let dest=pt(769,268);
+alpha(z,()=>{
+for(let d of [-1,1])space(S,0,1,d,()=>{
+let a=new Path2D('M0 0 C-12 -48 38 -80 1 -121 Q-23 -152 -76 -177 Q-16 -132 -36 -88 Q-5 -94 0 -59 L-15 -23 Z');
+c.fillStyle=grad(-182,0,white,'#d78232',G,white,'#aa5628');c.fill(a);c.lineWidth=2;c.strokeStyle=G;c.stroke(a);
+let q=new Path2D('M0 0 Q14 -33 -11 -57 Q-21 -78 -3 -105 Q-19 -132 -55 -157');c.strokeStyle='#fff7d9';c.lineWidth=3;c.stroke(q);
+line([pt(-74,-176),pt(x-S.x,0)],white,1.6);
+each(4,i=>feather(pt(-12,-89-i*9),-1.2-i*.26,94-i*10,21,'#ffaece'));
+rose(pt(-11,-117),21,0,pink);rose(pt(-32,-144),12,.4,pink)
+});
+shine(S,149,mint,.44);rose(S,34,t*.45,pink);
+let p=pt(mix(x+206,dest.x,v),268-45*sin(PI*v)),b=atan2(-141*cos(PI*v)*v,310);
+let tr=[];each(42,(i,s)=>{let j=max(0,v-.69*(1-s));tr.push(pt(mix(373,dest.x,j),268-45*sin(PI*j)))});
+if(v>0)rays(tr,mint,5,.83);
+space(p,b,1,1,()=>{rect(-208,-3,203,6,grad(-3,3,G,white,'#ba701d'));
+for(let d of [-1,1])space(O,0,1,d,()=>{feather(pt(-154,0),-2.54,72,16,'#ffe8cf');shape([[18,0],[-36,17],[-21,0]],G);shape([[14,0],[-33,14],[-18,0]],mint)});
+sprite('mint',O,48+83*(1-draw),PI/2);glow(O,55,mint,.54)});
+motes(S,188,mint,.82);
+});
+c.restore();
+if(h>0){let power=gate(h,0,1.79,.31);flash(B,192,mint,gate(h,0,.6,.23));wave(B,h,207,mint);shine(B,200,mint,.59*power);
+alpha(power,()=>{each(15,(i,s)=>{let q=pt(B.x+144*cos(tau*s),493);rays([q,off(q,0,-(180+210*r(i))*ease(h/.67))],mint,1.3,.45)});
+for(let d of [-1,1])space(B,0,d,1,()=>each(7,(i,s)=>feather(pt(41,11),-.85+1.18*s,(127-i*10)*ease(h/.57),23,'#89fcd7')));
+each(9,i=>{let k=(h*.68+i/9)%1,p=off(B,(r(i+77)-.5)*183,107-235*k);alpha(sin(k*PI),()=>{glow(p,23,mint);line([off(p,0,-7),off(p,0,7)],white,3);line([off(p,-7,0),off(p,7,0)],white,3)})});arc(off(B,0,75),145,G,2,.18);arc(off(B,0,75),124,mint,2,.18)})}
+}
+if(n===3){
+let z=gate(t,.74,4.99,.43),v=soft((t-1.19)/1.58),show=soft((t-2.38)/.75),p=lerp(home,pt(480,289-28*v),soft((t-.74)/.69));
+alpha(z,()=>{
+for(let i=0;i<2;i++)arc(p,174+i*13,G,1,1,.65);
+each(12,(i,s)=>glint(polar(p,s*tau+t*.42,187),6+4*sin(t*3+i),pink));
+for(let d of [-1,1])space(p,0,d,1,()=>{
+for(let row=0;row<3;row++)each(14,(i,s)=>{
+let a=soft((t-1.12-.48*s-.1*row)/1.22),b=-1.57+.96*a+(1.26*s)*a+.105*sin(t*4-s*3)+.082*row;
+let L=(299-135*s-row*61)*(.26+.74*a),q=pt(32+85*a*(1-s),32-49*a*(1-s)+i*2.7+row*9);
+feather(q,b,L,(61-21*s)*(1-.18*row),row===0?'#ffb9cf':row===1?'#ffd9da':'#ffece5')
+});
+});
+shine(p,240,pink,.6);
+let R=79+44*show;
+c.save();c.beginPath();c.arc(p.x,p.y,R,0,tau);c.clip();circ(p,K,R);sprite('pink',p,147);alpha(show,()=>space(p,PI,1,1,()=>c.drawImage(art.divine,-407,-245,690,378)));c.restore();
+arc(p,R,G,3);arc(p,R+7,white,1);arc(off(p,0,-R-40),68,G,3,.17);glow(off(p,0,-R-40),114,G,.4,.21);
+for(let d of [-1,1])each(4,j=>rose(polar(p,PI/2+d*(.19+.24*j),R+5),19-j*1.9,t*.19,pink));
+each(30,i=>{let q=pt(960*r(i+44),590-640*((r(i)+t*.19)%1));space(q,t*2+i,1,1,()=>circ(O,i%2?white:'#ffaccf',3+8*r(i),.39,.84))});
+motes(p,361,G,.85);
+});
+let give=soft((t-3.38)/.83);if(give>0){let a=lerp(p,home,give);flash(a,68,pink,gate(t,3.38,4.51,.2));wave(home,(t-4.1)/.72,80,pink)}flash(p,308,white,gate(t,2.44,3.08,.29));wave(p,h,384,pink);
+if(!pure)alpha(gate(t,3.34,4.98,.25),()=>word('DANO AUMENTADO • PERMANENTE',pt(480,465),27,G))
+}
+if(n===4){
+let T=enemy,M=pt(307,272);if(!pure)alpha(gate(t,.78,3.81,.29),()=>{arc(T,32,D,2);arc(T,42,G,1);circ(T,D,5);each(4,(j,s)=>line([polar(T,s*tau,24),polar(T,s*tau,50)],white,2))});
+alpha(gate(t,.74,4.23,.43),()=>{
+for(let d of [-1,1]){
+let ar=[];each(92,(j,s)=>{let k=s*ease((t-.74)/1.51);ar.push(pt(92+638*k,273+d*(41+123*sin(k*PI))*sin(k*tau+t*1.29)))});line(ar,'#b66a1b',8);line(ar,G,5);line(ar,white,1.4)}
+});
+function shot(p,f,w,begin,big){
+let q=t-f,b=angle(p,T),v=soft((t-begin)/.46),z=gate(t,begin,f+.62,.29),a=b+(big?-.47:1.76)*(1-v);
+if(!z)return;
+let pos=polar(p,b,-(big?46:21)*gate(q,0,.39,.1)),tip=polar(p,b,.439*w);
+alpha(z,()=>{sprite('musket',pos,w*v,a);if(v>.97)glow(tip,big?89:38,G,soft((q+.43)/.36)*.7);
+if(q>=0){let k=1-soft((q-.18)/.31),Q=lerp(tip,T,sat(q/.19)),S=lerp(tip,T,soft((q-(big?.31:.1))/.23));
+rays([S,Q],gold,big?31:7,k);flash(Q,big?129:55,G,k);flash(tip,big?134:71,G,1-ease(q/.42));wave(tip,q*2.4,big?96:56,G)}})
+}
+each(6,j=>{let f=1.39+j*.19;shot(pt(266,86+74*j),f,246,.73+j*.096,false);burst(T,t-f-.19,.25)});
+alpha(gate(t,2.32,4.25,.39),()=>{shine(M,232,G,.52);for(let R of [148,158])arc(M,R,G,1.6);
+each(10,(j,s)=>{let b=s*tau+t*.63;space(M,b,1,1,()=>{arc(pt(73,0),56,G,4,.31);arc(pt(73,0),47,white,1,.23);rose(pt(148,0),20,b,gold)})});motes(M,203,G,.91)});
+shot(M,3.54,568,2.32,true);burst(T,h-.19,1.16);burst(off(T,0,75),h-.18,.56);wave(T,h-.19,272,G)
+}
+c.restore()}
+return {urls,art,layer,frame}
+},
+8:()=>{
+const namesFX=['Última Lágrima','Escudo do Tempo','Teatro Abissal','Rodas da Fúria + Último Acorde','Cortes Cruzados'],actors=['Sayaka','Homura','Zona','Oktavia','Clash · VS'],times=[5,5,6,6,4];
+const urls={"stage":20,"w0":93,"w1":94,"w2":95,"w3":96,"w4":97,"w5":98,"w6":99,"w7":100,"w8":101,"w9":102,"w10":103,"w11":104,"w12":105,"w13":106,"w14":107,"w15":108,"hall":84,"blue":109,"dark":110,"gear":111,"chrono":112,"gi_f":113,"gi_p":114,"gi_0":115,"gi_1":116,"gi_2":117,"gi_3":118,"mv_f":119,"mv_p":120,"mv_0":121,"mv_1":122,"mv_2":123,"mv_3":124,"black_f":125,"black_p":126,"black_0":127,"black_1":128,"black_2":129,"black_3":130,"beast_f":131,"beast_p":132,"beast_0":133,"beast_1":134,"beast_2":135,"beast_3":136,"kf_f":137,"kf_p":138,"kf_0":139,"kf_1":140,"kf_2":141,"kf_3":142,"g2_f":143,"g2_p":144,"g2_0":145,"g2_1":146,"g2_2":147,"g2_3":148,"fd_cell":149,"gi_b":150,"mv_b":151};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(782,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function iron(p,R,speed,col){
+if(R<2)return;
+let id=Math.round((n===2?(t+4)*6.4:t*speed*96/PI))%16,img=art['w'+id],w=R*2.23,b=420-p.y-R,z=1-sat(b/285),floorP=pt(p.x,421);
+glow(floorP,R*(1.88-z*.57),'#010107',.32+.67*z,.17);
+add(()=>{glow(floorP,R*1.7,hot,.48*z,.21);glow(p,R*1.53,hot,.35)});
+c.save();c.beginPath();c.rect(0,421,960,119);c.clip();c.translate(p.x,421+.8*(421-p.y));c.scale(1,-.8);alpha(.37*z,()=>c.drawImage(img,-w/2,-w/2,w,w));c.restore();
+c.drawImage(img,p.x-w/2,p.y-w/2,w,w);
+add(()=>{glow(p,R*.58,hot,.82);glow(p,R*.98,hot,.64,.035);glow(p,R*.125,white,.92);glow(off(p,-R*.6,-R*.65),R*.55,'#ffe6bc',.33)});
+}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+
+function columns(active){
+ if(pure)return;
+ for(let j of [0,1])for(let i=0;i<3;i++){
+ let p=pt(j?782:178,123+152*i),k=j?'#ff9985':'#79ffde';
+ alpha((active===j&&i===1?.9:.33)*(n===2?soft(t):gate(t,.71,times[n],.24)),()=>{arc(p,26,k,1.4);arc(p,31,k,1);circ(p,k,4);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,1.4))})
+ }}
+if(n===4){c.restore();clashFrame(max(0,t-.66),1,0,pure);if(t>=.7)return;c.save()}
+if(n<2&&!pure){c.drawImage(art.hall,0,0,960,540);rect(0,0,960,540,K,.53);columns(0)}
+if(n===3&&!pure&&t<.7)c.drawImage(art.stage,0,0,960,540)
+if(t<.7&&n!==2){
+ if(!pure)alpha(gate(t,0,.7,.13),()=>{
+ let k=[C,'#b592ff',G,G,ice][n];rect(0,203,960,134,K,.95);
+ for(let d of [-1,1]){rect(0,270+d*66,960,1,k);let p=off(P,d*346,0);
+ if(n===0)sprite('blue',p,77);if(n===1)sprite('chrono',p,97);if(n===3)sprite('w0',p,93);if(n===4)glint(p,35,k)}
+ word(actors[n].toUpperCase(),pt(480,244),22,k);word(namesFX[n].toUpperCase(),pt(480,289),n===3?34:43,white)
+ });c.restore();return}
+
+if(n===2){c.drawImage(art.hall,0,0,960,540);
+let v=soft(t);c.save();c.beginPath();c.arc(480,270,572*v,0,tau);c.clip();c.drawImage(art.stage,0,0,960,540);rect(0,0,960,540,K,.22);
+for(let d of [-1,1]){let p=pt(95+385*(1+d),206+12*sin(A));iron(p,77,d<0?PI/15:PI/10,G)}
+each(43,i=>{let p=pt(r(i)*960+11*cos(A+i),540-540*((r(i+1)+t/5)%1));glow(p,6,G,.52);circ(p,G,1.1)});
+c.restore();
+alpha(v,()=>{add(()=>{glow(pt(480,30),312,'#d35438',.22,1.25);
+for(let i=0;i<4;i++){
+let x=120+240*i+34*sin(A+i);
+poly([pt(x,0),pt(x-145+82*cos(A+i),420),pt(x+66+82*cos(A+i),420)],G,.038);
+glow(pt(x+82*cos(A+i)-40,420),132,G,.165,.22)
+}
+each(53,i=>{let a=tau*r(i)+A;let p=pt(r(i+41)*960+21*cos(a),270+214*sin(a+i));glow(p,6,G,.52);circ(p,white,1,1,.85)})})});
+columns(-1);wave(P,t,651,D);flash(P,370,G,gate(t,.04,.74,.31));c.restore();return}
+if(n===3){let T=OV?OV.T:pt(782,351),H=[1.76,2.22,2.68,4.56],final=H[H.length-1],h=t-final,act=gate(t,.74,5.85,.43),shake=H.reduce((m,j)=>m+(j<=t?Math.exp((j-t)*11):0),0)*8;
+if(!pure){
+c.save();c.translate(480+shake*sin(136*t),270+shake*cos(163*t));c.scale(1.04,1.04);c.drawImage(art.stage,-480,-270,960,540);c.restore();
+rect(0,0,960,540,'#090719',.25+.23*act);
+each(80,i=>{let p=pt(980*r(i)+16*sin(t+i),540*r(i+5)-t*10);circ(p,G,1.4*r(i+59),1,.28+.26*sin(t*3+i))});
+add(()=>{glow(pt(681,25),236,'#659dff',.18,2);glow(pt(682,419),202,hot,.2,.22)});
+}
+columns(1)
+let converge=soft((t-3.04)/.56),drop=sq((t-3.94)/.62),hub=pt(782,147+130*drop-(h>0?13*sin(min(PI,h*12))*Math.exp(-h*4):0));
+H.slice(0,3).forEach((hit,i)=>{
+let s=(t-hit+.99)/.99,R=51+i*6;
+if(s<0||t>=3.6)return;
+function travel(k){
+if(k<=1)return pt(178+604*max(0,k)**2,k<.67?105+37*i+(315-R-37*i)*sq(k/.67):420-R-99*sin(PI*(k-.67)/.33));
+let b=i*tau/3-PI/2+.64*(k-1),q=polar(hub,b,113*(1-converge));
+return lerp(pt(782,420-R),q,ease((k-1)/.54))}
+alpha(ease(s/.2),()=>{
+let p=travel(s);for(let d of [-1,0,1]){let ar=[];each(25,j=>ar.push(off(travel(max(0,s-.24+j*.01)),0,d*R*.68*(1-converge))));line(ar,hot,d===0?6:1,.26*(1-converge))}
+iron(p,R*(1-converge),9,i%2?D:G);})
+});
+alpha(gate(t,3.02,5.47,.4),()=>{
+let R=141*converge;
+if(drop>0&&drop<1)each(19,i=>{let p=off(hub,(r(i)-.5)*300,-40);edge(off(p,0,-200*r(i)),p,2,G,drop)});
+iron(hub,R,3.8,G);
+for(let d of [-1,1]){
+let hook=off(hub,d*R*.69,-R*.57),sway=(1-converge)*42+(h>0?39*sin(h*16)*Math.exp(-h*4):0);
+function cord(f){return pt(hook.x+d*(f*35+sway*sin(f*PI)),hook.y-f*280)}
+let strand=Array.from({length:51},(_,j)=>cord(j/50));
+line(strand,K,11);line(strand,'#ba6329',7);line(strand,G,1.2);
+each(32,i=>{let p=cord(i/32);line([off(p,-4,-2),off(p,4,2)],G,1.2)});
+circ(hook,K,12);arc(hook,10,G,4);glow(hook,18,hot);
+}
+
+add(()=>glow(off(hub,0,R),182,hot,.6,.18))});
+H.slice(0,3).forEach((hit,i)=>{burst(pt(359,420),t-hit+.32,.36);burst(pt(782,370),t-hit,.55)});
+burst(F,h,1.38);
+if(h>0){for(let j=0;j<3;j++)ring(F,h-j*.11,335+j*46,G,.24,.84);sparks(F,h,302,57,G,1)}
+c.restore();return}
+let h=t-[3.28,4.02][n],vio="#9951ff";
+if(n===0){
+let z=gate(t,.73,3.87,.42),f=soft((t-1.57)/1.2),b=soft((t-2.62)/.83),p=pt(480,270),w=228*z;
+shine(p,223,C,z*(1-f));sprite('blue',p,w);sprite('dark',p,w,0,f);let y=16+156*sq((t-.79)/.78);if(t<1.58){flash(pt(480,y),35,C,z);circ(pt(480,y),ice,6,1.56,z)}
+if(t<1.62){let f=ease((t-.72)/.76);let p=lerp(pt(178,275),P,f);glint(p,24*sin(f*PI),C)}
+wave(off(P,0,-92),t-1.57,128,C);
+alpha(z,()=>{each(52,(i,s)=>{let a=s*tau,R=(130+442*r(i))*ease((t-1.69-r(i+6)*.64)/1.31),ar=[];each(22,(j,k)=>{let q=polar(P,a+.27*k+.09*sin(12*k+i),R*k);ar.push(q);circ(q,K,(1-k)*R*.081*r(i+j))});line(ar,K,R*.019);if(i%3===1)rays(ar,'#1265cc',1.4,f)});sprite('dark',p,w,0,f);flash(P,124,D,f)});
+if(h>0){wave(P,h,422,C);motes(P,394,C,gate(h,0,1.57,.27));flash(P,385,C,1-ease(h/.61));each(63,(i,s)=>{let a=s*tau,p=polar(P,a,ease(h/1.18)*r(i)*517);space(p,t*4+i,1,1,()=>shape([[-14,1],[8,7],[0,-6]],i%3?K:C,1-soft(h/1.3)))})}
+sprite('dark',lerp(P,pt(178,275),soft((t-4.08)/.72)),132*gate(t,3.38,4.99,.25));if(!pure)alpha(gate(t,3.54,4.91,.25),()=>word('FORMA DE BRUXA',pt(480,383),24,ice))
+}
+if(n===1){
+let z=gate(t,.75,4.28,.56),v=soft((t-1.28)/2.6);
+shine(P,378,vio,z*.82);
+for(let d of [-1,1]){let p=off(P,d*271,d*65);sprite('gear',p,266*z,v*7);sprite('gear',off(p,d*93,-d*169),171*z,-10.5*v);shine(p,133,vio,.43*z)}
+let w=(395+36*v)*z;sprite('chrono',P,w);
+alpha(z,()=>{each(12,(j,s)=>{let p=polar(P,s*tau-PI/2,w*.282);c.textAlign='center';c.textBaseline='middle';c.font='bold 17px serif';c.fillStyle=G;c.fillText('XII I II III IV V VI VII VIII IX X XI'.split(' ')[j],p.x,p.y)});
+for(let j of [1,3]){let b=(1-v)*tau*3/j-PI/2,p=polar(P,b,(j===1?.336:.223)*w);line([P,p],K,9);line([P,p],G,4);flash(p,27,vio)}flash(P,88,vio);motes(P,350,vio,z);each(55,(j,s)=>{let b=s*tau-8*v;rays([polar(P,b,210+r(j)*198),polar(P,b+.08,217+r(j)*198)],vio,1,.6)})});
+flash(P,512,ice,gate(t,3.74,4.52,.32));wave(P,h,510,vio)
+}
+c.restore()}
+const pairs=[['gi','mv'],['kir','tr'],['sas','nar']],titles=['Eclipse fixo','Cortes cruzados','Dupla órbita','Fenda elétrica','Arrancada'];
+function clashFrame(t,n,pair,pure){
+const W=960,H=540,zero=pt(0,0),m=pt(480,283),ink='#080b15',C='#45deff',colors=[pair===2?'#bb76ff':'#52d9ff','#ffaf50'],ids=pairs[pair];
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+ function sprite(id,p,w,hh=w){let im=art[id];if(im)c.drawImage(im,p.x-w/2,p.y-hh/2,w,hh)}
+ function chip(p,R,co,ang=0){space(p,ang,1,1,()=>{shape([[-R,0],[0,-R],[R,0],[0,R]],co);shape([[-R,0],[0,-R],[R,0],[0,R*.35]],white,.48)})}
+ function shards(p,u,col,N=32,rad=215,fall=60){
+ if(u<=0||u>=1)return;
+ for(let i=0;i<N;i++){
+ let a=i*2.4,q=off(polar(p,a,rad*(.2+.84*r(i+5))*ease(u)),0,fall*u*u),l=(1-u*u)*(r(i)*11+3);
+ space(q,a+u*4,l,l,()=>{shape([[-1,-.6],[2,0],[-.4,1]],i%4?col:white,.91);shape([[-1,-.6],[2,0],[0,0]],white,.75)})
+ }}
+ function slash(p,a,u,col,len=170,wide=1,curve=1){
+ if(u<=0||u>=1)return;
+ space(p,a,1,curve,()=>{
+ const tip=ease(u/.5),tail=soft((u-.27)/.73);
+ const sl=(width,o,hue,y)=>{
+ let outer=[],inner=[];
+ for(let j=0;j<=18;j++){
+ let l=mix(tail,tip,j/18),x=(2*l-1)*len,bow=len*(l-.5)**2*1.19,weight=sin(PI*j/18)*(1-u*u)*wide;
+ outer.push(pt(x,bow+y));inner.unshift(pt(x,bow+y+weight*width))
+ }
+ poly(outer.concat(inner),hue,o)
+ };
+ sl(42,.27,col,-9);sl(26,.8,col,-3);sl(12,1,white,0);sl(3,.72,col,-18);
+ if(u<.4)glint(pt(len*(tip*2-1),len*(tip-.5)**2*1.19),26,col)
+ })
+ }
+
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+function zap(a,b,col,seed,amp=18,w=2){
+ let l=[a];for(let i=1;i<13;i++)l.push(polar(lerp(a,b,i/13),angle(a,b)+PI/2,(r(i+seed+Math.floor(t*15)*19)-.5)*amp*2));
+ l.push(b);line(l,col,w*5,.21);line(l,col,w*2);line(l,white,w*.67)
+}
+function ribbon(l,w,col){if(w<.1)return;for(let [f,h,a] of [[2.1,col,.13],[1.32,col,.42],[1,col,.94],[.55,white,.96]])line(l,h,w*f,a)}
+function core(p,R,col){
+ glow(p,R*2.65,col,.96);circ(p,col,R);circ(p,white,R*.72);
+ each(6,(i,s)=>arc(p,R*(1.02+.18*sin(i+t*8)),i%2?white:col,2+i%3,.44,.89,t*9+i,t*9+i+4,t*3+s*PI))
+}
+function flash(p,u,col,R=186){
+ if(u<0||u>1.2)return;
+ ring(p,u,R,col);ring(p,u-.09,R*1.28,white,.65,.75,.4);
+ sparks(p,u,R*1.4,46,col);shards(p,u,col,29,R);
+ alpha(1-u/.48,()=>{each(20,(i,s)=>edge(p,polar(p,i*2.4,R*(.7+r(i))*ease(u*6)),4+9*r(i),col));glint(p,R*.89,col,.16)})
+}
+c.save();c.clearRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+if(!pure){
+ sprite('fd_cell',pt(480,270),960,540);
+ rect(0,0,W,H,'#071527',.24);
+ const lineup=[['g2',ids[0],'kf'],['black',ids[1],'beast']];
+ each(2,i=>{
+ let d=i?-1:1,xx=x=>i?960-x:x;
+ each(3,j=>{
+ let key=lineup[i][j],y=132+j*151;
+ rect(xx(191)-90,y-51,180,102,'#0a2825',.89);
+ line([pt(xx(186),y-51),pt(xx(370),y-51),pt(xx(370),y+51),pt(xx(186),y+51)],'#73dfb3',1.5);
+ each(5,k=>{let x=xx(208+k*35);rect(x-17,y-17,34,34,gold);sprite(key+(k?'_'+(k-1):'_p'),pt(x,y),31)});
+ let x=xx(135);
+ rect(x-56,y-58,112,116,'#9cdada');sprite(key+'_f',pt(x,y),109,113);
+ word(({g2:'Gohan',kf:'Kefla',black:'Rosé',beast:'Beast'})[key]||names[key],pt(xx(40),y-32),16);
+ each(3,k=>{let a=xx(40)-36,Y=y-15+17*k;rect(a,Y,72,14,'#081521');rect(a,Y,[68,29,15][k],14,['#24e280','#35acff','#dca962'][k]);word(['HP 150','Barreira','Defesa'][k],pt(a+36,Y+7),12)})
+ })
+ });
+ rect(390,75,180,404,'#101925',.85);
+ word('ARENA DO CELL',pt(480,128),24,gold);word('TURNO  03',pt(480,156),23);
+ each(3,j=>{rect(405,192+53*j,150,45,'#263947');word('Ação '+(j+1),pt(480,214+53*j),18)});
+ rect(406,411,148,42,'#407462');word('Finalizar turno',pt(480,432),20);
+ rect(0,0,W,H,'#030613',.73);glow(m,235,'#030613',.94);
+}
+const mid=pt(480,270),D=[pt(135,283),pt(825,283)],amber='#ffda94',out=soft((t-2.18)/.61),show=gate(t,.06,2.81,.34),vs=gate(t,.4,2.53,.29);
+function cover(i,x,y,height){
+ let w=height*420/158;
+ sprite(ids[i]+'_b',pt(x+([.5,.5,.5,.56,.5,.5][pair*2+i]-.5)*w,y),w,height)
+}
+function shadow(y,h){let gr=c.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#06061500');gr.addColorStop(1,'#070613fa');rect(-600,y,2200,h,gr)}
+function mask(l,fn){c.save();path(l);c.closePath();c.clip();fn();c.restore()}
+function dust(n=60){
+ each(n,(i,s)=>{let k=i%2,d=1-k*2,u=(r(i+6)+t*(.12+.27*r(i+58)))%1;
+ let x=k?960-u*470:u*470,y=540*r(31+i)-u*48;
+ alpha(sin(u*PI)*.9,()=>{if(i%9===1)glint(pt(x,y),5+6*r(i),colors[k]);else edge(pt(x,y),pt(x+d*(3+r(i)*15),y-4),1.6,colors[k])})})
+}
+function icon(i,P,R,round=false){
+ const col=colors[i];glow(P,R*2,col,.52);
+ c.save();c.beginPath();if(round)c.arc(P.x,P.y,R,0,tau);else c.roundRect(P.x-R,P.y-R,R*2,R*2,11);
+ c.strokeStyle=ink;c.lineWidth=9;c.stroke();c.strokeStyle=col;c.lineWidth=5;c.stroke();c.clip();sprite(ids[i]+'_f',P,R*2);c.restore();
+}
+function badge(i,P,R=43,round=false){
+ const d=1-i*2;let pos=lerp(P,D[i],out);
+ let f=ease(t/.29);pos=lerp(D[i],pos,f);
+ icon(i,pos,mix(51,R,f*(1-out)),round&&out<.88);
+ alpha(show*(1-out),()=>{
+ let x=P.x+d*(R+16),al=i?'right':'left';
+ word(i?'RESPOSTA':'ATAQUE',pt(x,P.y-18),18,colors[i],al);
+ word(names[ids[i]].toUpperCase(),pt(x,P.y+12),36,white,al)
+ })
+}
+function emblem(kind){
+ alpha(vs,()=>{
+ let k=1+.32*(1-ease((t-.39)/.31));
+ space(mid,-.05,k,k,()=>{
+ if(kind===0||kind===2){
+ glow(zero,128,amber,.7);circ(zero,ink,57);arc(zero,59,amber,2);arc(zero,66,amber,1,1,.6);
+ each(4,j=>glint(polar(zero,j*PI/2+t*.42,66),9,amber,t*.42))
+ }else{
+ glow(zero,120,ink,.95);shape([[-48,-47],[65,-47],[46,47],[-65,47]],ink,.92);
+ line([pt(-54,40),pt(46,-52)],amber,2,.8)
+ }
+ word('VS',pt(-2,0),77,amber);
+ })
+ })
+}
+if(n===1){
+ alpha(show,()=>{
+ each(2,i=>{
+ let d=1-2*i,col=colors[i],a=ease((t-.09*i)/.48),x=(i?625:335)+d*(-860*(1-a)+37*(t-1)+910*out*out),y=270-d*105;
+ each(18,j=>{let yy=y+240*(r(j+30)-.5),xx=((r(j+11)+t*1.4)%1)*1220-130;edge(pt(xx-d*155,yy+8*d),pt(xx,yy),1+r(j)*4,col,.47)});
+ space(pt(x,y),-.063,1,1,()=>{
+ const L=[pt(-d*495,-99),pt(d*370,-99),pt(d*314,99),pt(-d*495,99)];
+ mask(L,()=>{cover(i,-d*16,0,353);glow(pt(-d*360,0),234,ink,.9);shadow(18,88)});
+ line([...L,L[0]],col,4);edge(pt(-d*410,105),pt(d*340,105),3,col);
+ })
+ })
+ });
+ emblem(1);each(2,i=>badge(i,pt(i?878:82,i?441:99),40))
+}
+if(t>2.43)each(2,i=>{let p=D[i],k=colors[i];ring(p,t-2.55,110,k);sparks(p,t-2.56,98,22,k);glow(p,107,k,.23*gate(t,2.53,3.31,.23))})
+if(t>.34&&t<2.75){
+let k=gate(t,.34,2.75,.17);
+for(let d of [-1,1]){
+let a=pt(480+d*416,270-d*26),b=pt(480-d*416,270+d*26),p=lerp(a,b,(t*1.24+(d+1)*.24)%1);
+glow(p,88,colors[d===1?0:1],k*.74);glint(p,23*k,amber)
+}}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+10:()=>{
+const namesFX=['Carga Explosiva','Controle','Atordoamento','Sobrecarga','Sangramento','Aura Incontrolável','Plano de Eutanásia!','A verdadeira luta começa agora','Exaustão','Fragilidade','Bloqueio de Energia','Anti-Buff','Bloqueio de Cura'],actors=['Detonação','Redirecionamento','Bloqueio','Custo de energia','Vida máxima','Kefla SSJ2','Zeke Yeager','Goku UI','Grupo 12','Grupo 12','Grupo 12','Grupo 12','Grupo 12'],times=[5,5,5,5,5,6,6,6,5,5,5,5,5];
+const urls={"kir_f":188,"gi_p":189,"zeke_4":190,"b9":191,"b10":192,"mv_f":193,"skill1":194,"b4":195,"kf_3":196,"black_f":197,"b1":198,"gi_3":199,"sas_f":200,"smoke1":6,"nar_f":201,"b3":202,"skill0":203,"st_BCURA":204,"gi_f":205,"g2_f":206,"tr_f":207,"st_ESQ":208,"zeke_p":209,"kf_f":210,"kf_p":211,"fd_cell":212,"b0":213,"beast_f":214,"zeke_f":56,"skill2":215,"b11":216,"smoke2":8,"smoke0":9,"b8":217,"b12":204,"b2":218};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+let hit=[2.68,3.06,1.64,2.46,1.8,0,0,0,2.1,2.31,2.45,2.33,2.55][n],h=t-hit,fire='#ff6d1c',mint='#54ffc7',col=['#ff5925','#ff2373','#ff1029','#6cb4ff','#ff1949',0,0,0,'#b67aff','#ff475a','#ff9c31','#ff295b','#ff2454'][n],sh=h<0?0:(n===0?13:n===3?0:8)*Math.exp(-h*7),u=gate(t,.7,4.6,.53),rows=[123,275,427],en=OV?OV.en:rows.map(y=>pt(782,y)),al=OV?OV.al:rows.map(y=>pt(178,y)),T=OV?OV.T:en[1],S=OV?OV.S:al[1],surge=0;
+c.lineJoin='round';c.lineCap='round';
+function label(str,p,k,start,end=4.92,size=24){
+if(!pure)alpha(gate(t,start,end,.19),()=>{let q=off(p,0,21*(1-ease((t-start)/.29)));c.font=size+'px Strike';let w=c.measureText(str).width/2+14;rect(q.x-w,q.y-size*.7,w*2,size*1.4,'#080b16',.83);word(str,q,size,k)})}
+function mark(p,k){
+if(pure)return;glow(p,57,k,.22);arc(p,26,k,1.4,1,.77);arc(p,31,k,1,1,.6);each(4,(_,s)=>line([polar(p,s*tau,17),polar(p,s*tau,36)],k,2));circ(p,k,4)}
+function smoke(p,q,z=1,N=18){
+if(q<=0||q>=2.26)return;
+each(N,i=>{let v=sat((q-r(i)*.24)/1.92),f=1-(1-v)**2,b=tau*r(i+83),x=f*cos(b)*r(i+12)*z*253,y=f*z*(sin(b)*65-82)-z*104*v*v;
+sprite('smoke'+i%3,off(p,x,y),z*(74+237*r(i+3))*(.29+f),i+v*(i%2?1:-1),gate(v,0,1,.2)*.73)})}
+function zap(p,q,seed,v,k=G){
+if(v<.01)return;
+let ar=fracture(p,q,seed,6,.55);rays(ar,k,4.4,v);
+each(11,i=>{let j=i*5+2,a=ar[j];rays(fracture(a,off(a,(r(i+seed)-.5)*208,75*r(j)),j+seed,4,.55),k,1.2,v*.6)});
+flash(q,150,k,v)}
+function cut(p,a,v,k,L=200,w=1){
+if(v<0||v>.77)return;
+let s=ease(v/.21),e=soft((v-.17)/.52),ar=[];
+each(45,(i,j)=>{let b=mix(-1+2*e,-1+2*s,j);ar.push(polar(polar(p,a,b*L),a+PI/2,(b*b-.12)*41))});
+rays(ar,k,9*w,1-e);edge(ar[0],ar[44],7*w*(1-e),k,.7);flash(ar[44],95,k,1-e);sparks(p,v,154,29,k)
+}
+if(n>=5&&n<8){
+const j=n-5,k=['#83ff42','#ffca75','#98ecff'][j],accent=['#ff1f79','#64d8fc','#a26aff'][j],id=['kf','zeke','gi'][j],w=soft((t-.62)/1.15),start=t-1.46,phase=t*tau/3,B=pt(480,352);
+function band(f,z,a,m,l=1){if(z<=0)return;let arr=[];each(51,i=>arr.push(f(i/50*l)));rays(arr,a,m,z)}
+if(!pure){sprite('fd_cell',P,980);rect(0,0,960,540,K,.57)}
+alpha(w,()=>{
+rect(0,0,960,540,grad(0,540,...[['#090915','#20241a','#4c281c','#160b19'],['#040820','#1a4576','#d19c7a','#271c39'],['#09062b','#362675','#3064ae','#060c27']][j]),pure?.72:1)
+each(280,i=>{let p=pt(960*r(i),374*r(i+32));circ(p,white,.35+1.16*r(i+12),1,.49+.41*sin(phase+13*i));if(i%23===0)glow(p,12,k,.51)})
+each(14,i=>{let y=88+260*r(i+41);sprite('smoke'+i%3,pt(960*r(i)+16*sin(phase+i),y),170+260*r(i+4),i,.19)})
+glow(B,430,k,.54,.31);
+if(j===0){
+let power=soft((t-.91)/.62),core='#ff3621',lime='#aaff36',cream='#fff6bf';
+glow(S,454,core,.65);
+each(3,j=>{
+let l=[];each(105,i=>{let x=i*9.5;l.push(pt(x,325+j*38+34*sin(x*.018+j*4)-r(i+89*j)*44))});
+poly([...l,pt(996,548),pt(-4,548)],grad(282+j*38,385+j*38,'#82704a','#2e2524','#130f1a'));
+})
+each(38,i=>{let u=(t/3+r(i))%1,x=972*r(143+i),y=495-525*u,p=pt(x,y),sz=(4+r(i+23)*18)*sin(PI*u);
+space(p,i+phase,sz,sz,()=>{shape([[-1,0],[0,-.86],[.86,-.17],[.37,.73]],'#140e12');shape([[-1,0],[0,-.86],[.86,-.17],[.06,-.18]],'#956741')})})
+function ray(a,L,W,g,tw){
+if(L<2||W<.2)return;
+space(S,a,1,1,()=>{
+let f=(u,s)=>pt(u*L,W*(s*(.32+u*.76)+.1*sin(tw+u*6)*u));
+function shaft(b,color,z){
+let left=[],right=[];each(18,i=>{let q=i/17;left.push(f(q,b));right.unshift(f(q,-b))});poly([...left,...right],color,z*g)}
+shaft(3.6,'#ff1804',.075);shaft(2.4,'#ff1610',.16);shaft(1.45,'#ff2505',.48);shaft(1.13,'#ff2919',.96);shaft(.78,'#ff8533',1);shaft(.59,cream,1);
+for(let s of [-1,1]){
+let ar=[];each(42,i=>{let q=i/41;ar.push(f(q,s*.84*sin(q*11+tw)))});
+line(ar,lime,W*.19,g*.93);line(ar,white,W*.045,g*.8)}
+for(let j=0;j<5;j++){let u=(tw/tau+j*.2)%1;edge(f(u,1.56),f(min(1,u+.095),1.35),1.36,cream,g*.62)}
+})
+}
+each(26,i=>{
+let a=tau*i/26+.23*sin(phase+i*7)+.16*sin(phase*2+i),v=(t/3*(2+i%2)+r(i+7))%1,m=gate(v,0,1,.22)*power;
+ray(a,1010*ease(v*3)*power,(2+9*r(i+51))*m,.61,phase*3+i)
+})
+each(8,i=>{
+let v=(t/3*2+i/8)%1,a=-1.34+2.68*v+.12*sin(phase+i),m=gate(v,0,1,.24)*power;
+ray(a,1040*power,(16+16*r(i+9))*m,.95,phase*4+i)
+})
+let pulse=1+.08*sin(phase*6);
+glow(S,181*pulse,core,.95);glow(S,104*pulse,cream,.95);
+each(15,i=>{let a=i*tau/15+phase,rad=69+15*sin(i+phase*4);let p=polar(S,a,rad);edge(polar(S,a-.38,rad*.9),p,6,lime);edge(p,polar(S,a+.27,rad*1.09),3.6,cream)})
+each(2,j=>{let x=off(S,0,j?70:-70);glow(x,88,core,.95);circ(x,core,21);circ(x,cream,16);arc(x,19,lime,3,1,1,phase*4,phase*4+4)})
+each(6,i=>{let v=(t/3*2+r(i+1))%1,p=pt(285+633*r(i+4),379+135*r(i+51));glow(p,120,hot,gate(v,0,.26,.11),.47);sparks(p,v*1.5,81,13,G);sprite('smoke'+i%3,off(p,0,-60*v),48+128*v,i,.45*sin(PI*v))})
+
+}else if(j===1){
+let root=pt(480,356),grow=ease((t-.92)/1.4);
+glow(root,229,accent,.66);
+each(29,i=>{let side=i%2?1:-1,len=80+460*r(i+9),Y=260+137*r(i);
+let f=q=>pt(480+side*len*q**2.74+q*13*sin(8*q+i)+sin(q*11+i)*4,356-Y*q);
+band(f,.55,accent,2.7,grow);band(f,.79,white,1,grow);
+each(3,m=>{let q=.34+.18*m,p=f(q);band(v=>off(p,v*v*(r(i+m+78)-.5)*267+v*11*sin(v*6+i),-v*(60+142*r(i+9+m))),.58,ice,1.1,sat((grow-q)*3))});
+glow(f((phase/tau+r(i))%1*grow),12,ice,.72)});
+glow(pt(480,270),92,ice,.89,2.3);
+each(6,i=>{let a=[];each(90,(_,x)=>a.push(pt(988*x-7,351+36*i+14*sin(x*8+i)+13*sin(x*4-i))));poly([...a,pt(980,550),pt(0,550)],grad(348+i*36,404+i*36,'#f8cd93','#533952','#251d38'),.88)});
+each(12,i=>{let a=2.4*i;band(q=>off(root,490*cos(a)*q+36*q*sin(q*11+i),196*q+30*q*sin(a+q*3)),.42,k,1.7,grow)})
+}else{
+space(pt(486,225),-.34,1,.37,()=>{
+glow(O,429,accent,.8);each(3,i=>{let a=i*tau/3+phase;each(180,l=>{let q=r(l),p=polar(O,a+q*5+r(l+2)*.73,407*q+47*r(l+7));circ(p,l%3?k:white,.6+r(l+12)*1.53,1.9,.71);if(l%7===0)glow(p,41,k,.23,1.7)})});glow(O,108,white,.88,1.6)});
+rect(0,348,960,192,grad(348,540,'#427cc5','#19255f','#07091f'));
+glow(B,462,ice,.78,.045);
+each(133,i=>{let x=960*r(i),y=350+190*r(i+4);edge(pt(x,y),pt(x+64*r(i+9),y),1.3,ice,.16+.15*sin(i+phase*3))});
+each(5,i=>{let q=(t/3+i*.2)%1;arc(B,630*q,k,2,.24,1-q)})
+}
+each(104,i=>{let q=(r(i)+t/3*(1+i%2))%1,a=pt(960*r(i+3)+23*sin(i+phase),540*(1-q));edge(a,off(a,3,-4-18*r(i+5)),1.3,i%4?k:accent,sin(q*PI)*.8)})
+})
+if(!pure)[al,en].forEach((team,side)=>team.forEach((p,i)=>{
+let name=(side?['tr','black','mv']:['kir',id,'nar'])[i]+'_f',cc=side?'#ff8176':mint;
+if(j===2&&!side&&i!==1)each(3,l=>sprite(name,off(p,(l+1)*17,0),82,0,w*(.27-l*.06)))
+glow(p,113,cc,.34);rect(p.x-43,p.y-43,86,86,cc);sprite(name,p,82);rect(p.x-42,p.y+49,84,4,cc)
+}))
+if(!pure)alpha(gate(t,0,.69,.13),()=>{rect(0,192,960,156,'#070b1c',.97);glow(pt(254,270),200,k,.32);sprite(id+'_f',pt(247,270),118);word(actors[n].toUpperCase(),pt(343,245),26,k,'left');word(namesFX[n].toUpperCase(),pt(343,293),34,white,'left')})
+flash(S,157,k,gate(t,.66,1.5,.3));ring(S,t-.85,749,k,1,1.22);flash(j===0?S:P,465,k,gate(t,1.22,1.74,.23));
+if(t>.7)[...al,...en].forEach((p,i)=>{
+let v=start-(i%3===1?0:.16)-(i>=3?.18:0),m=off(p,46,-45);
+if(j===0){
+let a=gate(v,-.75,.43,.25);
+each(6,(_,s)=>{let f=s*tau-PI/2,b=polar(p,f,65+ease(v/.6)*90),d=polar(p,f+PI/3,65+ease(v/.6)*90);edge(b,d,3,ice,a);poly([b,d,lerp(p,b,ease(v/.6)*.72)],C,.16*a)});
+sparks(p,v,124,23,k);wave(p,v/.52,135,k);
+each(15,l=>{let q=sat(v/.81),x=polar(p,l*2.4,62+ease(q)*98*r(l+3));space(off(x,0,q*q*89),l+q*9,1,1,()=>shape([[0,-11],[6,9],[-4,3]],ice,gate(q,0,1,.25)))});
+arc(p,66,k,2,.97,w*.8*(1-soft(v/.72)),phase*2+i,phase*2+i+1.7)
+}else if(j===1){
+let g=ease(v/.5);
+if(v>0){ring(p,v,98,accent);each(2,l=>{let a=l?1:-1;band(q=>off(p,(q-.5)*119,a*(q-.5)*117),.32+.62*(1-g),k,2.7,g)});if(!pure)sprite('st_BCURA',m,34*g)}
+}else if(i<3){
+let v1=phase*3+i;each(7,l=>{let a=pt(p.x+(l-3)*17,p.y+60);band(q=>off(a,19*sin(q*5+v1+l)*q,-q*(106+39*sin(l+phase*2))),w*.53,l%2?accent:k,2.5)});
+glow(off(p,0,55),86,ice,w*.72,.18);
+if(i!==1&&!pure)sprite('st_ESQ',m,34*ease(v/.42))
+}
+})
+c.restore();return}
+
+let end=gate(t,.62,4.98,.24),b=pt(480,270),dst=en[0];
+if(!pure){
+sprite('fd_cell',P,980);rect(0,0,960,540,K,.67);
+each(95,i=>circ(pt(960*r(i),540*r(i+13)-t*11),white,1.3*r(i+32),1,.36));
+for(let side of [al,en])side.forEach((p,j)=>{
+let friend=side===al,active=p===T||n===1&&p===dst||p===S&&t<1.6,k=friend?mint:'#ff7788';
+alpha(active?1:.38,()=>{glow(p,105,k,.38);rect(p.x-44,p.y-44,88,88,k);sprite((friend?['gi','kir','nar']:['tr','black','kf'])[j]+'_f',p,84);rect(p.x-43,p.y+49,86,5,'#242933');rect(p.x-43,p.y+49,86*(1-(n===4&&p===T?.1*soft(h/.6):0)),5,k)})
+})
+alpha(gate(t,0,.73,.14),()=>{rect(0,196,960,148,grad(196,344,'#201c34','#0a0e17','#221624'));glow(pt(348,270),248,col,.27);sprite('b'+n,pt(330,270),108);word('DEBUFF   /   '+String(n+1).padStart(2,'0'),pt(417,238),21,col,'left');word(namesFX[n].toUpperCase(),pt(415,285),n===10?37:44,white,'left')})
+}
+if(t<.67){c.restore();return}
+function curve(f,l,k,w,v=1){if(l<=0)return;let ar=[];each(54,(_,s)=>ar.push(f(s*l)));ar.push(f(l));rays(ar,k,w,v)}
+let travel=soft((t-.72)/.71),head=x=>pt(178+604*x,275-94*sin(PI*x));
+if(t<1.71){let v=gate(t,.72,1.71,.26);curve(x=>head(travel*(.58+.42*x)),1,col,7,v);flash(head(travel),100,col,v);motes(head(travel),38,col,v,23)}
+let d=t-1.43,z=gate(d,0,3.48,.18);
+ring(T,d,108,col);sparks(T,d,129,36,col);
+if(!pure&&d>0){sprite('b'+n,off(T,55,-49),37,0,z)}
+alpha(z,()=>{
+glow(T,151,col,.29);
+if(n>=8){
+let a=off(T,-127,0),o=off(T,0,9),g=ease(d/.52),age=gate(d,0,3.46,.25);
+function seal(p,r,k){
+arc(p,r,k,4,1,.97);arc(p,r+6,k,1,1,.85);
+edge(off(p,-r*.78,r*.78),off(p,r*.78,-r*.78),6,k);glow(p,r*1.6,k,.28)}
+function shatter(p,v,k){
+if(v<=0||v>1.46)return;each(28,i=>{let l=r(i+18)*tau,q=sat(v/(.65+.76*r(i))),b=off(polar(p,l,50+100*ease(q)*r(i+20)),0,q*q*142),size=(1-q)*(6+15*r(i+8));space(b,l+v*6,size,size,()=>{shape([[-.5,.25],[0,-1],[.7,.54]],k,.53);shape([[-.5,.25],[0,-1],[.2,.1]],white,.62)})})}
+if(n===8){
+glow(T,123,'#280656',.72);
+each(10,i=>{let q=(d*.74+i*.1)%1,x=off(T,60*cos(i*4+q),112*q-49);glow(x,31,col,.44);edge(x,off(x,0,-46),3,col,sin(q*PI))});
+each(3,i=>{let v=sat((d-.18*i)/.77),p=off(T,-88-34*i,146*ease(v)-94);
+alpha(v,()=>{space(p,0,1.43-i*.18,1.43-i*.18,()=>{shape([[-19,-12],[0,0],[19,-12],[19,0],[0,15],[-19,0]],col);edge(pt(-19,-12),O,1.8,ice);edge(O,pt(19,-12),1.8,ice)});glow(p,47,col,.48)})})
+each(9,i=>{let x=off(T,96*r(i)-48,81+18*sin(i+t));sprite('smoke'+i%3,x,73+24*sin(i+t),i+t*.6,.27)})
+}
+if(n===9){
+let v=1-soft((h-.05)/.37);
+each(8,(_,s)=>{let p=polar(T,tau*s,82*g),q=polar(T,tau*(s+.125),82*g);edge(p,q,3,ice,v);poly([p,q,T],C,.12*v);let l=fracture(T,p,100*s,4,.57);rays(l,col,2,gate(d,.35,1.32,.22))});
+shatter(T,h,ice);wave(T,h/.58,151,col);flash(T,135,col,gate(h,0,.31));sparks(T,h,157,36,col)
+if(h>0)each(4,(i,s)=>{let b=tau*s+.78;let p=polar(T,b,88-26*ease(h/.5));space(p,b,1,1,()=>{shape([[-12,0],[10,-9],[5,0],[10,9]],col);glow(O,33,col,.6)})})
+}
+if(n===10){
+each(6,i=>{let p=polar(a,i*PI/3+t*.61,73);rays(fracture(p,lerp(p,a,h<0?.95:.24),Math.floor(t*10)+i,4,.66),C,2.4,.82)});
+glow(a,87,C,h<0?.72:.17);space(a,0,g,g,()=>shape([[-4,-47],[23,-47],[2,-7],[25,-7],[-19,45],[-9,6],[-28,6]],h<0?ice:'#517391'));
+if(h>=0){seal(a,57*ease(h/.22),red);sparks(a,h,118,35,G);wave(a,h/.52,144,C)}
+}
+if(n===11){
+each(3,i=>{let v=sat((d-i*.17)/.62),p=off(T,-139+i*40,89-98*ease(v));alpha(gate(d,i*.17,.9+i*.13),()=>{glow(p,42,mint,.5);edge(off(p,0,15),off(p,0,-18),5,mint);poly([off(p,0,-29),off(p,14,-8),off(p,-14,-8)],mint)})})
+let p=off(T,-100,-37);edge(off(p,-81,0),off(p,73,0),5,col,g);shatter(p,h,mint);sparks(p,h,142,42,col);
+if(h>0){seal(p,42*ease(h/.25),col);each(3,i=>edge(off(T,-34+34*i,-75),off(T,-34+34*i,68),2,col,.68))}
+}
+if(n===12){
+each(11,i=>{let q=(d*.9+r(i))%1,x=off(T,(r(i+24)-.5)*149,99-159*q);alpha(sin(q*PI)*(1-soft(h/.24)),()=>{glow(x,31,mint,.5);rect(x.x-9,x.y-3,18,6,mint);rect(x.x-3,x.y-9,6,18,mint)})})
+let p=off(T,-122,0);glow(p,86,mint,.49);space(p,0,g,g,()=>{let ar=[];each(84,(_,s)=>{let l=tau*s;ar.push(pt(3.1*16*sin(l)**3,-3.1*(13*cos(l)-5*cos(2*l)-2*cos(3*l)-cos(4*l))))});poly(ar,h<0?'#1bc88e':'#45243f');line(ar,h<0?ice:col,2);rect(-5,-21,10,40,white);rect(-20,-6,40,10,white)})
+if(h>=0){seal(p,63*ease(h/.26),col);ring(p,h,121,col);sparks(p,h,93,29,col)}
+}
+
+}
+if(n===0){
+if(h<0){let v=-h/1.25;
+each(32,(i,s)=>{let a=s*tau-PI/2;edge(polar(T,a,72),polar(T,a,82),3,s<v?G:col,s<v?1:.23)});
+arc(T,88,col,3,1,.86,-PI/2,tau*v-PI/2);flash(polar(T,tau*v-PI/2,88),73,hot);
+glow(T,108,red,.6+.3*cos(v*19));if(!pure)word(v>.51?'2':'1',T,56,white)
+}else{smoke(T,h,.86);burst(T,h,.87);ring(T,h,284,hot);wave(T,h/.7,196,G);sparks(T,h,262,78,G)}
+
+}
+if(n===1){
+let eye=pt(560,152),k=gate(d,0,2.35,.3);
+alpha(k,()=>{
+glow(eye,170,col,.68);for(let j of [-1,1])curve(x=>off(eye,180*x-90,j*37*sin(PI*x)),1,col,5);
+circ(eye,col,29);circ(eye,K,19);glint2(eye,14,white);
+each(5,(i,s)=>{let a=off(eye,(s-.4)*110,26),q=off(T,i*23-46,-31);curve(x=>off(lerp(a,q,x),sin(x*PI)*sin(t*6+i)*19,14*sin(x*PI)),ease(d/.54),col,2.4,.89);glow(q,16,col)})});
+let f=x=>pt(782-156*sin(PI*x),275+101*sin(tau*x)-152*x),v=soft((t-2.2)/.86);
+if(t>2.2&&h<.43){curve(x=>f(v*x),1,col,8,1-sat(h/.43));flash(f(v), 80,col,1-sat(h/.43))}
+wave(dst,h/.73,166,col);sparks(dst,h,183,51,col);cut(dst,-.8,h,col,127);
+
+}
+if(n===2){
+flash(T,162,col,gate(h,0,.42));wave(T,h/.61,174,col);
+let a=off(T,0,-58-6*sin(t*5));each(3,(j,s)=>{
+let angle=t*4+s*tau,x=off(a,90*cos(angle),23*sin(angle));
+arc(a,90,col,2,.25,.72,angle-1.47,angle);glow(x,49,col,.88);
+space(x,t*3,1,1,()=>{let l=[];each(10,(i,u)=>l.push(polar(O,u*tau,i%2?8:20)));poly(l,col);circ(O,"#ff878a",4)})});
+each(3,i=>{let x=pt(601+i*59,362),g=gate(h-i*.18,0,3);
+if(!pure)rect(x.x-27,335,54,54,'#464459');if(!pure)sprite('skill'+i,x,49,0,1-.6*g);alpha(g,()=>{edge(off(x,-23,23),off(x,23,-23),4,col);ring(x,h-i*.18,48,G)})});
+
+}
+if(n===3){
+each(3,i=>{let u=d-i*.24;if(u<0)return;let p=off(T,0,64-47*ease(u/.52)-i*36);
+arc(p,91,col,3,.28,.81);glow(p,138,col,.48,.34);each(2,j=>{let a=t*4+j*PI+i;glow(off(p,91*cos(a),26*sin(a)),32,ice)})});
+each(5,i=>{let a=i*1.26+t*1.5;let l=fracture(polar(T,a,50),polar(T,a+.42,104+24*cos(t*9+i)),i+Math.floor(t*13),5,.55);rays(l,col,2.6,.74)});
+wave(T,h/.63,182,C);flash(T,180,col,gate(h,0,.33));let p=off(T,-127,13*sin(t*5)*(1-soft(h/.3)));
+glow(p,146,col,.55);space(p,0,1,1,()=>shape([[-6,-58],[31,-58],[2,-9],[32,-9],[-24,59],[-9,8],[-34,8]],ice));
+
+}
+if(n===4){
+each(3,i=>cut(off(T,18*i-18,0),-1.07,h-.08*i,col,132,.81));
+each(42,i=>{let v=(h-r(i)*.93)/1.57;if(v<=0||v>=1)return;
+let p=off(T,-(60+226*r(i+42))*v,(-325*r(i+15)+452*v)*v),R=(2+7*r(i+12))*sin(PI*v);
+glow(p,R*3,col,.4);circ(p,'#ac062a',R,1.4);circ(off(p,-R*.32,-R*.6),'#ff859c',R*.35)});
+let g=soft(h/.46);
+if(!pure)rect(702,350,160,20,'#482536');if(!pure)rect(702,350,160-16*g,20,'#f14d65');if(!pure)edge(pt(862-16*g,342),pt(862-16*g,378),3,white);
+
+}
+})
+function glint2(p,R,k){glow(p,R*3,k);circ(p,k,R,.22);circ(p,k,R*.27,1.5)}
+c.restore()}
+
+return {urls,art,layer,frame}
+},
+11:()=>{
+const data=[["REFL", "Reflexo", "Defesa", false], ["IMORT", "Imortalidade", "Defesa", false], ["INV", "Inalvej\u00e1vel", "Defesa", false], ["LIM", "Limitador", "Defesa", false], ["RESIST", "Resist\u00eancia", "Defesa", false], ["ANUL", "Anulador", "Defesa", false], ["ESQ", "Esquiva", "Defesa", false], ["CDAN", "Compartilhamento de Dano", "Defesa", false], ["ARM", "Armadura", "Defesa", false], ["BAR", "Barreira", "Defesa", false], ["RD", "Redu\u00e7\u00e3o de Dano", "Defesa", false], ["INVIS", "Invis\u00edvel", "Defesa", false], ["INVEST", "Investida", "Poder e suporte", false], ["AURA", "Aura", "Poder e suporte", false], ["RAIVA", "Raiva", "Poder e suporte", false], ["DESC", "Descontrole", "Poder e suporte", false], ["ACEL", "Acelera\u00e7\u00e3o", "Poder e suporte", false], ["TRD", "Troca Facilitada", "Poder e suporte", false], ["TROC", "Troca de Posi\u00e7\u00e3o", "Poder e suporte", false], ["REVV", "Reviver", "Poder e suporte", false], ["REGEN", "Cura Cont\u00ednua", "Poder e suporte", false], ["CURA", "Cura", "Poder e suporte", false], ["CRIT", "Cr\u00edtico", "Poder e suporte", false], ["KARMA", "Karma", "Poder e suporte", false], ["BYAK", "Byakugou", "Poder e suporte", false], ["JSELO", "Marca do Jiton", "Marcas e penalidades", true], ["MARC", "Sequ\u00eancia de Socos Concentrados", "Marcas e penalidades", true], ["RAJ", "Rajada Divina", "Marcas e penalidades", true], ["CAOS", "Caos Brilhante", "Marcas e penalidades", true], ["SCOUT", "Marca Anti-Debuff", "Marcas e penalidades", true], ["TOON", "Toon Force", "Marcas e penalidades", true], ["FNOVA", "Final Nova", "Marcas e penalidades", true], ["IKAZ", "Marca do Ikazuchi", "Marcas e penalidades", true], ["CHIB", "Chibaku Tensei", "Marcas e penalidades", true], ["ALVO", "Alvo", "Marcas e penalidades", true], ["HEMO", "Hemorragia", "Marcas e penalidades", true], ["EXEC", "Executar", "Marcas e penalidades", true], ["HER", "Heran\u00e7a", "Marcas de personagem", false], ["NVP", "N\u00e3o vai passar por mim!", "Marcas de personagem", false], ["PARM", "Saiyajin Imundo", "Marcas de personagem", false], ["KDESP", "Karma Desperto", "Marcas de personagem", false], ["LVRD", "N\u00e3o est\u00e1 se divertindo!?", "Marcas de personagem", false], ["TITA", "Tit\u00e3 de Ataque", "Marcas de personagem", false], ["SACN", "Sacrif\u00edcio Nobre", "Marcas de personagem", false], ["ERESP", "Esperan\u00e7a da Humanidade", "Marcas de personagem", false], ["ERTK", "Tatakae!", "Marcas de personagem", false], ["HGFUM", "Cortina de Fuma\u00e7a", "Marcas de personagem", false], ["ZKMAS", "Vamos fazer um massacre!", "Marcas de personagem", false], ["TUFR", "Fruto da \u00c1rvore do Poder", "Marcas de personagem", false], ["BJRD", "Truque Sujo", "Marcas de personagem", false], ["CARGA", "Carga Explosiva", "Revisados", true], ["CTRL", "Controle", "Revisados", true], ["ATORD", "Atordoamento", "Revisados", true], ["SOBR", "Sobrecarga", "Revisados", true], ["SANG", "Sangramento", "Revisados", true], ["EXAU", "Exaust\u00e3o", "Revisados", true], ["FRAG", "Fragilidade", "Revisados", true], ["BKI", "Bloqueio de Energia", "Revisados", true], ["ANTIB", "Anti-Buff", "Revisados", true], ["BCURA", "Bloqueio de Cura", "Revisados", true], ["DREN", "Drenagem de Energia", "Revisados", true], ["PROV", "Provoca\u00e7\u00e3o", "Revisados", true], ["DILAC", "Dilacera\u00e7\u00e3o", "Revisados", true], ["EXP", "Exposi\u00e7\u00e3o", "Revisados", true], ["PARAL", "Paralisia", "Revisados", true], ["PAVOR", "Pavor", "Revisados", true], ["RESTR", "Restri\u00e7\u00e3o", "Revisados", true], ["DESTR", "Destrui\u00e7\u00e3o", "Revisados", true], ["PURIF", "Purificar", "Revisados", false], ["IMUN", "Imunidade", "Revisados", false]],urls={"kir_f":188,"PARM":220,"NVP":221,"KARMA":222,"BYAK":223,"MARC":224,"KDESP":225,"SCOUT":226,"CHIB":227,"BJRD":228,"TROC":229,"bj_f":230,"CURA":231,"REGEN":232,"mv_f":193,"TOON":233,"ERESP":234,"JSELO":235,"black_f":197,"TUFR":236,"ARM":237,"TITA":238,"sas_f":200,"nar_f":201,"HGFUM":239,"LVRD":240,"SACN":241,"gi_f":205,"g2_f":206,"tr_f":207,"EXEC":242,"kf_f":210,"fd_cell":212,"beast_f":214,"ALVO":243,"CAOS":244,"IKAZ":245,"smoke0":9,"ERTK":246,"RAJ":247,"CRIT":248,"INVIS":249,"ZKMAS":250,"HEMO":251,"FNOVA":252,"BAR":253,"HER":254,"gbk_f":255,"RD":256,"REFL":257,"IMORT":258,"INV":259,"LIM":260,"RESIST":261,"ANUL":262,"ESQ":263,"CDAN":264,"INVEST":265,"AURA":266,"RAIVA":267,"DESC":268,"ACEL":269,"TRD":270,"REVV":271,"CARGA":272,"CTRL":273,"ATORD":274,"SOBR":275,"SANG":276,"EXAU":277,"FRAG":278,"BKI":279,"ANTIB":280,"BCURA":281,"DREN":282,"PROV":283,"DILAC":284,"EXP":285,"PARAL":286,"PAVOR":287,"RESTR":288,"DESTR":289,"PURIF":290,"IMUN":291};
+const {sin,cos,PI,hypot,atan2,abs,min,max,pow}=Math,tau=PI*2;
+const sq=t=>sat(t)**2,sat=t=>min(1,max(0,t)),ease=t=>1-(1-sat(t))**3,soft=t=>sat(t)**2*(3-2*sat(t)),mix=(x,y,t)=>x+(y-x)*t,
+gate=(t,a,b,z=.13)=>sat((t-a)/z)*sat((b-t)/z),r=i=>{const n=sin(i*58.376+3.8)*4376;return n-Math.floor(n)},pt=(x,y)=>({x,y}),off=(p,x,y)=>pt(p.x+x,p.y+y),polar=(p,a,l)=>off(p,l*cos(a),l*sin(a)),lerp=(p,q,u)=>pt(mix(p.x,q.x,u),mix(p.y,q.y,u));
+const white='#fffef2',gold='#ffcc56',red='#ff492a',ice='#c9faff',voidc='#110e24',duration=6;
+const $=()=>null,layer=null;let c=null,art={},names={gi:'Goku UI',mv:'Vegeta',kir:'Kirito',tr:'Trunks',sas:'Sasuke',nar:'Naruto'};
+
+let bg,floor,station;
+function frame(t,n,target=0,pure=false,cx,OV){c=cx;
+const C='#46deff';
+ const angle=(p,q)=>atan2(q.y-p.y,q.x-p.x),gap=(p,q)=>hypot(q.x-p.x,q.y-p.y);
+ const alpha=(a,fn)=>{if(a<=.001)return;const b=c.globalAlpha;c.globalAlpha=b*sat(a);fn();c.globalAlpha=b};
+ function space(p,ang,w,h,fn){c.save();c.translate(p.x,p.y);c.rotate(ang);c.scale(w,h);fn();c.restore()}
+ function path(points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y))}
+ function line(points,color,w=1,o=1){if(w<.03)return;alpha(o,()=>{path(points);c.strokeStyle=color;c.lineWidth=w;c.stroke()})}
+ function poly(points,color,o=1){alpha(o,()=>{path(points);c.closePath();c.fillStyle=color;c.fill()})}
+ const shape=(a,color,o)=>poly(a.map(([x,y])=>pt(x,y)),color,o);
+ function circ(p,hue,R,ratio=1,o=1){if(R<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,0,0,tau);c.fillStyle=hue;c.fill()})}
+ function arc(p,R,hue,width=2,ratio=1,o=1,a=0,b=tau,ang=0){
+ if(R<.3||width<=0||ratio<=0)return;alpha(o,()=>{c.beginPath();c.ellipse(p.x,p.y,R,R*ratio,ang,a,b);c.strokeStyle=hue;c.lineWidth=width;c.stroke()})}
+ function glow(p,R,hue=C,o=.9,ratio=1){
+ if(R<1||o<=0)return;
+ const f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);
+ f.addColorStop(0,hue);f.addColorStop(.26,hue+'9c');f.addColorStop(.63,hue+'36');f.addColorStop(1,hue+'00');
+ alpha(o,()=>{c.save();c.translate(p.x,p.y);c.scale(1,ratio);c.fillStyle=f;
+ c.translate(-p.x,-p.y);c.fillRect(p.x-R,p.y-R,2*R,2*R);c.restore()})
+ }
+ function ring(p,h,r=145,col=C,ratio=1,len=.65,ang=0){
+ let u=h/len;if(u<=0||u>=1)return;const z=r*ease(u);
+ arc(p,z,col,10*(1-u),ratio,.48*(1-u),0,tau,ang);arc(p,z,white,2*(1-u)+.8,ratio,1-u,0,tau,ang);
+ for(let j=0;j<4;j++){let a=j*PI/2+t*1.7;arc(p,z*1.09,col,2,ratio,.9*(1-u),a,a+.93,ang)}
+ }
+ function edge(p,q,w,hue,o=1){
+ if(o<=0||w<=0)return;const a=angle(p,q)+PI/2,b=lerp(p,q,.62);
+ for(const [f,l,z] of [[1.6,hue,.22],[.78,hue,.95],[.26,white,1]])poly([p,polar(b,a,w*f),q,polar(b,a,-w*f)],l,z*o)
+ }
+ function glint(p,r,hue=C,a=0){if(r<1)return;glow(p,r*1.3,hue);for(let j=0;j<4;j++)edge(p,polar(p,a+j*PI/2,r*(j%2?.6:1)),r*.09,hue);circ(p,white,r*.11)}
+ function sparks(p,h,rad=135,num=22,hue=C,kind=0){
+ if(h<0||h>1.32)return;
+ for(let i=0;i<num;i++){
+ const u=(h-r(i+1)*.07)/(.48+.69*r(i+41));if(u<=0||u>=1)continue;
+ const a=i*2.4+.22,l=(.33+.77*r(i+32))*rad*ease(u),X=off(polar(p,a,l),0,(kind===1?139:kind===2?75:-34)*u*u),z=1-u*u,R=1+r(i)*2.5;
+ if(kind===1||kind===2){space(X,a+u*7,R*z,R*z,()=>{shape([[-2,0],[1,-3],[1.8,1],[0,1.5]],kind===1?'#79503e':hue);shape([[-2,0],[1,-3],[0,0]],kind===1?'#ffb074':white)})}
+ else if(kind===3){space(X,a+u*4,1,1,()=>circ(pt(0,0),i%2?hue:white,R*2,.42,z))}
+ else{edge(polar(X,a,-R*8*z),X,R*.83,hue,z);circ(X,white,R*.65,1,z)}
+ }}
+ const stroke=(ar,hue,w=2,z=1)=>line(ar.map(([x,y])=>pt(x,y)),hue,w,z);
+ function rect(x,y,w,h,col,z=1){alpha(z,()=>{c.fillStyle=col;c.fillRect(x,y,w,h)})}
+ function txt(a,x,y,size=20,col=white,align='center',bold=800){c.textAlign=align;c.fillStyle=col;c.font=bold+' '+size+'px "Anima",sans-serif';c.textBaseline='middle';c.fillText(a,x,y)}
+const each=(n,fn)=>{for(let i=0;i<n;i++)fn(i,i/n)},word=(s,p,size,col=white,align='center')=>{c.font=size+'px Strike, sans-serif';c.textAlign=align;c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#080914';c.strokeText(s,p.x,p.y);c.fillStyle=col;c.fillText(s,p.x,p.y)};
+const P=pt(480,270),O=pt(0,0),K='#050418',D='#ff2152',G='#ffdc97',A=t*tau/5;
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+c.save();
+const hot='#ff7721',F=pt(680,420);
+function add(fn){c.save();c.globalCompositeOperation='lighter';fn();c.restore()}
+function burst(p,d,m){
+if(d<0||d>1.52)return;
+let q=1-ease(d/.47),fade=1-soft(d/1.4);
+add(()=>{glow(p,m*360,hot,q);glow(p,m*540,G,q,.086);glow(off(p,0,30),m*260,hot,.85*fade,.24);glow(p,m*110,white,q);
+each(115,(i,s)=>{let vx=(r(i+14)-.5)*1490,vy=-40-585*r(i+99),k=d*m,life=1-sat(d/(.25+1.07*r(i+62))),x=vx*k,y=k*(vy+550*d);if(y>6||life<=0)return;let a=off(p,x,y);line([a,off(a,-vx*.017*m,-(vy+1380*d)*.017*m)],G,1.7*life,life);glow(a,6*life,hot,.95)})});
+each(47,i=>{let u=ease(d/(.75+r(i))),a=off(p,(r(i)-.5)*470*u*m,-u*(15+r(i+16)*92)*m);glow(a,(20+78*r(i+8))*u*m,i%3?'#958478':'#352a32',.34*fade)});
+each(32,i=>{let k=d*(r(i)*2+.65),y=k*(-270*r(i+21)+180*k);if(y>5)return;let a=off(p,k*(r(i+16)-.5)*810*m,y);space(a,i+d*12,fade*m*.6,fade*m*.6,()=>{shape([[-5,-2],[1,-5],[6,0],[3,4],[-3,3]],'#160e15');shape([[-5,-2],[1,-5],[6,0]],'#ca7640')})})
+}
+function sprite(k,p,w,b=0,z=1){if(w<.4||z<=0)return;let im=art[k],hh=w*im.height/im.width;alpha(z,()=>space(p,b,1,1,()=>c.drawImage(im,-w/2,-hh/2,w,hh)))}
+function flash(p,w,color,v=1){if(v<.001)return;add(()=>{glow(p,w,color,v);glow(p,w*.29,white,v);glow(p,w*1.85,color,v*.7,.035)})}
+function rays(ar,color,w,z=1){add(()=>{for(let [f,v] of [[6,.04],[3,.11],[1,.6],[.28,1]])line(ar,f<.5?white:color,w*f,z*v)})}
+function shine(p,w,color,v){add(()=>{glow(p,w,color,v);glow(pt(p.x,422),w*.91,color,.68*v,.22)})}
+function motes(p,w,k,z,num=64){if(z<.005)return;add(()=>each(num,(i,s)=>{let b=t*.84+tau*s,R=w*(.38+r(i)*.69),q=off(p,R*cos(b),R*.72*sin(b)+23*sin(i+t*3));let size=z*(1.1+r(i+83)*3.6)*(.68+.31*sin(t*7+i));glow(q,size*3,k,.69);circ(q,white,size*.44)}))}
+function wave(p,v,R,k){if(v<=0||v>=1)return;let z=R*ease(v);add(()=>{for(let j=0;j<5;j++)arc(p,z+j*2,k,1+j*2,.86,(1-v)*.35/(j+1));arc(p,z,white,1.2,.86,1-v,0,tau)})}
+function fracture(a,b,seed,steps,scale){
+let ar=[a];
+function mid(p,q,k,id){
+if(!k){ar.push(q);return}
+let dx=q.x-p.x,dy=q.y-p.y,v=(r(seed+id*5)-.5)*scale,w=.31+.38*r(seed+9*id);
+let m=off(lerp(p,q,w),-dy*v,dx*v);mid(p,m,k-1,id*2);mid(m,q,k-1,id*2+1)
+}
+mid(a,b,steps,1);return ar
+}
+const mint='#55ffbb';
+let [id,name,cat,bad]=data[n],is=s=>s.split(' ').includes(id),k=bad?'#ff274d':'#67faca';
+for(let [s,b] of [['REFL ESQ INV ACEL CDAN BAR REGEN DREN SOBR HER ERESP','#40c6ff'],['INVEST ARM LIM PARM CRIT LVRD TUFR RESTR FNOVA CAOS PROV','#ffaf26'],['RAIVA TITA ERTK CARGA MARC ZKMAS','#ff4a16'],['KARMA KDESP JSELO PAVOR PARAL BYAK DESC CHIB BJRD INVIS','#b16bff'],['IMUN IMORT ANUL PURIF RESIST CURA AURA SCOUT','#99ff48']])if(is(s))k=b;
+let x=bad?762:198,y=270,dir=bad?-1:1;
+let pose=motion(id,t),{dx,dy,angle:tilt,scale:sz}=pose;
+let intensity=gate(t,.13,2.34,.26);
+if(target===1){c.translate(480-dir*78,270);c.scale(2.84,2.84);c.translate(-x,-y)}
+c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+if(!pure){
+if(!art.field){let bg=document.createElement('canvas');bg.width=960;bg.height=540;let ctx=c;c=bg.getContext('2d');sprite('fd_cell',P,976);rect(0,0,960,540,K,.71);art.field=bg;c=ctx}
+c.drawImage(art.field,0,0);
+for(let side of [0,1])each(3,i=>{
+let p=pt(side?762:198,102+i*168),a=side?'#ff6781':'#63ebcc',active=i===1&&side===Number(bad),pic=(side?['tr','g2','kf']:['nar','gbk','kir'])[i]+'_f';
+alpha(active?1:.4,()=>{
+rect(p.x-70,p.y-70,140,140,K);rect(p.x-68,p.y-68,136,136,a);rect(p.x-65,p.y-65,130,130,K)
+if(active){
+c.save();c.beginPath();c.rect(p.x-65,p.y-65,130,130);c.clip();
+if(id==='CTRL'||id==='ATORD'){sprite(pic,p,133,0,.06);glow(p,89,k,.32*intensity)}
+space(off(p,dx,dy),tilt,sz,sz,()=>{rect(-66,-66,132,132,k,intensity);sprite(pic,O,130)})
+c.restore()
+}else sprite(pic,p,130)
+rect(p.x-65,p.y+72,130,4,a)})
+})
+}
+if(target!==2)alpha(gate(t,.03,2.45,.16),()=>{
+let p=pt(x+dir*106,y-38),w=48;
+glow(p,41,k,.33);rect(p.x-27,p.y-27,54,54,K);rect(p.x-25,p.y-25,50,50,k);rect(p.x-24,p.y-24,48,48,K);sprite(id,p,w)
+})
+c.save();c.translate(x,y);c.beginPath();c.rect(-65,-65,130,130);c.clip();c.lineJoin='round';c.lineCap='round';
+let u=t-.18,h=u-.55,a=ease(u/.48),b=soft(h/.38),z=gate(t,.18,2.27,.32),rot=t*3;
+function star(q,r,col=k){glow(q,r*2,col,.91);edge(off(q,-r,0),off(q,r,0),r*.14,col);edge(off(q,0,-r*1.45),off(q,0,r*1.45),r*.19,white)}
+function track(fn,col=k,w=2,v=1){let ar=[];each(36,i=>ar.push(fn(i/35)));rays(ar,col,w,v)}
+function orbit(m,R,s=1,dy=0){each(m,(i,f)=>{let l=f*tau+rot*s;arc(pt(0,dy),R,k,2,1,.91,l,l+3.8/m);star(off(polar(O,l,R),0,dy),5)})}
+function rune(q,sz,r=0){if(art[id])sprite(id,q,sz,r)}
+function symbol(q,s,func){space(q,0,s,s,func)}
+function guard(q,s,ty=0){symbol(q,s,()=>{let ar=[[0,-41],[34,-28],[30,9],[19,28],[0,42],[-19,28],[-30,9],[-34,-28],[0,-41]].map(([x,y])=>pt(x,y));poly(ar,k,.28);rays(ar,k,3);if(ty===1)each(3,i=>edge(pt(-19,-20+i*15),pt(19,-20+i*15),3,white));if(ty===2){edge(pt(0,-35),pt(0,34),3,G);edge(pt(-27,-9),pt(27,-9),2,G)}})}
+function shard(q,ang,L,V){if(V<=0||V>=1)return;edge(polar(q,ang,-L+2*L*soft((V-.32)/.68)),polar(q,ang,-L+2*L*ease(V/.5)),5,k);flash(q,48,k,sin(V*PI)*.51)}
+function bolt(q,l,w){rays(fracture(q,l,n+Math.floor(t*14),4,.54),k,w)}
+function cracks(N){each(N,(i,f)=>{let l=f*tau+.23*r(i);rays(fracture(polar(O,l,9),polar(O,l,65*a),i+9,4,.48),k,1.5)})}
+function cross(q,s){symbol(q,s,()=>{glow(O,58,k,.84);rect(-7,-27,14,54,white);rect(-27,-7,54,14,white)})}
+function slash(q,s){symbol(q,s,()=>{arc(O,39,k,4);edge(pt(-32,32),pt(32,-32),5,k)})}
+function sight(q,R){each(4,(i,f)=>{arc(q,R,k,3,1,1,f*tau+.29,f*tau+1.27);edge(polar(q,f*tau,R+8),polar(q,f*tau,R-9),2,white)});circ(q,k,4)}
+function wings(q,spread){for(let d of [-1,1])space(q,0,d,1,()=>each(6,i=>{let l=pt(13,14+i*2),r=pt(60-i*5,-42+i*10+25*(1-spread));poly([l,r,off(r,-6,14)],k,.75);edge(l,r,1.6,white)}))}
+function flame(q,s){symbol(q,s,()=>each(17,i=>{let x=76*r(i)-38,y=41-86*r(i+3)+15*sin(9*t+i);poly([pt(x*.75,54),pt(x+8*sin(t*8+i),y-16),pt(x*.46,43)],k,.47);glow(pt(x*.58,y+21),19,k,.49,1.75)}))}
+function soul(q,s){symbol(q,s,()=>{glow(O,48,k);circ(O,K,25);arc(O,25,k,2);for(let i of [-1,1])edge(pt(4*i,5),pt(i*20,-6),4,red);each(5,i=>rect(-13+i*6,17,3,11,k))})}
+alpha(z,()=>{
+rect(-66,-66,132,132,'#040519',(is('ATORD CTRL')?.07:.38)*CXTINT);glow(O,95,k,is("CTRL ATORD")?.08:.23);
+each(is("ATORD CTRL")?0:18,i=>{let f=(r(i+5)+t*.67)%1,q=polar(O,r(i)*tau,74*(bad?1-f:f));edge(q,polar(q,r(i)*tau,6),1,k,sin(f*PI))})
+let s=a*(1+.052*sin(t*9)),q=pt(0,12*(1-a));
+if(!is("ATORD CTRL")){flash(O,81,k,gate(u,0,.44,.19)*.51);arc(O,61,k,1,1,.6,rot,rot+1.64)}
+switch(id){
+case 'REFL': for(let j of [-1,1]){let x=j*(8+55*abs(sin(3*h)));edge(pt(x,0),pt(x+j*22,0),5,k);edge(pt(j*7,-47),pt(j*7,47),3,ice)}ring(O,h,69,k);break;
+case 'IMORT':track(v=>pt(52*cos(v*tau+rot),27*sin(2*v*tau+2*rot)),k,3);star(pt(52*cos(rot),27*sin(2*rot)),10);break;
+case 'INV':case 'INVIS':each(11,i=>{let l=-51+i*10;edge(pt(-59,l),pt(58,l),1.7,k,.5+.5*sin(i+9*t))});if(id==='INV')sight(pt(53*b,0),42);else {arc(O,39,k,3,.54);circ(O,k,14);edge(pt(-37,32),pt(37,-32),4,k)}break;
+case 'LIM':each(2,i=>{let y=(i?1:-1)*(63-31*a);edge(pt(-56,y),pt(56,y),5,k);each(7,l=>edge(pt(-42+l*14,y-6),pt(-36+l*14,y+6),1,white))});break;
+case 'RESIST':guard(O,s,2);orbit(6,49,-.4);break;
+case 'ANUL':orbit(3,52,-1);slash(O,b);wave(O,h/.6,78,k);break;
+case 'ESQ':each(5,i=>{let x=((u*174+27*i)%155)-74;edge(pt(x-17,52),pt(x+17,-52),2,k)});each(3,i=>edge(pt(-54,i*18-16),pt(44,i*18-25),2,ice));break;
+case 'CDAN':case 'SACN':each(3,(i,f)=>{let p=polar(O,tau*f+rot*.3,42*s);rays([O,p],k,2);star(lerp(p,O,(t+i*.18)%1),7);circ(p,white,6)});if(id==='SACN')guard(O,.64,2);break;
+case 'ARM':each(4,i=>{let y=-31+i*17;space(pt((i%2?1:-1)*72*(1-ease((u-i*.09)/.36)),y),0,1,1,()=>{shape([[-32,-7],[0,1],[32,-7],[28,6],[0,15],[-28,6]],grad(-7,14,white,k,'#592d16'));edge(pt(-30,-7),O,1.3,G)})});break;
+case 'BAR':case 'PARM':case 'NVP':each(7,i=>{let p=i?polar(O,i*PI/3,33*a):O;let v=[];each(7,l=>v.push(polar(p,PI/6+l*PI/3,19*a)));poly(v,k,.14);rays(v,k,1.3)});if(id==='PARM')guard(O,.81,1);if(id==='NVP'){bolt(pt(0,-58),O,3);wave(O,h/.46,75,ice)}break;
+case 'RD':case 'LVRD':case 'ERTK':case 'ERESP':guard(O,s,id==='ERTK'?2:0);if(id==='RD')each(2,i=>line([pt(-17,-10+i*14),pt(0,i*14),pt(17,-10+i*14)],white,4));if(id==='LVRD')for(let j of [-1,1])shard(O,j*.87,71,(u*.92)%1);if(id==='ERTK')flame(pt(0,25),.79);if(id==='ERESP')wings(O,b);break;
+case 'INVEST':case 'IKAZ':case 'SOBR':case 'BKI':each(id==='IKAZ'?3:5,(i,f)=>{let p=polar(O,f*tau+rot*.53,62);bolt(p,polar(O,f*tau+rot*.53,17),2)});if(id==='BKI')slash(O,b);if(id==='IKAZ')bolt(pt(16,-63),pt(-9,62),6);if(id==='SOBR')orbit(2,44);break;
+case 'AURA':case 'PURIF':case 'REGEN':case 'TROC':each(3,i=>{let v=(u*.85+i/3)%1;arc(pt(0,59-118*v),42,k,2,.25,sin(v*PI),0,tau,id==='TROC'?.68:0)});if(id==='AURA')flame(O,s);if(id==='REGEN')each(3,i=>cross(pt(i*31-31,53-104*((t+i*.27)%1)),.52));if(id==='PURIF')each(3,i=>{let v=soft((u-i*.33)/.45);soul(pt(-35+i*35,17-51*v),.48*(1-v));star(pt(-35+i*35,-26),10*sin(v*PI))});if(id==='TROC')for(let j of [-1,1]){let p=pt(j*37*cos(4*t),j*21*sin(4*t));circ(p,j>0?G:ice,12);star(p,10)}break;
+case 'RAIVA':case 'TITA':case 'ZKMAS':flame(O,s);if(id==='TITA'){bolt(pt(0,-65),O,6);cracks(6)}if(id==='ZKMAS'){each(4,i=>shard(pt(i*17-26,0),-1.3,69,(u-i*.11)/1.2));soul(O,.7)}break;
+case 'DESC':each(4,(_,f)=>track(v=>polar(O,f*tau+rot+v*4,56*v),k,2.4));break;
+case 'ACEL':case 'TRD':for(let j of [-1,1])each(3,i=>{let x=((u*92+i*17)%125)-63;if(id==='TRD')x*=j;line([pt(x-11*(id==='TRD'?j:1),j*10),pt(x,j*23),pt(x-11*(id==='TRD'?j:1),j*36)],k,3)});break;
+case 'REVV':case 'CURA':if(id==='REVV'){wings(O,a);arc(pt(0,-36),24,G,2,.22);flash(O,71,ice,gate(h,0,.56))}else cross(O,s);orbit(3,47);break;
+case 'CRIT':case 'DILAC':case 'EXEC':each(id==='DILAC'?3:2,i=>{let x=id==='DILAC'?i*18-18:0,A=id==='DILAC'?-1.24:(i?1:-1)*.82;shard(pt(x,0),A,77,(u-.14*i)/.91);edge(polar(pt(x,0),A,-46),polar(pt(x,0),A,46),3,k,b)});if(id==='CRIT')each(13,(_,f)=>edge(polar(O,tau*f,15),polar(O,tau*f,62*r(f+22)),2,G));if(id==='EXEC')soul(O,.89);break;
+case 'KARMA':case 'KDESP':case 'BYAK':each(id==='BYAK'?2:4,i=>{let r=15+i*10;space(O,PI/4+(id==='KDESP'?rot*.28:0),a,a,()=>{let v=[pt(-r,-r),pt(r,-r),pt(r,r),pt(-r,r),pt(-r,-r)];rays(v,k,2);if(i===0)poly(v,k)})});if(id==='KDESP')cracks(7);if(id==='BYAK')for(let j of [-1,1])rays([pt(j*23,0),pt(j*42,22),pt(j*42,55)],k,3);star(O,10);break;
+case 'JSELO':case 'RESTR':each(4,(_,f)=>space(O,f*tau+PI/4,1,1,()=>{each(5,i=>arc(pt(19+i*11+(1-a)*55,0),9,k,2,i%2?.4:.85))}));if(id==='JSELO'){arc(O,23,k,4,1,1,0,PI);each(13,i=>circ(polar(O,i*2.4+rot,14+36*r(i)),white,2))}break;
+case 'MARC':each(5,i=>{let v=u-i*.21,p=polar(O,i*2.4,24);ring(p,v,34,k);flash(p,36,red,gate(v,0,.35));circ(p,k,6,1,soft(v/.19))});break;
+case 'RAJ':case 'FNOVA':let R=(id==='FNOVA'?32:17)*s;glow(O,84,k,.84);circ(O,k,R);glow(O,R*1.32,white);each(10,(_,f)=>{let l=f*tau+t;edge(polar(O,l,R),polar(O,l,54+10*sin(8*t+l)),2,G)});if(id==='RAJ')each(5,(_,f)=>bolt(polar(O,f*tau+rot,58),O,2));break;
+case 'CAOS':case 'TOON':each(id==='CAOS'?8:14,(i,f)=>{let l=f*tau+rot*.28;poly([polar(O,l,52*s),polar(O,l+.45,20),polar(O,l-.22,15)],i%2?G:k)});if(id==='TOON'){circ(O,K,27);each(3,i=>circ(pt(-15+15*i,0),i<3-Math.floor(u*2)?white:red,5))}else star(O,27);break;
+case 'SCOUT':case 'ALVO':case 'EXP':case 'PROV':sight(O,53-19*a);if(id==='SCOUT'){space(O,rot,1,1,()=>{shape([[0,0],[49,-4],[34,34]],k,.36);edge(O,pt(47,0),3,mint)});arc(O,17,mint,1)}if(id==='ALVO')orbit(4,51,-.5);if(id==='EXP')shard(O,.1,72,(u*.94)%1);if(id==='PROV')each(4,(_,f)=>space(O,tau*f,1,1,()=>shape([[0,-28],[8,-52],[-8,-52]],G)));break;
+case 'CHIB':case 'DREN':each(28,i=>{let v=(r(i)+u*.72)%1,p=polar(O,i+v*4,78*(1-v));if(id==='CHIB')space(p,t+i,1,1,()=>shape([[-3,-7],[8,-3],[3,9],[-7,1]],'#ca9582'));else star(p,5)});circ(O,K,20*s);arc(O,21*s,k,2);if(id==='DREN')star(O,16);break;
+case 'HER':space(O,-.63,1,1,()=>{glow(O,46,k,.8);shape([[0,-57],[7,-41],[5,23],[-5,23],[-7,-41]],white);edge(pt(-22,24),pt(22,24),5,G);rect(-3,26,6,25,G);star(pt(0,-43+63*((u*.87)%1)),12)});break;
+case 'HGFUM':each(12,i=>{let v=(r(i)+u*.53)%1;sprite('smoke'+0,pt(87*r(i+14)-42,63-114*v),39+87*v,i+v,sin(v*PI)*.85)});each(4,i=>star(polar(O,i*1.57+rot,35),4));break;
+case 'TUFR':symbol(O,s,()=>{glow(O,61,red);circ(O,red,28,1.14);each(17,i=>circ(polar(O,i*2.4,23*r(i)),i%2?'#7a0a37':'#ff7391',4));shape([[0,-24],[5,-44],[28,-50],[15,-30]],mint);arc(O,34,G,2,.97)});break;
+case 'BJRD':guard(O,a,1);each(3,i=>shard(pt(i*14-14,0),-1,57,(u-.14*i)/1.2));break;
+case 'CARGA':arc(O,48,k,5,1,1,-PI/2,tau*(1-sat(u/1.23))-PI/2);burst(O,u-1.23,.32);break;
+case 'CTRL':{
+let {L,R}=pose;space(pt(0,-54),tilt*.57,1,1,()=>{edge(pt(-59,0),pt(59,0),3.7,'#cb224a');edge(pt(-35,-10),pt(35,10),3,red);circ(O,white,2)})
+each(5,i=>{
+let j=i-2,force=j<0?L:j>0?R:(L+R)*.5,anchor=pt(j*27,-54+j*27*tilt*.57),local=pt(j*25*sz,[-15,19,-43,19,-15][i]*sz);
+let tie=pt(dx+local.x*cos(tilt)-local.y*sin(tilt),dy+local.x*sin(tilt)+local.y*cos(tilt));
+let f=v=>off(lerp(anchor,tie,v),sin(v*PI)*(1-force)*(5*sin(t*8+i)+j*2),0);
+let v=ease((u-.018*i)/.26);
+line(Array.from({length:19},(_,b)=>f(b*v/18)),K,3.4,.91);track(l=>f(l*v),force>.45?'#ff123a':'#df1951',1.25+force*1.5,.85);
+line([anchor,f(.45*v),f(v)],'#ffe1df',.53+force*.33,.9*v)
+let q=f(v);glow(q,10+force*8,'#ff1035',.87);arc(q,3.1+force*1.4,'#ff8b89',1.1);circ(q,white,1.45);star(f(v*((t*2.3+.19*i)%1)),2+force*2)
+})
+break}
+case 'ATORD':{
+each(2,(j)=>{let y=j?40:-39;let w=rot*1.55+j*PI;arc(pt(0,y),55,'#ff142a',1.3,.21,.87,w,w+4.55,-.12);each(3,(_,f)=>{
+let l=tau*f+w,p=pt(49*cos(l),y+10*sin(l)-5*cos(l)),R=8+2.6*sin(l);glow(p,20,'#ff0015',.95);let a=[];each(10,(i,m)=>a.push(polar(p,tau*m+l*.86,i%2?R*.46:R)));poly(a,'#ff0c24');line([...a,a[0]],'#ffb3a9',.85);circ(p,white,1.6)})});break}
+case 'SANG':case 'HEMO':each(id==='HEMO'?13:4,i=>{let u1=(r(i)+t*.8)%1,p=pt(r(i+42)*96-48,130*u1*u1-57);edge(p,off(p,0,-27),3,red);circ(p,red,5,1.2)});if(id==='HEMO'){shard(O,-.64,74,u/.98);cracks(4)}break;
+case 'EXAU':each(3,i=>{let y=(u*72+i*31)%119-62;line([pt(-29,y-14),pt(0,y),pt(29,y-14)],k,4)});break;
+case 'FRAG':cracks(9);wave(O,h/.67,88,k);break;
+case 'ANTIB':case 'BCURA':if(id==='BCURA')cross(O,1-b*.41);else each(2,i=>edge(pt(16-i*32,34),pt(16-i*32,-26),4,mint));slash(O,b);break;
+case 'PARAL':for(let j of [-1,1])bolt(pt(-57,j*52),pt(57,-j*52),2);break;
+case 'PAVOR':case 'DESTR':soul(O,s);if(id==='PAVOR')for(let j of [-1,1])soul(pt(j*44,13*sin(t*5)),.52);else{arc(pt(0,-38),23,G,2,.28,1-b);shard(O,-.82,66,h/.72)}break;
+case 'IMUN':guard(O,s);each(3,i=>{let v=u-i*.32;ring(pt(32,0),v-.38,48,mint);edge(pt(64,0),pt(34,0),3,red,gate(v,0,.44))});break;
+default:throw Error(id)
+}
+if(!is("CTRL ATORD"))ring(O,h,75,k,.94,.54);star(polar(O,rot,53),7);
+})
+c.restore();c.restore()}
+
+function motion(id,t){
+ let dx=0,dy=0,angle=0,scale=1,g=gate(t,.16,2.32,.29),L=0,R=0
+ if(id==='ATORD'){
+ let u=sat((t-.14)/2.18)
+ angle=2*tau*(u-.55*sin(u*tau)/tau)
+ scale=1-g*(.14+.07*sin(u*PI)**2)
+ }else if(id==='CTRL'){
+ let tug=b=>soft((t-b)/.14)*(1-soft((t-b-.21)/.26))
+ L=tug(.37)+tug(1.13)+tug(1.81)*.54;R=tug(.76)+tug(1.51)+tug(1.81)*.54
+ dx=(R-L)*11;dy=g*(14+2*sin(6*t))-11*(L+R)
+ angle=(L-R)*.21+.019*g*sin(15*t);scale=1-.32*g
+ }
+ return {dx,dy,angle,scale,L,R}
+}
+
+return {urls,art,layer,frame}
+}};
+let CXTINT=1;const CXMED={"5": "media/b64/27e9943c62e22ed1.webp", "6": "media/b64/8a82e75f269efaf9.webp", "8": "media/b64/5d68372b631e34a9.webp", "9": "media/b64/9b2a6e583668cd47.webp", "10": "media/b64/3bafd1c836aeebd6.webp", "11": "media/b64/b1a98da0d8acdd9e.webp", "20": "media/b64/59871453a6e72f42.webp", "28": "media/b64/095e5fff2881ed88.webp", "30": "media/b64/00eda260ca180fd2.webp", "32": "media/b64/e672399e28d37fd1.webp", "35": "media/b64/1840f869fd1471a8.webp", "63": "media/b64/55653d9110375a3a.webp", "83": "media/b64/e5fadf918796a7c1.webp", "84": "media/b64/1095fbe2dfb40512.webp", "85": "media/b64/d02a62f73d94a618.webp", "86": "media/b64/2b73c704a94199b7.webp", "87": "media/b64/283374bddf0fc530.webp", "93": "media/b64/2139080db5114c6a.webp", "94": "media/b64/95e3185afeea33b2.webp", "95": "media/b64/6652fe52e8802394.webp", "96": "media/b64/a4db7683cc43a5d5.webp", "97": "media/b64/e76c39b724585853.webp", "98": "media/b64/1b712ad25a937bf7.webp", "99": "media/b64/5cb5261ae56f2787.webp", "100": "media/b64/183eba640f555a04.webp", "101": "media/b64/e56157be07a46d11.webp", "102": "media/b64/1a431178ecd1c673.webp", "103": "media/b64/35b0d501b054221f.webp", "104": "media/b64/146e1d0d38cd8a79.webp", "105": "media/b64/03de7c40725bddd1.webp", "106": "media/b64/d89e3a84dc526011.webp", "107": "media/b64/ef7ec463bbeb0b5e.webp", "108": "media/b64/8d7b07b7cbbf19ec.webp", "109": "media/b64/5d9d85dd4847413e.webp", "110": "media/b64/9787521a13a2d241.webp", "111": "media/b64/129c43b2c0c784a2.webp", "112": "media/b64/32db91c599b1b511.webp", "113": "media/b64/12385e111f67a238.webp", "119": "media/b64/5524fffae14c7df5.webp", "150": "media/b64/347da9f8dbd298cc.webp", "151": "media/b64/179e5d937dd8e93d.webp", "220": "media/b64/ad41ba65829be7df.webp", "221": "media/b64/0e1ad9935c2ce3a6.webp", "222": "media/b64/68dc3f2352d4ae78.webp", "223": "media/b64/6db1fc62c1f9385e.webp", "224": "media/b64/93ce8554aecf9012.webp", "225": "media/b64/4d1fd893f7a2a127.webp", "226": "media/b64/c704f6109afbe581.webp", "227": "media/b64/3e55a590a29bcac7.webp", "228": "media/b64/1ceb27396042f519.webp", "229": "media/b64/1231b621930ce5bc.webp", "231": "media/b64/40c0658f20770df2.webp", "232": "media/b64/6de1b6247601d0fd.webp", "233": "media/b64/d6fe9ea731a99a06.webp", "234": "media/b64/f5935051d406516e.webp", "235": "media/b64/524c916d4c08f548.webp", "236": "media/b64/0fadc7d04dc28706.webp", "237": "media/b64/ed468047c15e91bc.webp", "238": "media/b64/1e03cb1675d93fb1.webp", "239": "media/b64/8bd669ff23ceca32.webp", "240": "media/b64/205df14e3d683c70.webp", "241": "media/b64/c21b5b9eaf20a314.webp", "242": "media/b64/57a7cc898c162a03.webp", "243": "media/b64/db541e93a2f7cd78.webp", "244": "media/b64/3cc0c00f3b150343.webp", "245": "media/b64/d38ef651de2e727f.webp", "246": "media/b64/01f9439b90955ef4.webp", "247": "media/b64/6e5b3566e4fd01b4.webp", "248": "media/b64/d4fe8b94146625b9.webp", "249": "media/b64/23b00b18366634bc.webp", "250": "media/b64/b663fba335f2c62d.webp", "251": "media/b64/c59d977f867b89d1.webp", "252": "media/b64/07766dd27f20e1d2.webp", "253": "media/b64/b2252e1d4101b9e8.webp", "254": "media/b64/2860fbeb73e691b4.webp", "256": "media/b64/cac56a04d6e0f006.webp", "257": "media/b64/73dba65d81d26357.webp", "258": "media/b64/9cef54d72ebd50db.webp", "259": "media/b64/c7f97ab7abf370ca.webp", "260": "media/b64/960b75c0a3a6ff50.webp", "261": "media/b64/2bb003f3422b332d.webp", "262": "media/b64/d2b0cd2fa303e79d.webp", "263": "media/b64/0dc00ecbd7814adb.webp", "264": "media/b64/4e12e08bcb252e67.webp", "265": "media/b64/fbbfbe8cbebd4bc4.webp", "266": "media/b64/698914f2202b69f6.webp", "267": "media/b64/3be991546ed15a50.webp", "268": "media/b64/166febecb5bb9179.webp", "269": "media/b64/ae14c9a116c3a7a0.webp", "270": "media/b64/e3133a722d5b2b25.webp", "271": "media/b64/9e11520dece1d39e.webp", "272": "media/b64/4e0c184b5c8d94e8.webp", "275": "media/b64/e7c9a2df0853e357.webp", "276": "media/b64/a283e08847e5f0a1.webp", "277": "media/b64/24d26a13d84a3b35.webp", "278": "media/b64/6fb6493c365bd888.webp", "279": "media/b64/ce8207e28c7ec70f.webp", "280": "media/b64/3b2d59586fd70f7e.webp", "281": "media/b64/233f6fc545da80d3.webp", "282": "media/b64/84e877504927cfc1.webp", "283": "media/b64/562939c6c0106682.webp", "284": "media/b64/40635a53b8561988.webp", "285": "media/b64/a9adbfeb31c5e6bf.webp", "286": "media/b64/27e4413a852399ea.webp", "287": "media/b64/84d79df760cbf277.webp", "288": "media/b64/67261a5bc0626ab9.webp", "289": "media/b64/627579b44b30e70a.webp", "290": "media/b64/d916a07a22247756.webp", "291": "media/b64/a756185fbbfaac9d.webp"};
+
+const USO={"0": ["blade", "foot", "smoke0", "smoke1", "smoke2", "spear"], "1": ["smoke0", "smoke1", "smoke2"], "2": ["auraFogo", "auraRoxa", "escudoRoxo", "spirit"], "3": ["smoke0", "smoke1", "smoke2"], "4": ["blade", "smoke0", "smoke1", "smoke2"], "5": ["smoke0", "smoke1", "smoke2", "sun"], "6": ["smoke0", "smoke1", "smoke2", "sun"], "7": ["divine", "mint", "musket", "pink"], "8": ["blue", "chrono", "dark", "gear", "hall", "stage", "w0", "w1", "w10", "w11", "w12", "w13", "w14", "w15", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9"], "10": ["smoke0", "smoke1", "smoke2"], "11": ["ACEL", "ALVO", "ANTIB", "ANUL", "ARM", "AURA", "BAR", "BCURA", "BJRD", "BKI", "BYAK", "CAOS", "CARGA", "CDAN", "CHIB", "CRIT", "CURA", "DESC", "DESTR", "DILAC", "DREN", "ERESP", "ERTK", "ESQ", "EXAU", "EXEC", "EXP", "FNOVA", "FRAG", "HEMO", "HER", "HGFUM", "IKAZ", "IMORT", "IMUN", "INV", "INVEST", "INVIS", "JSELO", "KARMA", "KDESP", "LIM", "LVRD", "MARC", "NVP", "PARAL", "PARM", "PAVOR", "PROV", "PURIF", "RAIVA", "RAJ", "RD", "REFL", "REGEN", "RESIST", "RESTR", "REVV", "SACN", "SANG", "SCOUT", "SOBR", "TITA", "TOON", "TRD", "TROC", "TUFR", "ZKMAS", "smoke0"]},D={"armin3": {"g": 0, "n": 0, "t0": 0.8, "q": 0.61, "bb": [192, 24, 936, 512]}, "eren3": {"g": 0, "n": 1, "t0": 0.7, "bb": [44, 76, 868, 468]}, "eren7": {"g": 0, "n": 2, "t0": 0.75, "q": 0.75, "bb": [32, 28, 896, 512]}, "lv3": {"g": 0, "n": 3, "t0": 0.7, "q": 0.64, "bb": [208, 32, 912, 468]}, "hange3": {"g": 0, "n": 4, "t0": 1.2, "q": 0.58, "bb": [84, 52, 936, 496]}, "kf4": {"g": 1, "n": 0, "t0": 0.8, "q": 1.06, "bb": [84, 48, 904, 496]}, "black3": {"g": 1, "n": 1, "t0": 0.85, "q": 0.79, "bb": [52, 40, 936, 508]}, "beast3": {"g": 1, "n": 2, "t0": 0.8, "q": 1.22, "bb": [52, 132, 932, 428]}, "mg3": {"g": 1, "n": 3, "t0": 0.85, "q": 0.88, "bb": [48, 36, 936, 508]}, "gbk3": {"g": 1, "n": 4, "t0": 0.75, "self": 1, "K": 1.3, "bb": [-72, 126, 432, 438]}, "bo3": {"g": 2, "n": 0, "t0": 0.65, "q": 1.3, "bb": [132, 44, 932, 488]}, "sas6": {"g": 2, "n": 1, "t0": 0.75, "self": 1, "K": 0.45, "bb": [24, 120, 336, 444]}, "nar6": {"g": 2, "n": 2, "t0": 0.7, "self": 1, "K": 0.64, "bb": [-18, 84, 384, 462]}, "sak3": {"g": 2, "n": 3, "t0": 0.75, "self": 1, "K": 0.85, "bb": [54, 36, 444, 516]}, "gi4": {"g": 2, "n": 4, "t0": 0.75, "q": 1.09, "bb": [64, 148, 924, 412]}, "tr3": {"g": 3, "n": 0, "t0": 0.7, "q": 0.85, "bb": [108, 24, 916, 492]}, "ab5": {"g": 3, "n": 1, "t0": 0.7, "q": 0.76, "bb": [192, 8, 904, 480]}, "za3": {"g": 3, "n": 2, "t0": 0.75, "q": 0.97, "bb": [40, 84, 876, 448]}, "g2R": {"g": 3, "n": 3, "t0": 0.8, "bb": [28, 124, 392, 440]}, "tuR": {"g": 3, "n": 4, "t0": 0.7, "bb": [40, 104, 328, 432]}, "kir4": {"g": 4, "n": 0, "t0": 0.7, "q": 0.59, "bb": [108, 120, 944, 432]}, "jw6": {"g": 4, "n": 1, "t0": 0.75, "q": 0.69, "bb": [200, 116, 920, 448]}, "mik3": {"g": 4, "n": 2, "t0": 0.8, "q": 1.17, "bb": [232, 48, 908, 488]}, "zeke5": {"g": 4, "n": 3, "t0": 0.7, "q": 0.85, "bb": [180, 76, 852, 464]}, "tu4": {"g": 4, "n": 4, "t0": 0.7, "q": 0.86, "bb": [168, 28, 936, 500]}, "g23": {"g": 5, "n": 0, "t0": 0.7, "q": 0.75, "bb": [92, 128, 932, 436]}, "bj3": {"g": 5, "n": 1, "t0": 0.8, "q": 0.46, "bb": [244, 20, 940, 520]}, "cl4": {"g": 5, "n": 2, "t0": 0.7, "q": 0.67, "bb": [440, 24, 944, 504]}, "a173": {"g": 5, "n": 3, "t0": 0.7, "q": 0.76, "bb": [132, 104, 876, 452]}, "gu3": {"g": 5, "n": 4, "t0": 0.75, "self": 1, "K": 0.71, "bb": [72, 48, 378, 510]}, "mv3": {"g": 6, "n": 0, "t0": 0.7, "q": 0.68, "bb": [120, 140, 912, 428]}, "gg3": {"g": 6, "n": 1, "t0": 0.8, "q": 0.49, "bb": [40, 80, 912, 476]}, "ar3": {"g": 6, "n": 2, "t0": 0.75, "q": 0.89, "bb": [128, 60, 936, 488]}, "gd3": {"g": 6, "n": 3, "t0": 0.7, "self": 1, "K": 0.58, "bb": [102, -54, 690, 498]}, "rd3": {"g": 6, "n": 4, "t0": 0.7, "q": 0.99, "bb": [152, 52, 920, 496]}, "annieU": {"g": 7, "n": 0, "t0": 0.75, "q": 1.12, "bb": [52, 40, 912, 504]}, "rbU": {"g": 7, "n": 1, "t0": 0.7, "self": 1, "K": 0.79, "bb": [-342, -264, 882, 828]}, "mdR": {"g": 7, "n": 2, "t0": 0.75, "self": 1, "K": 0.67, "bb": [0, 126, 576, 588]}, "mdD": {"g": 7, "n": 3, "t0": 0.7, "self": 1, "K": 1.03, "bb": [42, -36, 942, 576], "O": [480, 270]}, "mamiU": {"g": 7, "n": 4, "t0": 0.75, "q": 1.06, "bb": [108, 64, 924, 480]}, "sayT": {"g": 8, "n": 0, "t0": 0.7, "self": 1, "K": 0.98, "bb": [36, -108, 846, 660], "O": [480, 270]}, "hoE": {"g": 8, "n": 1, "t0": 0.75, "self": 1, "K": 0.83, "bb": [48, -108, 918, 654], "O": [480, 270]}, "okU": {"g": 8, "n": 3, "t0": 0.75, "q": 1.12, "bb": [180, 28, 928, 520]}},inst={};
+function vazio(){const c=document.createElement("canvas");c.width=c.height=1;return c}
+function motor(g){let m=inst[g];if(m)return m;m=inst[g]=CXMOLDES[g]();
+ Object.keys(m.urls).forEach(k=>{m.art[k]=vazio()});
+ (USO[g]||[]).forEach(k=>{const id=m.urls[k];if(id==null||!CXMED[id])return;const im=new Image();im.onload=()=>{m.art[k]=im};im.src=CXMED[id];/* decodifica fora da linha principal, antes do primeiro desenho */if(im.decode)im.decode().catch(()=>{})});
+ return m}
+/* carrega antes as imagens dos efeitos dos personagens da partida */
+function prepara(cods){try{cods.forEach(k=>{const d=D[k];if(d)motor(d.g)})}catch(e){}}
+/* 18/12 (2ª versão): o efeito é desenhado direto na tela, sempre de pé (nunca girado com a cena), espelhado quando quem usa está à direita.
+   Tamanho: o mesmo dos antigos (s da cena x ajuste medido). Quem usa, o alvo, os inimigos e os aliados vão para as posições reais (OV),
+   então o golpe sai de quem usa e chega em cada alvo em qualquer tela. Depois encolhe (até 55%, ou 40% nos efeitos em si mesmo) e, se ainda passar, desliza para caber na tela. */
+function frame(c,code,t,cn){const d=D[code];if(!d)return;const m=motor(d.g),{hypot,min,max}=Math;
+ const S=d.S||(d.g==0?[201,287]:[178,275]),T=d.T||(d.g==0?[681,271]:d.g==8?[782,351]:[782,275]);
+ const sc=p=>{const q=cn.m?cn.m.transformPoint(new DOMPoint(p.x,p.y)):p;return {x:q.x,y:q.y}};
+ /* tamanho: o da cena (o dos efeitos antigos), mas nunca maior que o do PC em proporção à área da tela (celular deitado ficava grande demais) */
+ const W=cn.Ws||innerWidth,H=cn.Hs||innerHeight,sT=.69*Math.sqrt(W*H/1049088),s=min(cn.s||.6,sT),tela=sT<(cn.s||.6);let A=sc(cn.A),B=sc(cn.B||cn.A),cl=p=>p,clAl=p=>p;
+ const esp=d.self?A.x>W/2:(Math.abs(B.x-A.x)>8?B.x<A.x:A.x>W/2);
+ let k,anc,ref;
+ if(d.self){k=(d.K||1)*s;anc=A;ref=d.O||S}
+ else{const dist=hypot(B.x-A.x,B.y-A.y)||604;k=(d.q||1)*min(max(.4*s,dist/604),s);
+  /* retrato colado na borda (celular deitado): o golpe cai um pouco para dentro, para o impacto aparecer inteiro (no máximo 15% da tela) */
+  /* telas pequenas (celular): puxa o impacto para dentro pelo tamanho do próprio efeito; no PC, só um pouco */
+  const b=d.bb||[T[0]-150,T[1]-150,T[0]+150,T[1]+150],m=150*k,mi=tela?230*k:m,cx=(x0,x1,v)=>min(max(v,x0),x1);
+  const clA=p=>({x:cx(min(m,W*.12),W-min(m,W*.12),p.x),y:cx(min(m,H*.15),H-min(m,H*.15),p.y)});
+  const rB=min(max(mi,(tela?1.5:1)*(b[2]-T[0])*k),W*(tela?.2:.15)),lB=min(max(mi,(tela?1.5:1)*(T[0]-b[0])*k),W*(tela?.2:.15)),tB=min(max(mi,(tela?1.5:1)*(T[1]-b[1])*k),H*(tela?.2:.15)),bB=min(max(mi,(tela?1.5:1)*(b[3]-T[1])*k),H*(tela?.2:.15));
+  cl=p=>({x:cx(lB,W-rB,p.x),y:cx(tB,H-bB,p.y)});clAl=clA;A=clA(A);B=cl(B);anc=B;ref=T}
+ const mk=(z,dx,dy)=>new DOMMatrix().translate(anc.x+dx,anc.y+dy).scale((esp?-1:1)*k*z,k*z).translate(-ref[0],-ref[1]);
+ let M=mk(1,0,0);
+ if(d.bb){const b=d.bb,cx=M2=>{const P=[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].map(([x,y])=>M2.transformPoint(new DOMPoint(x,y)));return {x0:min(...P.map(p=>p.x)),x1:max(...P.map(p=>p.x)),y0:min(...P.map(p=>p.y)),y1:max(...P.map(p=>p.y))}};
+  let r=cx(M),z=1;
+  if(r.x0<0)z=min(z,(anc.x)/(anc.x-r.x0));if(r.x1>W)z=min(z,(W-anc.x)/(r.x1-anc.x));if(r.y0<0)z=min(z,anc.y/(anc.y-r.y0));if(r.y1>H)z=min(z,(H-anc.y)/(r.y1-anc.y));
+  const zm=d.self?.4:.55;z=max(zm,min(1,z>0?z:zm));M=mk(z,0,0);r=cx(M);
+  const ajusta=(a0,a1,L)=>a1-a0>L?L/2-(a0+a1)/2:a0<0?-a0:a1>L?L-a1:0;
+  const dx=ajusta(r.x0,r.x1,W),dy=ajusta(r.y0,r.y1,H);if(dx||dy)M=mk(z,dx,dy)}
+ const inv=M.inverse(),P=p=>{const q=inv.transformPoint(new DOMPoint(p.x,p.y));return {x:q.x,y:q.y}},PV=p=>P(cl(sc(p)));
+ /* em si mesmo: o centro do efeito fica onde coube na tela (perto de quem usa), para o efeito aparecer inteiro */
+ const OV={S:d.self?{x:ref[0],y:ref[1]}:P(A),T:P(B),en:(cn.foes&&cn.foes.length?cn.foes:[cn.B||cn.A]).map(PV),al:(cn.team&&cn.team.length?cn.team:[cn.A,cn.A,cn.A]).map(p=>P(clAl(sc(p))))};
+ while(OV.en.length<3)OV.en.push(OV.en[OV.en.length-1]);
+ const r=c.canvas&&c.canvas._dpr||1,rot=c.__rot,mir=c.__mir;
+ c.save();try{c.setTransform(r,0,0,r,0,0);c.transform(M.a,M.b,M.c,M.d,M.e,M.f);c.__rot=0;c.__mir=esp;c.lineCap="round";c.lineJoin="round";m.frame(d.t0+t,d.n,0,true,c,OV)}finally{c.restore();c.__rot=rot;c.__mir=mir}}
+/* Zonas: o cenário do arquivo no canvas de trás; P leva um ponto da tela para o espaço do molde */
+const ZN={kf:[10,5],zk:[10,6],gi:[10,7],sy:[8,2]};
+function zonaOV(k,P,dono){const z=ZN[k],u=G.u[dono];if(!z||!u)return null;
+ const pos=i=>{const r=zfxPr(i);return r?P({x:r.cx,y:r.cy}):null};
+ const lado=s=>G.u.map((v,i)=>i).filter(i=>G.u[i].s===s&&G.u[i].alive&&i!==dono).map(pos).filter(Boolean).sort((a,b)=>a.y-b.y||a.x-b.x);
+ const S=pos(dono)||P({x:innerWidth*.2,y:innerHeight*.5}),A=lado(u.s),E=lado(1-u.s),F=E.length?E:[P({x:innerWidth*.8,y:innerHeight*.5})];
+ const al=[A[0]||S,S,A[1]||A[0]||S],en=[F[0],F[1]||F[0],F[2]||F[1]||F[0]];
+ return {g:z[0],n:z[1],OV:{S,T:en[1],en,al}}}
+function zona(x,k,t,P,dono){const z=zonaOV(k,P,dono);if(!z)return;const m=motor(z.g);x.lineCap="round";x.lineJoin="round";m.frame(t,z.n,0,true,x,z.OV)}
+/* buffs, debuffs e marcas: a caixa de 130x130 do molde vai para o retrato de quem recebe (p, em px da tela) */
+const STI=["REFL", "IMORT", "INV", "LIM", "RESIST", "ANUL", "ESQ", "CDAN", "ARM", "BAR", "RD", "INVIS", "INVEST", "AURA", "RAIVA", "DESC", "ACEL", "TRD", "TROC", "REVV", "REGEN", "CURA", "CRIT", "KARMA", "BYAK", "JSELO", "MARC", "RAJ", "CAOS", "SCOUT", "TOON", "FNOVA", "IKAZ", "CHIB", "ALVO", "HEMO", "EXEC", "HER", "NVP", "PARM", "KDESP", "LVRD", "TITA", "SACN", "ERESP", "ERTK", "HGFUM", "ZKMAS", "TUFR", "BJRD", "CARGA", "CTRL", "ATORD", "SOBR", "SANG", "EXAU", "FRAG", "BKI", "ANTIB", "BCURA", "DREN", "PROV", "DILAC", "EXP", "PARAL", "PAVOR", "RESTR", "DESTR", "PURIF", "IMUN"],STB=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0];
+const temStatus=k=>k!="ATORD"&&k!="CTRL"&&STI.includes(k);
+function status(c,id,t,p,tinta){const n=STI.indexOf(id);if(n<0)return;const m=motor(11),x=STB[n]?762:198,k=Math.max(p.w,p.h)/130;
+ c.save();CXTINT=tinta==null?1:tinta;try{c.translate(p.cx,p.cy);c.scale(k,k);c.translate(-x,-270);m.frame(t,n,2,true,c,null)}finally{CXTINT=1;c.restore()}}
+return {frame,prepara,motor,D,zona,zonaOV,status,temStatus,fonte:g=>CXMOLDES[g].toString(),uso:g=>USO[g]||[]}})();
+var CXFIM={"armin3": 4.25, "eren3": 5.0, "eren7": 3.7, "lv3": 3.3, "hange3": 4.55, "kf4": 4.25, "black3": 4.85, "beast3": 4.2, "mg3": 5.0, "gbk3": 4.05, "bo3": 3.9, "sas6": 4.1, "nar6": 4.3, "sak3": 4.1, "gi4": 3.95, "tr3": 3.7, "ab5": 4.9, "za3": 3.2, "g2R": 4.25, "tuR": 4.3, "kir4": 4.0, "jw6": 3.25, "mik3": 3.7, "zeke5": 4.1, "tu4": 4.45, "g23": 4.3, "bj3": 4.65, "cl4": 4.5, "a173": 3.6, "gu3": 4.4, "mv3": 4.35, "gg3": 3.8, "ar3": 4.45, "gd3": 4.3, "rd3": 4.55, "annieU": 3.5, "rbU": 3.7, "mdR": 4.35, "mdD": 4.4, "mamiU": 4.35, "sayT": 4.4, "hoE": 4.35, "okU": 5.15};
+
+/* a191: o SUSANO do Madara usa o efeito do Susano da coleção (provisório), com o rosto e o nome dele */
+try{UFXFIM.madara6=UFXFIM.sas6;CXFIM.madara6=CXFIM.sas6;if(ColecaoFX.D.sas6)ColecaoFX.D.madara6=ColecaoFX.D.sas6}catch(e){}
 function ufxDesenha(c,cod,t,cn,o){const d=UFXCAT[cod],v=d.version;
+ if(ColecaoFX.D[cod])return ColecaoFX.frame(c,cod,t,cn);
  if(d.nv==2)NovosFX2.frame(c,cod,t,cn);else if(d.nv)NovosFX.frame(c,cod,t,cn);
  else if(d.rev)(d.rev=="tu"?TurlesRevive:GohanRevive).frame(c,v,.6+t,UFXART,{fxOnly:true,from:cn.A});
  else if(d.batch!=null)EscolhasFX.frame(c,v,.6+t,UFXART,{hero:d.batch,extra:o.extra!=null?o.extra:(cod=="mg3"?1:3),target:1,crit:!!o.cond,fxOnly:true,from:cn.A,to:cn.B,team:cn.team,foes:cn.foes});
@@ -18233,12 +21570,12 @@ function ufxSeq(V,cod,gid,fim,a0,al0){
  UFXS.fim=()=>{if(!UFXS.on)return;UFXS.on=0;UFXS.fim=null;ufxTira();G.holdT=Math.min(G.holdT||0,Date.now()+1200);clearTimeout(G._bpw);fim();
   if(G.bot&&G.cur==1&&typeof botPlay=="function")setTimeout(botPlay,1300)};
  try{ufxArtes()}catch(e){}
- const tp=document.createElement("div");tp.id="ufxTap";tp.setAttribute("aria-label","Pular a animação da ultimate");tp.onpointerdown=e=>{e.preventDefault();ufxPula()};document.body.append(tp);
+ const tp=document.createElement("div");tp.id="ufxTap";tp.setAttribute("aria-hidden","true");tp.onpointerdown=e=>{e.preventDefault()};document.body.append(tp);
  UFXS.tap=e=>{if(e.key=="Escape"||e.key==" "){e.preventDefault();ufxPula()}};addEventListener("keydown",UFXS.tap,true);
  ufxEnquadra(a,al);ufxQuadro(cod,a,()=>{if(!ok())return UFXS.fim&&UFXS.fim();ufxAnima(cod,a,al,()=>UFXS.fim&&UFXS.fim())})}
 /* opção "Efeitos de Ultimate": vale na hora. Desligada, fica como antes (vídeo e depois a aplicação). */
 function ufxLiga(v){UFXON=!!v;try{localStorage.setItem("za_ufx",v?"1":"0")}catch(e){}document.querySelectorAll("input[data-uf]").forEach(x=>x.checked=UFXON);if(!UFXON)ufxPula()}
-{const st=document.createElement("style");st.textContent=".ulq{z-index:9400;contain:layout paint;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}.ulq *{box-sizing:border-box}.ulq-f{background:radial-gradient(120% 90% at 50% 50%,rgba(10,6,22,.55),rgba(4,2,10,.82))}.ulq-a img{will-change:transform;user-select:none}.ulq-b,.ulq-s,.ulq-c{background:#120d1c;will-change:transform}.ulq-b{box-shadow:0 0 0 2px rgba(255,214,120,.9)}.ulq-l{background:linear-gradient(90deg,rgba(255,214,120,0),#ffd678 18%,#fff3cf 50%,#ffd678 82%,rgba(255,214,120,0));box-shadow:0 0 10px rgba(255,200,90,.7)}.ulq-fl{background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 76%);mix-blend-mode:screen}.ulq-p{background:#120d1c;will-change:transform}.ulq-pb{box-shadow:inset 0 0 0 3px rgba(255,214,120,.95),inset 0 -80px 60px -40px rgba(8,4,16,.75)}.ulq-pl{background:linear-gradient(90deg,rgba(14,9,24,.92),rgba(14,9,24,.78));border-top:2px solid #ffd678;border-bottom:2px solid #ffd678}.ulq-bar{background:#050308}.ulq-n{color:#fff;line-height:1.04;z-index:2}.ulq-n small{color:#ffd678;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.18em;text-shadow:0 1px 3px #000}.ulq-n b{font-weight:900;font-style:italic;letter-spacing:-.01em;overflow-wrap:break-word;text-wrap:balance;text-shadow:0 2px 0 #1a0f05,0 0 14px rgba(0,0,0,.9),0 0 2px #000;-webkit-text-stroke:.5px rgba(0,0,0,.6)}.ulq-ic{border-radius:10px;box-shadow:0 0 0 2px #ffd678,0 4px 14px rgba(0,0,0,.7);background:#1a1326;object-fit:cover}.o1 .ulq-n b,.o4 .ulq-n b{text-shadow:0 2px 0 #1a0f05,0 0 18px rgba(0,0,0,1),0 0 4px #000}.ulq-bl{filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.08)}"+"#ufxC{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9300}#ufxTap{position:fixed;inset:0;z-index:9500;background:transparent;cursor:pointer;touch-action:none}";document.head.append(st)}
+{const st=document.createElement("style");st.textContent=".ulq{z-index:9400;contain:layout paint;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}.ulq *{box-sizing:border-box}.ulq-f{background:radial-gradient(120% 90% at 50% 50%,rgba(10,6,22,.55),rgba(4,2,10,.82))}.ulq-a img{will-change:transform;user-select:none}.ulq-b,.ulq-s,.ulq-c{background:#120d1c;will-change:transform}.ulq-b{box-shadow:0 0 0 2px rgba(255,214,120,.9)}.ulq-l{background:linear-gradient(90deg,rgba(255,214,120,0),#ffd678 18%,#fff3cf 50%,#ffd678 82%,rgba(255,214,120,0));box-shadow:0 0 10px rgba(255,200,90,.7)}.ulq-fl{background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 76%);mix-blend-mode:screen}.ulq-p{background:#120d1c;will-change:transform}.ulq-pb{box-shadow:inset 0 0 0 3px rgba(255,214,120,.95),inset 0 -80px 60px -40px rgba(8,4,16,.75)}.ulq-pl{background:linear-gradient(90deg,rgba(14,9,24,.92),rgba(14,9,24,.78));border-top:2px solid #ffd678;border-bottom:2px solid #ffd678}.ulq-bar{background:#050308}.ulq-n{color:#fff;line-height:1.04;z-index:2}.ulq-n small{color:#ffd678;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.18em;text-shadow:0 1px 3px #000}.ulq-n b{font-weight:900;font-style:italic;letter-spacing:-.01em;overflow-wrap:break-word;text-wrap:balance;text-shadow:0 2px 0 #1a0f05,0 0 14px rgba(0,0,0,.9),0 0 2px #000;-webkit-text-stroke:.5px rgba(0,0,0,.6)}.ulq-ic{border-radius:10px;box-shadow:0 0 0 2px #ffd678,0 4px 14px rgba(0,0,0,.7);background:#1a1326;object-fit:cover}.o1 .ulq-n b,.o4 .ulq-n b{text-shadow:0 2px 0 #1a0f05,0 0 18px rgba(0,0,0,1),0 0 4px #000}.ulq-bl{filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.08)}"+".ulC{position:fixed;left:0;top:0;transform-origin:0 0;pointer-events:none;z-index:9300}.ulB{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}.ulS{position:fixed;pointer-events:none;z-index:13}#arC,#arV,#arV::before,#arV::after{position:fixed;inset:0;pointer-events:none}#arC{width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .8s}#arV{z-index:-1;opacity:0;transition:opacity .8s}#arV::before,#arV::after{content:'';transition:opacity 4s}#arV::before{background:radial-gradient(ellipse at 50% 45%,#05070c33 0%,#05070c85 58%,#05070cc4 100%)}#arV::after{opacity:0;background:radial-gradient(ellipse at 50% 45%,#05070c1c 0%,#05070c4d 60%,#05070c94 100%)}#arV.nt::before{opacity:0}#arV.nt::after{opacity:1}body.arOn #arC,body.arOn #arV{opacity:1}body.bt::before{transition:opacity .8s}body.arOn.bt::before{opacity:0}body:not(.bt) #arC,body:not(.bt) #arV{display:none}#ufxC{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9300}#ufxTap{position:fixed;inset:0;z-index:9500;background:transparent;cursor:default;touch-action:none}";document.head.append(st)}
 /* ===== renascimentos do Turles e do Gohan SSJ2 (14/12): vídeo > quadro > animação > HP enche =====
    A barra de HP fica segurada em 0 (como o Gohan já fazia durante o vídeo) até o fim da animação. */
 function ufxSeguraHP(i){const a=ANI.get(i+":h");if(a){a.cur=0;a.hold=1;const el=document.querySelector('#b .bar[data-k="'+i+':h"]');if(el){el.querySelector("i").style.width="0%";el.querySelector("span").innerHTML="<b class='brl'>"+a.n+" </b>0/"+a.mx;el.classList.add("z")}}}
@@ -18250,6 +21587,255 @@ function ufxRevive(k,i,solta){const cod=k=="tu"?"tuR":"g2R";if(!ufxOk()||!G.u[i]
   const fim=()=>{UFXS.sol=null;RFZ=0;try{solta()}catch(e){}if(G.gid===gid&&G.scr=="p")render()};
   ufxSeq({c:k},cod,gid,fim,{u:i,c:k,n:C[k].ps.n,cod,sg:null},{en:[],al:[],vivosE:G.u.map((q,j)=>j).filter(j=>G.u[j].s!==G.u[i].s&&ufxVivo(G.u[j]))})};
  go()}
+/* ===== a222: Gráfico "Ultra": as animações em WebGPU do dono =====
+   Motores e mídia ficam em arquivos à parte e só baixam no Ultra. Cada efeito roda num canvas transparente, encaixado
+   em quem usa e no alvo. Sem WebGPU, com placa fraca ou se algo falhar, vale a animação do Médio. */
+const UL=(()=>{
+ const c={},guarda=new Map(),um=(k,f)=>{let p=guarda.get(k);if(!p){p=Promise.resolve().then(f);guarda.set(k,p);p.catch(()=>guarda.delete(k))}return p};
+ let aparelho=null,quedas=0,lentos=0,erro="";/* o Ultra é o padrão: aparelho que já ficou lento não repete o teste a cada partida (fora do za_, para não ir para os outros aparelhos da conta) */try{if(localStorage.getItem("ul_lento"))lentos=3}catch(e){}
+const MOT=new Map(),RUIM=new Set();
+ const pode=()=>window.GFX==="ultra"&&!!navigator.gpu&&quedas<2;
+ /* placa que o navegador só libera no modo de compatibilidade (parte dos Samsung com Exynos): pede os limites que os motores
+    usam e ajusta os shaders para as regras desse modo. Qualquer erro da placa ali faz valer o Médio */
+ const compat=async a=>{const lim={};for(const k of ["maxStorageBuffersInVertexStage","maxStorageBuffersInFragmentStage"])if(k in a.limits){if(!a.limits[k])throw Error("placa sem suporte");lim[k]=a.limits[k]}
+  const d=await a.requestDevice({requiredFeatures:[...a.features],requiredLimits:lim}),cs=d.createShaderModule.bind(d),cl=d.createBindGroupLayout.bind(d);
+  d.createShaderModule=o=>{let w=o.code.replace(/@interpolate\(flat\)/g,"@interpolate(flat,either)");if(w.includes("var pr:texture_depth_2d"))w=w.replaceAll("textureLoad(pr,","prL(").replace("var pr:texture_depth_2d","var pr:texture_2d<f32>")+"\nfn prL(p:vec2i,l:i32)->f32{return textureLoad(pr,p,l).r;}";return cs({...o,code:w})};
+  d.createBindGroupLayout=o=>cl({...o,entries:[...o.entries].map(e=>e.binding==2&&e.texture&&e.texture.sampleType=="depth"?{...e,texture:{sampleType:"unfilterable-float"}}:e)});
+  d.addEventListener("uncapturederror",e=>{quedas=9;erro=String(e.error&&e.error.message).replace(/\s+/g," ").slice(0,140)});return d};
+ let placa="",modo="";
+ const dev=()=>aparelho||(aparelho=(async()=>{const g=navigator.gpu;let a=await g?.requestAdapter({powerPreference:"high-performance"});
+  if(!a&&g){const ra=g.requestAdapter.bind(g);if(await ra({featureLevel:"compatibility"})){/* os motores da coleção pedem a placa sozinhos: passam pelo mesmo caminho */modo=", modo de compatibilidade";g.requestAdapter=async()=>{const x=await ra({featureLevel:"compatibility"});return x&&{info:x.info,requestDevice:()=>compat(x)}};a=await g.requestAdapter()}}
+  if(!a)throw Error("sem WebGPU");const n=a.info||{};placa=(n.description||[n.vendor,n.architecture].filter(Boolean).join(" ")).slice(0,60)+modo;const d=await a.requestDevice();
+  d.lost.then(()=>{quedas++;aparelho=null;MOT.forEach(p=>{if(p.x)p.x.morto=1});guarda.clear();MOT.clear();for(const k in c)delete c[k]});return d})().catch(e=>{quedas=9;erro=String(e&&e.message||e).slice(0,90);throw e}));
+ /* mídia pesada: gzip em base64 dentro de um .txt */
+ const bytes=async u=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob((await(await fetch(u)).text()).trim()),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+ const busca=async u=>u.startsWith("z:")?new Response(await bytes(u.slice(2))):fetch(u);
+ /* a coleção recebe os dados prontos, por família */
+ const FAM={mamiU:2,black3:2,madara7:2,mdR:0,mdD:0,beast3:1,hoE:3},DADOS={0:["m29"],1:["m29"],2:["m17","m20","m25"],3:["m29"]};
+ const mod=(m,k)=>{const f=m=="colecao"?FAM[k]:"";return um("mod:"+m+f,async()=>{
+  if(!window.ANIMAU||!window.ANIMAU[m])await um("js:"+m,()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=ULJS[m];s.onload=ok;s.onerror=()=>{s.remove();no(Error("motor "+m))};document.head.append(s)}));
+  const M=Object.assign({},ULMD);if(f!=="")await Promise.all(DADOS[f].map(async x=>{M[x]=await um("d:"+x,()=>bytes(ULMD[x].slice(2)))}));
+  return window.ANIMAU[m](M,{dev,um,c,get espelho(){return UL.espelho}},busca)})};
+ /* prepara um efeito (baixa, compila e mede uma vez) e o deixa guardado, sem ocupar a memória de vídeo dos quadros */
+ let fila=Promise.resolve();
+ const motor=(m,k,z,W,H)=>{const id=m+":"+k+":"+(z||0);if(RUIM.has(id)||(lentos>2&&m!="status"))return Promise.reject(Error("ruim"));/* três efeitos grandes lentos: ficam só os dos retratos */let p=MOT.get(id);if(p)return p;
+  p=fila.then(async()=>{UL.espelho=k=="ar"&&z==1;/* letras do POW! */const M=await mod(m,k),f=M.fx(k,z),cv=m=="colecao"?document.createElement("canvas"):{width:W,height:H},x={id,f,W,H,dur:f.dur,uso:0};if(m=="colecao")document.createElement("div").append(cv);
+   const e=await M.motor(cv,f,()=>{x.morto=1;MOT.delete(id)});x.e=e;if(!UL.semMedir&&!(await e.mede())){e.dispose();throw Error("lento")}x.k=ESC.indexOf(e.escala);if(e.solta)e.solta();x.pronto=1;p.x=x;return x});
+  fila=p.catch(()=>{});MOT.set(id,p);p.catch(er=>{MOT.delete(id);RUIM.add(id);if(er&&er.message=="lento"){if(m!="status"&&++lentos==3)try{localStorage.setItem("ul_lento","1")}catch(e){}}else if(!erro)erro=k+": "+String(er&&er.message||er).replace(/\s+/g," ").slice(0,140);try{console.warn("ultra",id,er&&er.message)}catch(_){}});return p};
+ const ESC=[1,.85,.7,.58,.48];
+ const agora=(m,k,z)=>{const p=MOT.get(m+":"+k+":"+(z||0));return p&&p.x};
+ /* o que aparece embaixo da opção Gráfico: diz se o Ultra está valendo neste aparelho, e por que não */
+ const diz=()=>{if(!navigator.gpu)return "Este navegador ou app não libera o WebGPU, então valem as animações do Médio. No Android, abra o jogo no Chrome. No iPhone, precisa do iOS 26 ou mais novo.";
+  if(quedas>1)return "O navegador não liberou a placa de vídeo deste aparelho, então valem as animações do Médio. Alguns celulares Samsung com processador Exynos ainda não têm essa liberação."+(erro?" ("+erro+(placa?", "+placa:"")+")":"");
+  let p=0;MOT.forEach(q=>{if(q.x)p++});return "Ultra ligado neste aparelho"+(placa?" ("+placa.trim()+")":"")+"."+(lentos>2?" As ultimates usam o Médio, porque ficaram lentas aqui. Toque em Ultra para testar de novo.":"")+(p?" Animações prontas: "+p+".":" As animações são preparadas quando a partida começa.")+(RUIM.size?" Usando o Médio em "+RUIM.size+".":"")+(erro?" ("+erro+")":"")};
+ const zera=()=>{lentos=0;RUIM.clear();try{localStorage.removeItem("ul_lento")}catch(e){}};
+ return{c,um,diz,zera,dev,pode,motor,agora,mod,bytes,ESC,RUIM,MOT,semMedir:false,get quedas(){return quedas}}})();
+const ULMD={"m0":"media/2e2b5b08c79a8ac24fb5aa3e8bc88937.webp","m1":"media/d9339f4ef34b9ea74759f55f3ae8af2d.webp","m2":"media/b8ef963555bc24523ad21cb199d9318d.webp","m3":"data:image/jpeg;base64,","m4":"media/e491bdb27223f141de755c1119a2ba5b.webp","m5":"media/d896726bae7cd659084205885b8adeae.webp","m6":"media/1824c1299d4309882dc99c4c962f5c63.webp","m7":"media/27fa83288bfd0943d341d63028aae66f.webp","m8":"media/cc9843ba1c132960165cb282835e3671.webp","m9":"media/d3370f2a5d424a94773e455aac4e7bc7.webp","m10":"media/81f49305e30c1d9b1f1f7a3d288ac761.webp","m11":"z:media/3e3380315be798bfe4b68a1cb047456a.txt","m13":"media/977a888aee2a00d6b60129df431b05f2.webp","m14":"media/edc93edd4f8677b078ec834a58ebb5cc.webp","m15":"z:media/2243755d14aa409f53ff4ed357e0f152.txt","m17":"z:media/2191877e375af536be9da53cfda83ddd.txt","m18":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m19":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m20":"z:media/7c9db818cf67854893f89ddd41efa58c.txt","m21":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m22":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m23":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m24":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m25":"z:media/ea890e0bc668db10cb5556dd38882bc0.txt","m26":"data:image/jpeg;base64,","m27":"data:image/webp;base64,","m28":"data:image/jpeg;base64,","m29":"z:media/e28ee8a73d8dbfd4170a7cd977c8c8e2.txt","m30":"data:image/jpeg;base64,","m31":"data:image/webp;base64,","m32":"data:image/jpeg;base64,","m33":"data:image/jpeg;base64,","m34":"media/d53e4736ecc3e46e7d7523a284bd2152.png","m35":"data:image/jpeg;base64,","m36":"data:image/webp;base64,","m37":"media/93ab12bfe8826bf50bb7e0992ec18302.webp"},ULJS={"androides":"media/12fae6e335f2996991f3db26d5721d97.js","chidori":"media/9fe54338b23f29063f6484ee2c4a17e6.js","colecao":"media/f42bc21eb34936062f7b127a6d9f9ec2.js","gogeta":"media/81420df763fe4874fe191775e9c91af6.js","novas":"media/2faaafb38fb36b1db2655f84f06724a2.js","revives":"media/064cd72cfe510079a30ce97a5c2e0599.js","saiyajins":"media/5d86a8ab8d2265dd170c61d7eec93a2a.js","status":"media/7f336f99a060c544d9ef4cd167a2f52b.js","v11":"media/c534b8fc5f3e2ac4eeb39fb92e744408.js"};
+/* ---- encaixe na partida ---- código da ultimate → [motor, efeito, jeito de encaixar] */
+const ULX=(()=>{const o={};"armin3:armin eren7:er lv3:lv hange3:hange kf4:kf mg3:mg gu3:gu gi4:gi za3:za jw6:jw mik3:mik zeke5:zeke tu4:tu cl4:cl mv3:mv ar3:ar annieU:an okU:say bo3:bo kir4:kir gd3:gd sak3:sak".split(" ").forEach(p=>{const [c,k]=p.split(":");o[c]=["v11",k,"par"]});
+ "eren3:et erVolta:ev gbk3:gbk sas6:sas nar6:nar rbU:rb sayT:ok".split(" ").forEach(p=>{const [c,k]=p.split(":");o[c]=["v11",k,"eu"]});
+ return Object.assign(o,{madara6:["novas","mds","eu"],mnrU:["novas","mnr","par"],kyuU:["novas","kyu","par"],mdtU:["colecao","madara7","tri"],black3:["colecao","black3","tri"],mamiU:["colecao","mamiU","tri"],beast3:["colecao","beast3","fio"],mdR:["colecao","mdR","fio"],mdD:["colecao","mdD","asas"],hoE:["colecao","hoE","meio"],
+  chidU:["chidori","chidori","arco"],tr3:["saiyajins","tr","par"],g23:["saiyajins","g2","par"],rd3:["saiyajins","rd","par"],ab5:["androides","ab","par"],a173:["androides","a17","par"],bj3:["gogeta","bj","par"],gg3:["gogeta","gg","par"],g2R:["revives","gohan","aura"],tuR:["revives","turles","aura"]})})();
+/* só existem no Ultra: no Leve e no Médio continua só o vídeo */
+const ULSO={"minato|Hiraishin: Rasengan Relâmpago!":"mnrU","kyoko|Hora de Pagar!":"kyuU","madara|Tengai Shinsei":"mdtU","sas|Flecha Chidori":"chidU"};
+try{[["mnrU","minato","all"],["kyuU","kyoko","all"],["mdtU","madara","all"],["chidU","sas","one"]].forEach(([c,k,mode])=>{const n=Object.keys(ULSO).find(x=>ULSO[x]===c).split("|")[1],i=C[k].sk.findIndex(s=>s.n==n);
+  UFXCAT[c]={code:c,key:k,index:i<0?4:i,mode,actor:C[k].n,colors:["#9fd8ff","#ffffff"],title:n,face:k+"_f",version:0,ul:1}});
+ {const _c=ufxCod;ufxCod=function(c,n){return _c(c,n)||(UL.pode()&&ULSO[c+"|"+n])||null}}
+ ULTN.push({c:"sas",id:"chidU",re:new RegExp(ufxEsc(shn("sas"))+".* usa Flecha Chidori"),n:"Flecha Chidori",get cod(){return UL.pode()?"chidU":null}})}catch(e){try{console.warn("ultra",e)}catch(_){}}
+const ulZ=(cod,a)=>{if(cod=="gg3"){let n=3;try{const o=ufxPar(cod,a);if(o.power)n=o.power}catch(e){}return Math.max(1,Math.min(6,Math.round(n)))}return 0};
+/* no celular o efeito é desenhado menor: a tela é pequena e a placa também */
+const ULTAM=Math.min(innerWidth,innerHeight)<560?[1120,630]:[1600,900];
+const ulMotor=(cod,z)=>{const d=ULX[cod];return UL.motor(d[0],d[1],z||0,...ULTAM)};
+/* retrato de verdade: no PC ele é só uma parte da moldura */
+function ulRet(i){const f=rvxRet(i),g=f&&(f.querySelector("img.f")||f);if(!g)return null;const r=g.getBoundingClientRect();return r.width?{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,img:g.tagName=="IMG"?g:null}:null}
+/* posições na tela: quem usa, alvo principal, os outros, e o tamanho de uma fileira */
+function ulLugar(u,en,al,modo){const W=innerWidth,H=innerHeight,s=G.u[u].s,pos=L=>L.map(ulRet).filter(Boolean).sort((a,b)=>a.y-b.y||a.x-b.x),lado=t=>pos(G.u.map((x,i)=>i).filter(i=>G.u[i].s===t));
+ const A=ulRet(u)||{x:W*.16,y:H*.5,w:60},meus=lado(s),deles=lado(1-s),mx=L=>L.reduce((a,p)=>a+p.x,0)/(L.length||1),my=L=>L.reduce((a,p)=>a+p.y,0)/(L.length||1);
+ const fil=L=>L.length>1?(L[L.length-1].y-L[0].y)/(L.length-1):0,fi=fil(meus)||fil(deles)||H*.2,emPe=deles.length&&meus.length&&Math.abs(my(deles)-my(meus))>Math.abs(mx(deles)-mx(meus))*1.2;
+ let F=pos(en||[]);const T=pos((al&&al.length?al:G.u.map((x,i)=>i).filter(i=>G.u[i].s===s&&i!==u&&G.u[i].alive!==false)));
+ if(modo=="eu"){/* em si mesmo: sempre de pé; o meio do palco puxa para o meio da tela */
+  if(emPe||!deles.length)F=[{x:A.x+(A.x>W/2?-1:1)*900*Math.max(.34,W/1150),y:A.y}];else F=[{x:mx(deles),y:A.y+(my(meus)-A.y)*.8}]}
+ else if(!F.length)F=deles.length?deles:[{x:W-A.x,y:A.y}];
+ const B=F[Math.floor((F.length-1)/2)],o=F.filter(p=>p!==B);
+ return{W,H,A,B,T:[T[0]||A,T[1]||T[0]||A],F:[o[0]||B,o[1]||o[0]||B],fi,emPe:emPe&&modo!="eu"}}
+/* leva o palco (quem usa em E, alvo em L px à direita) para a tela: colunas ex e ey da matriz */
+function ulEixos(g,L,fila){const dx=(g.B.x-g.A.x)/L,dy=(g.B.y-g.A.y)/L;
+ if(g.emPe){const v=dx>=0?1:-1,p=[-dy,dx];if(p[1]<0||(p[1]==0&&p[0]<0)){p[0]*=-1;p[1]*=-1}return{ex:[dx,dy],ey:p}}
+ const a=Math.abs(dx);return{ex:[dx,dy],ey:[0,Math.min(a*1.3,Math.max(a*.75,g.fi/fila))]}}
+/* prepara o canvas de uma ultimate: devolve {cv, quadro(t)} */
+async function ulPalco(x,d,u,en,al){const [m,k,jeito]=d,cv=x.e.cv||document.createElement("canvas"),W=innerWidth,H=innerHeight,st=(a,b,c,e,f,h,w1,h1)=>{cv.style.cssText="width:"+w1+"px;height:"+h1+"px;transform:matrix("+[a,b,c,e,f,h].map(v=>v.toFixed(5)).join(",")+")"};
+ cv.className="ulC";cv.setAttribute("aria-hidden","true");let lug=null,q;
+ const g=ulLugar(u,en,al,jeito=="eu"?"eu":"");
+ if(jeito=="fio"||jeito=="asas"||jeito=="meio"){/* a coleção já desenha em qualquer lugar: recebe os dois pontos da tela */
+  let a={x:g.A.x,y:g.A.y},b={x:g.B.x,y:g.B.y},esp=0;const men=Math.min(W,H);
+  if(jeito=="asas"){const D=Math.max(g.A.w*3.4,men*.5);a={x:g.A.x-D/2,y:g.A.y};b={x:g.A.x+D/2,y:g.A.y}}
+  else if(jeito=="meio"){const D=Math.min(W,H*1.6)*.56;a={x:W/2-D/2,y:H/2};b={x:W/2+D/2,y:H/2}}
+  else{if(k=="mdR"){const t=g.T[0],l=t.x>W/2?-1:1;b={x:t.x,y:t.y};a={x:t.x+l*Math.max(men*.62,W*.42),y:t.y+(H/2-t.y)*.25}}
+   if(!g.emPe&&a.x>b.x){esp=1;a.x=W-a.x;b.x=W-b.x}}
+  x.f.pts={a:{x:a.x/W,y:a.y/H},b:{x:b.x/W,y:b.y/H}};const r=Math.min(2,devicePixelRatio||1,1920/Math.max(W,H));x.e.tamanho(W*r,H*r);st(esp?-1:1,0,0,1,esp?W:0,0,W,H);q=t=>x.e.quadro(t)}
+ else{let E=[350,440],L=900,F=150,w=1600,h=900;if(jeito=="tri"){E=[175,360];L=850;F=194;w=1280;h=720;x.e.tamanho(1280,720)}else if(jeito=="arco"){E=[405,418];L=763}
+  let ex,ey,A=g.A;if(jeito=="aura"){const s=W>H?Math.max(.55,H/900):Math.max(.5,W/640);ex=[s,0];ey=[0,s];E=[800,520]}else({ex,ey}=ulEixos(g,L,F));
+  st(ex[0],ex[1],ey[0],ey[1],A.x-ex[0]*E[0]-ey[0]*E[1],A.y-ex[1]*E[0]-ey[1]*E[1],w,h);if(m=="colecao")cv.classList.add("ulB");else cv.classList.add("ulB");
+  if(m=="v11"||m=="novas"){const D=ex[0]*ey[1]-ex[1]*ey[0],inv=p=>{const X=p.x-A.x,Y=p.y-A.y;return[190+(X*ey[1]-Y*ey[0])/D,350+(Y*ex[0]-X*ex[1])/D,0,0]},T=g.T.slice().sort((p,q)=>p.y-q.y);
+   const f=jeito=="eu"?[[1090,200,0,0],[1090,350,0,0],[1090,500,0,0]]:[inv(g.F[0]),[1090,350,0,0],inv(g.F[1])];lug=[-160,-90,1600,900,...inv(T[0]),190,350,0,0,...inv(T[1]),...f[0],...f[1],...f[2]]}
+  if(x.e.cv)q=t=>x.e.quadro(t);
+  else{const dv=await UL.dev(),r=Math.min(1,Math.max(Math.hypot(...ex),Math.hypot(...ey))*(devicePixelRatio||1));cv.width=Math.round(1600*Math.max(.5,r));cv.height=Math.round(900*Math.max(.5,r));const ctx=cv.getContext("webgpu");ctx.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});
+   q=t=>x.e.quadro(t,ctx.getCurrentTexture().createView(),null,lug)}}
+ return{cv,quadro:q}}
+/* toca do começo ao fim; UL.para() tira na hora */
+const ULT={v:0,raf:0,cv:null,x:null};
+function ulPara(){ULT.v++;cancelAnimationFrame(ULT.raf);ULT.raf=0;if(ULT.cv)ULT.cv.remove();ULT.cv=null;const x=ULT.x;ULT.x=null;if(x)ulLarga(x)}
+const ulPega=x=>{if(!x.uso++&&x.e.monta)x.e.monta(Math.max(0,x.k))},ulLarga=x=>{x.uso=Math.max(0,x.uso-1);if(!x.uso&&x.e.solta&&!x.morto)try{x.e.solta()}catch(e){}};
+async function ulRoda(x,d,u,en,al,fim){ulPara();const v=++ULT.v;ULT.x=x;ulPega(x);let P;const acaba=er=>{if(ULT.v!==v)return;ulPara();fim(er)};
+ try{P=await ulPalco(x,d,u,en,al);if(ULT.v!==v)return;await P.quadro(0)}catch(e){try{console.warn("ultra",x.id,e)}catch(_){}UL.RUIM.add(x.id);return acaba(1)}
+ if(ULT.v!==v)return;document.body.append(P.cv);ULT.cv=P.cv;const ini=d[0]=="colecao"?1.02:0,t0=performance.now();let ult=0,voo=0;
+ const passo=now=>{if(ULT.v!==v)return;const t=ini+Math.max(0,now-t0)/1000;if(t>=x.dur-.02)return acaba();ULT.raf=requestAnimationFrame(passo);
+  if(ult&&!x.e.ritmo(now-ult))UL.RUIM.add(x.id);ult=now;if(voo>1||x.morto)return;
+  voo++;try{Promise.resolve(P.quadro(t)).then(()=>voo--,()=>voo--)}catch(e){UL.RUIM.add(x.id);acaba(1)}};ULT.raf=requestAnimationFrame(passo)}
+{const _t=ufxTira;ufxTira=function(){ulPara();return _t.apply(this,arguments)}}
+{const _u=ufxUsuario;ufxUsuario=function(V,cod){const a=_u.apply(this,arguments);if(a&&!a.n)a.n=V.n;return a}}
+/* a ultimate no Ultra; se o motor não estiver pronto em 1,5 s (primeira vez, conexão lenta), toca a do Médio */
+{const _a=ufxAnima;ufxAnima=function(cod,a,al,fim){const so=UFXCAT[cod]&&UFXCAT[cod].ul,med=()=>so?fim():_a(cod,a,al,fim);if(!ULX[cod]||!UL.pode()||rvxLeve())return med();
+ const dono=UFXS.fim,vale=()=>UFXS.on&&UFXS.fim===dono;let foi=0;const plano=()=>{if(foi)return;foi=1;clearTimeout(tm);if(vale())med()},tm=setTimeout(plano,1500);
+ if(cod=="eren3")ULT.er={gid:G.gid,i:a.u,t:G.t};const eu=ulRet(a.u);let z=cod=="ar3"&&eu&&eu.x>innerWidth/2&&innerWidth>innerHeight?1:ulZ(cod,a);/* Gogeta: o feixe muda com a Essência gasta; se o tamanho certo não estiver pronto, usa o maior */
+ if(cod=="gg3"&&z!=6&&!UL.agora("gogeta","gg",z)&&UL.agora("gogeta","gg",6)){ulMotor(cod,z).catch(()=>{});z=6}
+ ulMotor(cod,z).then(x=>{if(foi)return;foi=1;clearTimeout(tm);if(vale())ulRoda(x,ULX[cod],a.u,al.en,al.al,er=>{if(er&&vale()&&!so)_a(cod,a,al,fim);else fim()})},plano)}}
+/* Eren vira titã e volta à forma humana: animação depois do vídeo, sem quadro */
+function ulEren(i,tita,gid){try{if(!UL.pode()||rvxLeve()||!ufxOk()||UFXS.on||G.gid!==gid||!G.u[i]||!G.u[i].alive)return;if(tita&&ULT.er&&ULT.er.gid===gid&&ULT.er.i===i&&G.t-ULT.er.t<=1)return;/* o Tatakae! acabou de mostrar a transformação */
+ const cod=tita?"eren3":"erVolta";let foi=0;const tm=setTimeout(()=>{foi=1},900);ulMotor(cod).then(x=>{clearTimeout(tm);if(foi||UFXS.on||G.gid!==gid||G.scr!="p")return;UFXS.on=1;G.holdT=Math.max(G.holdT||0,Date.now()+20000);
+  UFXS.fim=()=>{if(!UFXS.on)return;UFXS.on=0;UFXS.fim=null;ufxTira();G.holdT=Math.min(G.holdT||0,Date.now()+600);if(G.bot&&G.cur==1&&typeof botPlay=="function")setTimeout(botPlay,700)};ulRoda(x,ULX[cod],i,[],[],()=>UFXS.fim&&UFXS.fim())},()=>{})}catch(e){}}
+/* ---- buffs, debuffs e marcas ---- cada um no seu canvas, com o rosto de verdade; no mesmo retrato, um depois do outro */
+const ULST=new Set("REFL IMORT INV LIM RESIST ANUL ESQ CDAN ARM BAR RD INVIS INVEST AURA RAIVA DESC ACEL TRD TROC REVV REGEN CURA CRIT KARMA BYAK JSELO MARC RAJ CAOS SCOUT TOON FNOVA IKAZ CHIB ALVO HEMO EXEC HER NVP PARM KDESP LVRD TITA SACN ERESP ERTK HGFUM ZKMAS TUFR BJRD CARGA CARGA_X CTRL ATORD SOBR SANG EXAU FRAG BKI ANTIB BCURA DREN PROV DILAC EXP PARAL PAVOR RESTR DESTR PURIF IMUN".split(" "));
+const ULS={L:[],raf:0,ult:0};
+const ulSt=k=>UL.pode()&&!G.sim&&!rvxLeve()&&ULST.has(k)&&UL.agora("status",k)||null;
+function ulPede(k){if(UL.pode()&&ULST.has(k))UL.motor("status",k,0,...(ULTAM[0]<1600?[448,448]:[640,640])).catch(()=>{})}
+function ulStatus(i,k,depois){const x=ulSt(k);if(!x){ulPede(k);return false}const r=ulRet(i);if(!r||!r.img)return false;const fila=ULS.L.filter(e=>e.i===i);if(fila.length>2)return true;
+ const e={i,k,x,gid:G.gid,t0:0,cv:null};ULS.L.push(e);ulPega(x);
+ const src=r.img.currentSrc||r.img.src;UL.um("rosto:"+src,()=>createImageBitmap(r.img,{resizeWidth:256,resizeHeight:256,resizeQuality:"high"})).then(b=>x.e.rosto(b,src)).then(async bg=>{const dv=await UL.dev();e.bg=bg;const cv=document.createElement("canvas");cv.className="ulS";cv.setAttribute("aria-hidden","true");const c=ulCx(r),n=Math.round(Math.min(640,c*Math.min(2,devicePixelRatio||1)));cv.width=cv.height=n;e.ctx=cv.getContext("webgpu");e.ctx.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});e.cv=cv},()=>{e.fora=1;if(depois)depois()});
+ if(!ULS.raf){ULS.ult=0;ULS.raf=requestAnimationFrame(ulStPasso)}return true}
+/* o retrato do efeito tem 252 dos 760 px do quadro; no PC, onde a foto é pequena, ele cresce um pouco */
+const ulCx=r=>Math.max(r.w,Math.min(88,innerHeight*.115))*760/252;
+function ulStPasso(now){const dt=ULS.ult?now-ULS.ult:0;ULS.ult=now;const vez=new Map();
+ ULS.L=ULS.L.filter(e=>{const sai=()=>{if(e.cv)e.cv.remove();ulLarga(e.x);return false};if(e.fora||e.x.morto||e.gid!==G.gid||G.scr!="p"||document.hidden)return sai();
+  const ant=vez.get(e.i);if(!ant)vez.set(e.i,e);if(!e.bg||!e.cv)return true;
+  if(!e.t0){if(ant&&(!ant.t0||now-ant.t0<1350))return true;if(ant)ant.corta=ant.corta||now;const r=ulRet(e.i);if(!r)return sai();const c=ulCx(r);e.cv.style.cssText="left:"+(r.x-c/2)+"px;top:"+(r.y-c/2)+"px;width:"+c+"px;height:"+c+"px";document.body.append(e.cv);e.t0=now}
+  const t=(now-e.t0)/1000;if(t>=e.x.dur-.02)return sai();if(e.corta){const o=1-(now-e.corta)/240;if(o<=0)return sai();e.cv.style.opacity=o}
+  if((e.voo||0)<2){e.voo=(e.voo||0)+1;const f=()=>{e.voo--};try{e.x.e.quadro(t,e.ctx.getCurrentTexture().createView(),e.bg).then(f,f)}catch(er){return sai()}}return true});
+ if(dt&&ULS.L.length&&!ULS.L[0].x.e.ritmo(dt))UL.RUIM.add(ULS.L[0].x.id);
+ ULS.raf=ULS.L.length?requestAnimationFrame(ulStPasso):0}
+{const _c=cxStatus;cxStatus=function(i,k){return ulStatus(i,k,()=>_c(i,k))||_c(i,k)}}
+{const _a=atdAtordoa;atdAtordoa=function(i,n,o){const c=rvxCard(i);if(!(c&&c.classList.contains("atOn"))&&ulStatus(i,"ATORD",()=>_a(i,n,o))){rvxPulsa(rvxIcone(i,"ATORD"),1.6);setTimeout(()=>{if(G.u[i]&&G.u[i].alive&&has(G.u[i],"ATORD"))atdLiga(i)},2500);return}return _a(i,n,o)}}
+{const _a=ctAplica;ctAplica=function(i,n){if(ulStatus(i,"CTRL",()=>_a(i,n))){ctPre();rvxPulsa(rvxIcone(i,"CTRL"),1.6);setTimeout(()=>{if(G.u[i]&&G.u[i].alive&&has(G.u[i],"CTRL"))ctLiga(i)},2400);return}return _a(i,n)}}
+{const _a=bmbAplica;bmbAplica=function(i,n){if(ulStatus(i,"CARGA",()=>_a(i,n))){rvxPulsa(rvxIcone(i,"CARGA"),1.6);return}return _a(i,n)}}
+{const _a=bmbExplode;bmbExplode=function(i,d,viz,at){if(ulStatus(i,"CARGA_X",()=>_a(i,d,viz,at))){const c=rvxCard(i);if(c)c.classList.remove("bUrg");setTimeout(()=>{bmbPop(i,"-"+d);(viz||[]).forEach((v,k)=>setTimeout(()=>bmbPop(v[0],"-"+v[1]),150+k*90));if(at)setTimeout(()=>atdAtordoa(i,at,{semPancada:1}),900)},420);return}return _a(i,d,viz,at)}}
+/* ---- Zonas ---- o cenário fica aberto enquanto a Zona durar, com os seis retratos nos lugares de verdade */
+const ULZN={kf:"zkf",gi:"zgi",zk:"zzk",sy:"zsy"};
+{const _z=cxZLoop;cxZLoop=function(k){const z=ZFX.at[k],cv=z&&z.L[0].querySelector("canvas");if(!cv||cv.__cx||cv.__ul)return;if(!UL.pode()||rvxLeve())return _z(k);
+ cv.__ul=1;const aberta=!!z.L[0].dataset.s,dono=z.i;let foi=0;const med=()=>{if(foi==2)return;const novo=foi?document.createElement("canvas"):cv;foi=2;clearTimeout(tm);if(!cv.isConnected)return;if(novo!==cv){novo.className="zfxSyC";cv.replaceWith(novo)}cv.__ul=0;_z(k)},tm=setTimeout(med,1200);
+ UL.motor("v11",ULZN[k],0,1280,720).then(async x=>{if(foi)return;const dv=await UL.dev();if(foi)return;foi=1;clearTimeout(tm);if(!cv.isConnected)return;ulPega(x);let W=0,H=0,lug=null,ul=0,ult=0,voo=0;const ctx=cv.getContext("webgpu");ctx.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});
+  const t0=performance.now()-(aberta?4000:0),conta=()=>{if(innerWidth!==W||innerHeight!==H){W=innerWidth;H=innerHeight;const r=Math.min(1,Math.sqrt(921600/(W*H*(devicePixelRatio||1)**2)))*(devicePixelRatio||1);cv.width=Math.max(2,Math.round(W*r));cv.height=Math.max(2,Math.round(H*r));x.e.tam(cv.width,cv.height)}
+   const s=Math.max(W/1280,H/720),kw=W/s,kh=H/s,kx=640-kw/2,ky=360-kh/2,u=G.u[dono];if(!u)return;const P=t=>G.u.map((v,i)=>i).filter(i=>G.u[i].s===t&&i!==dono).map(ulRet).filter(Boolean).sort((a,b)=>a.y-b.y||a.x-b.x).map(p=>[p.x/s+kx,p.y/s+ky,0,0]),o=ulRet(dono);if(!o)return;const S=[o.x/s+kx,o.y/s+ky,0,0],A=P(u.s),E=P(1-u.s),F=E.length?E:[[1090,350,0,0]];
+   lug=[kx,ky,kw,kh,...(A[0]||S),...S,...(A[1]||A[0]||S),...F[0],...(F[1]||F[0]),...(F[2]||F[1]||F[0])]};
+  const sai=()=>ulLarga(x),passo=now=>{if(!cv.isConnected)return sai();if(x.morto||UL.RUIM.has(x.id)){sai();return med()}requestAnimationFrame(passo);if(now-ul>400){ul=now;try{conta()}catch(e){}}if(!lug)return;if(ult&&!x.e.ritmo(now-ult))UL.RUIM.add(x.id);ult=now;if(voo>1)return;voo++;const f=()=>{voo--};
+   try{x.e.quadro((now-t0)/1000%900,ctx.getCurrentTexture().createView(),null,lug).then(f,f)}catch(e){UL.RUIM.add(x.id)}};requestAnimationFrame(passo)},med)}}
+/* ---- preparo ---- no começo da partida, com calma: ultimates e Zonas de quem está em campo, depois os efeitos que os kits citam */
+const ULP={gid:null};
+function ulPrepara(){if(!UL.pode()||rvxLeve()||G.sim||G.scr!="p"||ULP.gid===G.gid)return;const gid=ULP.gid=G.gid,cs=[...new Set(G.u.map(u=>u.c))],F=[],por=f=>F.push(f),querem=new Set();
+ const ult=(cod,z)=>{const d=ULX[cod];if(!d)return;querem.add(d[0]+":"+d[1]+":"+(z||0));por(()=>ulMotor(cod,z))};
+ cs.forEach(c=>{Object.keys(UFXCOD).concat(Object.keys(ULSO)).forEach(k=>{if(k.split("|")[0]===c){const cod=UFXCOD[k]||ULSO[k];ult(cod,cod=="gg3"?6:0)}});({g2:["g2R"],tu:["tuR"],eren:["erVolta"],madoka:["mdR","mdD"],sayaka:["sayT"]}[c]||[]).forEach(x=>ult(x));
+  const z={kf:"zkf",gi:"zgi",zeke:"zzk",sayaka:"zsy"}[c];if(z){querem.add("v11:"+z+":0");por(()=>UL.motor("v11",z,0,1280,720))}});
+ const ST=[];let tx="";cs.forEach(c=>{const K=C[c];tx+=JSON.stringify([(K.sk||[]).map(s=>[s.t,s.t2]),K.ps&&K.ps.t,K.ps2&&K.ps2.t])});tx=tx.toUpperCase();ULST.forEach(k=>{const n=typeof NM!="undefined"&&NM[k];if(k=="CARGA_X"?tx.includes("CARGA EXPLOSIVA"):n&&tx.includes(String(n).toUpperCase()))ST.push(()=>UL.motor("status",k,0,...(ULTAM[0]<1600?[448,448]:[640,640])))});for(let i=1;ST.length;i+=3)F.splice(i,0,...ST.splice(0,2));/* intercala: os buffs aparecem o tempo todo e são leves */
+ for(const [id,p] of UL.MOT)if(!id.startsWith("status:")&&!querem.has(id)&&p.x&&!p.x.uso){UL.MOT.delete(id);try{p.x.e.dispose()}catch(e){}}
+ const livre=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):setTimeout(f,120);
+ (function vai(){if(ULP.gid!==gid||G.gid!==gid||!UL.pode()||!F.length)return;const f=F.shift();Promise.resolve().then(f).catch(()=>{}).then(()=>livre(vai))})()}
+{const _z=zaCheck;zaCheck=function(){const r=_z.apply(this,arguments);try{ulPrepara()}catch(e){}return r}}
+/* confere já ao abrir se o aparelho libera a placa, para a opção Gráfico dizer a verdade */
+function ulConfere(){const p=()=>document.querySelectorAll(".gfxr").forEach(gfxPinta);if(window.GFX==="ultra"&&navigator.gpu)UL.dev().then(p,p);else p()}
+setTimeout(ulConfere,0);
+const ULAR={"js":"media/1897a0d974511ac82c533721470bafd7.js","maria":"media/b77889f2ab331bb564c483d4c9c1375b.json","cell":"media/8c02ff615863fffad790f8a18feeab7f.json","konoha":"media/a05149848424360137581de0a0e1f775.json","carth":"media/4d6736a549a81c0b04fb9ace1e895bb3.json","aincrad":"media/3f2c62657df8f0efa58522203b1a6294.json","makai":"media/cdacb88f5b364c3d5db8ceffaa61b6e3.json"};
+/* ===== a224: campos com clima e destruição (Gráfico Ultra) =====
+   Só visual: o clima troca a cada 6 turnos ou 20% do HP dos dois times em dano, o campo se quebra conforme o dano entra
+   (cura não conserta) e, quando a regra do campo age, ele reage. No Médio e no Leve fica a imagem parada de sempre. */
+const AR={a:null,cv:null,k:"",id:null,t:0,dano:0,vis:0,hpt:600,hp:[],esc:1,med:[],pul:0,voo:0,ri:-9e9,lado:0,cl:-1,vez:0,t0:0,ult:0,desde:0,ruim:{},lento:0};
+try{if(localStorage.getItem("ul_ar"))AR.lento=1}catch(e){}
+const ARNT=["noite","viol","temp","chuva","silencio","nevoa","julg"];/* climas em que a arte já é escura: o véu alivia */
+const arPode=()=>!AR.lento&&G.scr=="p"&&!!ULAR[G.cf]&&!AR.ruim[G.cf]&&UL.pode()&&!rvxLeve();
+const arAgora=()=>(performance.now()-AR.t0)/1000+7,arDes=()=>Math.min(1,AR.vis/(AR.hpt*.5))**.8;/* metade do HP dos dois times em dano = campo todo destruído */
+const arMeu=()=>G.online&&G.me===1?1:0,arLado=s=>s===arMeu()?0:1;/* o jogador joga sempre pelo lado esquerdo */
+/* dano da partida até agora: soma o HP que cada um perdeu; guardado na aba para recarregar a página não consertar o campo */
+function arConta(){const id=String(G.gid||""),U=G.u||[];
+ if(AR.id!==id||G.t+1<AR.t){let v=null;try{v=JSON.parse(sessionStorage.getItem("ul_ar")||"null")}catch(e){}const m=v&&id&&v.id===id&&v.t<=G.t+1;
+  AR.id=id;AR.dano=AR.vis=m?v.d:0;AR.hpt=m?v.h:Math.max(1,U.reduce((a,x)=>a+(x.sb?0:x.mx||0),0));AR.hp=[];AR.novo=1}
+ AR.t=G.t;let mudou=0;U.forEach((x,i)=>{if(x.sb)return;const a=AR.hp[i],h=Math.max(0,x.hp||0);if(a!=null&&h<a){AR.dano+=a-h;mudou=1}AR.hp[i]=h});
+ if(mudou)try{sessionStorage.setItem("ul_ar",JSON.stringify({id,t:G.t,d:AR.dano,h:AR.hpt}))}catch(e){}}
+const arClima=()=>Math.min(ANIMAR.ARENAS[AR.k].ordem.length-1,Math.floor(Math.max(0,G.t-1)/6+AR.vis/(AR.hpt*.2)));
+function arSegue(dur){if(!AR.a)return;const i=arClima();if(i===AR.cl)return;AR.cl=i;const k=ANIMAR.ARENAS[AR.k].ordem[i];AR.a.clima(k,arAgora(),dur);AR.veu.classList.toggle("nt",ARNT.includes(k))}
+function arGolpe(n,s){arConta();const v=Math.min(AR.dano,AR.vis+n);if(!AR.a){AR.vis=v;return}AR.vis=v;AR.a.golpe(arAgora(),arDes(),arLado(s),Math.min(1.4,.25+n/45));arSegue(5)}
+/* a regra do campo agiu: uma reação por vez */
+function arReage(cf,s){if(!AR.a||AR.k!==cf||G.cf!==cf)return;const A=ANIMAR.ARENAS[cf];if(!A.reacao||performance.now()-AR.ri<(A.dur||3)*1000)return;AR.lado=arLado(s);AR.ri=performance.now()}
+function arTam(){const W=innerWidth,H=innerHeight,k=Math.min(devicePixelRatio||1,1920/Math.max(W,H))*AR.esc,w=Math.max(320,Math.round(W*k)),h=Math.max(180,Math.round(H*k));if(AR.cv&&(AR.cv.width!==w||AR.cv.height!==h)){AR.cv.width=w;AR.cv.height=h}}
+function arFecha(){AR.vez++;AR.k="";const a=AR.a,cv=AR.cv,v=AR.veu;AR.a=AR.cv=AR.veu=null;document.body.classList.remove("arOn");if(cv)cv.remove();if(v)v.remove();if(a)try{a.fim()}catch(e){}}
+async function arAbre(){const k=G.cf,v=++AR.vez;AR.k=k;
+ try{if(!window.ANIMAR)await UL.um("js:arenas",()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=ULAR.js;s.onload=ok;s.onerror=()=>{s.remove();no(Error("arenas"))};document.head.append(s)}));
+  const [d,D]=await Promise.all([UL.dev(),fetch(ULAR[k]).then(r=>{if(!r.ok)throw Error("mídia "+r.status);return r.json()})]);if(v!==AR.vez)return;
+  const cv=document.createElement("canvas"),ve=document.createElement("div");cv.id="arC";ve.id="arV";cv.setAttribute("aria-hidden","true");AR.cv=cv;AR.esc=Math.min(innerWidth,innerHeight)<560?.8:1;arTam();
+  arConta();const i=arClima(),a=await ANIMAR.arena(d,cv,D,k,ANIMAR.ARENAS[k].ordem[i]);if(v!==AR.vez){a.fim();return}
+  Object.assign(AR,{a,veu:ve,cl:i,t0:performance.now(),ri:-9e9,med:[],pul:0,voo:0,ult:0,desde:performance.now()+6000});ve.classList.toggle("nt",ARNT.includes(ANIMAR.ARENAS[k].ordem[i]));
+  a.golpe(-99,arDes(),0,0);d.lost.then(()=>{if(AR.a===a)arFecha()});document.body.append(cv,ve);a.quadro(arAgora(),-1,0);requestAnimationFrame(()=>{if(AR.a===a)document.body.classList.add("arOn")});requestAnimationFrame(arLaco)
+ }catch(e){if(v!==AR.vez)return;AR.ruim[k]=1;try{console.warn("ultra campo",k,e)}catch(_){}arFecha()}}
+function arLaco(now){if(!AR.a)return;requestAnimationFrame(arLaco);const dt=AR.ult?now-AR.ult:0;AR.ult=now;if(AR.voo>1||G.g2v)return;/* o vídeo da ultimate cobre a tela */
+ /* se o aparelho não acompanha, a arena baixa a resolução; se nem assim, volta a imagem parada */
+ if(now>AR.desde&&dt>0&&dt<250&&!ULT.raf&&AR.med.push(dt)>=45){const m=AR.med.sort((a,b)=>a-b)[22];AR.med=[];AR.pul=m>19.5?AR.pul+1:0;
+  if(AR.pul>1){AR.pul=0;if(AR.esc>.45){AR.esc*=.8;arTam()}else if(m>45){AR.lento=1;try{localStorage.setItem("ul_ar","1")}catch(e){}return arFecha()}}}
+ const q=(now-AR.ri)/1000,G_=ANIMAR.ARENAS[AR.k],a=AR.a,f=()=>{if(AR.a===a)AR.voo--};try{a.quadro(arAgora(),q>=0&&q<(G_.dur||3)?q:-1,AR.lado);AR.voo++;a.device.queue.onSubmittedWorkDone().then(f,f)}catch(e){AR.ruim[AR.k]=1;arFecha()}}
+function arTick(){try{if(!arPode()){if(AR.k)arFecha();return}if(AR.k!==G.cf){if(AR.k)arFecha();arAbre();return}
+ arConta();if(!AR.a)return;if(AR.novo){AR.novo=0;AR.a.golpe(arAgora(),arDes(),0,0);AR.cl=-1;arSegue(2)}
+ if(AR.vis<AR.dano&&Date.now()>RVXTL+500&&!G.g2v&&!UFXS.on){const n=AR.dano-AR.vis;AR.vis=AR.dano;AR.a.golpe(arAgora(),arDes(),0,Math.min(.6,n/90))}arSegue(5)}catch(e){try{console.warn("ultra campo",e)}catch(_){}}}
+if(typeof document!="undefined"&&document.body){setInterval(arTick,400);addEventListener("resize",arTam)}
+{const _d=RVXF.dano,_p=RVXF.pinga,_q=RVXF.derrota,lado=e=>G.u[e.i]?G.u[e.i].s:1;
+ RVXF.dano=e=>{if(e.n>0)arGolpe(e.n,lado(e));return _d(e)};
+ RVXF.pinga=e=>{if(e.n>0&&!e.mx)arGolpe(e.n,lado(e));return _p(e)};
+ RVXF.derrota=e=>{const s=lado(e);arReage("konoha",s);arReage("aincrad",s);return _q(e)}}
+/* Muralha Maria: o começo do turno tira HP máximo; a reação espera os efeitos do turno que acabou */
+{const _b=begin0,tira=()=>G.u.reduce((a,x)=>a+(x.mrP||0),0);begin0=function(){if(G.sim||G.cf!="maria")return _b.apply(this,arguments);const s=G.cur,a=tira(),r=_b.apply(this,arguments);if(tira()>a)setTimeout(()=>setTimeout(()=>arReage("maria",s),Math.min(9000,Math.max(0,RVXTL-Date.now()-300))),80);return r}}
+{const _r=run;run=function(){const s=G.cur,n=!G.sim&&G.cf=="makai"?G.q.filter(a=>fk(a.u)>0).length:0,r=_r.apply(this,arguments);if(n)setTimeout(()=>arReage("makai",s),60);return r}}
+{const _p=pick;pick=function(u,i){try{if(!G.sim&&cfBloq(u,C[u.c].sk[i]))arReage("carth",u.s)}catch(e){}return _p.apply(this,arguments)}}
+const PVM3={"js":"media/2d45561b395b91d02db6cabf20351999.js","img":"media/0a5a362beca1780be79275406728e836.json","par":{"torre":"media/56e7344604555a0685cd3d9599007df3.jpg","boss":"media/32fd6643e251b518c45079a7e79b9497.jpg","portao":"media/7cdf030615cce240f628cf9bd07da7c3.jpg","mascara":"media/66b580f46dd9947934a28a52869e1c3d.jpg","sobre":"media/69abacb330cdd4b9548bfdc190faa844.jpg","mut":"media/22d40f8ba4656fc2b3695918781d6c15.jpg","dia":"media/4958ffcaf27a737ebb94f05c7cf11816.jpg","sorteio":"media/725d644f0b4196ae274291d168e23f90.jpg","espelho":"media/e0e2cf20567ed8be5a83097517ecb9da.jpg"}};
+/* ===== a225: lobbies novos do Modo PvE ===== cenas e interface num arquivo à parte (window.PV3), que só baixa ao abrir um modo.
+   No Ultra a cena é 3D; no Médio, no Leve ou sem WebGPU, a mesma tela usa a imagem parada. Se o arquivo não carregar, vale a tela antiga. */
+const PV3L={ruim:0,gpu:{},pega:null},pv3=()=>window.PV3&&window.PV3.modo?window.PV3:null;
+const pv3Tx=t=>String(t).replace(/\bbots\b/g,"adversários").replace(/\bbot\b/g,"adversário").replace(/\bBots\b/g,"Adversários").replace(/\bBot\b/g,"Adversário");
+const pv3Time=()=>{try{const v=JSON.parse(localStorage.getItem("za_pve_time")||"null");return Array.isArray(v)&&v.length===4&&v.every(k=>k&&C[k])?v:null}catch(e){return null}};
+/* o que a tela antiga mostrava (recorde, recompensa e botões) vem da mesma função */
+function pv3Dados(m,H){const f=()=>{const v=pv3();if(v)v.atualiza()};f.dados=1;const D=pvCartao(m,H,f);return{rec:pv3Tx(D.rec),pr:pv3Tx(D.pr),bt:D.bt.map(b=>[pv3Tx(b[0]),b[1],b[2]])}}
+/* resultado conferido no servidor: os textos e prêmios de sempre, com a abertura do modo no lugar das cartas */
+function pv3Resultado(p){let X=null;PV3L.pega=P=>{X=P};try{pv3Res(p)}finally{PV3L.pega=null}if(!X)return{itens:[],painel(){}};
+ const I=X.itens||[],R=X.res||{},xp=(p.xp&&p.xp.ganho)||0;return{titulo:X.titulo,xp,itens:I,feitos:(R.feitos||[]).filter(f=>!/EXP/.test(f[1])).map(f=>[pv3Tx(f[0]),pv3Tx(f[1])]),
+  painel(){cerAbre(Object.assign({},X,{itens:p.estado==="v"&&I.length?[]:I,res:Object.assign({},R,{titulo:pv3Tx(R.titulo||""),feitos:(R.feitos||[]).map(f=>[pv3Tx(f[0]),pv3Tx(f[1]),f[2]]),nota:(R.nota||[]).map(pv3Tx),botoes:(R.botoes||[]).map(b=>[pv3Tx(b[0]),b[1]])})}))}}}
+const PV3A={img:k=>IMG[k]||"",nome:k=>shn(k),esc:t=>escH(String(t==null?"":t)),num:v=>fnum(v),leve:()=>cerLeve(),ultra:()=>UL.pode()&&!cerLeve(),dev:()=>UL.dev(),ruim:PV3L.gpu,nomes:PVN,icones:PVIC,
+ elenco:()=>ROS.filter(k=>C[k]&&IMG[k+"_f"]),hub:()=>PVE.hub,conta:()=>pvOn(),fora:()=>G.scr!=="pve",dados:pv3Dados,campo:pvCampo,regraIcone:r=>PVREG[r]||"ui_coroa",meuTime:pv3Time,vis:it=>cerVis(it),equipado:cerEquipado,equipavel:cerEquipavel,equipa:cerEquipa,resultado:pv3Resultado,
+ aviso:()=>!pvOn()?"<b>Entre com a sua conta.</b> No Modo PvE, os recordes e as recompensas ficam guardados no servidor.":PVE.erro==="desligado"?"O Modo PvE está desligado agora.":PVE.erro?"Modo PvE indisponível agora. Confira a conexão e abra de novo.":"Carregando…",
+ como:m=>({regras:(PVC[m]||[]).map(pv3Tx),maestria:"Maestria em toda luta: "+PVMX.vit+" na vitória, "+PVMX.der+" na derrota, +"+PVMX.mvp+" para o MVP e +"+PVMX.svp+" para o SVP."+(PVRKD[m]?" O ranking mostra os 100 primeiros que completaram; a posição não muda as recompensas.":"")}),
+ som:q=>{if(q==="sai")try{sfx(CERSOM.vira)}catch(e){}},
+ async carrega(){if(!pvOn())return;try{await pvReenvia()}catch(e){}await pvHubLer();for(let i=0;i<40&&PVE.em;i++)await new Promise(r=>setTimeout(r,250))},
+ sai:m=>{MSUB="dsf";MSEL=Math.max(0,PVMS.indexOf(m));showMenu()},troca:m=>showDesafios(m)};
+{const _s=showDesafios,velha=(m,res)=>{_s(m);if(res){delete res._p3;setTimeout(()=>pvResultado(res),250)}};
+ showDesafios=function(m){m=m||PVE.modo;if(!PVN[m]||PV3L.ruim)return _s.apply(this,arguments);PVE.modo=m;G.scr="pve";MSUB=null;
+  const F=PVE.fim,r=F&&F.st==="ok"&&F.r&&F.r.pve,v=pv3();let res=null;if(r&&!F.p3&&r.modo===m){F.p3=1;F.visto=1;r._p3=1;res=r}
+  if(v&&v.modo===m&&!res){(async()=>{await PV3A.carrega();if(pv3())pv3().atualiza()})();return}
+  if(!v||!document.querySelector(".p3pg #pv3")){const w=pgShell(PVN[m],"msn dsfn p3pg");const h=mk("div","p3host");w.append(h);PV3A.host=h;zHud()}
+  const t=PV3L.n=(PV3L.n||0)+1,vai=()=>{if(t===PV3L.n&&G.scr==="pve"&&PV3A.host.isConnected)window.PV3.abre(Object.assign({midia:PVM3},PV3A),m,res).catch(e=>{try{console.warn("lobby",e)}catch(_){}PV3L.ruim=1;window.PV3.fecha();if(G.scr==="pve")velha(m,res)})};
+  if(window.PV3)return vai();
+  UL.um("js:pve",()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=PVM3.js;s.onload=ok;s.onerror=()=>{s.remove();no(Error("lobby"))};document.head.append(s)})).then(vai,()=>{if(t===PV3L.n&&G.scr==="pve"){PV3L.ruim=1;velha(m,res)}})}}
+{const _c=cerAbre;cerAbre=function(P){if(PV3L.pega)return PV3L.pega(P);return _c.apply(this,arguments)}}
+const pv3Res=pvResultado;pvResultado=function(p){if(p&&p._p3)return;return pv3Res.apply(this,arguments)};
+/* Boss rush: a escolha da melhoria acontece dentro do lobby */
+{const _u=pvEscolheUp;pvEscolheUp=function(D,done){const v=pv3();if(!v||v.modo!=="boss")return _u.apply(this,arguments);let of=D.of,up=D.up||{};
+ const abre=()=>{const L=(of.ops||[]).filter(k=>PVUP[k]);pv3().melhoria({sub:(of.n?"Chefe "+of.n+" de 5 vencido. ":"Antes do primeiro chefe. ")+"A melhoria vale até o fim da corrida.",rr:!!of.rr,ops:L.map(k=>[PVUP[k][0],PVUP[k][1],PVUP[k][2],+up[k]?"Você já tem "+up[k]+"×":(PVUPMAX[k]||1)>1?"Acumula":""])},{
+  escolhe:async i=>{const k=L[i],r=await pvRpc("pve_melhoria",{p_acao:"escolher",p_k:k});if(r&&(r.ok||r.motivo==="sem_oferta")){if(r.ok)zToast(PVUP[k][1]+": escolhida.");return()=>{if(done)done(r)}}zToast(PVUPERR[r&&r.motivo]||"Não deu para escolher agora. Tente de novo.");return null},
+  sorteia:async()=>{const r=await pvRpc("pve_melhoria",{p_acao:"sortear"});if(r&&r.of){of=r.of;up=r.up||up}if(!r||!r.ok)zToast(PVUPERR[r&&r.motivo]||"Não deu para sortear agora.");if(pv3())abre()},
+  depois:()=>{if(pv3())pv3().atualiza()}})};abre()}}
+
 
 
 /* ===== a99: CLASH (14/12) — duas ultimates de dano do mesmo alcance e da mesma abrangência se enfrentam =====
@@ -18276,28 +21862,38 @@ function clEsp(c,i){const k=C[c]&&C[c].sk[i];if(!k||!(k.ult||k.zk)||CLFORA.has(c
    Sem sorteio (sem CRÍTICO por chance), sem ESQUIVA e sem ANULADOR, como no Clash. */
 let CLMED=null;
 /* área (dono, 15/12): vale o dano da ultimate naquele momento, o mesmo em todos os alvos; quando muda por alvo (cargas, dilaceração), o maior */
-function clBase(u,k,alvo,pre){const i=C[u.c].sk.indexOf(k),area=k.tg=="E",Ts=area?foes(u).filter(x=>x.alive):alvo?[alvo]:[];if(i<0||!Ts.length)return 0;
- let m=0;for(const t of Ts)m=Math.max(m,clBase1(u,k,t,pre,i,area));return m}
-function clBase1(u,k,t,pre,i,area){
+function clBase(u,k,alvo,pre,z){const i=C[u.c].sk.indexOf(k),area=k.tg=="E",Ts=area?foes(u).filter(x=>x.alive):alvo?[alvo]:[];if(i<0||!Ts.length)return 0;
+ let m=0;for(const t of Ts)m=Math.max(m,clBase1(u,k,t,pre,i,area,z));return m}
+function clBase1(u,k,t,pre,i,area,z){
  const S=snap(),Gs={cur:G.cur,q:G.q,sim:G.sim,bp:G.bp,ie:G.ie,nan:G.nan},Rn=Math.random,ti=G.u.indexOf(t),ui=G.u.indexOf(u);
  /* a fila inteira numa execução só (acúmulos do turno, como o do Mini Goku, contam); o dano da ultimate é a diferença com e sem ela */
  const med=q=>{rs(S);const U=G.u[ui],T=G.u[ti];if(!q.length)return 0;G.sim=1;G.bp=1;G.ie=1;G.nan=1;G.cur=U.s;const h0=T.hp;CLMED={u:U,t:T,d:0};G.q=q;run();return Math.max(CLMED.d,h0-Math.max(0,T.hp))};
- let d=0;try{Math.random=()=>.999;const P=(pre||[]).slice();d=Math.max(0,med(P.concat([{u,i,t:area?null:t}]))-med(P))}
+ let d=0;try{Math.random=()=>.999;const P=(pre||[]).slice();d=Math.max(0,med(P.concat([z?{u,i,t:area?null:t,z}:{u,i,t:area?null:t}]))-med(P))}
  catch(e){d=0}finally{CLMED=null;Math.random=Rn;rs(S);Object.assign(G,Gs)}return d}
 const clPre=a=>{const n=G.q.indexOf(a);return n>0?G.q.slice(0,n):null};
 /* a ultimate do defensor pode ser usada agora (mesmas travas do jogo: recarga, custo, atordoado, forma, Carthenon...) */
 function clOk(d,j){const S={cur:G.cur,q:G.q,bp:G.bp,me:G.me};try{G.cur=d.s;G.q=[];G.bp=1;if(G.online)G.me=d.s;return !!ok(d,j)}catch(e){return false}finally{Object.assign(G,S)}}
 function clCands(a){const u=a.u,e=clEsp(u.c,a.i);if(!e||!u.alive||has(u,"ATORD")||has(u,"CTRL"))return[];
  const alvos=e[1]?foes(u):[a.t].filter(x=>x&&x.alive&&x.s!=u.s),r=[];
- alvos.forEach(d=>C[d.c].sk.forEach((kd,j)=>{const f=clEsp(d.c,j);if(f&&f[0]==e[0]&&f[1]==e[1]&&clOk(d,j))r.push({d,j})}));return r}
+ const n=G.q.indexOf(a),usou=(d,j)=>n>0&&G.q.slice(0,n).some(x=>x.cl&&x.cl.ok&&x.cl.d===d&&x.cl.j===j);
+ alvos.forEach(d=>C[d.c].sk.forEach((kd,j)=>{const f=clEsp(d.c,j);if(f&&f[0]==e[0]&&f[1]==e[1]&&clOk(d,j)&&!usou(d,j))r.push({d,j})}));return r}
 /* recurso livre: o que sobra depois do custo das jogadas da fila (atacante) ou da ultimate (defensor)
    shortcut: avalia no começo do turno, antes das jogadas da fila; uma jogada que tire recurso antes da ultimate não entra na conta */
-function clLivre(lado,a,d,j){if(a){let k=0,z=0;G.q.forEach(x=>{const kk=C[x.u.c].sk[x.i];k+=ck(x.u,kk,x);z+=cz(x.u,kk,x)});return[Math.max(0,G.ki[lado]-k),Math.max(0,G.zk[lado]-z)]}
- const kd=C[d.c].sk[j];return[Math.max(0,G.ki[lado]-ck(d,kd,null)),Math.max(0,G.zk[lado]-cz(d,kd,null))]}
+let CLREF=null;
+function clPreso(lado,ref){let k=0,z=0;const n=ref?G.q.indexOf(ref):-1;if(n<0)return[0,0];G.q.slice(0,n).forEach(x=>{const R=x.cl;if(!R||!R.ok)return;if(x.u.s===lado){k+=R.inv[0][0];z+=R.inv[0][1]}
+  if(R.d&&R.d.s===lado){const kd=C[R.d.c].sk[R.j];k+=ck(R.d,kd,null)+R.inv[1][0];z+=cz(R.d,kd,null)+R.inv[1][1]}});return[k,z]}
+function clLivre(lado,a,d,j){const ref=a||CLREF||(CL&&CL.a),pr=clPreso(lado,ref);if(a){let k=0,z=0;G.q.forEach(x=>{const kk=C[x.u.c].sk[x.i];k+=ck(x.u,kk,x);z+=cz(x.u,kk,x)});return[Math.max(0,G.ki[lado]-k-pr[0]),Math.max(0,G.zk[lado]-z-pr[1])]}
+ const kd=C[d.c].sk[j];return[Math.max(0,G.ki[lado]-ck(d,kd,null)-pr[0]),Math.max(0,G.zk[lado]-cz(d,kd,null)-pr[1])]}
 /* quem joga por este aparelho: contra o bot, o lado 0; online, o assento */
 const clHumano=s=>G.online?s===G.me:!(G.bot&&s==1);
 function clModo(){if(G.sim||(G.tutp&&!(G.tutE>=5))||G.win!=null||RVXREM)return 0;/* Aprender jogando: o Clash entra a partir da etapa 5 */if(G.online)return clDb()&&G.me>=0&&G.cur===G.me&&oBotSeat()<0?1:0;return G.bot?1:0}
 /* chamado no começo do endTurn: abre o Clash da primeira ultimate da fila que tenha defensor possível */
+/* a199: refaz a fila como a conferência do servidor e tira o que ficou ilegal (dry: só conta) */
+function qSaneia(dry){const Q=(G.q||[]).slice(),s=G.cur;if(!Q.length)return 0;G.q=[];let n=0;
+ const mesmo=(p,q)=>(p||null)===(q||null),ts=v=>(v||[]).map(y=>G.u.indexOf(y)).sort((a,b)=>a-b).join(",");
+ for(const x of Q){const u=x.u;let bom=false;try{bom=!!u&&u.s===s&&opts(u).some(o=>o.i===x.i&&mesmo(o.t,x.t)&&ts(o.ts)===ts(x.ts)&&(o.z||0)===(x.z||0))}catch(e){}
+  if(bom)G.q.push(x);else n++}
+ if(dry)G.q=Q;return n}
 function clAntes(){if(RVXREM&&!G.sim)clConfere();if(CL&&!G.sim)return 1;/* um Clash por vez */if(!clModo())return 0;const s=G.cur;
  for(const a of G.q){if(a.cl||a.u.s!=s||!clEsp(a.u.c,a.i))continue;const cs=clCands(a);if(!cs.length){a.cl={nao:1};continue}clInicia(a,cs);return 1}
  return 0}
@@ -18337,7 +21933,7 @@ function clEfeitos(u,k,alvos,fim){const cod=typeof ufxCod=="function"?ufxCod(u.c
  const ix=alvos.map(x=>G.u.indexOf(x)).filter(x=>x>=0),eu=CL;ufxSeq({c:u.c},cod,G.gid,()=>{if(CL!==eu)return;/* outro Clash já começou: este acabou */if(clFora())return clAborta();fim()},{u:G.u.indexOf(u),c:u.c,n:k.n,cod,sg:null},{en:ix,al:[],vivosE:ix})}
 /* ---------- investimento secreto (30 s, os dois ao mesmo tempo) ---------- */
 function clLance(){CL.fase="lance";const s=CL.u.s,ds=CL.d.s;
- CL.base=[clBase(CL.u,CL.k,CL.a.t,clPre(CL.a)),clBase(CL.d,CL.kd,CL.u)];CL.livre=[clLivre(s,CL.a),clLivre(ds,null,CL.d,CL.j)];
+ CL.base=[clBase(CL.u,CL.k,CL.a.t,clPre(CL.a),CL.a.z),clBase(CL.d,CL.kd,CL.u)];CL.livre=[clLivre(s,CL.a),clLivre(ds,null,CL.d,CL.j)];
  [0,1].forEach(i=>{const lado=i?ds:s;if(!clHumano(lado)){const f=CLCFG.botInv[Math.max(0,Math.min(4,blv()))],L=CL.livre[i];CL.inv[i]=[Math.floor(L[0]*f),Math.floor(L[1]*f)];CL.ok[i]=1}});
  if(CL.ok[0]&&CL.ok[1])return clDesafio();
  const i=clHumano(s)?0:1;clLanceUI(i,Date.now()+CLCFG.lance,null)}
@@ -18357,7 +21953,9 @@ function clLanceUI(i,T,env){clAbre();const P=clPainel(),L=CL.livre[i],v=CL.inv[i
  P.querySelectorAll(".ecpm").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;v[j]=Math.max(0,Math.min(L[j],v[j]+(+b.dataset.d)));upd();
   /* online: o último valor válido fica guardado no servidor (vale se a conexão cair) */if(env){clearTimeout(tm);tm=setTimeout(()=>env(v[0],v[1],0),250)}});
  const fecha=()=>{if(!CL||CL.fase!="lance"||CL.ok[i])return;CL.ok[i]=1;clTimer(0);
-  if(env){clearTimeout(tm);env(v[0],v[1],1);P.className="clp";P.innerHTML="<p class='clk'>Escolha guardada</p><p class='clesp'>Aguardando o adversário…</p>";return}
+  if(env){clearTimeout(tm);P.className="clp";P.innerHTML="<p class='clk'>Enviando a escolha…</p><p class='clesp'>Aguardando o servidor…</p>";const id0=CL.id,vv=v.slice();let n=0;
+   const vai=()=>Promise.resolve(env(vv[0],vv[1],1)).then(r=>{if(!CL||CL.id!==id0)return;if(r&&r.__erro){if(++n<6)return void setTimeout(vai,1000);P.innerHTML="<p class='clk'>A escolha não chegou ao servidor</p><p class='clesp'>Vale o último valor que ele recebeu. Aguardando o adversário…</p>";return}
+    P.innerHTML="<p class='clk'>Escolha guardada</p><p class='clesp'>Aguardando o adversário…</p>"});vai();return}
   if(CL.ok[0]&&CL.ok[1])clDesafio()};
  ok.onclick=fecha;P.append(adv,ok);P.querySelector(".ecanel").append(clAnel(T,CLCFG.lance,fecha));upd()}
 /* relógio em anel (tela de investimento) */
@@ -18414,6 +22012,7 @@ function clAplica(u,a,t){const R=a.cl,d=R.d,kd=C[d.c].sk[R.j],s=u.s,ds=d.s;
  if(!R.win){log("Clash: EMPATE — ULTIMATES ANULADAS");return}
  const W=R.win>0?u:d,eW=R.win>0?clEsp(u.c,a.i):clEsp(d.c,R.j),alvos=eW[1]?foes(W):[R.win>0?(t&&t.alive?t:d):u];
  log("Clash: "+shn(W.c)+" venceu ("+R.dmg+" de dano "+CLTY[R.ty]+(eW[1]?" por alvo":"")+")");
+ if(!W.alive){log("Clash: "+shn(W.c)+" já tinha sido derrotado, sem dano");return}
  const su=G.su,ar=G.ar;G.su=W;G.ar=!!eW[1];alvos.filter(x=>x&&x.alive).forEach(x=>hit(W,x,R.dmg,R.ty,1));G.su=su;G.ar=ar}
 /* ---------- camada (dentro da batalha, fundo escurecido) ---------- */
 function clAbre(){let o=document.getElementById("clsh");if(!o){o=mk("div","");o.id="clsh";o.innerHTML="<canvas id='clshC' width='960' height='540'></canvas><div class='clp'></div>";document.body.append(o);CLX.liga(o.firstChild)}o.style.display="";return o}
@@ -18427,22 +22026,23 @@ function clRelogio(T,dur,fim){const w=mk("div","clrel","<b></b><i><s></s></i>");
   if(!ms){if(!feito){feito=1;fim()}return}CLT=requestAnimationFrame(tk)};CLT=requestAnimationFrame(tk);return w}
 /* ---------- partida contra o bot conferida no servidor: o Clash vai junto com a jogada e é refeito igual ---------- */
 /* no refazer (servidor ou aparelho do adversário) nada abre: confere se o Clash gravado é possível e aplica o mesmo resultado */
-function clConfere(){G.q.forEach(a=>{const R=a.cl;if(!R||!R.ok)return;const d=R.d,u=a.u;
+function clConfere(){try{G.q.forEach(a=>{CLREF=a;clConfere1(a)})}finally{CLREF=null}}
+function clConfere1(a){{const R=a.cl;if(!R||!R.ok)return;const d=R.d,u=a.u;
  const ruim=()=>{throw Error("clash invalido")};if(!d||!G.u.includes(d)||!u)ruim();
  const kd=C[d.c].sk[R.j],k=C[u.c].sk[a.i];
  if(!clCands(a).some(x=>x.d===d&&x.j===R.j))ruim();
- const B=[clBase(u,k,a.t,clPre(a)),clBase(d,kd,u)],L=[clLivre(u.s,a),clLivre(d.s,null,d,R.j)];
+ const B=[clBase(u,k,a.t,clPre(a),a.z),clBase(d,kd,u)],L=[clLivre(u.s,a),clLivre(d.s,null,d,R.j)];
  [0,1].forEach(i=>{const v=R.inv&&R.inv[i];if(!Array.isArray(v)||v.length!==2||v.some((x,j)=>!Number.isInteger(x)||x<0||x>L[i][j]))ruim()});
  if(![-1,0,1].includes(R.bon))ruim();const P=[0,1].map(i=>B[i]+5*R.inv[i][0]+10*R.inv[i][1]+(R.bon===i?20:0)),w=Math.sign(P[0]-P[1]);
  if(P[0]!==R.P[0]||P[1]!==R.P[1]||w!==R.win||R.dmg!==(w?Math.floor((P[0]+P[1])/2):0))ruim();
  const ty=w?(w>0?clEsp(u.c,a.i)[2]:clEsp(d.c,R.j)[2]):"";if((R.ty||"")!==ty)ruim();
- const S=R.id&&G.clFeito&&G.clFeito[R.id];if(S&&JSON.stringify([S.P,S.win,S.bon,S.dmg,S.ty,S.inv,S.u,S.j])!==JSON.stringify([R.P,R.win,R.bon,R.dmg,R.ty,R.inv.flat(),G.u.indexOf(d),R.j]))ruim()})}
+ const S=R.id&&G.clFeito&&G.clFeito[R.id];if(S&&JSON.stringify([S.P,S.win,S.bon,S.dmg,S.ty,S.inv,S.u,S.j])!==JSON.stringify([R.P,R.win,R.bon,R.dmg,R.ty,R.inv.flat(),G.u.indexOf(d),R.j]))ruim()}}
 /* ---------- online: o servidor guarda o investimento e o desafio; os aparelhos só mostram ---------- */
 const clDb=()=>typeof O!="undefined"&&O.db&&O.db.rpc&&O.code;
 async function clRpc(n,a){try{return await O.db.rpc(n,a||{})}catch(e){return{__erro:String(e&&e.message||e)}}}
 /* abre no aparelho de quem ataca; os outros (defensor e espectadores) entram pela sala */
 async function clOnInicia(a,cs){const u=a.u,k=C[u.c].sk[a.i],e=clEsp(u.c,a.i);
- const info={u:G.u.indexOf(u),i:a.i,alc:e[0],area:!!e[1],ty:e[2],base:clBase(u,k,a.t,clPre(a)),livre:clLivre(u.s,a),
+ const info={u:G.u.indexOf(u),i:a.i,alc:e[0],area:!!e[1],ty:e[2],base:clBase(u,k,a.t,clPre(a),a.z),livre:clLivre(u.s,a),
   cands:cs.map(x=>{const kd=C[x.d.c].sk[x.j];return{u:G.u.indexOf(x.d),j:x.j,base:clBase(x.d,kd,u),custo:cz(x.d,kd,null),ty:clEsp(x.d.c,x.j)[2],livre:clLivre(x.d.s,null,x.d,x.j)}})};
  const v=await clRpc("clash_abrir",{p_sala:O.code,p_seq:G.seq||0,p_info:info});
  if(!v||v.__erro||!v.id){clMarca({nao:1});CL=null;RFZ=0;G.holdT=0;return endTurn()}
@@ -18453,15 +22053,22 @@ function clOnDoc(d){if(!d||!d.cl||!d.cl.id||CL||G.scr!="p"||!G.online)return;con
  const k=C[u.c].sk[c.i];RFZ=1;CL={remoto:1,id:c.id,a:null,u,k,e:clEsp(u.c,c.i),gid:G.gid,papel:G.me===1-u.s?1:-1,fase:"video",inv:[[0,0],[0,0]],grad:[null,null],ok:[0,0]};
  clEspera(()=>clVideo(u,k,()=>{if(clFora())return clAborta();clOnLoop()}))}
 function clOnLoop(){if(clFora())return clAborta();const id=CL.id;
- clRpc("clash_estado",{p_id:id}).then(v=>{if(!CL||CL.id!==id)return;if(v&&!v.__erro)clOnFase(v);if(CL&&CL.id===id&&!CL.fimLoop)setTimeout(clOnLoop,600)})}
-function clOnFase(v){CL.v=v;const f=v.fase,i=CL.papel;if(CL.f===f&&f!="lance"&&f!="desafio")return;const nova=CL.f!==f;CL.f=f;CL.fase=f;
+ clRpc("clash_estado",{p_id:id}).then(v=>{if(!CL||CL.id!==id)return;
+  if(v&&!v.__erro){CL.falhaT=0;try{clOnFase(v)}catch(x){try{console.warn('[clash] fase',x)}catch(y){}}}
+  else{const t=Date.now();CL.falhaT=CL.falhaT||t;if(t-CL.falhaT>=45000)return clOnDesiste()}
+  if(CL&&CL.id===id&&!CL.fimLoop)setTimeout(clOnLoop,600)})}
+/* a200: o servidor do Clash não responde há 45 s: quem atacou segue sem o Clash, os outros esperam a jogada */
+function clOnDesiste(){if(!CL)return;try{zToast("A conexão com o Clash caiu. O turno segue sem o Clash.")}catch(e){}
+ if(CL.remoto||!CL.a){clSai();return}clMarca({nao:1});try{log(shn(CL.u.c)+": Clash cancelado (sem conexão)")}catch(e){}clFim()}
+function clRespFalha(P){return r=>{if(r&&r.__erro&&CL&&CL.fase=="oferta"){P.querySelectorAll("button").forEach(z=>z.disabled=false);try{zToast("A resposta não chegou ao servidor. Tente de novo.")}catch(e){}}}}
+function clOnFase(v){CL.v=v;const f=v.fase,i=CL.papel;if(!CL.d&&v.escolha&&v.escolha.u!=null&&G.u[v.escolha.u]){const e=v.escolha;CL.dI=e.u;CL.d=G.u[e.u];CL.j=e.j;CL.kd=C[CL.d.c].sk[e.j]}if(CL.f===f&&f!="lance"&&f!="desafio")return;const nova=CL.f!==f;CL.f=f;CL.fase=f;
  const nome=x=>escH(shn(x.c)),T=Date.now()+(v.resta||0);
  if(f=="oferta"&&nova){clAbre();const P=clPainel();
   if(i==1){clRpc("clash_oferta_vista",{p_id:CL.id});const area=v.info.area;
    P.innerHTML="<p class='clk'>"+(area?"Ultimate em área":"Ultimate individual")+" · "+(v.info.alc=="C"?"Corpo a corpo":"À distância")+"</p><h2>"+nome(CL.u)+" usa "+escH(CL.k.n)+"</h2><h3>"+(area?"Quem vai responder?":"Responder ao ataque?")+"</h3>";
    v.info.cands.forEach(x=>{const d=G.u[x.u],kd=d&&C[d.c].sk[x.j];if(!kd)return;const b=mk("button","clbt clresp","<img src='"+(IMG[d.c+"_f"]||"")+"' alt=''><span><b>Responder com "+nome(d)+"</b><small>"+escH(kd.n)+" · "+x.custo+" <img class='clic' src='"+(IMG.ui_zk||"")+"' alt='Essência'> · poder "+x.base+"</small></span>");
-    b.type="button";b.onclick=()=>{P.querySelectorAll("button").forEach(z=>z.disabled=true);clRpc("clash_responder",{p_id:CL.id,p_u:x.u,p_j:x.j,p_conf:{base:clBase(d,kd,CL.u),livre:clLivre(d.s,null,d,x.j)}})};P.append(b)});
-   const r=mk("button","clbt clrec","Recusar Clash");r.type="button";r.onclick=()=>{P.querySelectorAll("button").forEach(z=>z.disabled=true);clRpc("clash_responder",{p_id:CL.id,p_u:null,p_j:null,p_conf:null})};P.append(r);
+    b.type="button";b.onclick=()=>{P.querySelectorAll("button").forEach(z=>z.disabled=true);clRpc("clash_responder",{p_id:CL.id,p_u:x.u,p_j:x.j,p_conf:{base:clBase(d,kd,CL.u),livre:clLivre(d.s,null,d,x.j)}}).then(clRespFalha(P))};P.append(b)});
+   const r=mk("button","clbt clrec","Recusar Clash");r.type="button";r.onclick=()=>{P.querySelectorAll("button").forEach(z=>z.disabled=true);clRpc("clash_responder",{p_id:CL.id,p_u:null,p_j:null,p_conf:null}).then(clRespFalha(P))};P.append(r);
    P.append(clRelogio(Date.now()+CLCFG.oferta,CLCFG.oferta,()=>{}))}
   else{P.innerHTML="<p class='clk'>Clash</p><h2>"+nome(CL.u)+" usa "+escH(CL.k.n)+"</h2><p class='clesp'>Aguardando a resposta do adversário…</p>"}}
  if(f=="recusa"){CL.fimLoop=1;(G.clZ=G.clZ||[]).push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"nv"});
@@ -18478,8 +22085,9 @@ function clOnFase(v){CL.v=v;const f=v.fase,i=CL.papel;if(CL.f===f&&f!="lance"&&f
  if(f=="desafio"&&nova&&i<0){clAbre();clPainel().innerHTML="<p class='clk'>Clash</p><h2>Desafio em andamento</h2>"}
  if(f=="revela"){CL.fimLoop=1;const e=v.escolha;CL.dI=e.u;CL.d=G.u[e.u];(G.clFeito=G.clFeito||{})[CL.id]=Object.assign({inv:v.inv,u:e.u,j:e.j},v.res);CL.j=e.j;CL.kd=C[CL.d.c].sk[e.j];CL.base=v.base;
   CL.inv=[[v.inv[0],v.inv[1]],[v.inv[2],v.inv[3]]];CL.grad=v.nota.slice();CL.des=v.des;CL.res=v.res;
-  const fim=()=>{if(clFora())return clAborta();(G.clZ=G.clZ||[]).push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"tudo"});
+  let fim=()=>{if(clFora())return clAborta();(G.clZ=G.clZ||[]).push({t:C[CL.u.c].n+" usa "+CL.k.n,m:"tudo"});
    if(CL.remoto)return clDepois(clSai);const R=CL.res,id=CL.id;clDepois(()=>{/* a fila é refeita só agora: a sala pode ter sido atualizada durante a animação */clMarca({ok:1,j:CL.j,inv:CL.inv,P:R.P,win:R.win,bon:R.bon,dmg:R.dmg,ty:R.ty});clFim();clRpc("clash_aplicado",{p_id:id})})};
+  {const f0=fim,id0=CL.id;let foi=0;fim=()=>{if(foi)return;foi=1;f0()};setTimeout(()=>{if(CL&&CL.id===id0&&CL.fase=="revela")fim()},25000)}
   clAbre();clPainel().style.display="none";if(!ufxOk()||rvxLeve())return clCurta(fim);
   document.getElementById("clsh").classList.add("clfilme");CLX.filme(clCena(),fim);
   if(innerHeight>innerWidth)setTimeout(()=>{if(CL&&CL.fase=="revela")clResumo(clPainel(),clCena(),1)},4500)}}
@@ -18511,7 +22119,7 @@ function score(t,i){
  if(t<.9)return 0;
  if(t>=3.5)return cap;
  if(t<2.94){const u=(t-.9)/2.04;return Math.max(0,Math.floor(common*(u+.035*Math.sin(u*Math.PI*4)*(i?1:-1))))}
- return Math.min(cap-1,common+Math.floor((cap-common)*soft((t-2.94)/.56)))
+ return Math.max(0,Math.min(cap-1,common+Math.floor((cap-common)*soft((t-2.94)/.56))))
 }
 function gradeText(i){const n=grades[i];if(n==null)return '';if(n>=100000)return 'Não concluiu';return mode?'Erro médio   '+fmt((n/30).toFixed(1))+'%':fmt((n/1000).toFixed(2))+' s'}
 function draw(t){
@@ -19035,7 +22643,7 @@ function para(){cancelAnimationFrame(raf);raf=0;Q=null}
 function filme(cn,fim){cancelAnimationFrame(raf);Q=null;if(field)field.classList.remove('clcheio');v=cn.v;area=cn.area;IDS=cn.ids;names={};cn.ids.forEach((k,i)=>names[k]=cn.nomes[i]);ROT=cn.rot;VENC=cn.venc;bonus=cn.bonus;grades=cn.grades;mode=cn.mode;waiting=false;finishAt=0;TEAMS=cn.times;
  result={sides:cn.sides,totals:cn.totals,win:cn.win,damage:cn.damage,type:cn.type,range:cn.v>=5?1:0};
  const t0=performance.now();let feito=0;
- const tk=n=>{if(!field||!field.isConnected)return;const e=(n-t0)/1000;let t=Math.min(6+ENTRA-.74,e<ENTRA?e:ENTRA+(e-ENTRA)*1.6);/* impacto 1,6x mais rápido (dono, 15/12) */const H=tamanho(),lw=Math.round(960*ESC),lh=Math.round(540*ESC);if(layer.width!==lw||layer.height!==lh){layer.width=lw;layer.height=lh}c.setTransform(ESC,0,0,ESC,0,0);draw(t);const s=Math.min(1,H/540),w=960*s,h=540*s;
+ const tk=n=>{if(!field||!field.isConnected)return;const e=(n-t0)/1000;let t=Math.min(6+ENTRA-.74,e<ENTRA?e:ENTRA+(e-ENTRA)*1.6);/* impacto 1,6x mais rápido (dono, 15/12) */const H=tamanho(),lw=Math.round(960*ESC),lh=Math.round(540*ESC);if(layer.width!==lw||layer.height!==lh){layer.width=lw;layer.height=lh}c.setTransform(ESC,0,0,ESC,0,0);try{draw(t)}catch(x){try{console.warn('[clash] desenho',x)}catch(y){}}const s=Math.min(1,H/540),w=960*s,h=540*s;
   gc.clearRect(0,0,960,H);gc.drawImage(layer,(960-w)/2,(H-h)/2,w,h);
   if(t>=6+ENTRA-.74){if(!feito){feito=1;setTimeout(fim,900)}return}raf=requestAnimationFrame(tk)};raf=requestAnimationFrame(tk)}
 /* ---------- desafios ---------- */
@@ -19049,7 +22657,7 @@ function joga(des,nome,cb){cancelAnimationFrame(raf);try{['400 16px ClLuna','700
 function comeca(){const t=performance.now();Object.assign(Q,{fase:'joga',t,step:0,points:0,penalty:0,at:t+850,flash:0,spot:-1})}
 function finishQ(value){const q=Q;Q=null;cancelAnimationFrame(raf);raf=0;if(gc){gc.setTransform(1,0,0,1,0,0);gc.clearRect(0,0,field.width,field.height)}q.cb(Math.round(value))}
 const durationQ=()=>Q.mode?8500:7000;
-function expiredQ(t){if(t-Q.t<durationQ())return false;finishQ(((Q.mode?3:6)-Q.step)*100000+Q.penalty+Q.points*(Q.mode?10:1));return true}
+function expiredQ(t){if(t-Q.at<durationQ())return false;finishQ(((Q.mode?3:6)-Q.step)*100000+Q.penalty+Q.points*(Q.mode?10:1));return true}
 function qpos(t){return .5-.5*Math.cos(Math.max(0,t-Q.at)*(.0031+Q.step*.00065))}
 function tapQ(t,id){const q=Q;if(!q||q.fase!='joga'||expiredQ(t)||t<q.at)return;q.flash=t+240;q.spot=id;
  if(!q.mode){q.good=id===q.step;if(!q.good){q.penalty+=500;return}if(++q.step===6)finishQ(t-q.at+q.penalty)}
@@ -19092,7 +22700,7 @@ function showQ(t){field.classList.toggle('clcheio',Q.fase!='pronto'&&!Q.mode);co
     lab('Toque de 1 a 6 em ordem.',230,300,18);lab('Vence quem terminar mais rápido.',230,326,18);lab('Você tem 7 s. Cada erro soma 0,5 s.',230,369,16,EC.dim,'center',false)}
    acao('Começar agora',396);lab('Início automático em '+sec+' s',230,480,15,EC.dim,'center',false)})
  }else{
-  let dt=t-q.t-850,flash=t<q.flash,accent=flash?(q.good?green:redc):blue,clock=Math.max(0,durationQ()-t+q.t);
+  let dt=t-q.t-850,flash=t<q.flash,accent=flash?(q.good?green:redc):blue,clock=Math.max(0,Math.min(durationQ(),durationQ()-t+q.at));
   box(0,0,960,7*k,'#ffdb9433',0);box(0,0,960*clock/durationQ(),7*k,clock<1700?'#ff8f7a':EC.ac,0);
   if(!mode){
    /* a109: arena do Rastro de Energia do dono, em tela cheia e em pixels da tela */
@@ -19122,7 +22730,7 @@ function showQ(t){field.classList.toggle('clcheio',Q.fase!='pronto'&&!Q.mode);co
 /* a109: tela de VS. ROSTO[c] = [centro x, centro y, largura do rosto], frações da arte grande (_h), achadas
    comparando o rosto do jogo (_f) com a arte. O rosto fica com 150 de altura, sem esticar, e as pontas somem no escuro. */
 const ENTRA=2.74,ROSTO={"a17":[0.475,0.283,0.217],"ab":[0.608,0.175,0.233],"ar":[0.5,0.36,0.417],"armin":[0.564,0.142,0.283],"beast":[0.469,0.215,0.233],"bj":[0.506,0.115,0.15],"black":[0.514,0.129,0.333],"bo":[0.519,0.175,0.233],"cl":[0.5,0.173,0.4],"eren":[0.45,0.256,0.25],"g2":[0.425,0.221,0.267],"gbk":[0.544,0.456,0.35],"gd":[0.5,0.196,0.217],"gg":[0.344,0.331,0.417],"gi":[0.475,0.15,0.233],"gu":[0.506,0.15,0.2],"hange":[0.503,0.163,0.283],"jw":[0.464,0.192,0.267],"kf":[0.494,0.171,0.267],"kir":[0.533,0.3,0.3],"lv":[0.472,0.3,0.233],"mg":[0.458,0.342,0.3],"mik":[0.469,0.131,0.283],"mv":[0.619,0.329,0.267],"nar":[0.475,0.254,0.3],"rd":[0.581,0.131,0.233],"sak":[0.45,0.204,0.217],"sas":[0.517,0.306,0.2],"tr":[0.447,0.15,0.217],"tu":[0.483,0.208,0.267],"za":[0.5,0.25,0.217],"zeke":[0.472,0.294,0.233]},PAIN={};
-function painel(id,d,col){const im=art[id+'_b'];if(!im)return sprite(id+'_f',pt(-d*40,0),190,190);
+function painel(id,d,col){const im=art[id+'_b'];if(!im){const f=art[id+'_f'];if(f)c.drawImage(f,-d*40-95,-95,190,190);return}
  let cv=PAIN[id];if(!cv){const f=ROSTO[id]||(typeof ULQF!="undefined"&&ULQF[id])||[.5,.22,.25],iw=im.naturalWidth,ih=im.naturalHeight,k=Math.min(1.2,150/(f[2]*iw)),w=Math.round(iw*k),h=Math.round(ih*k);
   cv=PAIN[id]=document.createElement('canvas');const q=2;cv.width=w*q;cv.height=h*q;const x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,w*q,h*q);
   x.globalCompositeOperation='destination-in';const gr=x.createLinearGradient(0,0,w*q,0);gr.addColorStop(0,'#0000');gr.addColorStop(.16,'#000');gr.addColorStop(.84,'#000');gr.addColorStop(1,'#0000');x.fillStyle=gr;x.fillRect(0,0,w*q,h*q);
