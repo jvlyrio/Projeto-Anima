@@ -4,15 +4,13 @@
 
 .zlem{display:flex;flex-direction:column;gap:8px}.zlem input{background:#0b1020;border:1.5px solid #ffffff44;color:#fff;border-radius:10px;padding:11px 12px;font:600 16px system-ui;text-align:center;width:100%;box-sizing:border-box}
 .zlem input:focus{outline:none;border-color:#ffd23f}.zlem .nkok{padding:10px;font-size:14px}
-.zlcont{width:100%;margin-top:6px;background:transparent;color:#ffd23f;border:1.5px solid #ffd23f;border-radius:10px;padding:10px;font:800 14px system-ui;cursor:pointer}
 .zacc{display:flex;flex-direction:column;gap:8px;text-align:left}.zacc .zlem input{text-align:left}
 .zlst{margin:0;font-size:13.5px;line-height:1.45;color:#e6ecf8}.zlsm{margin:2px 0;font-size:12.5px;color:#9fb3e0}
 .zlother summary{cursor:pointer;color:#9fb3e0;font-size:13px;margin:6px 0}
 
 /* chave de convite (entrada e conta esperando chave) */
 .zlchave input{letter-spacing:.08em;text-transform:uppercase;font:800 17px ui-monospace,Menlo,Consolas,monospace}
-.zlok{color:#7dffb0}.nkbox .zlaviso{margin:0;color:#ff9b8f;font-weight:700}.zlgw{display:flex;flex-direction:column;gap:8px}.zlgw[hidden],.zlnova[hidden],.zlja[hidden],.zlchave[hidden]{display:none}
-.zlja{margin-top:2px}
+.nkbox .zlaviso{margin:0;color:#ff9b8f;font-weight:700}
 
 /* painel das chaves (admin) */
 #zchp{position:fixed;inset:0;z-index:130;background:radial-gradient(ellipse at center,#0b1f3a,#03060d) fixed #03060d;overflow-y:auto;overscroll-behavior:contain;padding:14px}

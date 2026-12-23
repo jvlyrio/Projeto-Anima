@@ -234,7 +234,6 @@
     return {};
   }
   // Primeira tela (estilo jogo de celular). Retorna true se ela ficou na tela.
-  // Conta nova: a chave de convite abre o botão do Google. Quem já tem conta entra direto.
   window.ZLOGIN = function (after) {
     if (USER && !USER.is_anonymous) return false;
     if (document.getElementById("nkm")) return true;
@@ -244,34 +243,13 @@
     if (bloq) bx.append(el("p", "nker zlaviso", "Esta conta foi bloqueada e não pode mais entrar."));
     else if (ERRURL === "erro") bx.append(el("p", "nker zlaviso", "Não foi possível entrar agora. Tente de novo."));
     var col = el("div", "zlcol");
-    /* conta nova: chave primeiro */
-    var nova = el("div", "zlnova");
-    nova.append(el("p", "zlst", "Para criar a sua conta, digite a sua <b>chave de convite</b>."));
-    var f = chaveForm("Usar chave", async function (cod) {
-      var r = await convChecar(cod);
-      if (r && r.ok) { chaveGuardada(cod); abreGoogle(true); return { ok: true } }
-      return r;
+    /* conta nova e conta antiga entram pelos mesmos botões: não precisa mais de chave (23/12) */
+    PROV.forEach(function (p) {
+      var g = provBtn(p, "Entrar com " + (p === "google" ? "Google" : "Discord"));
+      g.onclick = function () { sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: HOME } }) };
+      col.append(g);
     });
-    nova.append(f);
-    var gw = el("div", "zlgw"); gw.hidden = true;
-    var abreGoogle = function (comChave) {
-      gw.innerHTML = ""; gw.hidden = false;
-      if (comChave) { f.hidden = true; gw.append(el("p", "zlst zlok", "✅ Chave aceita! Agora entre com Google ou Discord.")) }
-      PROV.forEach(function (p) {
-        var nome = p === "google" ? "Google" : "Discord";
-        var g = provBtn(p, (comChave ? "Criar conta com " : "Entrar com ") + nome);
-        g.onclick = function () { if (!comChave) chaveGuardada(null); sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: HOME } }) };
-        gw.append(g);
-      });
-      if (!comChave) gw.append(el("p", "zlsm", "Conta nova precisa de chave de convite antes de jogar."));
-    };
-    col.append(nova, gw);
-    /* quem já tem conta não precisa de chave */
-    var ja = el("button", "zlcont zlja", "Já tenho conta"); ja.type = "button";
-    ja.onclick = function () { ja.hidden = true; nova.hidden = true; abreGoogle(false) };
-    col.append(ja);
-    /* o resto da entrada (nick, termos) só segue depois que o servidor confirmar a conta:
-       conta nova ainda vai gastar a chave e recarregar a página, e o nick digitado antes se perderia */
+    /* o resto da entrada (nick, termos) só segue depois que o servidor confirmar a conta */
     var done = false, fin = function () { if (done) return; done = true; lss("za_login", "1"); ov.remove(); if (after) convEspera().then(function () { after() }) };
     bx.append(col); ov.append(bx); document.body.append(ov);
     // já tem sessão (ex.: voltou do Google)? fecha sozinho
@@ -282,20 +260,12 @@
 
   /* ---------- chave de convite ----------
      O servidor decide tudo (supabase: chaves_de_convite.sql). Aqui só as telas:
-     - conta nova pelo Google nasce "pendente" e cai na tela da chave;
+     - conta nova nasce liberada (23/12); só uma conta "pendente" cairia na tela da chave;
      - chave revogada derruba a conta (o servidor recusa tudo e encerra a sessão);
      - se o servidor ainda não tiver o sistema, nada disso aparece. */
   var CONV = { est: null }, convProm = null, convLibera = null;
   function convEspera() { if (!convProm) convProm = new Promise(function (r) { convLibera = r }); return convProm }
   function convPode() { return CONV.est !== "pendente" && CONV.est !== "bloqueada" }
-  function chaveGuardada(v) {
-    var st = null; try { st = window.sessionStorage } catch (e) {}
-    try {
-      if (v === undefined) return (st && st.getItem("za_chave")) || null;
-      if (v == null) { if (st) st.removeItem("za_chave") } else if (st) st.setItem("za_chave", v);
-    } catch (e) {}
-    return null;
-  }
   var CHMSG = {
     invalida: "Chave inválida. Confira as letras e os números.",
     expirada: "Essa chave expirou.",
@@ -315,7 +285,6 @@
   async function convRpc(nome, args) {
     try { var r = await sb.rpc(nome, args || {}); if (r.error) return { erro: r.error }; return { data: r.data } } catch (e) { return { erro: e } }
   }
-  async function convChecar(cod) { var r = await convRpc("convite_checar", { p_codigo: cod }); return r.data || null }
   async function convUsar(cod) { var r = await convRpc("convite_usar", { p_codigo: cod }); return r.data || null }
   async function convEstado() { var r = await convRpc("convite_minha"); return r.data && r.data.estado || null }
   function chaveForm(rotulo, enviar) {
@@ -337,18 +306,13 @@
   async function convConfere() {
     if (!USER) return false;
     var e = await convEstado(); CONV.est = e;
-    if (e === "pendente") {
-      var k = chaveGuardada();
-      if (k) { chaveGuardada(null); var r = await convUsar(k); if (r && r.ok) { location.replace(HOME); return false } telaChave(r); return false }
-      telaChave(null); return false;
-    }
+    if (e === "pendente") { telaChave(); return false }
     if (e === "bloqueada") { contaBloqueada(); return false }
-    if (e) chaveGuardada(null);   /* conta antiga ou liberada: chave digitada não é gasta */
     convEspera(); convLibera(true);
     return true;
   }
-  /* conta nova pelo Google sem chave: não sai daqui sem chave válida */
-  function telaChave(erro) {
+  /* conta que o servidor ainda segura como "pendente" */
+  function telaChave() {
     var old = document.getElementById("nkm"); if (old) old.remove();
     var ov = el("div", ""); ov.id = "nkm"; ov.className = "zlpend"; var bx = el("div", "nkbox zlbox");
     bx.innerHTML = "<div class='nkz'>Â</div><h2>Chave de convite</h2><p>Esta conta ainda não foi liberada. Digite a sua chave de convite para começar a jogar.</p>";
@@ -357,7 +321,6 @@
       if (r && r.ok) { location.replace(HOME); return { ok: true } }
       return r;
     });
-    if (erro) f.querySelector(".nker").textContent = chMsg(erro);
     var so = el("button", "zlb zl-out", "<span>Sair desta conta</span>"); so.type = "button";
     so.onclick = function () { so.disabled = true; var vai = function () { lss("za_login", null); lss("za_sync_uid", null); location.replace(HOME) }; sb.auth.signOut({ scope: "local" }).then(vai, vai) };
     var col = el("div", "zlcol"); col.append(f, so); bx.append(col); ov.append(bx); document.body.append(ov);
