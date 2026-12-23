@@ -142,7 +142,7 @@ https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx
 - Partidas: quando cada partida começou e terminou, o resultado e o time usado, para calcular EXP, Maestria e ranqueada e para impedir trapaça.
 - Social: lista de amigos, convites e mensagens do chat.
 - O aceite destes termos: a versão aceita e a data.
-- Endereço IP: guardado por até 24 horas quando alguém erra a chave de convite, para bloquear tentativas repetidas, e nos registros técnicos do servidor por poucos dias.
+- Endereço IP: fica nos registros técnicos do servidor por poucos dias.
 
 # 2. Para que usamos
 Só para fazer o jogo funcionar: salvar o seu progresso, mostrar o seu perfil e a classificação, montar partidas online, o chat e os amigos, e combater trapaça e abuso.
@@ -158,7 +158,6 @@ Outros jogadores veem o seu nick, o seu perfil público (ícone, título, moldur
 - Chat: as últimas 200 mensagens de cada sala e do chat geral.
 - Conversas privadas, amigos, progresso e perfil: até a conta ser excluída.
 - Histórico de partidas: 30 dias.
-- Conta criada sem chave de convite: apagada automaticamente.
 
 # 6. Excluir a conta
 Você pode excluir a sua conta a qualquer momento, sozinho, em Configurações > Conta > Excluir conta. Isso apaga do servidor a conta, o progresso, o perfil, a ranqueada, a lista de amigos, as conversas e o aceite destes termos, e limpa os dados do jogo neste aparelho. Não pode ser desfeito.
@@ -271,7 +270,7 @@ const GL={EXPOSIÇÃO:"Ignora as defesas do inimigo: o dano vai direto à vida."
 const NM={EXP:"Exposição",LIM:"Limitador",INV:"Inalvejável",PROV:"Provocado",ATORD:"Atordoado",REFL:"Reflexo",IMUN:"Imune",INVEST:"Investida",IMORT:"Imortal"},DB=["EXP","PROV","ATORD"];
 const SI={EXP:["🎯",1,"EXPOSIÇÃO"],LIM:["🛑",0,"LIMITADOR"],INV:["✨",0,"INALVEJÁVEL"],PROV:["😠",1,"PROVOCAÇÃO"],ATORD:["💫",1,"ATORDOAMENTO"],REFL:["🔁",0,"REFLEXO"],IMUN:["🛡️",0,"IMUNIDADE"],INVEST:["⚡",0,"INVESTIDA"],IMORT:["♾️",0,"IMORTALIDADE"]};
 const G={t:0,cur:0,ki:[0,0],zk:[0,0],zg:[0,0],q:[],sel:null,u:[],lead:["beast","a17"],rep:[],log:[],win:null,bot:1,tc:[0,0],scr:"b",tm:[[],[]]};
-const has=(u,k)=>u.st.some(x=>x.k==k),rm=(u,k)=>u.st=u.st.filter(x=>x.k!=k),add0=(u,k,t,v)=>{if(u.sb&&DB.includes(k)&&G.su!==u)return;if((DB.includes(k)||k=="MARC")&&u.c=="tu"&&u.rv&&u.rvt===G.t)return;if(u.c=="g2"&&u.rv&&DB.includes(k))return;if(DB.includes(k)&&G.su&&G.su.st.some(y=>y.k=="SCOUT"&&y.v===u))return;if(has(u,"ANTIB")&&(BF.includes(k)||k=="ESQ")&&k!="ARM")return;if(DB.includes(k)){if(has(u,"IMUN")&&k!="DILAC"){log(C[u.c].n+" está imune a "+NM[k]);return}/* a DILACERAÇÃO ignora IMUNIDADE */if(G.su&&(G.su.s!=u.s||(G.ctlU===G.su&&G.su!==u))){if(nl(u))return;if(has(u,"ESQ")&&!G.ar&&!trI(G.su)&&!G.ie)return;if(u.c=="gg"&&u.hp>(uq(u,"uq_gg_1")?30:50)&&!G.rf&&!np(u)){G.rf=1;const sr=G.su;log(C[u.c].n+" devolveu "+NM[k]);why(sr,"Brilho Irradiante do Gogeta devolveu "+NM[k],IMG.gg_p);pst(u,"dev");add(sr,k,t,v);rvxEv(u,"devolve",{k,para:G.u.indexOf(sr)});G.rf=0;return}}}if(k=="DILAC"){const o=u.st.find(x=>x.k=="DILAC");if(o){o.v=Math.min(DILMAX,(o.v||1)+(v||1));if(G.su&&G.su.s!=u.s)o.by=G.u.indexOf(G.su);mkQ(u,v||1);return}v=Math.min(DILMAX,v||1);t=99}if(k!="ARM"){const fx=u.st.find(x=>x.k==k&&x.nr);if(fx){fx.t=Math.max(fx.t,t);if(DB.includes(k))mkQ(u,1);return}if(k!="CARGA")rm(u,k)}if(!G.sim&&G.su&&k!="ARM"){if(DB.includes(k)&&G.su.s!=u.s)sx(G.su,"deb",1);else if(!DB.includes(k)&&G.su.s==u.s)sx(G.su,"buf",1)}u.st.push({k,t,v,nr:t>=999?1:undefined,f:u.s===G.cur?1:0,z:G.su&&G.su.c=="za"&&G.su.s!=u.s&&DB.includes(k)?G.su.s:undefined});if(DB.includes(k))mkQ(u,k=="DILAC"?(v||1):1);if(DB.includes(k)&&k!="EXP"&&G.su&&G.su.s!=u.s&&G.lead[G.su.s]=="ar"){const e=u.st.find(y=>y.k=="EXP");if(!e||e.t<1)add(u,"EXP",1)}/* Vinculo com Kurama: cada efeito recebido por um inimigo barateia a ultimate do Naruto */if(G.u)G.u.forEach(z=>{if(z.c=="nar"&&z.alive&&z.s!=u.s&&!np(z))z.nz=(z.nz||0)+1});/* Selo Magnetico: anula o buff recebido e castiga o alvo */if(!DB.includes(k)&&!(SI[k]&&SI[k][1])&&!G.jsl&&has(u,"JSELO")){G.jsl=1;try{const q=u.st.map(y=>y.k).lastIndexOf(k);if(q>=0)u.st.splice(q,1);const sl=u.st.find(y=>y.k=="JSELO"),N=(sl&&typeof sl.v=="number")?G.u[sl.v]:G.u.find(z=>z.c=="nar"&&z.s!=u.s);log("Marca do Jiton anulou "+(NM[k]||k)+" em "+C[u.c].n)}catch(e){}finally{G.jsl=0}}};
+const has=(u,k)=>u.st.some(x=>x.k==k),rm=(u,k)=>u.st=u.st.filter(x=>x.k!=k),add0=(u,k,t,v)=>{if(u.sb&&DB.includes(k)&&G.su!==u)return;if((DB.includes(k)||k=="MARC")&&u.c=="tu"&&u.rv&&u.rvt===G.t)return;if(u.c=="g2"&&u.rv&&DB.includes(k))return;if(DB.includes(k)&&G.su&&G.su.st.some(y=>y.k=="SCOUT"&&y.v===u))return;if(has(u,"ANTIB")&&(BF.includes(k)||k=="ESQ")&&k!="ARM")return;if(DB.includes(k)){if(has(u,"IMUN")){log(C[u.c].n+" está imune a "+NM[k]);return}if(G.su&&(G.su.s!=u.s||(G.ctlU===G.su&&G.su!==u))){if(nl(u))return;if(has(u,"ESQ")&&!G.ar&&!trI(G.su)&&!G.ie)return;if(u.c=="gg"&&u.hp>(uq(u,"uq_gg_1")?30:50)&&!G.rf&&!np(u)){G.rf=1;const sr=G.su;log(C[u.c].n+" devolveu "+NM[k]);why(sr,"Brilho Irradiante do Gogeta devolveu "+NM[k],IMG.gg_p);pst(u,"dev");add(sr,k,t,(k=="ITSEL"||k=="IZAN")?sr.lsk:v);rvxEv(u,"devolve",{k,para:G.u.indexOf(sr)});G.rf=0;return}}}if(k=="DILAC"){const o=u.st.find(x=>x.k=="DILAC");if(o){o.v=Math.min(DILMAX,(o.v||1)+(v||1));if(G.su&&G.su.s!=u.s)o.by=G.u.indexOf(G.su);mkQ(u,v||1);return}v=Math.min(DILMAX,v||1);t=99}if(k!="ARM"){const fx=u.st.find(x=>x.k==k&&x.nr);if(fx){fx.t=Math.max(fx.t,t);if(DB.includes(k))mkQ(u,1);return}if(k!="CARGA")rm(u,k)}if(!G.sim&&G.su&&k!="ARM"){if(DB.includes(k)&&G.su.s!=u.s)sx(G.su,"deb",1);else if(!DB.includes(k)&&G.su.s==u.s)sx(G.su,"buf",1)}u.st.push({k,t,v,nr:t>=999?1:undefined,f:u.s===G.cur?1:0,z:G.su&&G.su.c=="za"&&G.su.s!=u.s&&DB.includes(k)?G.su.s:undefined});if(DB.includes(k))mkQ(u,k=="DILAC"?(v||1):1);if(DB.includes(k)&&k!="EXP"&&G.su&&G.su.s!=u.s&&G.lead[G.su.s]=="ar"){const e=u.st.find(y=>y.k=="EXP");if(!e||e.t<1)add(u,"EXP",1)}/* Vinculo com Kurama: cada efeito recebido por um inimigo barateia a ultimate do Naruto */if(G.u)G.u.forEach(z=>{if(z.c=="nar"&&z.alive&&z.s!=u.s&&!np(z))z.nz=(z.nz||0)+1});/* Selo Magnetico: anula o buff recebido e castiga o alvo */if(!DB.includes(k)&&!(SI[k]&&SI[k][1])&&!G.jsl&&has(u,"JSELO")){G.jsl=1;try{const q=u.st.map(y=>y.k).lastIndexOf(k);if(q>=0)u.st.splice(q,1);const sl=u.st.find(y=>y.k=="JSELO"),N=(sl&&typeof sl.v=="number")?G.u[sl.v]:G.u.find(z=>z.c=="nar"&&z.s!=u.s);log("Marca do Jiton anulou "+(NM[k]||k)+" em "+C[u.c].n)}catch(e){}finally{G.jsl=0}}};
 const arm=u=>u.ar+u.st.filter(x=>x.k=="ARM").reduce((a,x)=>a+x.v,0);
 /* ===== REDUCAO DE DANO (%) =====
    A terceira defesa do jogo, ao lado de ARMADURA e BARREIRA. Corta uma
@@ -388,7 +387,7 @@ function zoneEnd(u){/* habilidade de campo acaba quando quem a criou é derrotad
  if(u.c=="gi"&&G.zd&&G.zd[u.s]&&(G.zdu===i||u.zdC)){u.zdC=0;G.zd[u.s]=0;G.zs[u.s]=0;{const o=G.u.findIndex(x=>x!==u&&x.alive&&x.zdC);G.zdu=o>=0?o:null}
   G.u.filter(x=>x.s==u.s).forEach(x=>{x.st=x.st.filter(y=>!(y.k=="ESQ"&&y.zi))});
   log("A verdadeira luta começa agora acabou: "+shn(u.c)+" foi derrotado")}}
-function die(u,by){if(!u||!u.alive)return 0;/* já derrotado: a derrota não roda duas vezes */if(u.c=="minato")mnDestr(u);if(EVS.on&&!G.sim)EVS.dh=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR")));/* banner DESTRUIDO: golpe com DESTRUICAO, alvo marcado, ou o campo Aincrad (ninguem revive) */u.dstM=(G.dst||(u.st&&u.st.some(y=>y.k=="DESTR")))?1:0;const _bnd=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR"))||(G.cf=="aincrad"&&u&&!fdI(u))||!!G.zeZ);if(u.alive&&has(u,"SANG"))G.u.filter(x=>x.c=="gbk"&&x.alive&&x.s!=u.s&&!np(x)).forEach(x=>{if(!x.kfree){x.kfree=1;pst(x,"lib");log("Kaioken x10!: próxima habilidade de "+C[x.c].n+" não consome HP")}});if(u.c=="homura"&&u.alive&&!np(u)&&hoSalva(u))return 0;if(u.c=="black"&&u.alive&&!np(u)){if(!u.im){u.im=1;u.hp=1;add(u,"IMORT",1);log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(u,"IMORT")?" e imortal":""));return 0}if(has(u,"IMORT")&&!(by&&trI(by))){u.hp=1;return 0}}if((u.c=="g2"||u.c=="tu")&&!u.rv&&u.alive&&(np(u)||semRev(u)))log(shn(u.c)+" não reviveu: "+(semRev(u)||"PARALISIA bloqueou a passiva"));if(u.c=="g2"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>(y.nr&&(!DB.includes(y.k)||y.k=="MNSHK")&&!["MARC","SCOUT","TOON"].includes(y.k)));u.br=uq(u,"uq_g2_1")?25:0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});add(u,"IMUN",999);log("Gohan SSJ2 reviveu com o HP completo e ficou imune a debuffs");return 0}if(u.c=="tu"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.dbl=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr);u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log("Turles reviveu com o HP completo");return 0}if(has(u,"REVV")&&!semRev(u)){rm(u,"REVV");u.rv=1;u.rvk="div";u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr&&y.k!="REVV");u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log(shn(u.c)+" reviveu com o HP completo (Pedra Divina do Retorno da Alma)");return 0}if(has(u,"REVV")&&semRev(u))log(shn(u.c)+" não reviveu: "+semRev(u));if(jwFolego(u)){bnMarca(u,by,_bnd);try{mnQueda(u)}catch(e){}return 0}
+function die(u,by){if(!u||!u.alive)return 0;/* já derrotado: a derrota não roda duas vezes */if(u.c=="minato")mnDestr(u);if(EVS.on&&!G.sim)EVS.dh=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR")));/* banner DESTRUIDO: golpe com DESTRUICAO, alvo marcado, ou o campo Aincrad (ninguem revive) */u.dstM=(G.dst||(u.st&&u.st.some(y=>y.k=="DESTR")))?1:0;const _bnd=!!(G.dst||(u&&u.st&&u.st.some(y=>y.k=="DESTR"))||(G.cf=="aincrad"&&u&&!fdI(u))||!!G.zeZ);if(u.alive&&has(u,"SANG"))G.u.filter(x=>x.c=="gbk"&&x.alive&&x.s!=u.s&&!np(x)).forEach(x=>{if(!x.kfree){x.kfree=1;pst(x,"lib");log("Kaioken x10!: próxima habilidade de "+C[x.c].n+" não consome HP")}});if(u.c=="homura"&&u.alive&&!np(u)&&hoSalva(u))return 0;if(u.c=="black"&&u.alive&&!np(u)){if(!u.im){u.im=1;u.hp=1;add(u,"IMORT",1);log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(u,"IMORT")?" e imortal":""));return 0}if(has(u,"IMORT")){u.hp=1;return 0}}if((u.c=="g2"||u.c=="tu")&&!u.rv&&u.alive&&(np(u)||semRev(u)))log(shn(u.c)+" não reviveu: "+(semRev(u)||"PARALISIA bloqueou a passiva"));if(u.c=="g2"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>(y.nr&&(!DB.includes(y.k)||y.k=="MNSHK")&&!["MARC","SCOUT","TOON"].includes(y.k)));u.br=uq(u,"uq_g2_1")?25:0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});add(u,"IMUN",999);log("Gohan SSJ2 reviveu com o HP completo e ficou imune a debuffs");return 0}if(u.c=="tu"&&!np(u)&&!u.rv&&!semRev(u)){u.rv=1;u.dbl=1;u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr);u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log("Turles reviveu com o HP completo");return 0}if(has(u,"REVV")&&!semRev(u)){rm(u,"REVV");u.rv=1;u.rvk="div";u.rvt=G.t;u.hp=u.mx;u.st=u.st.filter(y=>y.nr&&y.k!="REVV");u.br=0;G.rep=G.rep.filter(r=>{if(r.t!==u)return true;if(!r.fx)return false;const f=G.u.filter(x=>x.s!=r.u.s&&x.alive&&x!==u).sort((a,b)=>b.hp-a.hp);if(!f[0])return false;r.t=f[0];return true});log(shn(u.c)+" reviveu com o HP completo (Pedra Divina do Retorno da Alma)");return 0}if(has(u,"REVV")&&semRev(u))log(shn(u.c)+" não reviveu: "+semRev(u));if(jwFolego(u)){bnMarca(u,by,_bnd);try{mnQueda(u)}catch(e){}return 0}
  u.alive=false;u.hp=0;u.st=[];u.br=0;u.free=0;zoneEnd(u);/* dano fixo contínuo acaba quando o alvo é derrotado: nao passa para outro inimigo */
  G.rep=G.rep.filter(r=>!(r.fx&&r.t===u));[0,1].forEach(s=>{if(G.lead[s]=="black")G.u.filter(x=>x.s==s&&x.alive).forEach(x=>{x.free=1})});
  try{sbLevanta(u)}catch(e){}
@@ -473,7 +472,7 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;if(G.anZero)return{d:
  if(!tg||!tg.alive||tg.jwFs||tg.sb)return{d:0,k:0};
  if(G.vzU&&!G.sim)try{vozGolpe(sr,tg)}catch(e){}
  if((tg.c=="tu"||tg.c=="g2")&&tg.rv&&tg.rvt===G.t){log(shn(tg.c)+" já reviveu neste turno: dano ignorado");return{d:0,k:0}}
- if(trI(sr)&&!nb&&sr.s!=tg.s&&(has(tg,"ESQ")||has(tg,"INV")||has(tg,"IMORT")||has(tg,"LIM")))pst(sr,"ign");
+ if(trI(sr)&&!nb&&sr.s!=tg.s&&(has(tg,"ESQ")||has(tg,"INV")||has(tg,"LIM")))pst(sr,"ign");
  if(ini&&nl(tg))return{d:0,k:0};
  if(!nb&&ini&&has(tg,"ESQ")&&!G.ar&&!G.dd&&!trI(sr)&&!G.ie){log(C[tg.c].n+" esquivou");rvxEv(tg,"esq",{zi:tg.st.some(y=>y.k=="ESQ"&&y.zi)?1:0});G.u.forEach(x=>{if(x.c=="gi"&&x.alive&&!np(x)){x.bn=Math.min(40,x.bn+10);pst(x,"aesq")}});hgEsq(tg,sr);G.u.filter(x=>x.c=="gi"&&x.alive&&x.s==tg.s&&!np(x)).forEach(x=>{if(!sr.alive)return;G.dd=1;const r=hit(x,sr,uq(x,"uq_gi_2")?15:10,"n",1);G.dd=0;why(sr,"Instinto Radiante (Goku Instinto)",IMG.gi_p,-r.d);pst(x,"rad");pst(x,"radd",r.d)});return{d:0,k:0}}
  if(G.hgS)G.hgS.add(tg);let d=b+((nb||fx)?0:dm0(sr,G.ar?{tg:"E"}:0).reduce((a,x)=>a+x.v,0))+(!nb&&!fx&&G.kkb&&sr===G.su?G.kkb:0);
@@ -497,7 +496,7 @@ function hit(sr,tg,b,ty="n",nb){const pvq=PVDMQ;PVDMQ=null;if(G.anZero)return{d:
  if(!nb&&G.su===sr&&sr!==tg&&tg.alive&&tg.hp>0&&(d+sxa)>0&&sr.st.some(y=>y.k=="ZKMAS"))zkMas(sr,tg);
  let exd=0;if(!nb&&sr.s!=tg.s&&tg.alive&&tg.hp>0&&tg.hp<=10&&cpn(sr,"as3")){exd=1;tg.hp=0;log(C[tg.c].n+" foi executado com DESTRUIÇÃO (Eco: Golpe Final)")}
  if(exd)G.dst=1;/* DESTRUIÇÃO é efeito do golpe que mata, não fica marcada no alvo */
- if(tg.hp<=0){if(tg.c=="black"&&!np(tg)&&!tg.im){tg.im=1;tg.hp=1;add(tg,"IMORT",1);rvxEv(tg,"imort");log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(tg,"IMORT")?" e imortal":""))}else if(has(tg,"IMORT")&&!trI(sr)){tg.hp=1;rvxEv(tg,"imort")}else if(sakLd(tg)){}else if(capSave(tg))tg.hp=1;else{if(EVS.on&&!G.sim)EVS.fx=(fx||!G.su)?1:0;k=die(tg,sr);EVS.fx=0;if(k)capKill(sr,tg);if(k&&!G.sim&&sr.s!=tg.s){sx(sr,"kill",1);G.lk=[G.u.indexOf(sr),G.su===sr&&G.ski!=null?G.ski:-1]}}}
+ if(tg.hp<=0){if(tg.c=="black"&&!np(tg)&&!tg.im){tg.im=1;tg.hp=1;add(tg,"IMORT",1);rvxEv(tg,"imort");log("Apogeu da Beleza: Goku Black ficou com 1 de HP"+(has(tg,"IMORT")?" e imortal":""))}else if(has(tg,"IMORT")){tg.hp=1;rvxEv(tg,"imort")}else if(sakLd(tg)){}else if(capSave(tg))tg.hp=1;else{if(EVS.on&&!G.sim)EVS.fx=(fx||!G.su)?1:0;k=die(tg,sr);EVS.fx=0;if(k)capKill(sr,tg);if(k&&!G.sim&&sr.s!=tg.s){sx(sr,"kill",1);G.lk=[G.u.indexOf(sr),G.su===sr&&G.ski!=null?G.ski:-1]}}}
  if(exd)G.dst=0;
  log(C[sr.c].n+" → "+C[tg.c].n+": "+d+" de dano"+(cr?" (crítico)":"")+(k?" (derrotado)":""));if(!G.sim)(G.fx||(G.fx=[])).push(Object.assign({i:G.u.indexOf(tg),d,cr,m:/Corpo/.test(G.cl||""),n0:RVXN+1},rvxMarca()));rvxDano(tg,d,cr,sxa,br0-tg.br,!nb&&!fx&&G.ar&&G.zd&&G.zd[1-sr.s]&&sr.s!=tg.s);if(tg.c=="minato"&&d>0)try{mnDano(tg,d)}catch(e){}return{d,k,a:sxa}}
 const C={}/* os 22 personagens sao definidos logo abaixo em C.<chave>={...} */;
@@ -650,7 +649,7 @@ function run(){const s=G.cur;G.rn=1;G.ctlU=null;G.kkU=0;G.u.forEach(x=>x.nx=0);G
   if(has(u,"INVEST")){const it=tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]).filter(x=>x.alive):t&&t.s!=s?[t]:[];if(it.length){rm(u,"INVEST");G.su=u;G.ar=tgu(k,u)=="E"||k.tg=="2";it.forEach(x=>add(x,"ATORD",1))}}
   if(k.hc&&!u.sb){const hcv=hcOf(u,k);if(u.kfree){u.kfree=0;log("Kaioken x10!: "+C[u.c].n+" não consumiu HP");pst(u,"free")}else if(hcv>0){u.hp=Math.max(1,u.hp-hcv);pst(u,"hpc",hcv)}}
   G.kkb=0;if(G.lead[u.s]=="gbk"&&!G.kkU&&(a.kk||(G.kkc&&G.kkc[kkKey(u,a.i)]))&&kkDmg(k)&&u.hp>20){G.kkU=1;u.hp-=20;G.kkb=20;log("Kaioken do líder: "+C[u.c].n+" consumiu 20 de HP para +"+G.kkb+" de dano")}
-  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;rvxPasso({k:"acao",u:G.u.indexOf(u),sk:k,t:t&&t.s!=u.s?G.u.indexOf(t):null});log(C[u.c].n+" usa "+k.n);try{k3Usa(u,k,a)}catch(e){}if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&(x.s!=u.s||(G.ctlU===u&&x!==u)));G.mdrQ=[];const PR=trI(u)?[]:T0.filter(x=>(!k.nan&&((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x))||mdrAntes(u,k,a,x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;if(G.ctlU===u&&!G.sim&&(k.tg=="e"||k.tg=="E"||k.tg=="2"))try{rvxEv(u,"ctAge",{alv:(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):[t]).filter(x=>x&&x.alive).map(x=>G.u.indexOf(x))})}catch(e){}G.vzU=u;const _arB=arAntes(u);try{if(a.cl&&a.cl.ok&&a.cl.d)clAplica(u,a,t);else if(!rbBlinda(u,k,a)){const _q=G.mdrQ&&G.mdrQ.length;if(_q)G.mdrRf=u;try{k.fn(u,_q?mdrTroca(u,a.ts||t):a.ts||t,_q&&a.ts?Object.assign({},a,{ts:mdrTroca(u,a.ts)}):a)}finally{G.mdrRf=null;G.mdrQ=[]}}}finally{try{arDepois(u,_arB)}catch(e){}G.vzU=null;try{vozSolta()}catch(e){}}G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x));try{anDepois(u,k,tg)}catch(e){}try{rbDepois(u,k,tg)}catch(e){}try{mdDepois(u,k)}catch(e){}try{mdrTengai()}catch(e){}try{mmDepois(u)}catch(e){}}G.ic=null;G.su=null;G.ctlU=null;});G.ctlU=null;G.rn=0}
+  G.ic=IMG[u.c+"_"+a.i];G.cl=k.cl;{const dr=u.st.find(y=>y.k=="DREN"&&y.v=="bj"&&!y.ex);if(dr){dr.t++;dr.ex=1;log("Drenagem de Energia de "+C[u.c].n+" durou +1 turno")}}G.hv=k.iv?u.s:null;rvxPasso({k:"acao",u:G.u.indexOf(u),sk:k,t:t&&t.s!=u.s?G.u.indexOf(t):null});log(C[u.c].n+" usa "+k.n);try{k3Usa(u,k,a)}catch(e){}if(u.c=="bo"&&!np(u))boKarma(u,1);if(G.lead[u.s]=="kir"&&u.alive){u.crc=Math.min(100,(u.crc||0)+20);pst(u,"crc")}clAfter(u,k);G.ldd=0;{const T0=(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):t?[t]:[]).filter(x=>x&&x.alive&&(x.s!=u.s||(G.ctlU===u&&x!==u)));G.mdrQ=[];const PR=T0.filter(x=>(!k.nan&&((has(x,"NVP")&&!G.bp)||has(x,"ANUL"))&&nl(x))||mdrAntes(u,k,a,x));const SV0=PR.map(x=>({x,hp:x.hp,mx:x.mx,br:x.br,ar:x.ar,alive:x.alive,rv:x.rv,st:x.st.map(y=>({...y}))})),RL=G.rep.length,SB=G.sim?null:G.u.map(x=>[x.br,arm(x)]),SB2=u.cp?G.u.map(x=>[x.br,arm(x)]):null;G.cpsk={};G.kult=capUlt(k)?1:0;if(G.ctlU===u&&!G.sim&&(k.tg=="e"||k.tg=="E"||k.tg=="2"))try{rvxEv(u,"ctAge",{alv:(tgu(k,u)=="E"?foes(u):k.tg=="2"?(a.ts||[]):[t]).filter(x=>x&&x.alive).map(x=>G.u.indexOf(x))})}catch(e){}G.vzU=u;const _arB=arAntes(u);try{if(a.cl&&a.cl.ok&&a.cl.d)clAplica(u,a,t);else if(!rbBlinda(u,k,a)){const _q=G.mdrQ&&G.mdrQ.length;if(_q)G.mdrRf=u;try{k.fn(u,_q?mdrTroca(u,a.ts||t):a.ts||t,_q&&a.ts?Object.assign({},a,{ts:mdrTroca(u,a.ts)}):a)}finally{G.mdrRf=null;G.mdrQ=[]}}}finally{try{arDepois(u,_arB)}catch(e){}G.vzU=null;try{vozSolta()}catch(e){}}G.kult=0;if(SB2)capBuff(u,SB2);if(SB)G.u.forEach((x,j)=>{if(x.s!=u.s||!SB[j])return;/* idem: a sombra nasceu no meio da jogada */const db=x.br-SB[j][0],da=arm(x)-SB[j][1];if(db>0)sx(u,"bar",db);if(da>0)sx(u,"arm",da)});SV0.forEach(o=>{Object.assign(o.x,{hp:o.hp,mx:o.mx,br:o.br,ar:o.ar,alive:o.alive,rv:o.rv,st:o.st})});if(PR.length)G.rep=G.rep.filter((r,j)=>j<RL||!PR.includes(r.t))}G.hv=null;if(G.ldd&&G.lead[u.s]=="g2"){const o=u.lb||0;u.lb=Math.min(20,o+10);if(u.lb>o)pst(u,"lb",u.lb-o)}capSkill(u,k);G.ldd=0;G.kkb=0;{const tg=tgu(k,u)=="E"?foes(u):[t,...(a.ts||[])].filter(Boolean),A=tg.find(x=>x.c=="ar"&&x.alive&&!np(x)&&x.s!=u.s);if(A){const o=G.su;G.su=A;const b4=has(u,"ATORD");add(u,"ATORD",1);if(has(u,"ATORD")&&!b4){pst(A,"int");why(u,"Passiva da Arale: atordoado",IMG.ar_p)}G.su=o}tg.filter(x=>x.c=="ab"&&x.alive&&!np(x)&&x.s!=u.s&&x.ept!==G.t).forEach(x=>{x.ept=G.t;G.ki[x.s]=Math.min(KIMAX,G.ki[x.s]+1);G.zk[x.s]+=1;x.gk+=1;x.gz+=1});[...new Set(tg)].filter(x=>x&&x.c=="eren"&&x.alive&&x.s!=u.s).forEach(x=>erAlvo(x));try{anDepois(u,k,tg)}catch(e){}try{rbDepois(u,k,tg)}catch(e){}try{mdDepois(u,k)}catch(e){}try{mdrTengai()}catch(e){}try{mmDepois(u)}catch(e){}}G.ic=null;G.su=null;G.ctlU=null;});G.ctlU=null;G.rn=0}
 function fireReps(s){/* a anulacao do Cooler (uma armadura por acao) nao herda a marca da ultima acao nem das simulacoes do bot */G.nvpd=0;G.rep=G.rep.filter(r=>{if(r.u.s!=s||r.w==null)return true;if(r.fx&&!r.t.alive)return false;/* o dano fixo acaba com o alvo */
   if(r.u.alive&&r.t.alive&&(!has(r.t,"INV")||trI(r.u))){G.ic=IMG[r.u.c+"_"+(r.i||0)];G.cl="A Distância";G.su=r.u;G.ski=r.i||0;G.nul=[];G.cp=[];G.cpsk={};G.ar=0;if(r.kr&&r.t.nxp===0)r.kg=(r.kg||0)+15;/* o dano acumula a cada turno parado */{const _rh=hit(r.u,r.t,(r.v||15)+(r.kg||0)+(r.arm?arBn(r.u):0)+(r.zkp?zkBn(r.u,r.t):0),r.ty||"e");if(r.dr&&r.u.c=="sak")sakDr(r.u,_rh.d)}G.ic=null;G.su=null;G.ski=null}
   return r.fx?r.u.alive:--r.n>0});try{mdrTengai()}catch(e){}}
@@ -697,11 +696,11 @@ function rs(S){const d=JSON.parse(S);G.t=d.t;G.cur=d.c;G.ki=d.ki;G.zk=d.zk;Objec
  if(d.n!=null&&G.u.length>d.n)G.u.length=d.n;
  if(d.sbcd)G.sbcd=d.sbcd.slice()}
 const SV={REVV:34,TROC:16,JSELO:-8,CDAN:6,INV:30,IMORT:28,ESQ:14,REFL:14,IMUN:12,AURA:10,RAIVA:10,ACEL:18,LIM:8,INVEST:10,ANUL:10,HER:12,DESC:8,ATORD:-34,PARAL:-22,EXP:-14,SOBR:-12,BKI:-14,BCURA:-6,ANTIB:-8,FRAG:-10,DREN:-10,EXAU:-10,SANG:-8,PROV:-8,DESTR:-6,MARC:-6,SCOUT:-4,TOON:-12,CAOS:-6};
-const EVK={a:75,m:1.15,s:1.6,k:2,z:4};
+const RBPESO=45,EVK={a:75,m:1.15,s:1.6,k:2,z:4};
 function ev(s){const al=[0,1].map(t=>G.u.some(x=>x.s==t&&x.alive&&!semCorpo(x)));if(!al[0]&&!al[1])return 0;if(!al[1-s])return 1e6;if(!al[s])return -1e6;
  let v=EVK.z*(G.zk[s]-G.zk[1-s])+EVK.k*.75*(G.ki[s]-G.ki[1-s]);{/* limite de Energia: Energia que vai transbordar no próximo turno vale menos */const ov=t=>Math.max(0,G.ki[t]+G.u.filter(x=>x.s==t&&x.alive&&!semCorpo(x)).length-KIMAX);v-=EVK.k*.45*(ov(s)-ov(1-s))}
  G.u.forEach(x=>{if(!x.alive||semCorpo(x))return;/* sombra nao tem vida para pesar */const m=x.s==s?1:-EVK.m;let w=x.hp+.8*x.br+1.2*arm(x)+EVK.a;
-  if(x.c=="tu"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="black"&&!x.im)w+=22;if(x.c=="madara"&&x.mdSu>0)w+=x.mdSu*.9;if(x.c=="pain")w+=(x.pnC||0)*5;if(x.c=="minato")w+=Math.min(6,x.mnC||0)*2+(x.mnSf?4:0);if(x.c=="kyoko")w+=(x.kyP||0)*8+(x.kyAc||0)*.2;
+  if(x.c=="tu"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="eren"&&!x.ttU&&!np(x))w+=14+6*Math.min(3,x.erh||0);/* o titã ainda guardado vale como vida extra: o Tatakae! só compensa quando vira o jogo */if(x.c=="g2"&&!x.rv&&!semRev(x))w+=x.mx+EVK.a;if(x.c=="black"&&!x.im)w+=22;if(x.c=="madara"&&x.mdSu>0)w+=x.mdSu*.9;if(x.c=="pain")w+=(x.pnC||0)*5;if(x.c=="rb"&&x.rbUlt)w+=RBPESO;if(x.c=="minato")w+=Math.min(6,x.mnC||0)*2+(x.mnSf?4:0);if(x.c=="kyoko")w+=(x.kyP||0)*8+(x.kyAc||0)*.2;
   if(x.hp<=30)w-=(30-x.hp)*.4;
   if(x.mx<100)w-=(100-x.mx)*.3;/* HP maximo perdido deixa o personagem mais fragil: o bot valoriza devolver */
   if(x.crc)w+=Math.min(100,x.crc)*.25;/* chance de CRITICO acumulada vale como poder de dano */
@@ -1065,8 +1064,8 @@ const CQTIT={"cq:primeiro_sangue":"Primeiro Sangue","cq:colecionador":"Coleciona
  "cq:no_limite":"No Limite","cq:relampago":"Relâmpago","cq:sem_poeira":"Sem Poeira","cq:imbativel":"Imbatível"};
 /* títulos dos Desafios (nomes provisórios) e como libera cada um */
 const PVTIT={"pve:torre10":["Alpinista de Ânima","Torre de Ânima: vencer o andar 5"],"pve:torre25":["Desbravador da Torre","Torre de Ânima: vencer o andar 10"],
- "pve:torre50":["Senhor da Torre","Torre de Ânima: vencer o andar 15"],"pve:sobre10":["Resistente","Sobrevivência: 10 bots"],"pve:sobre25":["Inquebrável","Sobrevivência: 25 bots"],
- "pve:sobre50":["Sobrevivente Lendário","Sobrevivência: 50 bots"],"pve:boss":["Caçador de Chefes","Boss rush: vencer os 5 chefes"],
+ "pve:torre50":["Senhor da Torre","Torre de Ânima: vencer o andar 15"],"pve:sobre10":["Resistente","Sobrevivência: 10 adversários"],"pve:sobre25":["Inquebrável","Sobrevivência: 25 adversários"],
+ "pve:sobre50":["Sobrevivente Lendário","Sobrevivência: 50 adversários"],"pve:boss":["Caçador de Chefes","Boss rush: vencer os 5 chefes"],
  "pve:mut1":["Mestre do Mutador","Vencer um Mutador da semana"],
  "pve:dia7":["Disciplinado","Desafio do dia: 7 dias seguidos"],"pve:dia30":["Incansável","Desafio do dia: 30 dias seguidos"]};
 const CQTITREQ={"cq:aniquilador":"Conquista Eliminação Tripla (nível 1)","cq:lenda":"Conquista Lenda"};
@@ -1543,7 +1542,7 @@ function zStep(u,k,a,queued){const z=a.z||1,mx=zMax(u,k,a,queued),e=mk("div","zs
    nao tiver versao dublada, toca o japones, mesmo com a dublagem brasileira
    escolhida. DUBBR liga um ao outro: a chave e o video japones. */
 const SUBV={pt:"media/b639ede07c9c13e32c55743bef9bb989.mp4"};
-const DUBBR={ /* Sayaka, OKTAVIA e entradas das Puella Magi (o mesmo arquivo nas duas línguas) */ "media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4":"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4":"media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4":"media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4":"media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4":"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4":"media/2f92d4780426fd870592de1704b609fe.mp4", /* Homura — ultimate (o mesmo arquivo nas duas línguas) */ "media/ade8dbede74fcf156304e5b1fb00306f.mp4":"media/ade8dbede74fcf156304e5b1fb00306f.mp4", /* Annie — ultimate */ "media/57c7add0a737a2092c399d4d078dc8ef.mp4":"media/c131837c997200ad4a15808a39cb9553.mp4", /* Reiner e Bertholdt — ultimate */ "media/0f558cfa975f7962d88ff5ecd1541804.mp4":"media/7ef168629d2f52bffd7323668a423e8c.mp4", /* Mami — ultimate (o mesmo arquivo nas duas línguas) */ "media/c680a4708a7ad066c12cbe1d5dd78f30.mp4":"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4", /* Android 17 — ultimate */ "media/b2a383786d76d7192de782428db23d71.mp4":"media/b7192eb4942d91289a6c0debc01e672c.mp4", /* Android 17 + 18 — ultimate */ "media/43350b4ef6fdac7719e4394bbbf98afc.mp4":"media/f143e0f5a8c230a96b716611dc52617c.mp4", /* Arale — ultimate */ "media/53d62431a0990f623b83b011d9790296.mp4":"media/02f7cf2915b4deae92e0598236a4552f.mp4", /* Gohan Ultimate — ultimate */ "media/e41eb6d91717839abf7b7f0e6dc1afda.mp4":"media/7db49f7bc92b3dbfdffe03ff0896ccdb.mp4", /* Gogeta SSJ Blue — ultimate */ "media/b87ee093f236e989d9627b2284d00fe7.mp4":"media/c14f0107af179d182824cfc84c4963c5.mp4", /* Gohan Ultimate — entrada */ "media/f049f74faa29bde82facce77760c61f7.mp4":"media/3a474747494f81553740ab497b84faac.mp4", /* Boujack — ultimate */ "media/343a38516a2742f7f3a2dccacdb5b097.mp4":"media/ae675b6c9e522b46eb83219e8f7ec702.mp4", /* Gohan SSJ2 — ultimate */ "media/ea854d82f22d03599b3e82e9c611ae3b.mp4":"media/251b861929e2a42daafc546e55c92a9c.mp4", /* Raditz — ultimate */ "media/99fde8593f8a693210f9c6714c98c5dc.mp4":"media/4f99eca3671bf0c1ff24d1bc0012c06f.mp4", /* Gohan Beast — ultimate */ "media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4":"media/7a1c039f966105ebe68c962840257fd7.mp4", /* Gohan SSJ2 — revive da passiva */ "media/b639ede07c9c13e32c55743bef9bb989.mp4":"media/9c5ae1e582cd6e110722160d7b61e021.mp4",
+const DUBBR={ /* Madara, Tengai Shinsei, Minato e Kyoko (a Kyoko usa o mesmo arquivo nas duas línguas) */ "media/9fb70ce164058a3871624c2de3ade759.mp4":"media/02f560ab0f7b3596990343a834135694.mp4","media/bbfde7c6bcebd11c6d21d6bbebb10caa.mp4":"media/2effecc449e4cf585a9e247f712693f8.mp4","media/077ab9919284df867a2b92135ad9dcf2.mp4":"media/94e65e803a84675604b58d4461ce7347.mp4","media/4bd66c814f6b2958fcb7aa16d88321e6.mp4":"media/4bd66c814f6b2958fcb7aa16d88321e6.mp4", /* Sayaka, OKTAVIA e entradas das Puella Magi (o mesmo arquivo nas duas línguas) */ "media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4":"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4":"media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4":"media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4":"media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4":"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4":"media/2f92d4780426fd870592de1704b609fe.mp4", /* Homura — ultimate (o mesmo arquivo nas duas línguas) */ "media/ade8dbede74fcf156304e5b1fb00306f.mp4":"media/ade8dbede74fcf156304e5b1fb00306f.mp4", /* Annie — ultimate */ "media/57c7add0a737a2092c399d4d078dc8ef.mp4":"media/c131837c997200ad4a15808a39cb9553.mp4", /* Reiner e Bertholdt — ultimate */ "media/0f558cfa975f7962d88ff5ecd1541804.mp4":"media/7ef168629d2f52bffd7323668a423e8c.mp4", /* Mami — ultimate (o mesmo arquivo nas duas línguas) */ "media/c680a4708a7ad066c12cbe1d5dd78f30.mp4":"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4", /* Android 17 — ultimate */ "media/b2a383786d76d7192de782428db23d71.mp4":"media/b7192eb4942d91289a6c0debc01e672c.mp4", /* Android 17 + 18 — ultimate */ "media/43350b4ef6fdac7719e4394bbbf98afc.mp4":"media/f143e0f5a8c230a96b716611dc52617c.mp4", /* Arale — ultimate */ "media/53d62431a0990f623b83b011d9790296.mp4":"media/02f7cf2915b4deae92e0598236a4552f.mp4", /* Gohan Ultimate — ultimate */ "media/e41eb6d91717839abf7b7f0e6dc1afda.mp4":"media/7db49f7bc92b3dbfdffe03ff0896ccdb.mp4", /* Gogeta SSJ Blue — ultimate */ "media/b87ee093f236e989d9627b2284d00fe7.mp4":"media/c14f0107af179d182824cfc84c4963c5.mp4", /* Gohan Ultimate — entrada */ "media/f049f74faa29bde82facce77760c61f7.mp4":"media/3a474747494f81553740ab497b84faac.mp4", /* Boujack — ultimate */ "media/343a38516a2742f7f3a2dccacdb5b097.mp4":"media/ae675b6c9e522b46eb83219e8f7ec702.mp4", /* Gohan SSJ2 — ultimate */ "media/ea854d82f22d03599b3e82e9c611ae3b.mp4":"media/251b861929e2a42daafc546e55c92a9c.mp4", /* Raditz — ultimate */ "media/99fde8593f8a693210f9c6714c98c5dc.mp4":"media/4f99eca3671bf0c1ff24d1bc0012c06f.mp4", /* Gohan Beast — ultimate */ "media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4":"media/7a1c039f966105ebe68c962840257fd7.mp4", /* Gohan SSJ2 — revive da passiva */ "media/b639ede07c9c13e32c55743bef9bb989.mp4":"media/9c5ae1e582cd6e110722160d7b61e021.mp4",
  /* Levi — introdução  */ "media/0a8b604f3a519b9d1456ed94c059629c.mp4":"media/e74a5b325450dede40ec808fe82f0005.mp4",
  /* Levi — ultimate    */ "media/aa421bebf3d9d2b796dd57911c0f0189.mp4":"media/28f5549b02702f1203730136dc3669c1.mp4",
  /* Boruto — introdução*/ "media/c42252a88032db386274a308f92a7f16.mp4":"media/5da2ebb7340fe16bd2d076882751035b.mp4",
@@ -1570,7 +1569,7 @@ const DUBBR={ /* Sayaka, OKTAVIA e entradas das Puella Magi (o mesmo arquivo nas
  /* Goku Instinto Superior — ultimate: só existe dublada */ "media/6f929c275b8d874f8b566471b4b46830.mp4":"media/6f929c275b8d874f8b566471b4b46830.mp4",
  "media/412f921cd29d09bbfdd9c65501a283dd.mp4":"media/412f921cd29d09bbfdd9c65501a283dd.mp4","media/58c837609d950a6c2ec9bbd4e75a2704.mp4":"media/58c837609d950a6c2ec9bbd4e75a2704.mp4","media/dae9862fe28619fb3c684afe935b2a52.mp4":"media/dae9862fe28619fb3c684afe935b2a52.mp4"};
 /* vídeos que só existem dublados: contam como dublagem brasileira; quem escolheu japonês vê o dublado */
-const DUBSO=new Set(["media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4","media/ade8dbede74fcf156304e5b1fb00306f.mp4","media/c680a4708a7ad066c12cbe1d5dd78f30.mp4","media/6f929c275b8d874f8b566471b4b46830.mp4","media/412f921cd29d09bbfdd9c65501a283dd.mp4","media/58c837609d950a6c2ec9bbd4e75a2704.mp4","media/dae9862fe28619fb3c684afe935b2a52.mp4"]);
+const DUBSO=new Set(["media/4bd66c814f6b2958fcb7aa16d88321e6.mp4","media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4","media/e9d24c58503e24c890c187a3f76af7c6.mp4","media/029bdeb35202a9405c003e21a174fe17.mp4","media/91b3596d29a2508495090664363bc08f.mp4","media/ff6ba4d6f0424a1f29c6315f976199f7.mp4","media/2f92d4780426fd870592de1704b609fe.mp4","media/ade8dbede74fcf156304e5b1fb00306f.mp4","media/c680a4708a7ad066c12cbe1d5dd78f30.mp4","media/6f929c275b8d874f8b566471b4b46830.mp4","media/412f921cd29d09bbfdd9c65501a283dd.mp4","media/58c837609d950a6c2ec9bbd4e75a2704.mp4","media/dae9862fe28619fb3c684afe935b2a52.mp4"]);
 /* za_dub: "br", "ja" ou "pc" (personalizada). Na personalizada cada personagem tem a sua em za_dubc. */
 function dubGet(){try{const v=localStorage.getItem("za_dub");return v==="ja"?"ja":v==="pc"?"pc":"br"}catch(e){return"br"}}
 function dubCGet(){try{return JSON.parse(localStorage.getItem("za_dubc")||"{}")||{}}catch(e){return{}}}
@@ -1616,7 +1615,7 @@ function dubPick(){const box=mk("div","dbwrap"),w=mk("div","subpk dbpk");
   b.type="button";b.dataset.v=v;b.onclick=e=>{e.preventDefault();dubSet(v)};w.append(b)});
  box.append(w,dubCustom());
  return box}
-const ZAV={zekeps:"media/24f33039a22975d16ecf3811f4846086.mp4",zekezona:"media/20de2d57dd591823c56d0cfecfa3fc73.mp4",zekeult:"media/fcd37377ca5c66ce6e6d792272502d01.mp4",arminult:"media/d4c75eb998abf83a2381a90df40637e3.mp4",hangeps:"media/47f06177915b010fbf6cd588a5412305.mp4",hangeult:"media/6080bf1107d531f344e049f780bb0427.mp4",giult:"media/6f929c275b8d874f8b566471b4b46830.mp4",kfps:"media/412f921cd29d09bbfdd9c65501a283dd.mp4",kfcampo:"media/58c837609d950a6c2ec9bbd4e75a2704.mp4",kfult:"media/dae9862fe28619fb3c684afe935b2a52.mp4",mikps:"media/38aa715eca088c56c6a6fd9aea53b9bd.mp4",mikult:"media/15f70f3950eaeff74aa5754e331069ac.mp4",erult:"media/1a931dc5147d99d7443ef347dd37ccb1.mp4",erups:"media/3ca723c085bb26880a4123109c4f1788.mp4",ervolta:"media/4169bd75dc3dc942a6958bab8a866b4f.mp4",jwps:"media/d7685d6ec4b325eaf961e28e3d5c9526.mp4",jwult:"media/5b625ad6db133912e7f7645dfa5cbdc3.mp4",tuv:"media/372bf85252c50ce970c3e8de12df6465.mp4",lvps:"media/0a8b604f3a519b9d1456ed94c059629c.mp4",lvult:"media/aa421bebf3d9d2b796dd57911c0f0189.mp4",boups:"media/c42252a88032db386274a308f92a7f16.mp4",boult:"media/f4c62a6494314d76ef24bd9f88891b85.mp4",ps:"media/5c883791508c3d9442b032be1d96d709.mp4",ult:"media/d1202f407a9b2843cd1dd1c110662671.mp4",beast:"media/34a3f36af5c7e77db47c6049e282a904.mp4",bult:"media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4",bjult:"media/343a38516a2742f7f3a2dccacdb5b097.mp4",g2ult:"media/ea854d82f22d03599b3e82e9c611ae3b.mp4",a17ult:"media/b2a383786d76d7192de782428db23d71.mp4",abult:"media/43350b4ef6fdac7719e4394bbbf98afc.mp4",arult:"media/53d62431a0990f623b83b011d9790296.mp4",guult:"media/e41eb6d91717839abf7b7f0e6dc1afda.mp4",ggult:"media/b87ee093f236e989d9627b2284d00fe7.mp4",guint:"media/f049f74faa29bde82facce77760c61f7.mp4",annieult:"media/57c7add0a737a2092c399d4d078dc8ef.mp4",rbult:"media/0f558cfa975f7962d88ff5ecd1541804.mp4",mdrev:"media/d8272a325693db632f66e58d99a18864.mp4",mdbuf:"media/ad6d872e903024107ef959e9e3cecf79.mp4",mamiult:"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4",homurault:"media/ade8dbede74fcf156304e5b1fb00306f.mp4",sayult:"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4",sayokt:"media/e9d24c58503e24c890c187a3f76af7c6.mp4",sayps:"media/029bdeb35202a9405c003e21a174fe17.mp4",homuraps:"media/91b3596d29a2508495090664363bc08f.mp4",mdps:"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4",mamips:"media/2f92d4780426fd870592de1704b609fe.mp4",rdult:"media/99fde8593f8a693210f9c6714c98c5dc.mp4",mvps:"media/9d0b535d0713e1a16ef1e68d26f1668a.mp4",mvult:"media/af0246c64979c43a16501a4e9bfb474f.mp4",gdps:"media/e5702d769d4f7fb89fdd5ec549c72794.mp4",mgps:"media/0d3d80ffa4c75411675152fdcab9b3c1.mp4",mgult:"media/88e0980ef176f18cdfae3d412745871c.mp4",trps:"media/a291e6474de812aaca3fec2dd2c147d8.mp4",trult:"media/ed49863e9b78965b0b57010dce0b540f.mp4",sasult:"media/b1fd44c0be98b0ff74772b6807e6aba6.mp4",narult:"media/21c3dcbb90be95fd4a3a9a524ced5a32.mp4",clps:"media/7f4ffad3a8ebd907b5ae3f8ad9cc0340.mp4",clult:"media/11010bc51df86e44e227b28231f46055.mp4",gbkps:"media/fa567be3a2c372c007cdc28642678e74.mp4",gbkult:"media/63d993c04a5a3b4c2dfd527684ec78b0.mp4",gdult:"media/8cda131e26807eeeaf9d43a7b1933f8e.mp4",kirult:"media/30da2f55e9ecfe8c229a468b6d6f1267.mp4",sakult:"media/b0b5095fabcc17f3492f32e7aea9d5a1.mp4",tuult:"media/b31dcb764eca81a4876e61714057ad57.mp4",blackult:"media/6cea91f6a2fd54d56165b58f1a51c062.mp4"};const VPRE={};
+const ZAV={zekeps:"media/24f33039a22975d16ecf3811f4846086.mp4",zekezona:"media/20de2d57dd591823c56d0cfecfa3fc73.mp4",zekeult:"media/fcd37377ca5c66ce6e6d792272502d01.mp4",arminult:"media/d4c75eb998abf83a2381a90df40637e3.mp4",hangeps:"media/47f06177915b010fbf6cd588a5412305.mp4",hangeult:"media/6080bf1107d531f344e049f780bb0427.mp4",giult:"media/6f929c275b8d874f8b566471b4b46830.mp4",kfps:"media/412f921cd29d09bbfdd9c65501a283dd.mp4",kfcampo:"media/58c837609d950a6c2ec9bbd4e75a2704.mp4",kfult:"media/dae9862fe28619fb3c684afe935b2a52.mp4",mikps:"media/38aa715eca088c56c6a6fd9aea53b9bd.mp4",mikult:"media/15f70f3950eaeff74aa5754e331069ac.mp4",erult:"media/1a931dc5147d99d7443ef347dd37ccb1.mp4",erups:"media/3ca723c085bb26880a4123109c4f1788.mp4",ervolta:"media/4169bd75dc3dc942a6958bab8a866b4f.mp4",jwps:"media/d7685d6ec4b325eaf961e28e3d5c9526.mp4",jwult:"media/5b625ad6db133912e7f7645dfa5cbdc3.mp4",tuv:"media/372bf85252c50ce970c3e8de12df6465.mp4",lvps:"media/0a8b604f3a519b9d1456ed94c059629c.mp4",lvult:"media/aa421bebf3d9d2b796dd57911c0f0189.mp4",boups:"media/c42252a88032db386274a308f92a7f16.mp4",boult:"media/f4c62a6494314d76ef24bd9f88891b85.mp4",ps:"media/5c883791508c3d9442b032be1d96d709.mp4",ult:"media/d1202f407a9b2843cd1dd1c110662671.mp4",beast:"media/34a3f36af5c7e77db47c6049e282a904.mp4",bult:"media/1c9cf7b2fc0e236cb9ad9f1c9627b2b4.mp4",bjult:"media/343a38516a2742f7f3a2dccacdb5b097.mp4",g2ult:"media/ea854d82f22d03599b3e82e9c611ae3b.mp4",a17ult:"media/b2a383786d76d7192de782428db23d71.mp4",abult:"media/43350b4ef6fdac7719e4394bbbf98afc.mp4",arult:"media/53d62431a0990f623b83b011d9790296.mp4",guult:"media/e41eb6d91717839abf7b7f0e6dc1afda.mp4",ggult:"media/b87ee093f236e989d9627b2284d00fe7.mp4",guint:"media/f049f74faa29bde82facce77760c61f7.mp4",annieult:"media/57c7add0a737a2092c399d4d078dc8ef.mp4",rbult:"media/0f558cfa975f7962d88ff5ecd1541804.mp4",mdrev:"media/d8272a325693db632f66e58d99a18864.mp4",mdbuf:"media/ad6d872e903024107ef959e9e3cecf79.mp4",mamiult:"media/c680a4708a7ad066c12cbe1d5dd78f30.mp4",homurault:"media/ade8dbede74fcf156304e5b1fb00306f.mp4",sayult:"media/9ee911d6594ea4a5aea2c20a5dd748ab.mp4",sayokt:"media/e9d24c58503e24c890c187a3f76af7c6.mp4",sayps:"media/029bdeb35202a9405c003e21a174fe17.mp4",homuraps:"media/91b3596d29a2508495090664363bc08f.mp4",mdps:"media/ff6ba4d6f0424a1f29c6315f976199f7.mp4",mamips:"media/2f92d4780426fd870592de1704b609fe.mp4",mdult:"media/9fb70ce164058a3871624c2de3ade759.mp4",mdten:"media/bbfde7c6bcebd11c6d21d6bbebb10caa.mp4",mnult:"media/077ab9919284df867a2b92135ad9dcf2.mp4",kyult:"media/4bd66c814f6b2958fcb7aa16d88321e6.mp4",rdult:"media/99fde8593f8a693210f9c6714c98c5dc.mp4",mvps:"media/9d0b535d0713e1a16ef1e68d26f1668a.mp4",mvult:"media/af0246c64979c43a16501a4e9bfb474f.mp4",gdps:"media/e5702d769d4f7fb89fdd5ec549c72794.mp4",mgps:"media/0d3d80ffa4c75411675152fdcab9b3c1.mp4",mgult:"media/88e0980ef176f18cdfae3d412745871c.mp4",trps:"media/a291e6474de812aaca3fec2dd2c147d8.mp4",trult:"media/ed49863e9b78965b0b57010dce0b540f.mp4",sasult:"media/b1fd44c0be98b0ff74772b6807e6aba6.mp4",narult:"media/21c3dcbb90be95fd4a3a9a524ced5a32.mp4",clps:"media/7f4ffad3a8ebd907b5ae3f8ad9cc0340.mp4",clult:"media/11010bc51df86e44e227b28231f46055.mp4",gbkps:"media/fa567be3a2c372c007cdc28642678e74.mp4",gbkult:"media/63d993c04a5a3b4c2dfd527684ec78b0.mp4",gdult:"media/8cda131e26807eeeaf9d43a7b1933f8e.mp4",kirult:"media/30da2f55e9ecfe8c229a468b6d6f1267.mp4",sakult:"media/b0b5095fabcc17f3492f32e7aea9d5a1.mp4",tuult:"media/b31dcb764eca81a4876e61714057ad57.mp4",blackult:"media/6cea91f6a2fd54d56165b58f1a51c062.mp4"};const VPRE={};
 /* Pre-carga dos videos em FILA, um de cada vez. Antes todos os videos da partida
    (aberturas e ultimates dos 6 personagens) baixavam juntos, disputando a
    conexao com as falas do narrador e com o video que estava tocando: no
@@ -1648,7 +1647,7 @@ function vidPlay(src,capHtml,cb){if(typeof UFXS!="undefined"&&(UFXS.on||(UFXS.vi
  sk.onclick=()=>{G.vskd=1;fin()};v.onended=fin;v.onerror=fin;let started=0;v.onplaying=()=>{started=1;vspdApply(v);vdayMark(src0)};setTimeout(()=>{if(!done&&!started&&v.currentTime==0)fin()},5000);setTimeout(fin,30000);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}
 var RFZ=0;/* desenho da batalha congelado enquanto toca o vídeo de uma ultimate (Zamasu, Gohan Beast): dano, barras, números e log só aparecem quando o vídeo termina */
 function zaCheck(){if(G.sim||G.scr!="p")return;ULTV.forEach(V=>{if(G.u.some(u=>u.c==V.c))vPre(V.src)})}
-/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"sayaka",re:/Sayaka Miki.* usa Concerto da Bruxa/,src:ZAV.sayult,n:"Concerto da Bruxa!"},{c:"sayaka",id:"sayokt",cod:"sayT",re:/^Gema da Alma: .* virou OKTAVIA/,src:ZAV.sayokt,n:"OKTAVIA",sub:"Gema da Alma: 3 acúmulos de DESESPERO"},{c:"homura",re:/Homura Akemi.* usa Linha do Tempo Final/,src:ZAV.homurault,n:"Linha do Tempo Final!"},{c:"annie",re:/Annie Leonhart.* usa Grito da Titã Fêmea/,src:ZAV.annieult,n:"Grito da Titã Fêmea!"},{c:"rb",re:/Reiner Braun e Bertholdt Hoover.* usa Explosão da Transformação/,src:ZAV.rbult,n:"Explosão da Transformação!"},{c:"madoka",id:"mdrev",cod:"mdR",re:/^Lei dos Ciclos!: .* voltou à batalha/,src:ZAV.mdrev,n:"Lei dos Ciclos!",sub:"revive um aliado"},{c:"madoka",id:"mdbuf",cod:"mdD",re:/^Lei dos Ciclos!: Madoka despertou/,src:ZAV.mdbuf,n:"Lei dos Ciclos!"},{c:"mami",re:/Mami Tomoe.* usa Tiro Finale/,src:ZAV.mamiult,n:"Tiro Finale!"},{c:"a17",re:/Android 17 \(S\).* usa Canhão de Energia/,src:ZAV.a17ult,n:"Canhão de Energia!"},{c:"ab",re:/Android 17 \+ Android 18.* usa Violência Extrema/,src:ZAV.abult,n:"Violência Extrema!"},{c:"ar",re:/Arale.* usa Toon Force/,src:ZAV.arult,n:"Toon Force"},{c:"gu",re:/Gohan Ultimate.* usa Sem Truques/,src:ZAV.guult,n:"Sem Truques!"},{c:"gg",re:/Gogeta SSJ Blue.* usa Ultimate Kameha-meha/,src:ZAV.ggult,n:"Ultimate Kameha-meha!!!"},{c:"bj",re:/Boujack.* usa Explosão Galáctica/,src:ZAV.bjult,n:"Explosão Galáctica!!"},{c:"g2",re:/Gohan SSJ2.* usa Golpe Explosivo/,src:ZAV.g2ult,n:"Golpe Explosivo!"},{c:"rd",re:/Raditz.* usa Retribuição Dupla/,src:ZAV.rdult,n:"Retribuição Dupla!"},{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
+/* Vídeos de ultimate: personagem, linha do registro que dispara, vídeo e nome. Ultimate nova com vídeo: adicionar aqui. */const ULTV=[{c:"madara",re:/Madara Uchiha.* usa Susano: Forma Completa/,src:ZAV.mdult,n:"Susano: Forma Completa!"},{c:"madara",id:"mdten",re:/^TENGAI SHINSEI: Madara/,src:ZAV.mdten,n:"Tengai Shinsei",sub:"derruba um meteoro em todos os inimigos"},{c:"minato",re:/Minato Namikaze.* usa Hiraishin: Rasengan Relâmpago/,src:ZAV.mnult,n:"Hiraishin: Rasengan Relâmpago!"},{c:"kyoko",re:/Kyoko Sakura.* usa Hora de Pagar/,src:ZAV.kyult,n:"Hora de Pagar!"},{c:"sayaka",re:/Sayaka Miki.* usa Concerto da Bruxa/,src:ZAV.sayult,n:"Concerto da Bruxa!"},{c:"sayaka",id:"sayokt",cod:"sayT",re:/^Gema da Alma: .* virou OKTAVIA/,src:ZAV.sayokt,n:"OKTAVIA",sub:"Gema da Alma: 3 acúmulos de DESESPERO"},{c:"homura",re:/Homura Akemi.* usa Linha do Tempo Final/,src:ZAV.homurault,n:"Linha do Tempo Final!"},{c:"annie",re:/Annie Leonhart.* usa Grito da Titã Fêmea/,src:ZAV.annieult,n:"Grito da Titã Fêmea!"},{c:"rb",re:/Reiner Braun e Bertholdt Hoover.* usa Explosão da Transformação/,src:ZAV.rbult,n:"Explosão da Transformação!"},{c:"madoka",id:"mdrev",cod:"mdR",re:/^Lei dos Ciclos!: .* voltou à batalha/,src:ZAV.mdrev,n:"Lei dos Ciclos!",sub:"revive um aliado"},{c:"madoka",id:"mdbuf",cod:"mdD",re:/^Lei dos Ciclos!: Madoka despertou/,src:ZAV.mdbuf,n:"Lei dos Ciclos!"},{c:"mami",re:/Mami Tomoe.* usa Tiro Finale/,src:ZAV.mamiult,n:"Tiro Finale!"},{c:"a17",re:/Android 17 \(S\).* usa Canhão de Energia/,src:ZAV.a17ult,n:"Canhão de Energia!"},{c:"ab",re:/Android 17 \+ Android 18.* usa Violência Extrema/,src:ZAV.abult,n:"Violência Extrema!"},{c:"ar",re:/Arale.* usa Toon Force/,src:ZAV.arult,n:"Toon Force"},{c:"gu",re:/Gohan Ultimate.* usa Sem Truques/,src:ZAV.guult,n:"Sem Truques!"},{c:"gg",re:/Gogeta SSJ Blue.* usa Ultimate Kameha-meha/,src:ZAV.ggult,n:"Ultimate Kameha-meha!!!"},{c:"bj",re:/Boujack.* usa Explosão Galáctica/,src:ZAV.bjult,n:"Explosão Galáctica!!"},{c:"g2",re:/Gohan SSJ2.* usa Golpe Explosivo/,src:ZAV.g2ult,n:"Golpe Explosivo!"},{c:"rd",re:/Raditz.* usa Retribuição Dupla/,src:ZAV.rdult,n:"Retribuição Dupla!"},{c:"tr",re:/Trunks do Futuro SSJ.* usa Morra Freezaaaaa/,src:ZAV.trult,n:"Morra Freezaaaaa!!"},{c:"za",re:/Zamasu Fundido.* usa (Luz|Relâmpago) Absolut/,src:ZAV.ult,n:"Relâmpago Absoluto!!"},{c:"beast",re:/Gohan Beast.* usa Makankosappo Beast/,src:ZAV.bult,n:"Makankosappo Beast!!"},{c:"mv",re:/Mini Vegeta SSJ3.* usa Super Galick Gun/,src:ZAV.mvult,n:"Super Galick Gun!"},{c:"mg",re:/Mini Goku SSJ4.* usa Kaaa\.\.\.Meee/,src:ZAV.mgult,n:"Kaaa...Meee...Haaa...Meee..."},{c:"sas",re:/Sasuke Uchiha.* usa Susano Perfeito/,src:ZAV.sasult,n:"Susano Perfeito"},{c:"nar",re:/Naruto Uzumaki.* usa Kuramaaaaa/,src:ZAV.narult,n:"Kuramaaaaa!!!"},{c:"cl",re:/Cooler Forma Final.* usa Final Nova/,src:ZAV.clult,n:"Final Nova"},{c:"gbk",re:/Goku SSJ Blue Kaioken.* usa Eu ainda não terminei/,src:ZAV.gbkult,n:"Eu ainda não terminei!"},{c:"gd",re:/Goku SSJ Deus.* usa Esperança de um Amanhã/,src:ZAV.gdult,n:"Esperança de um Amanhã"},{c:"kir",re:/Kirito.* usa Starburst Stream/,src:ZAV.kirult,n:"Starburst Stream"},{c:"jw",re:/Jin Woo.* usa Mutilação/,src:ZAV.jwult,n:"Mutilação"},{c:"bo",re:/Otsutsuki Boruto.* usa Karma Rasengan/,src:ZAV.boult,n:"Karma Rasengan"},{c:"lv",re:/Levi Ackerman.* usa Não está se divertindo/,src:ZAV.lvult,n:"Não está se divertindo!?"},{c:"sak",re:/Sakura Haruno.* usa Cura de Katsuyu/,src:ZAV.sakult,n:"Cura de Katsuyu!"},{c:"tu",re:/Turles.* usa Explosão Meteoro/,src:ZAV.tuult,n:"Explosão Meteoro!"},{c:"black",re:/Goku Black SSJ Rose.* usa Kamehameha Rose/,src:ZAV.blackult,n:"Kamehameha Rose!"},{c:"eren",re:/Eren Yeager.* usa Fúria Descontrolada/,src:ZAV.erult,n:"Fúria Descontrolada"},{c:"mik",re:/Mikasa Ackerman.* usa Se Eu Vencer, Eu Vivo/,src:ZAV.mikult,n:"Se Eu Vencer, Eu Vivo"},{c:"kf",re:/Kefla SSJ2.* usa Você Não Conseguirá Desviar Nessa Distância/,src:ZAV.kfult,n:"Você Não Conseguirá Desviar Nessa Distância!!"},{c:"kf",id:"kfz",re:/Kefla SSJ2.* usa Aura Incontrolável/,src:ZAV.kfcampo,n:"Aura Incontrolável",sub:"usa a habilidade de campo"},{c:"gi",re:/Goku Instinto Superior Completo.* usa Jamais irei te perdoar/,src:ZAV.giult,n:"Jamais irei te perdoar!"},{c:"hange",re:/Hange Zoë.* usa Dediquem seus corações/,src:ZAV.hangeult,n:"Dediquem seus corações!"},{c:"armin",re:/Armin Arlert.* usa Titã Colossal/,src:ZAV.arminult,n:"Titã Colossal!"},{c:"zeke",id:"zkz",re:/Zeke Yeager.* usa Plano de Eutanásia/,src:ZAV.zekezona,n:"Plano de Eutanásia!",sub:"usa a habilidade de campo"},{c:"zeke",re:/Zeke Yeager.* usa Sangue Eldiano/,src:ZAV.zekeult,n:"Sangue Eldiano!"}];
 /* videos de entrada e de passiva de cada personagem (as ultimates ficam no ULTV) */
 const VPS=[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["tu",ZAV.tuv],["eren",ZAV.erups],["eren",ZAV.ervolta],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["mami",ZAV.mamips],["madoka",ZAV.mdps],["homura",ZAV.homuraps],["sayaka",ZAV.sayps],["gu",ZAV.guint]];
 /* Hange: com um Levi vivo no time dela, o diálogo vem antes do vídeo da ultimate e o adeus dele 2 s depois do vídeo.
@@ -1674,7 +1673,7 @@ function hgUltVid(V,cap,gid,fim){fim=fim||(()=>{RFZ=0;if(G.gid===gid&&G.scr=="p"
   setTimeout(()=>{if(G.gid!==gid||G.scr!="p"){RFZ=0;return}
    vidPlay(V.src,cap,()=>{fim();
     vozReserva(hgLevi()?4600:0);setTimeout(()=>{if(G.gid===gid&&G.scr=="p"&&hgLevi()){hgBal(3,HGADEUS);vox(HGADEUS)}},2000)})},1000)})}
-function zaPre(){if(G.sim)return 0;const k=G.gid||"x";G.zaSeen=G.zaSeen||{};
+function zaPre(){if(G.sim||DLU&&DLU.passa)return 0;const k=G.gid||"x";G.zaSeen=G.zaSeen||{};
  let V=null,best=-1;const L=G.log||[];for(const W of ULTV.concat(typeof ULTN!="undefined"?ULTN:[])){const ix=[];L.forEach((l,j)=>{if(W.re.test(l.m||""))ix.push(j)});const n=ix.length,kk=k+":"+(W.id||W.c);if(G.zaSeen[kk]==null)G.zaSeen[kk]=G.t>1?n:0;if(n<G.zaSeen[kk])G.zaSeen[kk]=n;if(n>G.zaSeen[kk]){const pos=ix[n-1-G.zaSeen[kk]];/* registro é do mais novo para o mais antigo: toca primeiro a ultimate usada antes */if(pos>best){best=pos;V=W}}}
  if(V){const kk=k+":"+(V.id||V.c);G.zaSeen[kk]++;/* a99: depois do Clash a ultimate não repete o vídeo (recusa) ou não toca nada (Clash aceito) */const zi=(G.clZ||[]).findIndex(z=>V.re.test(z.t)),cz0=zi>=0?G.clZ.splice(zi,1)[0].m:null;if(cz0=="tudo")return zaPre();
   /* a93: com "Efeitos de Ultimate", vídeo > quadro > animação > aplicação; sem vídeo (ou vídeo pulado) começa no quadro */
@@ -1808,8 +1807,8 @@ function sbSom(){if(G.sim||G.scr!="p")return;const k=G.gid||"x";G.sbSeen=G.sbSee
  if(G.sbSeen[k]==null)G.sbSeen[k]=G.t>1?n:0;
  if(n>G.sbSeen[k]){G.sbSeen[k]=n;try{let si=-1;G.u.forEach((x,j)=>{if(x.sb&&x.alive)si=j});if(si>=0){ERG.gid=G.gid;ERG.esc.add(si);ergMarca()}}catch(e){}rvxCena(()=>{sfx("ergase");try{ergDispara()}catch(e){}},rvxLeve()?900:2400)}else if(n<G.sbSeen[k])G.sbSeen[k]=n}/* Eren: video quando vira o Titã de Ataque e quando volta à forma humana (segue a troca de u.fm) */
 function erCheck(){if(G.sim||G.scr!="p")return;G.erSeen=G.erSeen||{};G.u.forEach((u,i)=>{if(u.c!="eren")return;const key=(G.gid||"")+":"+i,ant=G.erSeen[key],f=u.fm?1:0;G.erSeen[key]=f;if(ant==null||ant===f||!u.alive)return;
- const src=f?ZAV.erups:ZAV.ervolta;if(vidSkip(src))return;const cap=f?"<b>"+C.eren.ps.n+"</b><span>"+shn("eren")+" vira o Titã de Ataque</span>":"<b>Fim da Forma Titã</b><span>"+shn("eren")+" volta à forma humana</span>";
- const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return;if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(src,cap)};go()})}
+ const src=f?ZAV.erups:ZAV.ervolta;if(vidSkip(src))return ulEren(i,f,G.gid);const cap=f?"<b>"+C.eren.ps.n+"</b><span>"+shn("eren")+" vira o Titã de Ataque</span>":"<b>Fim da Forma Titã</b><span>"+shn("eren")+" volta à forma humana</span>";
+ const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return;if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(src,cap,()=>ulEren(i,f,gid))};go()})}
 function rvCheck(){if(G.sim||G.scr!="p")return;G.rvseen=G.rvseen||{};G.u.forEach((u,i)=>{const k=u.rvk=="div"?"divrv":RVANN[u.c];if(!k||!u.rv||!u.alive)return;const key=(G.gid||"")+":"+i+":"+u.rvt;if(G.rvseen[key])return;G.rvseen[key]=1;if(G.t-u.rvt>1)return;if(k=="turv"&&typeof ufxOk=="function"&&ufxOk()){ufxSeguraHP(i);const sol=()=>ufxSoltaHP(i);if(vidSkip(ZAV.tuv)){ufxRevive("tu",i,()=>{sol();phaseAnn(k,1)});return}const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return sol();if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(ZAV.tuv,"<b>O fruto do poder garantirá minha vitória!</b><span>"+shn("tu")+" revive com o HP completo</span>",()=>ufxRevive("tu",i,sol))};go();return}
  if(k=="turv"&&!vidSkip(ZAV.tuv)){const gid=G.gid;let n=0;const VW={n:0};const go=()=>{if(G.gid!==gid||G.scr!="p")return;if(vozVidEspera(VW)||((G.g2v||document.getElementById("g2v"))&&++n<120))return void setTimeout(go,300);vidPlay(ZAV.tuv,"<b>O fruto do poder garantirá minha vitória!</b><span>"+shn("tu")+" revive com o HP completo</span>")};go();return}phaseAnn(k,1)});try{sbSom()}catch(e){}}function g2Check(){if(G.sim||G.scr!="p")return;if(G.u.some(u=>u.c=="g2"))g2Pre();G.g2seen=G.g2seen||{};G.u.forEach((u,i)=>{if(u.c!="g2"||!u.rv||!u.alive)return;const key=(G.gid||"")+":"+i+":"+u.rvt;if(G.g2seen[key])return;G.g2seen[key]=1;if(G.t-u.rvt>1)return;g2Play(i)})}
 function g2Play(i){const old=document.getElementById("g2v");if(old)old.remove();if(vidSkip("g2")){const fz=()=>{G.g2m=1;phaseAnn("g2rv",1);const M=MUSA&&MUSA.g2;if(M){try{M.currentTime=0}catch(e){}}};if(typeof ufxOk=="function"&&ufxOk()){ufxSeguraHP(i);ufxRevive("g2",i,()=>{ufxSoltaHP(i);fz()});return}fz();return}const a=ANI.get(i+":h");if(a){a.cur=0;a.hold=1;const el=document.querySelector('#b .bar[data-k="'+i+':h"]');if(el){el.querySelector("i").style.width="0%";el.querySelector("span").innerHTML="<b class='brl'>"+a.n+" </b>0/"+a.mx;el.classList.add("z")}}G.g2v=1;G.holdT=Math.max(G.holdT||0,Date.now()+19000);
@@ -1874,8 +1873,8 @@ function pstat(u){const L=[],a=(t)=>L.push(t);switch(u.c){
  case"rb":a("Identidade do Reiner: <b>"+(u.rbG?"GUERREIRO":"SOLDADO")+"</b>"+(u.rbUlt?" · TROCA sem custo":""));a("Habilidades anuladas pela Blindagem!: <b>"+pg(u,"bl")+"</b> · ARMADURA ganha: <b>"+pg(u,"bla")+"</b>");break;
  case"minato":a("Kunais consumidas: <b>"+(u.mnC||0)+"</b> · Essência gerada: <b>"+pg(u,"ess")+"</b>"+(u.mnSf?" · Shiki Fūjin!: <b>"+pg(u,"shk")+"</b> de dano e <b>"+pg(u,"shd")+"</b> debuff(s) copiados, <b>"+pg(u,"shc")+"</b> de HP recuperado":""));break;
  case"pain":a("CHAKRA ABSORVIDO ganho: <b>"+pg(u,"chk")+"</b> · gasto: <b>"+pg(u,"chkg")+"</b> · Energia roubada no Bansho Ten'in!: <b>"+pg(u,"rb")+"</b>");break;
- case"itachi":a("Habilidades seladas: <b>"+pg(u,"sel")+"</b> · dano antecipado pelo Tsukuyomi!: <b>"+pg(u,"tsu")+"</b> · HP perdido no Sacrifício: <b>"+pg(u,"sac")+"</b>");break;
- case"kyoko":a("DANO FIXO da HEMORRAGIA: <b>"+pg(u,"hemo")+"</b> · Energia gerada: <b>"+pg(u,"ki")+"</b>");break;
+ case"itachi":a("Habilidades seladas: <b>"+pg(u,"sel")+"</b> · HP máximo ganho no Espelho de Yata!: <b>+"+pg(u,"yat")+"</b> · dano antecipado pelo Tsukuyomi!: <b>"+pg(u,"tsu")+"</b> · HP perdido no Sacrifício: <b>"+pg(u,"sac")+"</b>");break;
+ case"kyoko":a("DANO FIXO da HEMORRAGIA: <b>"+pg(u,"hemo")+"</b> · Essência gerada: <b>"+pg(u,"kz")+"</b>");break;
  case"madara":a("Acúmulos (aliados derrotados): <b>"+(u.mdK||0)+"</b>"+(pg(u,"refl")?" · habilidades devolvidas: <b>"+pg(u,"refl")+"</b>":"")+(pg(u,"ldn")?" · anuladas pelo líder: <b>"+pg(u,"ldn")+"</b>":"")+" · SUSANO: <b>"+(u.mdSu>0?u.mdSu+" de HP":u.mdSuU?"destruído":"não invocado")+"</b>"+(pg(u,"suabs")?" (segurou "+pg(u,"suabs")+" de dano)":""));break;
  case"sayaka":a("DESESPERO: <b>"+(u.syD||0)+"/3</b>"+(pg(u,"hpmx")?" · HP máximo ganho: <b>+"+pg(u,"hpmx")+"</b>":"")+(u.syOk?" · forma <b>OKTAVIA</b>":"")+(pg(u,"igc")?" · HP recuperado pelo Ignorar a Dor!: <b>"+pg(u,"igc")+"</b>":"")+(pg(u,"conv")?" · cura convertida em dano: <b>"+pg(u,"conv")+"</b>":""));break;
  case"homura":a("HP guardado: <b>"+(u.hoG||0)+"</b>"+(u.hoCd>0?" · Escudo do Tempo volta em <b>"+u.hoCd+"</b> turno(s)":"")+" · usos: <b>"+pg(u,"esc")+"</b>"+(pg(u,"escc")?" · HP recuperado: <b>"+pg(u,"escc")+"</b>":""));break;
@@ -1900,7 +1899,7 @@ const JWINV={Igris:"+5 de DANO em todas as habilidades dos aliados, pelo resto d
  Beru:"+25 de HP máximo em todos os aliados, pelo resto da batalha. Liberou “COMANDO - BERU”.",
  Bellion:"Tirou os buffs do time inimigo e bloqueou a Energia deles. Liberou “COMANDO - BELLION”."};
 const jwInvTip=n=>"<b>"+n+"</b><small>Invocação ativa · Jin Woo</small><p>"+(JWINV[n]||"")+" Soma +10 de DANO na “MUTILAÇÃO”.</p>";
-function pbadge(u){if(u.c=="minato"){const n=u.mnC||0;return n?{c:"up",t:"+"+mnBon(n),h:"Kunais consumidas: "+n+" (+"+mnBon(n)+" de DANO no Hiraishin: Rasengan Relâmpago!)"}:null}if(u.c=="pain"){const n=u.pnC||0;return{c:n?"up":"",t:n+"/"+pnMax(u),h:"CHAKRA ABSORVIDO: "+n+" de "+pnMax(u)}}if(u.c=="kyoko"){const a=u.kyAc||0,p=u.kyP||0;if(!a&&!p)return null;return{c:p?"up":"",t:p?"+"+p+" En":a+"/30",h:"Nada se desperdiça: "+a+"/30 de DANO FIXO da HEMORRAGIA"+(p?" · +"+p+" de Energia no início do próximo turno":"")}}if(u.c=="madara"){const n=u.mdK||0,su=u.mdSu||0;if(!n&&!su)return null;return{c:su?"up":"",t:su?"Su "+su:"+"+10*n,h:(su?"SUSANO: "+su+" de HP. ":"")+"Com ou sem Susano!?: "+n+" aliado(s) derrotado(s) (+"+10*n+" de DANO e "+mdrRd(u)+"% de REDUÇÃO DE DANO)"}}if(u.c=="sayaka"){const n=u.syD||0;return{c:u.syOk?"up":"",t:u.syOk?"OKTAVIA":n+"/3",h:"DESESPERO: "+n+" de 3 (+"+5*n+" de DANO)"+(u.syOk?". Forma OKTAVIA: não recupera HP e causa DANO DIRETO.":"")}}if(u.c=="homura"){const g=u.hoG||0;return{c:u.hoCd>0?"":g>=40?"up":"",t:"+"+g,h:""}}if(u.c=="mami"){const n=mmQ(u),mx=mmMax(u);return{c:n>=mx?"up":"",t:n+"/"+mx,h:"MOSQUETES: "+n+" de "+mx+". Gastos na batalha: "+(u.mqT||0)+" (o Tiro Finale! causa +20 de DANO por MOSQUETE gasto)."}}if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
+function pbadge(u){if(u.c=="minato"){const n=u.mnC||0;return n?{c:"up",t:"+"+mnBon(n),h:"Kunais consumidas: "+n+" (+"+mnBon(n)+" de DANO no Hiraishin: Rasengan Relâmpago!)"}:null}if(u.c=="pain"){const n=u.pnC||0;return{c:n?"up":"",t:n+"/"+pnMax(u),h:"CHAKRA ABSORVIDO: "+n+" de "+pnMax(u)}}if(u.c=="kyoko"){const a=u.kyAc||0,p=u.kyP||0;if(!a&&!p)return null;return{c:p?"up":"",t:p?"+"+p+" Ess.":a+"/20",h:"Nada se desperdiça: "+a+"/20 de DANO FIXO da HEMORRAGIA"+(p?" · +"+p+" de Essência no início do próximo turno":"")}}if(u.c=="madara"){const n=u.mdK||0,su=u.mdSu||0;if(!n&&!su)return null;return{c:su?"up":"",t:su?"Su "+su:"+"+10*n,h:(su?"SUSANO: "+su+" de HP. ":"")+"Com ou sem Susano!?: "+n+" aliado(s) derrotado(s) (+"+10*n+" de DANO e "+mdrRd(u)+"% de REDUÇÃO DE DANO)"}}if(u.c=="sayaka"){const n=u.syD||0;return{c:u.syOk?"up":"",t:u.syOk?"OKTAVIA":n+"/3",h:"DESESPERO: "+n+" de 3 (+"+5*n+" de DANO)"+(u.syOk?". Forma OKTAVIA: não recupera HP e causa DANO DIRETO.":"")}}if(u.c=="homura"){const g=u.hoG||0;return{c:u.hoCd>0?"":g>=40?"up":"",t:"+"+g,h:""}}if(u.c=="mami"){const n=mmQ(u),mx=mmMax(u);return{c:n>=mx?"up":"",t:n+"/"+mx,h:"MOSQUETES: "+n+" de "+mx+". Gastos na batalha: "+(u.mqT||0)+" (o Tiro Finale! causa +20 de DANO por MOSQUETE gasto)."}}if(u.c=="eren"){const ti=u.st.find(y=>y.k=="TITA");
   if(u.fm&&ti)return{c:"up",t:"Titã "+ti.t,h:"TITÃ DE ATAQUE ativo: as habilidades são as da Forma Titã por mais "+ti.t+" turno(s)."};
   if(u.ttU)return{c:"",t:"Titã ✓",h:"TITÃ DE ATAQUE já foi usado nesta batalha."};
   const n=Math.min(3,u.erh||0);return{c:"",t:n+"/3",h:"Titã de Ataque: foi alvo de habilidades inimigas "+n+" de 3 vezes. Na 3ª, vira titã por 5 turnos."}}if(u.c=="jw"&&!u.sb){const cd=(G.sbcd||[0,0])[u.s]||0,I=jwInv(u);
@@ -1918,7 +1917,7 @@ function heal(x,n){if(x&&x.jwFs)return 0;/* sem corpo (Fôlego final): não rece
 function pst(u,k,v){if(!u||G.sim)return;u.pst=u.pst||{};u.pst[k]=(u.pst[k]||0)+(v==null?1:v)}const pg=(u,k)=>(u.pst&&u.pst[k])||0;
 function low(u){return ally(u).filter(x=>x!=u).sort((a,b)=>a.hp-b.hp)[0]}
 const trI=u=>u.c=="tr"&&!np(u);/* Trunks: a passiva dele, desligada na PARALISIA */
-function nl(tg){if(G.su&&trI(G.su)&&G.su.s!=tg.s&&has(tg,"ANUL"))pst(G.su,"ign");if(!G.su||G.su.s==tg.s||trI(G.su)||G.nan)return 0;if(G.nul.includes(tg))return 1;if(has(tg,"NVP")&&!G.bp){G.nul.push(tg);nvpHit(tg);return 1}if(has(tg,"TROC")&&!G.bp){G.nul.push(tg);trocHit(tg);return 1}if(has(tg,"ANUL")){rm(tg,"ANUL");G.nul.push(tg);log(C[tg.c].n+" anulou a habilidade");return 1}return 0}
+function nl(tg){if(!G.su||G.su.s==tg.s||G.nan)return 0;if(G.nul.includes(tg))return 1;if(has(tg,"NVP")&&!G.bp){G.nul.push(tg);nvpHit(tg);return 1}if(has(tg,"TROC")&&!G.bp){G.nul.push(tg);trocHit(tg);return 1}if(has(tg,"ANUL")){const y=tg.st.find(z=>z.k=="ANUL"),I=y&&y.yt!=null?G.u[y.yt]:null;rm(tg,"ANUL");G.nul.push(tg);log(C[tg.c].n+" anulou a habilidade");/* Espelho de Yata! do Itachi */if(I&&I.alive){const n=uq(I,"uq_itachi_3")?20:10;I.mx+=n;pst(I,"yat",n);log("Espelho de Yata!: HP máximo de "+shn(I.c)+" +"+n+" ("+I.mx+")")}return 1}return 0}
 
 
 
@@ -2122,8 +2121,8 @@ C.ab={n:"Android 17 + Android 18 (Z)",fms:["Android 17","Android 18"],cl:"Lutado
 const ANI=new Map();
 function aniTick(){if(!ANI.size||G.scr!="p"||document.hidden)return;const red=typeof matchMedia=="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;let dirty=[];
  /* o turno computa primeiro o dano (HP descendo) e so depois a cura (HP subindo), aos poucos */
- let dn=0;ANI.forEach((a,key)=>{if(a.hold||a.cur===a.to)return;if(key.split(":")[1].startsWith("h")&&a.to<a.cur)dn=1});
- ANI.forEach((a,key)=>{if(a.cur===a.to||a.hold)return;const [ui,c]=key.split(":");if(red){a.cur=a.to;a.vf=null;a.tx=1;dirty.push(key);return}
+ let dn=0;const dlh=Date.now();ANI.forEach((a,key)=>{if(a.hold||a.esp>dlh||a.cur===a.to)return;if(key.split(":")[1].startsWith("h")&&a.to<a.cur)dn=1});
+ ANI.forEach((a,key)=>{if(a.cur===a.to||a.hold||a.esp>dlh)return;const [ui,c]=key.split(":");if(red){a.cur=a.to;a.vf=null;a.tx=1;dirty.push(key);return}
   if(c.startsWith("h")){if(a.to<a.cur){const b=ANI.get(ui+":b"),r=ANI.get(ui+":a");if((b&&b.cur!==b.to)||(r&&r.cur!==r.to))return}
    else if(dn)return/* espera o dano terminar antes de subir com a cura */}
   const d=a.to-a.cur;a.ac=(a.ac||0)+(Math.abs(d)>60?2:1)*ANIK;const st=Math.floor(a.ac);a.ac-=st;if(st)a.cur+=Math.sign(d)*Math.min(st,Math.abs(d));if(a.cur===a.to)a.ac=0;/* a barra anda a cada quadro (valor com fração); o número só muda quando passa um ponto */a.vf=a.cur===a.to?a.cur:a.cur+Math.sign(a.to-a.cur)*a.ac;a.tx=st>0||a.cur===a.to;dirty.push(key)});
@@ -2355,6 +2354,7 @@ function skAcu(u,k){try{const L=[],a=t=>L.push("<i class='skpvn'>"+t+"</i>"),tx=
  if(u.c=="sayaka"&&k.n!="Sala de Concerto!"){if(u.syOk)a("Forma <b>OKTAVIA</b>: "+(k.n=="Ignorar a Dor!"?"não recupera HP":"causa <b>DANO DIRETO</b>"+(k.n=="Corte de Sabre!"?" e não recupera HP":"")));else a("DESESPERO: <b>"+(u.syD||0)+"/3</b>"+(u.syD?" (+"+5*u.syD+" de DANO, já somado)":""));
   if(k.n=="Chuva de Espadas!"&&pg(u,"hpmx"))a("HP máximo ganho na batalha: <b>+"+pg(u,"hpmx")+"</b>");
   if(k.n=="Ignorar a Dor!"&&u.syIg)a("Ativo: no fim do turno inimigo recupera <b>"+Math.floor(((u.syRa||0)+(u.syRb||0))/2)+"</b> de HP até agora (metade de "+((u.syRa||0)+(u.syRb||0))+" de dano recebido)")}
+ if(u.c=="itachi"&&k.n=="Espelho de Yata!"&&pg(u,"yat"))a("HP máximo ganho na batalha: <b>+"+pg(u,"yat")+"</b>");
  if(u.c=="sayaka"&&k.n=="Sala de Concerto!"&&u.syZ)a("Ativa: toda cura vira dano")
  if(u.c=="minato"){if(k.n=="Corte da Kunai!"&&u.cd[0]>0)a("Kunai de Três Pontas! volta em <b>"+u.cd[0]+"</b> turno(s)");if(k.zk)a("Kunais consumidas na batalha: <b>"+(u.mnC||0)+"</b>");if(!k.zk&&!k.ult&&mnLivre(u)&&G.q.length)a("Passiva: esta é a habilidade extra do turno")}
  if(u.c=="pain"&&/CHAKRA ABSORVIDO/.test(tx)&&!k.zk)a("CHAKRA ABSORVIDO agora: <b>"+(u.pnC||0)+"/"+pnMax(u)+"</b>"+(u.pnC?(k.n=="Chibaku Tensei!"?" (todos serão gastos)":" (1 será gasto)"):""));
@@ -2532,9 +2532,10 @@ function vidRows(p){
 
 
  return p}
+window.GFX="ultra";try{const v=localStorage.getItem("za_fx");if(v==="leve"||v==="medio")window.GFX=v}catch(e){}
+const GFXN={leve:"Menos animações e mais FPS.",medio:"Todas as animações de efeito.",ultra:"Animações em WebGPU, com mais partículas e detalhes, e campos que mudam de clima e se quebram na partida. Pede uma placa de vídeo boa; se o aparelho não aguentar, usa as do Médio."};
 function grfRows(p){
-  const pf=mk("label","sndsk"),pc=mk("input");pc.type="checkbox";pc.checked=!!window.LITE;pc.dataset.pf=1;pc.onchange=()=>fxLeve(pc.checked);
- pf.append(pc,mk("span","","Modo desempenho (menos animações, mais FPS)"));p.append(pf);
+  p.append(mk("div","cfgsub","Gráfico"),gfxRow());
  const zf=mk("label","sndsk"),zc=mk("input");zc.type="checkbox";zc.checked=ZFXON;zc.dataset.zf=1;zc.onchange=()=>zfxLiga(zc.checked);zf.append(zc,mk("span","","Efeitos de Zona"));
  p.append(zf,mk("p","cfgnote","Mostra a mudança do campo quando uma habilidade de Zona está ativa."));const uf=mk("label","sndsk"),uc=mk("input");uc.type="checkbox";uc.checked=UFXON;uc.dataset.uf=1;uc.onchange=()=>ufxLiga(uc.checked);uf.append(uc,mk("span","","Efeitos de Ultimate"));p.append(uf,mk("p","cfgnote","Depois do vídeo, mostra o quadro de quem usa e a animação da ultimate antes do efeito aparecer na partida."));
  p.append(mk("div","cfgsub","Menu principal"));mmRows(p);
@@ -2839,7 +2840,7 @@ const CFGT=[
  ["cta","Conta","O seu nick e a conta onde o progresso fica guardado"],
  ["som","Som","Volume geral, vozes, música, efeitos e a dublagem dos vídeos"],
  ["vid","Vídeo","O visual do jogo, quando os vídeos tocam e a velocidade deles"],
- ["img","Imagem","Fundo do menu, tamanho e transparência do menu e modo desempenho"],
+ ["img","Imagem","Gráfico, efeitos e aparência do menu"],
  ["fon","Tamanho da letra","Deixe o texto do jogo maior ou menor"],
  ["cur","Cursor","A setinha do mouse dentro do jogo"],
  ["par","Partida","O nível do bot quando você joga contra o computador"],
@@ -2899,10 +2900,10 @@ function sndUI(){if(document.getElementById("sndb"))return;const b=mk("button","
  sndRows(p);
  /* efeitos: dá para tirar daqui também, no meio da partida */
  p.append(mk("b","sndfx","Efeitos visuais"));
- {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=!!window.LITE;c.dataset.pf=1;c.onchange=()=>fxLeve(c.checked);l.append(c,mk("span","","Modo desempenho (menos animações, mais FPS)"));p.append(l)}
+ p.append(mk("div","gfxt","Gráfico"),gfxRow());
  {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=(()=>{try{return localStorage.getItem("za_zfx")!=="0"}catch(e){return true}})();c.dataset.zf=1;c.onchange=()=>zfxLiga(c.checked);l.append(c,mk("span","","Efeitos de Zona"));p.append(l)}  {const l=mk("label","sndsk"),c=mk("input");c.type="checkbox";c.checked=UFXON;c.dataset.uf=1;c.onchange=()=>ufxLiga(c.checked);l.append(c,mk("span","","Efeitos de Ultimate"));p.append(l)}
  /* ao abrir o painel, as opções mostram o estado atual */
- b.addEventListener("click",()=>{try{p.querySelector("input[data-pf]").checked=!!window.LITE;p.querySelector("input[data-zf]").checked=ZFXON;p.querySelector("input[data-uf]").checked=UFXON}catch(e){}try{const o=p.querySelector(".dbcus");if(o)o.replaceWith(dubCustom())}catch(e){}});
+ b.addEventListener("click",()=>{try{p.querySelector("input[data-zf]").checked=ZFXON;p.querySelector("input[data-uf]").checked=UFXON}catch(e){}try{const o=p.querySelector(".dbcus");if(o)o.replaceWith(dubCustom())}catch(e){}});
  {const m=mk("button","sndt sndmais","⚙ Mais configurações");m.type="button";
   m.onclick=e=>{e.stopPropagation();p.hidden=true;b.setAttribute("aria-expanded","false");mmOpts()};
   p.append(m)}
@@ -3367,7 +3368,7 @@ function rvxBloqueia(e){const i=e.i,p=rvxPr(i),d=rvxLadoS(i),ps=rvxSrc(e.por),sr
 function rvxCura(e){const i=e.i;if(e.rem)rvxPop(i,"+"+e.n,"hl");rvxChuva(i,"rvxMais","#3ee07a",7,-1);rvxVarre(i,"#3ee07a",-1);if(!rvxLeve())rvxBarPisca(i,"h","#7dffa6")}
 function rvxCuraBloq(e){const i=e.i,p=rvxPr(i),src=rvxSrc("BCURA");if(!p)return;rvxChuva(i,"rvxMais","#8a8f99",6,1);rvxPulsa(rvxIcone(i,"BCURA"),1.9);rvxReage(i,"firme");
  if(src)rvxAn(rvxIco(src),[{transform:rvxT(p.cx,p.cy,0),opacity:0},{transform:rvxT(p.cx,p.cy,1.3),opacity:1,offset:.2},{transform:rvxT(p.cx-4,p.cy,1.1),offset:.35},{transform:rvxT(p.cx+4,p.cy,1.1),offset:.5},{transform:rvxT(p.cx,p.cy,1.1),offset:.8},{transform:rvxT(p.cx,p.cy,1.2),opacity:0}],{duration:900});rvxPop(i,"CURA BLOQUEADA","rt ruim",-.22)}
-function rvxTreme(){if(rvxLeve())return;const b=document.getElementById("b");if(b)try{b.animate([{},{transform:"translate(-5px,3px)",offset:.2},{transform:"translate(5px,-3px)",offset:.4},{transform:"translate(-3px,-2px)",offset:.6},{transform:"translate(3px,2px)",offset:.8},{}],{duration:350})}catch(x){}}
+function rvxTreme(){if(rvxLeve())return;const b=document.querySelector("main");if(b)try{b.animate([{},{transform:"translate(-5px,3px)",offset:.2},{transform:"translate(5px,-3px)",offset:.4},{transform:"translate(-3px,-2px)",offset:.6},{transform:"translate(3px,2px)",offset:.8},{}],{duration:350})}catch(x){}}
 function rvxDanoV(e){const i=e.i;if(!(e.n>0)){if(e.ab>0)return rvxAbsorve(e);return}rvxReage(i,e.cr?"recuo2":"recuo");rvxTinge(i,"#ff2a1c",e.cr?450:300,e.cr?.7:.5);
  if(e.rem)rvxPop(i,(e.cr?"<small>CRÍTICO!</small>":"")+"-"+e.n,e.cr?"cr":"");if(e.cr)rvxTreme()}
 function rvxPinga(e){const i=e.i;rvxPulsa(e.k?rvxIcone(i,e.k):null,1.9);rvxTinge(i,"#ff2a1c",300,.3);rvxChuva(i,"rvxGota","#ff3b30",4,1,{s:9});if(e.mx)rvxPop(i,"-"+e.n+"<small>HP MÁXIMO</small>","tk",.62);else if(e.rem)rvxPop(i,"-"+e.n,"tk",.62)}
@@ -3450,7 +3451,7 @@ function rvxTocar(){if(!RVXQ.length&&!RVXFX.length)return;
  if(RFZ&&UFXON&&G.scr=="p"&&!G.sim){if(!RVXRT)RVXRT=setTimeout(()=>{RVXRT=0;try{rvxTocar()}catch(e){}},150);return}
  /* o trecho do motor que ainda está aberto fica para a próxima vez: uma ação não pode virar duas na linha do tempo */
  const ch=e=>e.sgk=="custo"?(e.sg||0)+1:(e.sg||0),ab=RVXS.s?(RVXS.ctx&&RVXS.ctx.k=="custo"?(RVXS.sg||0)+1:(RVXS.sg||0)):null;
- const L=[],FX=[],fica=[],ficaF=[];RVXQ.splice(0).forEach(e=>(ab!=null&&ch(e)===ab?fica:L).push(e));RVXFX.splice(0).forEach(f=>(ab!=null&&ch(f)===ab?ficaF:FX).push(f));
+ const lim=dlLim(),nao=e=>ab!=null&&ch(e)===ab||lim!=null&&ch(e)!==lim,L=[],FX=[],fica=[],ficaF=[];RVXQ.splice(0).forEach(e=>(nao(e)?fica:L).push(e));RVXFX.splice(0).forEach(f=>(nao(f)?ficaF:FX).push(f));if(lim!=null)dlParcial(FX,L,fica,ficaF);
  if(fica.length||ficaF.length){RVXQ.unshift(...fica);RVXFX.unshift(...ficaF);if(!RVXRT)RVXRT=setTimeout(()=>{RVXRT=0;try{rvxTocar()}catch(e){}},80)}
  if(!L.length&&!FX.length)return;
  if(G.scr!="p"||document.hidden||!document.body.classList.contains("bt"))return;rvxCam();
@@ -3462,7 +3463,7 @@ function rvxTocar(){if(!RVXQ.length&&!RVXFX.length)return;
  /* ações: um trecho do motor cada; o custo vai com a ação dele */
  const A=new Map();L.forEach(e=>{const k=e.sgk=="custo"?(e.sg||0)+1:(e.sg||0);if(!A.has(k))A.set(k,[]);A.get(k).push(e)});
  let base=Math.max(Date.now(),RVXTL);const T=RVXTP;
- A.forEach(ev=>{
+ A.forEach((ev,dlk)=>{
   const al=ev.find(e=>e.al!=null)?ev.find(e=>e.al!=null).al:rvxLadoSeg(null);
   const per=new Map(),rec=[[],[]],zon=[[],[]];
   ev.forEach(e=>{if(e.i==null){if(e.s===0||e.s===1)rec[e.s].push(e);return}const u=G.u[e.i];if(!u)return;
@@ -3478,14 +3479,14 @@ function rvxTocar(){if(!RVXQ.length&&!RVXFX.length)return;
   const B=[al,1-al].map(s=>{const g=[];const z=zon[s].filter(vale);if(z.length)g.push(z);
    rvxOrdemTela([...per.keys()].filter(i=>G.u[i]&&G.u[i].s===s)).forEach(i=>{const a=per.get(i);if(a.length)g.push(a)});
    const r=rec[s].filter(vale);if(r.length)g.push(r);return g}).filter(g=>g.length);
-  if(!B.length)return;
+  if(!B.length)return;base+=dlEntra(dlk,base,B);
   /* horários relativos e teto de 4 s (encurta os intervalos na proporção, nunca corta) */
   const H=[];let t=0,pri=1;B.forEach((g,bi)=>{if(bi)t+=T.bloco;g.forEach((arr,gi)=>{if(gi)t+=T.pers;const muitos=arr.length>4;
    arr.forEach((e,n)=>{if(n)t+=arr[n-1].t=="tiro"?400:T.ev;H.push([t,e,muitos])})})});
   /* teto de 4 s por ação; e, se a fila já está atrasada em relação à partida (jogadas rápidas, bot), as ações
      seguintes andam mais depressa até alcançar: os intervalos encurtam na proporção, nada é cortado */
-  const atr=base-Date.now(),ka=atr>T.atraso?Math.max(T.kmin,T.atraso/atr):1;const k=Math.min(t>T.teto?T.teto/t:1,ka);
-  const sm={};H.forEach(([dt,e,muitos])=>{bmbPend(e,1);rvxAgenda(base+dt*k,()=>{bmbPend(e,-1);
+  const atr=base-Date.now(),ka=atr>T.atraso?Math.max(T.kmin,T.atraso/atr):1;const k=Math.min(t>T.teto?T.teto/t:1,ka)*(lim!=null&&dlk===lim?.35:1);
+  dlSegura(H,base,k);const sm={};H.forEach(([dt,e,muitos])=>{bmbPend(e,1);rvxAgenda(base+dt*k,()=>{bmbPend(e,-1);
    if(e.fx)e.fx.forEach(f=>{rvxNum(f,sm[f.i]=(sm[f.i]||0),f===TOP);sm[f.i]++});
    if(e.t=="_fx")return;if(e.t=="zAbre"||e.t=="zFecha")ZFX.pend[e.k]=0;
    const f=RVXF[e.t];if(f)f(e,muitos&&(e.t=="buff"||e.t=="debuff"))});
@@ -4087,7 +4088,7 @@ function fimRapido(){try{if((typeof mtQuit!="undefined"&&mtQuit)||G.porTempo)ret
 /* começo (winAnn, antes de calcular as recompensas): a partir daqui o que aparece na tela espera a vez */
 function fimPrepara(key){FIM.tm.forEach(clearTimeout);FIM={k:key,fase:1,t0:Date.now(),q:[],ocup:0,libera:0,tm:[],mx:new Set(),fim:0,n:0};G._endAt=0;
  try{aprFim()}catch(e){try{vozPara()}catch(x){}try{dkCorta()}catch(x){}}}
-const fimVideo=()=>!!(G.g2v||document.getElementById("g2v"));
+const fimVideo=()=>!!(G.g2v||document.getElementById("g2v")||DLU.passa);
 function fimInicia(key){if(FIM.k!==key)return;const rap=fimRapido(),pausa=rap?FIMT.pausaRap:FIMT.pausa;
  /* o narrador (banners de eliminação) só começa depois da pausa */
  const t1=()=>Math.max(FIM.t0,(typeof RVXTL=="number"?RVXTL:0))+pausa;
@@ -4384,10 +4385,10 @@ function render(){{const zh=document.getElementById("zhud");if(zh)zh.hidden=!["m
    else{const nb=mk("button","",G.mode=="d"?"Novo draft":"Montar times");nb.onclick=()=>{if(G.mode=="d")startDraft();else build()};const mn=mk("button","g opt","Menu");mn.onclick=showMenu;const bb=botBox();bb.classList.add("opt");bar.append(nb,mn,bb)}}
   else if(!rkEmJogo()&&!G.pve){const bb=botBox();bb.classList.add("opt");bar.append(bb)}}
  {const tb=mk("button","tgl",BCOL?"▾ Mais opções":"▴ Menos opções");tb.setAttribute("aria-expanded",String(!BCOL));tb.onclick=()=>{BCOL=!BCOL;try{localStorage.setItem("za_bcol",BCOL?"1":"0")}catch(e){}render()};bar.append(tb);bar.classList.toggle("col",BCOL)}
+ try{dlVeste()}catch(e){console.error("duelo",e)}
  hovRe();resTrack();fxShow();try{rvxTocar()}catch(e){}try{bmbSync()}catch(e){}try{ctSync()}catch(e){}try{vozSync()}catch(e){}try{zfxSync()}catch(e){}try{if(ERG.esc.size||ERG.n.length){if(ergVale())ergMarca();else ergLimpa()}}catch(e){}g2Check();rvCheck();erCheck();zaCheck();coach();try{bnCheck()}catch(e){}winAnn();if(G.win!=null&&G._endAt&&Date.now()>=G._endAt)endScreen();if(G.annB&&!G.sim){G.annB=0;const _meu=(typeof G.me=="number"&&G.me>=0)?G.me:0,_dele=c=>G.u.some(u=>u.c==c&&u.s==_meu)?0:1,
-  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["mami",ZAV.mamips],["madoka",ZAV.mdps],["homura",ZAV.homuraps],["sayaka",ZAV.sayps],["gu",ZAV.guint]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
-const DRV={cl:7,gbk:7,gi:9,gd:8,a17:8,gu:8,ab:8,black:7,beast:7,tr:7,kf:7,za:7,gg:7,mg:7,ar:6,rd:6,tu:6,mv:6},
-LRV={cl:5,gbk:6,beast:8,gi:8,a17:8,gd:7,gg:7,mg:7,tu:7,gu:6,mv:6,rd:6,kf:6,za:6,ar:6,tr:5,black:3,ab:3};
+  VS=G.t<=1?[["za",ZAV.ps],["beast",ZAV.beast],["mv",ZAV.mvps],["gd",ZAV.gdps],["mg",ZAV.mgps],["tr",ZAV.trps],["cl",ZAV.clps],["gbk",ZAV.gbkps],["bo",ZAV.boups],["lv",ZAV.lvps],["jw",ZAV.jwps],["mik",ZAV.mikps],["kf",ZAV.kfps],["hange",ZAV.hangeps],["zeke",ZAV.zekeps],["mami",ZAV.mamips],["madoka",ZAV.mdps],["homura",ZAV.homuraps],["sayaka",ZAV.sayps],["gu",ZAV.guint]].filter(([c])=>G.u.some(u=>u.c==c)).sort((a,b)=>_dele(a[0])-_dele(b[0])):[],ann=()=>phaseAnn("battle",1),aft=()=>{let pl=0;const nx=i=>{if(i>=VS.length){if(!pl)return ann();G.holdT=Math.max(G.holdT||0,Date.now()+3600);return setTimeout(()=>{if(G.t<=1&&G.scr=="p"&&G.win==null)ann()},3000)}const [c,src]=VS[i];let sy=1;G.vskd=0;vidPlay(src,"<b>"+C[c].ps.n+"</b><span>"+shn(c)+" entra na batalha</span>",()=>{if(!sy&&!G.vskd)pl=1;nx(G.tutp&&G.vskd?VS.length:i+1)});sy=0};nx(0)};if(G.intro){G.intro=0;playIntro(aft)}else aft()}turnAnn();lgFill()}
+
 const CLS=["Blaster","Lutador","Suporte","Assassino","Carregador","Debuffer","Tanque"],cls=k=>C[k].cl.split("/").map(x=>x.trim());
 /* cada classe tem o seu icone; o nome vira a chave da imagem */
 const CLSK={Blaster:"blaster",Lutador:"lutador",Suporte:"suporte",Assassino:"assassino",Carregador:"carregador",Debuffer:"debuffer",Tanque:"tanque"};
@@ -4419,7 +4420,7 @@ function clSel(ph){const w=mk("div","fxsel fxp chcs clp"),bt=mk("button","fxbt c
   const on=p.querySelector(".clit.on");if(on)on.scrollIntoView({block:"nearest"});
   setTimeout(()=>document.addEventListener("pointerdown",out,true),0)};
  return w}
-const nz=(m,k)=>(m[k]||5)+Math.random()*[60,7,2.5,1.2,.4][typeof blv=="function"?blv():3],shn=k=>C[k].n.replace(/\s*\([^)]*\)\s*$/,"");
+const shn=k=>C[k].n.replace(/\s*\([^)]*\)\s*$/,"");
 const PHS=[["fvote","Votação"],["field","Campo"],["pre","Pré-líderes"],["lead","Líder"],["ban","Bans"],["pick","Picks"],["fban","Ban final"],["done","Batalha"]];
 let D=null,DT=null;
 function escH(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
@@ -4438,7 +4439,7 @@ function pn(s){
     dele em vez de "Jogador 1". No treino nao, porque la o jogador controla os
     dois lados e os dois continuam "Jogador 1" e "Jogador 2". */
  if(s==0&&G.bot)try{return escH(String(oNick()).slice(0,24))}catch(e){}
- return G.bot&&s==1&&!G.online?"Bot":"Jogador "+(s+1)}
+ return G.bot&&s==1&&!G.online?(G.pve?"Adversário":"Bot"):"Jogador "+(s+1)}
 /* este assento e o deste aparelho? na sala vem do assento, no draft do O.seat,
    e na partida local e sempre o 0 */
 function ehEu(s){try{
@@ -4471,7 +4472,7 @@ function bCounter(k,opp){if(!opp.length)return 0;const a=bTag(k);let v=0;opp.for
  if(a.pur&&b.deb>=2)v+=.5;if(a.rmb&&b.buf>=2)v+=.5;if(a.pen&&b.def)v+=.45;if(a.bcura&&b.heal)v+=.35;if(a.aoe&&b.esq)v+=.4;if(a.iinv&&b.inv)v+=.4;
  if(b.pur&&a.deb>=3)v-=.35;if(b.rmb&&a.buf>=3)v-=.35;if(b.pen&&a.def&&!a.heal)v-=.25});return v}
 const bD=(m,a,b)=>((m[a]||{})[b])||0;
-const BW={lw:1.2,f:1.1,syn:.5,vs:4,b:0,lf:1.1,ls:.5,fs:.5,nfb:.8};
+const BW={lw:1.2,f:1.1,syn:.5,vs:4,lf:1.1,ls:.5,fs:.5,nfb:.8};
 /* Regras genericas por etiqueta: so entram quando a tabela medida nao tem o
    personagem naquele campo (personagem novo, ainda sem simulacao). */
 const BFDT={aincrad:{rev:-.05},maria:{hpmx:.03}};
@@ -4483,7 +4484,7 @@ function bNfGanho(fd){const S=DSTAT;if(!fd||!S.f[fd])return 0;
  const top=ROS.filter(k=>C[k]).sort((a,b)=>(S.w[b]||0)-(S.w[a]||0)).slice(0,10);
  return Math.max(0,-top.reduce((a,k)=>a+Math.min(0,bFd(fd,k)),0)/top.length)}
 /* L = lider do time de quem esta sendo avaliado (quando ja e conhecido) */
-function bVal(k,mine,opp,fd,asLead,L){const S=DSTAT;let v=asLead?(S.lw[k]||0)*BW.lw:(S.w[k]||0);v+=BW.b*((asLead?LRV[k]:DRV[k])||5)/100;
+function bVal(k,mine,opp,fd,asLead,L){const S=DSTAT;let v=asLead?(S.lw[k]||0)*BW.lw:(S.w[k]||0);
  const lid=asLead?k:(L||null),semCampo=bNf(lid);
  if(fd){
   if(asLead){v+=bD(S.lf||{},fd,k)*BW.lf;if(semCampo)v+=bNfGanho(fd)*BW.nfb}
@@ -4505,27 +4506,35 @@ function bBest(arr,f){let b=null,bv=-1e9;arr.forEach(k=>{const v=f(k)+Math.rando
 function bBanVar(op,f,lv){const L=op.map(k=>[k,f(k)]).sort((a,b)=>b[1]-a[1]);if(!L.length)return null;const M=lv>=4?.05:.08,c=L.filter(x=>x[1]>=L[0][1]-M).slice(0,4),w=[4,3,2,1].slice(0,c.length);let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<c.length;i++){r-=w[i];if(r<0)return c[i][0]}return c[0][0]}
 /* a124: viés da partida, por lado (amplitude por nível) */
 /* Ranqueada Rápida (BVRAP): variação grande; draft: pequena, o melhor pick contra o oponente quase sempre vence */
-const BVIES={3:.1,4:.08},BVIESD={3:.03,4:.02};let BVRAP=0;
+const BVIES={3:.1,4:.08},BVIESD={3:.03,4:.02};/* Iniciante a Médio: o erro maior vem do nzz */let BVRAP=0;
 function bVies(X,s,lv){const a=X?((BVRAP?BVIES:BVIESD)[lv>=4?4:3]||0):0;if(!a)return()=>0;X._bv=X._bv||[null,null];const M=X._bv[s]||(X._bv[s]={});return k=>(M[k]!=null?M[k]:(M[k]=(Math.random()*2-1)*a))}
-function bChoose(X,s,op,lv){const st=bState(X,s),nzz=lv>=4?.004:.02,R=()=>Math.random()*nzz,V=bVies(X,s,lv);
+/* giro: últimos times do adversário neste aparelho ([líder, 3 em campo], do mais novo para o mais antigo) */
+const BGIRO={n:60,/* 1ª escolha: rodízio do elenco */r:{b:.45,n:14,fw:.35},/* demais: força e confronto, sem repetir as últimas partidas */p:{b:.18,n:8,fw:.85},l:{b:.2,n:8,fw:.7}};
+function bHist(){let h;try{h=JSON.parse(localStorage.getItem("za_bdr"))}catch(e){}if(Array.isArray(h)&&h.length&&h.every(Array.isArray))return h;
+ /* aparelho sem histórico: começa com um rodízio sorteado, para variar desde a primeira partida */
+ const mix=()=>ROS.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),P=mix();h=mix().map((l,i)=>[l].concat(P.slice(3*i,3*i+3)));try{localStorage.setItem("za_bdr",JSON.stringify(h))}catch(e){}return h}
+function bGrava(t){try{localStorage.setItem("za_bdr",JSON.stringify([t.slice(0,4)].concat(bHist()).slice(0,BGIRO.n)))}catch(e){}}
+/* quanto somar na escolha: 0 para quem acabou de aparecer, cresce a cada partida fora; fw = quanto pesa a força medida */
+function bGiro(q){const H=bHist(),P=BGIRO[q],L=q=="l";
+ return k=>{let i=H.findIndex(t=>L?t[0]===k:t.indexOf(k,1)>0);if(i<0)i=H.length;return P.b*(Math.min(1,i/P.n)+Math.max(0,i-P.n)/20)-(1-P.fw)*(L?(DSTAT.lw[k]||0)*BW.lw:(DSTAT.w[k]||0))}}
+function bChoose(X,s,op,lv){const st=bState(X,s),nzz=[.2,.12,.06,.02,.004][lv]||.004,GP=bGiro((X.picks[s]||[]).length?"p":"r"),GL=bGiro("l"),R=()=>Math.random()*nzz,V=bVies(X,s,lv);
  switch(X.ph){
   case"fvote":{const core=ROS.filter(k=>C[k]).map(k=>[k,(DSTAT.w[k]||0)+(DSTAT.lw[k]||0)*.5]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
    const sc=f=>core.reduce((a,k)=>a+((DSTAT.f[f]||{})[k]||0),0)+R()+V("f:"+f);return op.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,2)}
-  case"pre":{const n=typeof npre=="function"&&X.cfg?npre(X):3;return op.slice().sort((a,b)=>(bVal(b,[],[],st.fd,1)+R()+2*V("L:"+b))-(bVal(a,[],[],st.fd,1)+R()+2*V("L:"+a))).slice(0,n)}
-  case"lead":return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,1)+R()+2*V("L:"+k));
+  case"pre":{const n=typeof npre=="function"&&X.cfg?npre(X):3;return op.map(k=>[k,bVal(k,[],[],st.fd,1)+GL(k)+R()+2*V("L:"+k)]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
+  case"lead":return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,1)+GL(k)+R()+2*V("L:"+k));
   case"seq":{const t=X.seq[X.si];
    if(t.t=="ban"){const myPl=(X.pre&&X.pre[s])||[];return bBanVar(op,k=>bVal(k,st.opp,st.mine,st.fd,0,st.oL)+.6*Math.max(0,bD(DSTAT.vs,k,st.mine[0]||"")+st.mine.reduce((a,m)=>a+bD(DSTAT.vs,k,m),0))+R()+V("b:"+k),lv)}
    const oppNext=op.slice().sort((a,b)=>bVal(b,st.opp,st.mine,st.fd,0,st.oL)-bVal(a,st.opp,st.mine,st.fd,0,st.oL)).slice(0,3);
-   return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,0,st.L)+(lv>=4&&oppNext.includes(k)?.015:0)+R()+V(k))}
+   return bBest(op,k=>bVal(k,st.mine,st.opp,st.fd,0,st.L)+GP(k)+(lv>=4&&oppNext.includes(k)?.015:0)+R()+V(k))}
   case"fban":{const myT=st.mine;return bBanVar(op,k=>{const isL=X.lead&&X.lead[st.o]===k;return(isL?bVal(k,st.opp.filter(x=>x!==k),myT,st.fd,1)*1.1:bVal(k,st.opp.filter(x=>x!==k),myT,st.fd,0,st.oL))+myT.reduce((a,m)=>a+bD(DSTAT.vs,k,m),0)+R()+V("b:"+k)},lv)}
   case"newlead":return bBest(op,k=>bVal(k,st.mine.filter(x=>x!==k),st.opp,st.fd,1)-bVal(k,st.mine.filter(x=>x!==k),st.opp,st.fd,0)*.7+R()+2*V("L:"+k))}
  return null}
 
-const bOn=()=>typeof blv=="function"&&blv()>=3;
-function botFv(){if(bOn())return bChoose(D,1,FDS.map(f=>f.k),blv());return FDS.map(f=>f.k).sort(()=>Math.random()-.5).slice(0,2)}
+function botFv(){return bChoose(D,1,FDS.map(f=>f.k),blv())}
 function resFv(){D.fd=fvPick(D.fv);D.ph="field";D.who=0;D.hide=0;D.sel=[];D.rolled=0;D.fa=0;D.rd=[0,0];dClear();dRender()}
 function fieldVote(){const w=mk("div","fvw"),my=D.on?O.seat:D.who;w.append(mk("div","dhead t"+my,"Escolha 2 campos que você gostaria de jogar. Os campos escolhidos pelos jogadores têm mais chance de cair no sorteio."));
- const g=mk("div","fvg");FDS.forEach(f=>{const on=D.sel.includes(f.k),e=mk("button","fvc"+(on?" s":""));e.disabled=!on&&D.sel.length>=2;e.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';e.append(mk("div","fvt","<b>"+f.n+"</b><small>"+f.d+"</small>"));if(on)e.append(mk("span","fvk","✓"));e.onclick=()=>dToggle(f.k);g.append(e)});w.append(g);
+ const g=mk("div","fvg");FDS.forEach(f=>{const on=D.sel.includes(f.k),e=mk("button","fvc"+(on?" s":""));e.dataset.k=f.k;e.disabled=!on&&D.sel.length>=2;e.style.backgroundImage='url("'+IMG["fd_"+f.k]+'")';e.append(mk("div","fvt","<b>"+f.n+"</b><small>"+f.d+"</small>"));if(on)e.append(mk("span","fvk","✓"));e.onclick=()=>dToggle(f.k);g.append(e)});w.append(g);
  const cf=mk("button","dcf","Confirmar ("+D.sel.length+"/2)");cf.disabled=D.sel.length<2;cf.onclick=dConfirm;w.append(cf);return w}
 function dClear(){try{const e=document.getElementById("rkpn");if(e)e.remove();if(RKPT){clearInterval(RKPT);RKPT=null}}catch(x){}
  try{cdPara()}catch(x){}
@@ -4679,7 +4688,7 @@ const RES={
  a17:{t:"Suporte de BARREIRA: protege o time, PURIFICA debuffs e cura todos com a própria barreira. A ultimate transforma a barreira do time em dano.",lg:"Cura 15 de HP de todos os aliados no início de cada turno.",dc:1},
  black:{t:"Atacante que bate mais forte quanto mais vida perde. Uma vez por partida não morre (IMORTALIDADE) e, nesse momento, a ultimate cura tudo.",lg:"Quando alguém morre, a próxima habilidade de cada aliado fica de graça.",dc:2},
  mv:{t:"Explosão de dano no começo: começa a batalha INALVEJÁVEL por 2 turnos e é mais forte nos 5 primeiros turnos. Depois vai enfraquecendo.",lg:"Causa 20 de DANO DIRETO em todos os inimigos logo no início da batalha.",dc:1},
- tr:{t:"Caçador: depois de ativar HERANÇA, seus golpes ignoram ESQUIVA, INALVEJÁVEL, IMORTALIDADE e ANULADOR. A ultimate EXECUTA quem estiver com 35 de HP ou menos.",lg:"10 de DANO FIXO em todos os inimigos no começo de cada turno deles.",dc:2},
+ tr:{t:"Caçador: depois de ativar HERANÇA, seus golpes ignoram ESQUIVA, INALVEJÁVEL e LIMITADOR. A ultimate EXECUTA quem estiver com 35 de HP ou menos.",lg:"10 de DANO FIXO em todos os inimigos no começo de cada turno deles.",dc:2},
  rd:{t:"Dano em área com DANO PERFURANTE, que ignora armadura. O Scouter marca um inimigo e faz Raditz ignorar os debuffs dele.",lg:"Golpes que atingem 2 ou mais inimigos causam +15 de dano.",dc:1},
  ar:{t:"Controle: ATORDOA quem a ataca, remove buffs e PROVOCA. A ultimate executa quem ficar 3 turnos sem nenhum buff.",lg:"Todo debuff do time também aplica EXPOSIÇÃO.",dc:3},
  kf:{t:"Atrapalha o time inimigo: todo golpe dela aplica BLOQUEIO DE CURA. A ultimate apaga toda armadura e barreira do campo pelo resto da partida.",lg:"Aplica SOBRECARGA em todos os inimigos no início da batalha.",dc:2},
@@ -4879,17 +4888,17 @@ const TUT=[
   "<div class='tdmg'><div><span class='dtx'>Normal</span><p>Segurado pelas três defesas: redução, armadura e barreira.</p></div><div><span class='dtx e'>ENERGIZADO</span><p>Atravessa a <b>barreira</b>.</p><small>Use contra quem tem muita barreira.</small></div><div><span class='dtx p'>PERFURANTE</span><p>Atravessa a <b>armadura</b>.</p><small>Use contra quem tem muita armadura.</small></div><div><span class='dtx d'>DIRETO</span><p>Atravessa <b>as três</b>: nem a redução, nem a armadura, nem a barreira seguram.</p><small>A resposta contra times muito defensivos.</small></div><div><span class='dtx fix'>FIXO</span><p>Atravessa as três e <b>continua acertando</b> até o alvo ou quem usou cair.</p></div><div><span class='dtx c'>CRÍTICO</span><p><b>+50%</b> de dano, sempre garantido.</p></div></div>"+
   "<h3>Efeitos que mudam o dano</h3><div class='ttgrid'><div class='ttst d'>"+tStIc("EXP")+"<div><b>EXPOSIÇÃO</b><p>Qualquer dano no alvo vira DANO DIRETO.</p></div></div><div class='ttst d'>"+tStIc("FRAG")+"<div><b>FRAGILIDADE</b><p>+10 de dano em cada golpe recebido.</p></div></div><div class='ttst'>"+tStIc("LIM")+"<div><b>LIMITADOR</b><p>O lutador não recebe mais de 25 de dano no turno.</p></div></div></div>"},
  {g:"Jogando melhor",i:"✨",n:"Buffs e debuffs",f:()=>{const L=Object.keys(SI).filter(k=>NM[k]&&GL[SI[k][2]]&&!SKI[k]);const row=k=>"<div class='ttst"+(SI[k][1]?" d":"")+"' data-q='"+(NM[k]+" "+GL[SI[k][2]]).toLowerCase().replace(/'/g,"")+"'>"+((SKI[k]?IMG[SKI[k][0]]:IMG["st_"+k])?"<img src='"+(SKI[k]?IMG[SKI[k][0]]:IMG["st_"+k])+"' alt=''>":"<i>"+SI[k][0]+"</i>")+"<div><b>"+NM[k]+"</b><p>"+GL[SI[k][2]]+"</p></div></div>";
-  return tSum("<b>Buff</b> é um efeito bom, <b>debuff</b> é um efeito ruim. Eles aparecem como ícones em cima da vida do lutador, com os turnos que faltam.")+
+  return tSum("<b>Buff</b> é um efeito bom, <b>debuff</b> é um efeito ruim. Eles aparecem como ícones no quadro do lutador, com os turnos que faltam.")+
   "<div class='tduo'><div class='tbox bf'><b>🟢 Buffs</b><p>Ajudam quem recebe. Ex.: Imunidade, Inalvejável, Esquiva.</p></div><div class='tbox db'><b>🔴 Debuffs</b><p>Atrapalham quem recebe. Ex.: Atordoamento, Sangramento, Bloqueio de Energia.</p></div></div>"+
   "<ul><li><b>∞</b> no ícone: dura a partida inteira.</li><li><b>Purificar</b> tira debuffs. <b>Remover buffs</b> tira os efeitos bons do inimigo.</li><li>Efeitos marcados <b>(Não pode ser removido)</b> não saem com nada disso.</li></ul>"+
   "<h3>Lista completa</h3><input class='tqs' type='search' placeholder='Procurar efeito (ex.: atordoamento)' aria-label='Procurar efeito'><h3 class='tqh'>Buffs</h3><div class='ttgrid'>"+L.filter(k=>!SI[k][1]).map(row).join("")+"</div><h3 class='tqh'>Debuffs</h3><div class='ttgrid'>"+L.filter(k=>SI[k][1]).map(row).join("")+"</div>"}},
  {g:"Jogando melhor",i:"⏳",n:"Recarga e duração",f:()=>tSum("Depois de usada, a habilidade descansa por alguns turnos (<b>recarga</b>). O número em cima do ícone diz quantos faltam.")+"<p class='tfl'>⚡ <b>Desconto nunca zera.</b> Ecos, líderes e campos que reduzem custo ou recarga sempre deixam pelo menos <b>1</b>. Só fica em 0 o que já nasce em 0 na habilidade.</p>"+
   "<ul><li>A recarga e a duração dos efeitos diminuem no <b>fim do turno</b> do time de quem está com elas.</li><li>Golpes que acertam várias vezes aparecem no alvo com o ícone da habilidade e quantas vezes ainda vão acertar.</li></ul>"+tTip("Use o golpe forte agora ou espere? Olhe a recarga: se ela for longa, talvez valha guardar para o momento certo.")},
  {g:"Jogando melhor",i:"🔮",n:"Previsão da Vovó",f:()=>tSum("A Vovó Uranai mostra como o turno vai terminar <b>antes</b> de você confirmar. Ela não gasta nada e não passa a vez.")+
-  "<div class='tside'>"+tImg("tt_vovo","Janela da previsão do turno")+"<div><p>O botão com a Vovó fica embaixo de <b>Encerrar turno</b> e também na janela de ordem.</p><ul><li>Mostra a vida, barreira e armadura de cada lutador depois do turno.</li><li>Diz qual habilidade causou cada mudança.</li><li>Teste ordens diferentes e compare.</li></ul><p>O turno do inimigo não entra na conta.</p></div></div>"},
+  "<div class='tside'>"+tImg("tt_vovo","Janela da previsão do turno")+"<div><p>O botão com a Vovó fica junto de <b>Encerrar turno</b> e também na janela de ordem.</p><ul><li>Mostra a vida, barreira e armadura de cada lutador depois do turno.</li><li>Diz qual habilidade causou cada mudança.</li><li>Teste ordens diferentes e compare.</li></ul><p>O turno do inimigo não entra na conta.</p></div></div>"},
  {g:"Jogando melhor",i:icHTML("ui_tt_lider","tti","")+"",n:"Líder e passiva",f:()=>tSum("Cada time tem <b>1 líder</b> fora de campo que dá um bônus ao time inteiro. Cada lutador também tem uma <b>passiva</b>, que funciona sozinha.")+
   "<ul><li>O líder <b>não luta</b>: ele só dá a <b>habilidade de líder</b> dele.</li><li>Se os dois times tiverem o <b>mesmo líder</b>, os dois bônus são anulados.</li><li>A <b>passiva</b> é o ícone redondo, o primeiro das habilidades. Ela não custa nada e não precisa ser clicada.</li><li>Quando a passiva acumula cargas, o número aparece no próprio ícone dela.</li><li>Uma passiva pode até colocar <b>mais um lutador em campo</b>: a <b>SOMBRA</b> do Jin Woo entra com as habilidades do inimigo derrotado, age sozinha, não tem vida e <b>não pode ser alvo</b> de nada. Ela divide o espaço dele na tela: a setinha <b>⇅</b> em cima do personagem troca qual dos dois você está vendo.</li></ul>"+tTip("Na aba <b>Personagens</b> do menu você vê o líder, a passiva e as habilidades de cada um com calma.")},
- {g:"Jogando melhor",i:icHTML("ui_tt_campo","tti","")+"",n:"Campos",f:()=>tSum("Cada batalha acontece num campo, e o campo muda uma regra para os dois times.")+"<div class='ttfd'>"+FDS.map(f=>"<div style=\"background-image:linear-gradient(90deg,#0b1f33ee 40%,#0b1f3388),url('"+IMG["fd_"+f.k]+"')\"><b>"+f.n+"</b><p>"+f.d+"</p></div>").join("")+"</div>"},
+ {g:"Jogando melhor",i:icHTML("ui_tt_campo","tti","")+"",n:"Campos",f:()=>tSum("Cada batalha acontece num campo, e o campo muda uma regra para os dois times. No Gráfico Ultra, o clima muda e o campo vai se quebrando conforme a luta anda: isso é só visual.")+"<div class='ttfd'>"+FDS.map(f=>"<div style=\"background-image:linear-gradient(90deg,#0b1f33ee 40%,#0b1f3388),url('"+IMG["fd_"+f.k]+"')\"><b>"+f.n+"</b><p>"+f.d+"</p></div>").join("")+"</div>"},
  {g:"Jogando melhor",i:"🎒",n:"Ecos",f:()=>tSum("Cada personagem equipa <b>5 Ecos</b>. O Eco não muda <i>o que</i> a habilidade faz na maioria das vezes — ele muda <i>o quanto</i>. Fica tudo em <b>Ecos</b>, no menu principal, que libera no <b>nível 5</b> da conta.")+"<h3>Tela 1: escolher o personagem</h3>"+tImg("tt_eco1","Tela de escolher o personagem, com as partes numeradas","","wide")+tLeg([["1","<b>Personagem escolhido</b>: nome, classes e a arte."],["2","<b>Atributos</b>: a soma de tudo o que ele tem equipado. O que está com um tracinho ainda não recebeu nada."],["3","<b>Botões</b>: Gerenciar Ecos, Equipar em lote (os Ecos recomendados de uma vez) e Desequipar tudo."],["4","<b>Filtros</b>: toque numa classe, ou em duas para ver quem tem as duas, e use a busca."],["5","<b>Personagens</b>: o número no canto mostra quantos Ecos ele já tem."],["6","<b>Confirmar</b> leva para a tela de equipar."]])+"<h3>Tela 2: equipar</h3>"+tImg("tt_eco2","Tela de equipar os Ecos, com as partes numeradas","","wide")+tLeg([["1","<b>Personagens</b> volta para a grade; <b>Ver habilidades</b> mostra o kit já com os Ecos somados."],["2","<b>Eco Despertado</b>: aprimora uma habilidade desse personagem."],["3","<b>Eco de Classe</b>: um efeito forte da classe dele."],["4","<b>Eco de Ritmo</b>: mexe em recarga, Energia e Essência."],["5","<b>Eco de Combate</b>: dois slots com números de dano, HP, armadura, barreira ou cura."],["6","<b>Lado</b>: Ofensivo ou Defensivo. Os 2 Ecos de Combate são sempre do mesmo lado."]])+"<h3>Os quatro tipos</h3><div class='ttips'>"+"<div><span><img src='"+(IMG["ui_eco"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Despertado</b><p>Aprimora <b>uma habilidade</b> desse personagem. Cada um tem três para escolher.</p></div>"+"<div><span><img src='"+(IMG["eco_ta3"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Classe</b><p>Três por classe. Quem tem duas classes vê os Ecos das duas.</p></div>"+"<div><span><img src='"+(IMG["eco_ut1"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Ritmo</b><p>Menos recarga, menos Essência, mais Energia ou a chance de não gastar nada.</p></div>"+"<div><span><img src='"+(IMG["eco_of1"]||"")+"' alt='' style='width:30px;height:30px;border-radius:50%;vertical-align:middle'></span><b>Combate</b><p><b>Ofensivo</b>: dano e HP máximo. <b>Defensivo</b>: armadura, barreira e cura.</p></div>"+"</div>"+"<h3>Escolhendo um Eco</h3><p>Toque num slot e as opções abrem <b>do lado dele</b>, na mesma tela, com <b>só os Ecos que servem</b> naquele slot e naquele personagem. <b>Segure o toque</b> numa opção (ou passe o mouse, no PC) para ler o que ela faz; toque para equipar. O <b>✕</b> deixa o slot vazio, e tocar fora fecha as opções.</p>"+tImg("tt_eco3","Opções do Eco de Classe abertas ao lado do slot","Passando o mouse numa opção, o efeito aparece por cima.")+tTip("Embaixo dos slots fica <b>Exibir descrições detalhadas dos Ecos</b>. Marcado, cada Eco mostra o efeito embaixo do nome; desmarcado, fica só o nome, com menos texto na tela. A escolha fica guardada.")+"<h3>As regras</h3><div class='tduo'><div class='tbox ki'><b>⚔️ Eco de Combate</b><ul><li>Escolha o lado: <b>Ofensivo</b> ou <b>Defensivo</b>.</li><li>Equipe <b>2 Ecos diferentes</b> desse lado: não dá para misturar lados nem repetir o mesmo.</li><li>Trocar de lado <b>limpa os 2 slots</b>.</li></ul></div><div class='tbox zk'><b>⚠️ Uma regra do time</b><ul><li>O <b>Eco de Classe</b> não acumula: se dois personagens do seu time levarem o mesmo, só vale o do primeiro.</li><li>No Draft é quem foi escolhido antes; no Treino é a ordem dos slots.</li><li>O <b>Despertado</b> nunca tem esse problema: ele é de um personagem só.</li></ul></div></div>"+"<h3>Veja o número mudar</h3><p>Em <b>Ver habilidades</b>, o dano, a cura, a barreira e a recarga aparecem <b>já somados</b>. O selo verde embaixo de cada habilidade mostra quanto veio dos Ecos. <b>Simular turno 1 a 3</b> serve para os Ecos que crescem a cada turno (como Fúria Crescente e Aura Protetora): do 3º turno em diante eles param de crescer.</p>"+"<h3>Montando os seus primeiros</h3><div class='tsteps'><div class='tstep'><i>1</i><div><b>Abra os Ecos</b><p>Menu → <b>Ecos</b> → toque no personagem que você mais usa → <b>Confirmar</b>.</p></div></div><div class='tstep'><i>2</i><div><b>Comece pelo lote</b><p><b>Equipar em lote</b> põe os Ecos recomendados de uma vez. Depois troque o que quiser, sem perder nada.</p></div></div><div class='tstep'><i>3</i><div><b>Escolha o lado do Combate</b><p><b>Ofensivo</b> se você gosta de atacar (Punho Pesado, Fúria Crescente), <b>Defensivo</b> se você costuma apanhar (Placa de Batalha, Escudo de Energia).</p></div></div><div class='tstep'><i>4</i><div><b>Confira as habilidades</b><p>Abra <b>Ver habilidades</b> e veja se o número que você queria subiu mesmo.</p></div></div></div>"+"<p class='tbig'>Os Ecos valem em <b>todos os modos</b>: Treino, Draft, contra o Bot e no Online — cada jogador leva os seus, e o bot monta os recomendados.</p>"},
  {g:"Jogando melhor",i:"⚔️",n:"Clash",f:()=>tSum("Quando uma ultimate de dano mira um inimigo que tem uma ultimate do mesmo tipo pronta, ele pode responder. As duas se chocam e só uma acerta.")+
  "<h3>Quando acontece</h3><ul><li>As duas ultimates causam dano e são do mesmo grupo: <b>corpo a corpo</b> ou <b>a distância</b>, e <b>um alvo</b> ou <b>em área</b>.</li>"+
@@ -4918,7 +4927,7 @@ const TUT=[
  "<h3>Fila Ranqueada Draft</h3><ul><li>Libera no <b>nível 10</b> da conta.</li><li>Partida com o draft completo: campo, bans, picks e ban final.</li></ul>"+
  "<h3>Como entrar</h3><ol><li>No menu, vá em <b>Jogar → Jogar Online</b>.</li><li>No lobby, escolha a fila e aperte <b>Encontrar Adversário</b>.</li><li>Quando aparecer <b>Partida encontrada</b>, aceite dentro do tempo.</li></ol>"+
  "<h3>Temporada</h3><p>Todo mundo começa no <b>Aprendiz V</b>. As duas filas seguem as mesmas datas de temporada. Em <b>Classificação</b>, no lobby, você escolhe de qual fila quer ver a tabela; o <b>Histórico</b> também separa as duas.</p>"},
-{g:"Modos de jogo",i:"🗼",n:"Modo PvE",f:()=>tSum("Desafios contra o bot, com recordes e recompensas. Fica em <b>Jogar → Modo PvE</b> e precisa da conta conectada.")+
+{g:"Modos de jogo",i:"🗼",n:"Modo PvE",f:()=>tSum("Desafios contra adversários do jogo, com recordes e recompensas. Fica em <b>Jogar → Modo PvE</b> e precisa da conta conectada.")+
  "<h3>Os modos</h3><ul>"+PVMS.map(m=>"<li><b>"+PVN[m]+"</b>: "+PVS[m]+"</li>").join("")+"</ul>"+
  "<p>As lutas do Modo PvE dão metade dos pontos de Maestria da fila ranqueada (veja em Maestria).</p>"},
 {g:"Modos de jogo",i:"🏅",n:"Maestria",f:()=>tSum("Cada personagem tem a sua própria Maestria, que sobe conforme você joga com ele. São 10 níveis, e os pontos <b>nunca caem</b>: perder também soma.")+"<h3>Como ganhar pontos</h3>"+"<ul><li><b>Vitória</b>: 90 pontos.</li>"+"<li><b>Derrota</b>: 55 pontos. Jogar já conta, mesmo quando a partida não sai do jeito que você queria.</li>"+"<li><b>MVP</b> (melhor do time que venceu): +35.</li>"+"<li><b>SVP</b> (melhor do time que perdeu): +25.</li></ul>"+"<p>Os <b>quatro personagens</b> do seu time ganham os pontos da partida. Já o bônus de MVP ou SVP vai só para quem conquistou.</p>"+"<p>Esses são os pontos da <b>fila ranqueada</b>. As lutas do <b>Modo PvE</b> dão metade: 45 na vitória, 28 na derrota, +18 para o MVP e +13 para o SVP (esses não contam como destaque para o nível 10). Treino, partida comum contra o bot, sala particular e tutorial não contam.</p>"+"<h3>O nível 10</h3>"+tImg("mx_10","Selo de Maestria 10","O selo de quem chegou ao nível máximo","timgp")+"<p>Chegar ao 10 pede <b>duas</b> coisas com o mesmo personagem: <b>9.000 pontos</b> e <b>"+MXCFG.destaques+" destaques</b> (cada MVP ou SVP vale 1).</p>"+"<p>Os destaques só começam a contar <b>depois</b> que os pontos do nível 9 ficam completos: nessa hora aparece a missão final, e os "+MXCFG.destaques+" MVPs/SVPs têm de vir a partir dali. A ficha e a tela de <b>Missões</b> (botão no alto do Menu Principal) mostram quanto falta.</p>"+"<h3>Depois do 10</h3><p>Com o desafio final concluído, a Maestria continua subindo <b>sem limite</b>. Do 10 para o 11 são 2.450 pontos, e cada nível pede 250 a mais que o anterior.</p>"+"<h3>Rank de Maestria</h3><p>No lobby, embaixo da Classificação, o <b>Rank de Maestria</b> mostra quem tem mais Maestria com cada personagem. Quem chega ao 10 ganha destaque dourado.</p>"+"<h3>Recompensas</h3>"+"<ul><li><b>2:</b> ícone de perfil com o rosto do personagem.</li><li><b>3, 6 e 9:</b> selo de Maestria I, II e III no rosto dele durante a partida (o III brilha).</li><li><b>4, 8 e 10:</b> títulos para usar no perfil.</li><li><b>5, 7 e 10:</b> molduras de bronze, prata e dourada.</li><li><b>7:</b> fundo de perfil com a arte do personagem.</li><li><b>9:</b> efeito de entrada na apresentação dos times.</li></ul>"+"<h3>Onde ver</h3>"+"<p>Em <b>Personagens</b>, cada card mostra o selo com o nível. Abra a ficha para ver a barra de progresso, suas partidas, MVPs, SVPs e as recompensas que já liberou.</p>"+"<p class='tnota'>Maestria é dedicação, não vantagem: as recompensas são só visuais e <b>nenhuma</b> muda dano, vida ou qualquer número da batalha.</p>"},
@@ -4954,7 +4963,7 @@ function showTut(){G.scr="t";const w=pgShell("Tutorial","tut"),bd=mk("div","ttbd
  go(TUTI)}
 /* ===== Treino guiado (Aprender jogando): roteiro passo a passo com destaque na tela ===== */
 const cU=c=>{const own=G.u.filter(x=>x.s==0),i=own.findIndex(x=>x.c==c);return i<0?null:document.querySelectorAll("#b .row.t0 .u")[i]};
-const cSk=(c,i)=>{const u=cU(c);return u?u.querySelectorAll(".sk .w")[i+1]:null};
+const cSk=(c,i)=>{const u=cU(c);const s=dlSk(u);return s?s.querySelectorAll(".w")[i+1]:null};
 const cQ=(c,i)=>(G.q||[]).some(a=>a.u&&a.u.c==c&&a.u.s==0&&(i==null||a.i==i));
 const cS=(c,i)=>G.sel&&G.sel.u&&G.sel.u.c==c&&G.sel.i==i;
 const cTg=s=>[...document.querySelectorAll("#b .row.t"+s+" .u.tg")];
@@ -4969,11 +4978,11 @@ const CSTEP=[
  {id:"tg1",el:()=>cTg(1),t:()=>"<b>Passo 2 de 4</b> · Agora toque num <b>inimigo</b> com contorno <b class='tred'>vermelho</b>. É nele que o golpe vai acertar.",done:()=>cQ("g2")},
  {id:"sk2",el:()=>cSk("a17",2),t:()=>"<b>Passo 3 de 4</b> · Muito bem! Agora o <b>Android 17</b>: toque em <b>"+cNm("a17",2)+"</b>"+cPt("a17",2)+cTx("a17",2)+" A <b>BARREIRA</b> é um escudo. Ela "+cCu("a17",2)+".",done:()=>cS("a17",2)||cQ("a17")},
  {id:"tg2",el:()=>cTg(0),t:()=>"<b>Passo 4 de 4</b> · Habilidades de ajuda miram <b>aliados</b>: o contorno fica <b class='tgrn'>verde</b>. Toque em um dos seus lutadores para protegê-lo.",done:()=>cQ("a17")},
- {id:"ki",el:()=>document.querySelector("#bar .rsbar"),t:()=>{let r=0;try{r=G.ki[0]-spent()[0]}catch(e){}return "Aqui ficam os seus recursos. A <b>Energia</b> paga os golpes do dia a dia: no primeiro turno você tem 2. "+(r>0?"Ainda sobra "+r+": se quiser, escolha um golpe para o <b>Gohan Ultimate</b>.":"Ela acabou, então o <b>Gohan Ultimate</b> fica sem golpe neste turno.")+" A cada turno seu chega <b>1 de Energia por lutador vivo</b>, e sobra guardado até 6. A <b>Essência</b> vem de 1 em 1 por turno e só serve para as <b>ultimates</b>."},btn:"Entendi",done:T=>T.ki},
+ {id:"ki",el:()=>document.querySelector("#b .row.t0 .rsc"),t:()=>{let r=0;try{r=G.ki[0]-spent()[0]}catch(e){}return "Aqui ficam os seus recursos. A <b>Energia</b> paga os golpes do dia a dia: no primeiro turno você tem 2. "+(r>0?"Ainda sobra "+r+": se quiser, escolha um golpe para o <b>Gohan Ultimate</b>.":"Ela acabou, então o <b>Gohan Ultimate</b> fica sem golpe neste turno.")+" A cada turno seu chega <b>1 de Energia por lutador vivo</b>, e sobra guardado até 6. A <b>Essência</b> vem de 1 em 1 por turno e só serve para as <b>ultimates</b>."},btn:"Entendi",done:T=>T.ki},
  {id:"vovo",el:()=>document.querySelector("#bar .pvb"),t:()=>"Quer ver o resultado antes de confirmar? Toque na <b>Vovó Uranai</b>: ela mostra como o turno vai terminar e não gasta nada. Use sempre que estiver na dúvida.",btn:"Pular",done:T=>T.vv},
  {id:"end",el:()=>document.querySelector("#bar .endt"),t:()=>"Tudo pronto! Toque em <b>Encerrar turno</b> para confirmar. Até apertar aqui, nada aconteceu — dá para desfazer à vontade.",done:()=>!!document.getElementById("qord")||G.cur!=0||G.t>1},
  {id:"ord",el:()=>document.querySelector("#qord .qobox")||document.getElementById("qord"),t:()=>"Esta é a <b>ordem dos golpes</b>: eles acontecem da esquerda para a direita. A ordem importa — atordoar antes, quebrar a barreira antes do golpe forte. Dá para arrastar e trocar. Toque em <b>OK</b>.",top:1,done:()=>G.cur!=0||G.t>1},
- {id:"bot",t:()=>"🤖 Agora é a vez do bot. Repare nos números que saltam: <b class='tred'>vermelho</b> é dano e <b class='tgrn'>verde</b> é cura. Tudo fica escrito no <b>histórico</b>, do lado, se você quiser conferir depois.",done:()=>G.cur==0&&G.t>1},
+ {id:"bot",t:()=>"🤖 Agora é a vez do bot. Repare nos números que saltam: <b class='tred'>vermelho</b> é dano e <b class='tgrn'>verde</b> é cura. Tudo fica escrito no <b>Histórico</b>, se você quiser conferir depois.",done:()=>G.cur==0&&G.t>1},
  {id:"free",t:()=>"<b>Sua vez de novo!</b> Daqui em diante é com você — eu continuo aqui comentando o que for aparecendo. Lembre: "+(HOVPC?"passe o mouse":"segure o dedo")+" em qualquer habilidade para ler o que ela faz.",btn:"Vamos lá!",done:T=>T.free}];
 function cSpot(el,top){let s=document.getElementById("cspot");const L=(Array.isArray(el)?el:[el]).filter(e=>e&&e.isConnected&&e.offsetParent!==null);if(!L.length){if(s)s.remove();return null}
  const R=L.map(e=>e.getBoundingClientRect()),x0=Math.min(...R.map(r=>r.left)),y0=Math.min(...R.map(r=>r.top)),x1=Math.max(...R.map(r=>r.right)),y1=Math.max(...R.map(r=>r.bottom)),p=6;
@@ -5033,16 +5042,16 @@ const ETP={
  1:{n:"O básico",tm:[["none","g2","a17","tu"],["none","rd","mg","bj"]],ki:3,zk:1,
   ap:["Onde ficam o seu time, os inimigos e o painel do turno","A <b>Energia</b> paga as habilidades comuns; a <b>Essência</b>, as ultimates","Ver o custo, a recarga e o tipo de uma habilidade e usar um golpe"],
   s:[
-  {id:"e1b",el:()=>[...document.querySelectorAll("#b .row.t0 .u")],t:()=>"Nesta etapa os inimigos não atacam. À esquerda fica o <b>seu time</b>: 3 lutadores. A barra verde é o <b>HP</b>. Quando ela zera, o lutador sai da partida.",btn:"Entendi",done:T=>T.e1b},
-  {id:"e1c",el:()=>[...document.querySelectorAll("#b .row.t1 .u")],t:()=>"À direita ficam os <b>inimigos</b>. Você vence quando os 3 caem.",btn:"Entendi",done:T=>T.e1c},
+  {id:"e1b",el:()=>[...document.querySelectorAll("#b .row.t0 .u")],t:()=>"Nesta etapa os inimigos não atacam. "+(DL.t=="php"?"Embaixo":"À esquerda")+" fica o <b>seu time</b>: 3 lutadores. A barra verde é o <b>HP</b>. Quando ela zera, o lutador sai da partida.",btn:"Entendi",done:T=>T.e1b},
+  {id:"e1c",el:()=>[...document.querySelectorAll("#b .row.t1 .u")],t:()=>(DL.t=="php"?"Em cima":"À direita")+" ficam os <b>inimigos</b>. Você vence quando os 3 caem.",btn:"Entendi",done:T=>T.e1c},
   {id:"e1d",el:()=>cRes("rsk"),t:()=>"Esta é a sua <b>Energia</b>. Ela paga as habilidades comuns. A cada turno seu chega <b>1 de Energia por lutador vivo</b>, e dá para guardar até 6.",btn:"Entendi",done:T=>T.e1d},
   {id:"e1e",el:()=>cRes("rsz"),t:()=>"Esta é a <b>Essência</b>. Ela é mais rara, chega <b>1 por turno</b>, e só paga as <b>ultimates</b>, as habilidades mais fortes.",btn:"Entendi",done:T=>T.e1e},
-  {id:"e1f",toca:1,el:()=>{const u=cU("g2");return u?u.querySelector(".sk"):null},t:()=>"Estas são as habilidades do Gohan SSJ2. "+cHov()+" em uma delas: o jogo mostra o que ela faz e, logo abaixo do nome, o <b>custo</b>, como <b>2 Energia</b>.",btn:"Entendi",done:T=>T.e1f},
+  {id:"e1f",toca:1,el:()=>{const u=cU("g2");return u?dlSk(u):null},t:()=>"Estas são as habilidades do Gohan SSJ2. "+cHov()+" em uma delas: o jogo mostra o que ela faz e, logo abaixo do nome, o <b>custo</b>, como <b>2 Energia</b>.",btn:"Entendi",done:T=>T.e1f},
   {id:"e1f2",toca:1,el:()=>cSk("g2",0),t:()=>"Na mesma linha do custo aparecem a <b>recarga</b> e o <b>tipo</b>. Recarga é quantos turnos seus a habilidade leva para voltar depois de usada (<b>Recarga 0</b>: dá para usar todo turno). O tipo diz como ela age: <b>Corpo a Corpo</b>, <b>A Distância</b>, <b>Buff</b>, <b>Debuff</b>.",btn:"Entendi",done:T=>T.e1f2},
   {id:"e1g",el:()=>cSk("g2",3),t:()=>"A última é a <b>ultimate</b>. Ela custa <b>"+C.g2.sk[3].zk+" de Essência</b> e você tem "+G.zk[0]+", por isso está apagada. Habilidade apagada não pode ser usada agora: falta Energia, falta Essência ou ela está em recarga.",btn:"Entendi",done:T=>T.e1g},
   {id:"e1h",el:()=>cAlvo("g2",0,1),t:()=>cS("g2",0)?"Agora toque num <b>inimigo</b> com contorno <b class='tred'>vermelho</b>: é nele que o golpe acerta.":"Vamos usar uma. Toque em <b>"+cNm("g2",0)+"</b>, do Gohan SSJ2, e depois no inimigo que vai levar o golpe. Ela "+cCu("g2",0)+".",done:()=>cQ("g2")},
-  {id:"e1i",el:()=>document.querySelector("#bar .rsb.k"),t:()=>"No painel do meio, a Energia já desconta o golpe escolhido: sobram <b>"+(G.ki[0]-spent()[0])+" de "+G.ki[0]+"</b>. Nada foi gasto de verdade ainda: até encerrar o turno, dá para desfazer.",btn:"Entendi",done:T=>T.e1i},
-  {id:"e1j",el:()=>document.getElementById("bar"),t:()=>"No meio fica o <b>painel do turno</b>: de quem é a vez, os seus recursos, o botão <b>Encerrar turno</b>, a <b>Vovó</b> (que mostra o resultado antes de você confirmar) e <b>Desfazer</b>.",btn:"Entendi",done:T=>T.e1j},
+  {id:"e1i",el:()=>document.querySelector("#b .row.t0 .rsk"),t:()=>"A sua Energia já desconta o golpe escolhido: sobram <b>"+(G.ki[0]-spent()[0])+" de "+G.ki[0]+"</b>. Nada foi gasto de verdade ainda: até encerrar o turno, dá para desfazer.",btn:"Entendi",done:T=>T.e1i},
+  {id:"e1j",el:()=>document.getElementById("bar"),t:()=>"No meio fica o <b>painel do turno</b>: de quem é a vez, o botão <b>Encerrar turno</b>, a <b>Vovó</b> (que mostra o resultado antes de você confirmar) e <b>Desfazer</b>.",btn:"Entendi",done:T=>T.e1j},
   {id:"e1k",ft:1,el:cEnd,t:()=>cOrd()?"Esta janela mostra os golpes do turno, na ordem em que acontecem. Toque em <b>OK</b> para confirmar.":"Toque em <b>Encerrar turno</b> para confirmar o golpe.",done:()=>G.cur!=0}]},
  2:{n:"Tipos de habilidade",tm:[["none","g2","gd","tu"],["none","rd","mg","bj"]],ki:5,zk:1,turnos:2,ki2:4,
   ap:["<b>Alvo único</b> acerta um inimigo; <b>área</b> acerta todos","<b>Buff</b> ajuda quem recebe; <b>debuff</b> atrapalha o inimigo","Os ícones nos lutadores mostram os efeitos e quantos turnos faltam","A habilidade usada fica em <b>recarga</b>: o número diz quantos turnos faltam"],
@@ -5064,7 +5073,7 @@ const ETP={
   {id:"e3d",el:()=>document.querySelector("#einfo .eix"),t:()=>"Feche a janela no <b>✕</b>.",done:()=>!!G.tutd.eiv&&!document.getElementById("einfo")},
   {id:"e3e",toca:1,el:()=>cSi(1,"rd","RAIVA"),t:()=>"Este ícone no Raditz é um <b>buff</b>: <b>RAIVA</b>, +10 de dano. O número diz quantos turnos faltam. "+cSeg()+" em cima do ícone para ler o efeito.",btn:"Entendi",done:T=>T.e3e},
   {id:"e3f",toca:1,el:()=>cSi(0,"g2","EXAU"),t:()=>"E este no seu Gohan SSJ2 é um <b>debuff</b>: <b>EXAUSTÃO</b>, −15 de dano. Ícone <b class='tgrn'>verde</b> ajuda, <b class='tred'>vermelho</b> atrapalha. "+cSeg()+" em cima para ler.",btn:"Entendi",done:T=>T.e3f},
-  {id:"e3g",toca:1,el:()=>cBar(1,"bj","b"),t:()=>"<b>Barreira</b>, <b>armadura</b> e <b>redução de dano</b> ficam nas barras embaixo do HP. O Boujack tem 20 de barreira: ela segura o dano antes de chegar no HP.",btn:"Entendi",done:T=>T.e3g},
+  {id:"e3g",toca:1,el:()=>cBar(1,"bj","b"),t:()=>"<b>Barreira</b>, <b>armadura</b> e <b>redução de dano</b> ficam junto do nome, cada uma com o seu número. O Boujack tem 20 de barreira: ela segura o dano antes de chegar no HP.",btn:"Entendi",done:T=>T.e3g},
   {id:"e3h",toca:1,el:()=>cSk("g2",0),t:()=>cHov()+" numa habilidade sua: o jogo mostra o dano que ela causa agora, já com os efeitos. A EXAUSTÃO deixa o golpe do Gohan mais fraco.",btn:"Concluir",done:T=>T.e3h}]},
  4:{n:"Ultimate, ordem e previsão",tm:[["none","black","a17","bj"],["none","rd","mg","kf"]],ki:4,zk:3,
   prep:()=>{const r=tU(1,"rd");if(r)r.br=30},
@@ -5104,7 +5113,7 @@ function tutPula(SL,T,i){for(let n=0;n<SL.length&&i<SL.length;n++){let k=-1;for(
 /* etapas 1 a 5: só responde o que o guia está destacando (e o próprio guia). Tocar em outro lugar não faz nada
    e a caixa do guia balança. Com a Vovó, o Clash ou o aviso de início na frente, o guia some e nada fica travado. */
 function tutTrava(e){try{if(!G.tutp||!(G.tutE>=1&&G.tutE<=5)||G.tutOk||G.scr!="p")return;
- const c=document.getElementById("coach");if(!c||c.style.visibility=="hidden"||CL||document.getElementById("clsh")||document.querySelector(".pvov"))return;
+ const c=document.getElementById("coach");if(!c||!c.offsetWidth||c.style.visibility=="hidden"||CL||document.getElementById("clsh")||document.querySelector(".pvov"))return;
  const t=e.target;if(!t||!t.closest||c.contains(t)||t.closest("#tutfim,#tutesc"))return;
  const S=tutSL()[(G.tutd||{}).si];if(!S)return;let L=[];try{L=[].concat(S.el?S.el():[]).filter(x=>x&&x.contains)}catch(x){}
  if((!S.btn||S.toca)&&L.some(x=>x.contains(t))){if(e.type=="pointerdown"&&S.btn&&Date.now()-((G.tutd||{})._kt||0)>800){const b=c.querySelector(".cgo");setTimeout(()=>{if(b&&b.isConnected)b.click()},0)}return}
@@ -5204,21 +5213,33 @@ IMG.st_CTRL="media/b64/808d4ce6287de209.webp";
 const PATCH=[
  {t:"Patch 0.0.10",d:"22/12/2026",nw:["kyoko","madara","itachi","pain","minato"],
  nv:[{im:"st_HEMO",i:"🩸",hl:1,n:"Efeito novo: HEMORRAGIA",t:"<b>HEMORRAGIA</b> (debuff): no fim do turno do alvo, ele sofre 5 de DANO FIXO para cada Energia ou Essência que gastou nesse turno. Chega com a Kyoko Sakura e já está no Tutorial, em Buffs e debuffs."},
+  {im:"st_DILAC",i:"🩸",hl:1,n:"DILACERAÇÃO",t:"A <b>DILACERAÇÃO</b> não ignora mais a IMUNIDADE: quem está imune não recebe acúmulos."},
   {im:"ui_pve_desafios",i:"⚔️",n:"Modo PvE",t:"Uma vitória podia não ser contada e encerrar a corrida. Isso foi corrigido em todos os modos. Na Torre de Ânima, na Sobrevivência e no Boss rush, se uma luta não passar na conferência, você repete a mesma luta com o progresso guardado, até 3 vezes por corrida."},
-  {im:"ui_news",i:"🔧",n:"Correções",t:"Problemas que mudavam o resultado das batalhas:",li:["<b>PARALISIA</b> agora também desliga a passiva do Trunks, da Sakura e do Kirito.","<b>ANTI-BUFF</b> agora impede a <b>ESQUIVA</b>, e <b>DRENAGEM DE ENERGIA</b> e <b>EXAUSTÃO</b> agora podem ser removidas e bloqueadas como os outros debuffs.","A <b>SOMBRA</b> do Jin Woo não é mais derrotada por revide ou <b>REFLEXO</b>.","A Starburst Stream e a Flecha Chidori não são mais anuladas, como diz o texto delas.","O golpe que derrota um inimigo com <b>ALVO</b> agora espalha o dano.","O Eco Proteção não acumula mais <b>BARREIRA</b> sem limite.","No Clash, a mesma Energia ou Essência não vale mais em dois Clashes do mesmo turno, e o resultado mostrado sempre vale.","A lista de dano do Ataque do dragão! do Gohan SSJ2 mostra o número certo."]},
+  {im:"ui_news",i:"🔧",n:"Correções",t:"Problemas que mudavam o resultado das batalhas:",li:["<b>PARALISIA</b> agora também desliga a passiva do Trunks, da Sakura e do Kirito.","<b>ANTI-BUFF</b> agora impede a <b>ESQUIVA</b>, e <b>DRENAGEM DE ENERGIA</b> e <b>EXAUSTÃO</b> agora podem ser removidas e bloqueadas como os outros debuffs.","Os golpes do Trunks não ignoram mais <b>IMORTALIDADE</b> nem <b>ANULADOR</b>, que não estavam no texto da passiva dele.","A <b>SOMBRA</b> do Jin Woo não é mais derrotada por revide ou <b>REFLEXO</b>.","A Starburst Stream e a Flecha Chidori não são mais anuladas, como diz o texto delas.","O golpe que derrota um inimigo com <b>ALVO</b> agora espalha o dano.","O Eco Proteção não acumula mais <b>BARREIRA</b> sem limite.","No Clash, a mesma Energia ou Essência não vale mais em dois Clashes do mesmo turno, e o resultado mostrado sempre vale.","A lista de dano do Ataque do dragão! do Gohan SSJ2 mostra o número certo."]},
   {i:"📖",n:"Ficha do personagem",t:"A habilidade substituta agora aparece ao lado da habilidade que ela troca."}],
  cp:[{i:"ca1",ty:"b",ln:[["CRÍTICO garantido a cada 2 habilidades com dano","na próxima habilidade","em todas até o fim do turno seguinte, e fica guardado se você não usar"]]}],
  ch:[
-  ["kyoko",{q:"<b>Personagem nova!</b> Kyoko Sakura chega como <b>Debuffer / Lutador</b> e traz um efeito novo, a <b>HEMORRAGIA</b> (debuff): no fim do turno do alvo, ele sofre 5 de DANO FIXO para cada Energia ou Essência que gastou nesse turno. A <b>Estocada da Lança!</b> causa 20 de DANO e aplica HEMORRAGIA por 3 turnos, a <b>Lança Segmentada!</b> IGNORA INALVEJÁVEL e espalha a HEMORRAGIA do alvo por todos os inimigos, e a <b>Cerca de Correntes!</b> aplica HEMORRAGIA e RESTRIÇÃO. A cada 30 de DANO FIXO da HEMORRAGIA, a passiva <b>Nada se desperdiça</b> dá 1 de Energia. A ultimate <b>Hora de Pagar!</b> causa 25 de DANO para cada Energia guardada pelo time inimigo em quem está com HEMORRAGIA, e a HEMORRAGIA não pode mais ser removida. Como líder, os buffs do time inimigo duram só 1 turno. A HEMORRAGIA já está no Tutorial, em Buffs e debuffs.",
+  ["kyoko",{q:"<b>Personagem nova!</b> Kyoko Sakura chega como <b>Debuffer / Lutador</b> e traz um efeito novo, a <b>HEMORRAGIA</b> (debuff): no fim do turno do alvo, ele sofre 5 de DANO FIXO para cada Energia ou Essência que gastou nesse turno. A <b>Estocada da Lança!</b> causa 20 de DANO e aplica HEMORRAGIA por 3 turnos, a <b>Lança Segmentada!</b> espalha a HEMORRAGIA do alvo por todos os inimigos, e a <b>Cerca de Correntes!</b> aplica HEMORRAGIA e RESTRIÇÃO. Todas as habilidades dela IGNORAM INALVEJÁVEL. A cada 20 de DANO FIXO da HEMORRAGIA, a passiva <b>Nada se desperdiça</b> dá 1 de Essência. A ultimate <b>Hora de Pagar!</b> causa 25 de DANO para cada Energia guardada pelo time inimigo em quem está com HEMORRAGIA, e a HEMORRAGIA não pode mais ser removida. Como líder, os buffs do time inimigo duram só 1 turno. A HEMORRAGIA já está no Tutorial, em Buffs e debuffs.",
    it:[]},"nw"],
-  ["madara",{q:"<b>Personagem novo!</b> Madara Uchiha chega como <b>Blaster / Lutador</b>. O <b>Uchiha Gaeshi!</b> devolve a primeira habilidade inimiga usada nele, inteira, para quem a usou. O <b>Mokuton: Nascimento da Floresta!</b> causa 15 de DANO ENERGIZADO em todos os inimigos e dá 10 de BARREIRA por inimigo atingido, e o <b>Katon: Gōka Mekkyaku!</b> causa 25 de DANO ENERGIZADO no alvo e 10 nos outros. A passiva <b>Com ou sem Susano!?</b> dá +10 de DANO e 15% de REDUÇÃO DE DANO por aliado derrotado. A ultimate <b>Susano: Forma Completa!</b> invoca o SUSANO com 100 de HP, que recebe todo o dano no lugar dele e troca as três habilidades pelas do Susano; quando o SUSANO cai, o TENGAI SHINSEI causa 40 de DANO ENERGIZADO em todos os inimigos. Como líder, a mesma habilidade inimiga usada duas vezes no mesmo aliado é anulada na segunda.",
+  ["madara",{q:"<b>Personagem novo!</b> Madara Uchiha chega como <b>Blaster / Lutador</b>. O <b>Uchiha Gaeshi!</b> devolve a primeira habilidade inimiga usada nele, inteira, para quem a usou, e é INVISÍVEL. O <b>Mokuton: Nascimento da Floresta!</b> causa 15 de DANO ENERGIZADO em todos os inimigos e dá 10 de BARREIRA por inimigo atingido, e o <b>Katon: Gōka Mekkyaku!</b> causa 25 de DANO ENERGIZADO no alvo e 10 nos outros. A passiva <b>Com ou sem Susano!?</b> dá +10 de DANO e 15% de REDUÇÃO DE DANO por aliado derrotado. A ultimate <b>Susano: Forma Completa!</b> invoca o SUSANO com 100 de HP, que recebe todo o dano no lugar dele e troca as três habilidades pelas do Susano; quando o SUSANO cai, o TENGAI SHINSEI causa 40 de DANO ENERGIZADO em todos os inimigos. Como líder, a mesma habilidade inimiga usada duas vezes no mesmo aliado é anulada na segunda.",
    it:[]},"nw"],
-  ["itachi",{q:"<b>Personagem novo!</b> Itachi Uchiha chega como <b>Tanque / Lutador</b>. A passiva <b>Sacrifício</b> dá 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO permanentes, mas ele perde 5 de HP no início de cada turno e recebe metade da cura. A <b>Espada de Totsuka!</b> causa 20 de DANO e sela por 3 turnos a última habilidade que o inimigo usou, o <b>Espelho de Yata!</b> dá ANULADOR aos aliados, e o <b>Tsukuyomi!</b> tira 1 turno dos buffs do alvo, aplica na hora todo o dano contínuo que ele está sofrendo e atordoa. A ultimate <b>Izanami!</b> prende um inimigo na última habilidade que ele usou por 3 turnos. Como líder, o time inimigo só gera até 5 de Essência.",
+  ["itachi",{q:"<b>Personagem novo!</b> Itachi Uchiha chega como <b>Tanque / Lutador</b>. A passiva <b>Sacrifício</b> dá 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO permanentes, mas ele perde 5 de HP no início de cada turno e recebe metade da cura. A <b>Espada de Totsuka!</b> causa 25 de DANO e sela pelo resto da batalha a última habilidade que o inimigo usou, o <b>Espelho de Yata!</b> dá ANULADOR ao time e aumenta o HP máximo dele a cada habilidade anulada, e o <b>Tsukuyomi!</b> tira 1 turno dos buffs do alvo, aplica na hora todo o dano contínuo que ele está sofrendo e atordoa por 2 turnos. A ultimate <b>Izanami!</b> prende um inimigo na última habilidade que ele usou por 3 turnos. Como líder, o time inimigo só gera até 5 de Essência.",
    it:[]},"nw"],
   ["pain",{q:"<b>Personagem novo!</b> Pain chega como <b>Debuffer / Blaster</b>. A passiva <b>Os Seis Caminhos</b> transforma cada Energia roubada em 1 <b>CHAKRA ABSORVIDO</b> (máximo 4), que as habilidades dele gastam para ficar mais fortes. A <b>Absorção de Chakra!</b> aplica DRENAGEM DE ENERGIA em quem usou habilidade no turno anterior, o <b>Bansho Ten'in!</b> remove 2 buffs e rouba 1 de Energia por buff, e o <b>Chibaku Tensei!</b> causa 20 de DANO em todos os inimigos (+5 por CHAKRA gasto) e deixa o Pain ATORDOADO por 1 turno. A ultimate <b>Shinra Tensei!</b> causa 30 de DANO em todos, aplica BLOQUEIO DE ENERGIA por 2 turnos e dá 4 CHAKRA ABSORVIDO. Como líder, o time inimigo começa a batalha com 1 de Energia a menos.",
    it:[]},"nw"],
   ["minato",{q:"<b>Personagem novo!</b> Minato Namikaze chega como <b>Assassino / Carregador</b>. A passiva <b>Kunai do Raijin Voador</b> marca todos os inimigos no início da batalha: uma vez por turno, a primeira habilidade usada em um inimigo marcado não gasta a ação. A <b>Kunai de Três Pontas!</b> marca mais um inimigo e dá RAIVA; enquanto recarrega, vira o <b>Corte da Kunai!</b>, 20 de DANO que gera 1 de Essência. O <b>Rasengan!</b> causa 25 de DANO e consome a kunai para virar DANO DIRETO, e o <b>Flash Amarelo!</b> causa 15 de DANO em cada inimigo marcado e o deixa INALVEJÁVEL por 2 turnos. A ultimate <b>Shiki Fūjin!</b> liga um inimigo a ele pelo resto da batalha: o marcado sofre o mesmo dano e os mesmos debuffs, e cai junto se o Minato for derrotado. Depois ela vira o <b>Hiraishin: Rasengan Relâmpago!</b>, que consome todas as kunais e causa 20 de DANO, +5 por kunai já consumida. Como líder, todos os aliados têm ACELERAÇÃO no primeiro turno.",
    it:[]},"nw"],
+  ["itachi",{q:"O selo da Espada de Totsuka! durava pouco, e o Izanami! só saía uma vez: passado o efeito, o inimigo voltava a jogar como antes. Agora o selo é definitivo, com uma habilidade por personagem, o Izanami! volta e custa menos, e o Espelho de Yata! também protege o Itachi e faz ele crescer como tanque.",
+   it:[{i:0,ln:[["Dano","20 de DANO","25 de DANO"],["Selo na última habilidade usada","3 turnos","resto da batalha"],["Habilidades seladas por personagem","sem limite","1"]]},{i:1,ln:[["ANULADOR","aliados, menos ele","ele e todos os aliados"],["HP máximo por habilidade anulada","não tinha","+10"]]},{i:2,ln:[["ATORDOAMENTO","1 turno","2 turnos"]]},{i:3,ln:[["Custo","4 de Essência","3 de Essência"],["Recarga","uso único","5"]]},
+    {i:0,n:"Eco Despertado II: Espada de Totsuka!",ln:[["Efeito","selo de 4 turnos","35 de DANO em vez de 25"]]},{i:1,n:"Eco Despertado III: Espelho de Yata!",ln:[["Efeito","também dá ANULADOR a si mesmo","+20 de HP máximo em vez de +10"]]}]},"b"],
+  ["madara",{q:"O inimigo via o reflexo ativo e bastava esperar 1 turno para atacar. Agora o Uchiha Gaeshi! e o Isō: Susano! são INVISÍVEIS: ninguém do outro time sabe quando a habilidade vai voltar.",
+   it:[{i:0,ln:[["Visível para o inimigo","sim","não, é INVISÍVEL"]]},{i:1,ln:[["Visível para o inimigo","sim","não, é INVISÍVEL"]]}]},"b"],
+  ["kyoko",{q:"Bastava ficar INALVEJÁVEL para escapar de quase todo o kit dela, e a passiva demorava a render. Agora todas as habilidades da Kyoko alcançam quem está INALVEJÁVEL, e a HEMORRAGIA paga em Essência, que leva direto ao Hora de Pagar!.",
+   it:[{i:"ps",ln:[["DANO FIXO para render","a cada 30","a cada 20"],["Recurso ganho","1 de Energia","1 de Essência"]]},{i:0,ln:[["INALVEJÁVEL","não acertava","IGNORA"]]},{i:2,ln:[["INALVEJÁVEL","não acertava","IGNORA"]]},{i:3,ln:[["INALVEJÁVEL","não acertava","IGNORA"]]}]},"b"],
+  ["hange",{q:"A Cortina de Fumaça! deixava o time inteiro com ESQUIVA por dois turnos seguidos, tempo demais sem poder ser acertado por habilidade de alvo único.",
+   it:[{i:2,ln:[["ESQUIVA","2 turnos","1 turno"]]}]},"n"],
+  ["mik",{q:"O Corte Profundo virou a habilidade de todo turno: bate mais e não tem recarga. Em troca, a Dança das Lâminas demora mais para voltar e a DILACERAÇÃO respeita a IMUNIDADE.",
+   it:[{i:0,ln:[["Dano","15 de DANO","20 de DANO"],["Recarga","1","sem recarga"]]},{i:2,ln:[["Recarga","3","4"]]},{i:"ps",ic:"st_DILAC",n:"DILACERAÇÃO",ln:[["IMUNIDADE do alvo","ignorava","respeita"]]}]},"r"],
   ["rb",{q:"A ARMADURA que o Reiner ganha com a Blindagem! de Soldado passou a ser o dano que a habilidade anulada causaria nele, com todos os bônus de quem usou.",
    it:[{i:3,ln:[["ARMADURA por habilidade anulada","o primeiro número do texto dela","o dano que ela causaria no Reiner"]]}]},"r"]]},
  {t:"Patch 0.0.9",d:"16/12/2026",nw:["annie","rb","madoka","mami","homura","sayaka"],
@@ -5802,7 +5823,7 @@ Object.assign(IMG,{"co_aot":"media/f8bf0d9bbf4643d91e2231beb8a677c6.webp",
  "co_aot_c":"media/a7bd1de5799073449cf90b2e310a8d2c.webp"});
 Object.assign(IMG,{co_pmmm:"media/fa9bc6170b5736d615c590dc225129ac.webp",co_pmmm_c:"media/36d894031d7c0441e4770fc0543531c5.webp"});
 Object.assign(IMG,{co_aot2:"media/3ca526668dd1f137ab0cf3bc5be1f40e.webp",co_aot2_c:"media/0a92624ac1397137063744bda20ea433.webp"});
-const COLLAB=[{k:"pmmm",n:"Ânima × Puella Magi Madoka Magica",d:"17/12/2026",im:"co_pmmm",imc:"co_pmmm_c",h3:"Collab anunciada!",abre:1,tx:"A quinta collab do Projeto Ânima chega com um contrato: a garota mágica de rosa entra na arena com o arco na mão, e a Mami chega com os mosquetes.",ch:["Madoka Kaname","Mami Tomoe","Homura Akemi","Sayaka Miki","Kyoko Sakura"],sb:"Madoka Kaname, Mami Tomoe, Homura Akemi, Sayaka Miki e Kyoko Sakura já estão jogáveis. Toque em cada nome para ver o anúncio. Em comemoração, o <b>Connect</b> é o novo tema dos menus, o <b>Sis puella magica!</b> toca no draft e o <b>Holly Quintet</b> nas batalhas."},{k:"aot2",n:"Ânima × Attack on Titan · Parte 2",d:"05/12/2026",im:"co_aot2",imc:"co_aot2_c",h3:"Parte 2 da collab anunciada!",abre:1,tx:"A collab com Attack on Titan continua: Reiner e Bertholdt, Armin, Annie, Zeke e Hange estão a caminho do Projeto Ânima.",ch:["Reiner Braun e Bertholdt Hoover","Armin Arlert","Annie Leonhart","Zeke Yeager","Hange Zoë"],sb:"Reiner e Bertholdt, Annie Leonhart, Zeke Yeager, Armin Arlert e Hange Zoë já estão jogáveis! Levi Ackerman, Eren Yeager e Mikasa Ackerman continuam na arena. Toque em cada nome para ver o anúncio."},{k:"aot",n:"Ânima × Attack on Titan",d:"22/11/2026",im:"co_aot",imc:"co_aot_c",tx:"A quarta collab do Projeto Ânima vem de além das muralhas: a Tropa de Exploração entra na arena, e quem abre o caminho é o Soldado Mais Forte da Humanidade.",ch:["Levi Ackerman","Eren Yeager","Mikasa Ackerman"],sb:"Levi Ackerman, Eren Yeager e Mikasa Ackerman já estão jogáveis: o Corte Giratório e o “Não está se divertindo!?” do Levi, o Titã de Ataque e o Tatakae! do Eren, e a Dança das Lâminas e o Se Eu Vencer, Eu Vivo da Mikasa. Em comemoração, o <b>Shinzou wo Sasageyo</b> é o novo tema do menu e o <b>The Rumbling</b> toca nas batalhas."},{k:"sl",n:"Ânima × Solo Leveling",d:"14/11/2026",im:"co_sl",imc:"co_sl_c",tx:"A terceira collab do Projeto Ânima vem das Masmorras: o Caçador de Rank E que virou o Monarca das Sombras está a caminho.",ch:["Jin Woo"],sb:"Jin Woo já está jogável, com as invocações de Igris, Beru e Bellion, o Monarca das Sombras e a Mutilação."},{k:"sao",n:"Ânima × Sword Art Online",d:"14/11/2026",im:"co_sao",imc:"co_sao_c",tx:"Collab surpresa! O espadachim de preto saiu de Aincrad direto para o Projeto Ânima, com as duas espadas na mão.",ch:["Kirito"],sb:"Kirito já está jogável, com Empunhadura Dupla, a Pedra Divina do Retorno da Alma e o Starburst Stream."},{k:"dbxn",n:"Ânima × Naruto Shippuden",d:"08/11/2026",im:"co_dbxn",imc:"co_dbxn_c",tx:"Anunciada a primeira grande collab do Projeto Ânima! Quatro ninjas da saga Naruto estão a caminho para enfrentar os guerreiros de Dragon Ball.",ch:["Sasuke Uchiha","Sakura Haruno","Naruto Uzumaki","Otsutsuki Boruto"],sb:"Sakura Haruno, Sasuke Uchiha, Naruto Uzumaki e Otsutsuki Boruto já estão jogáveis. Em comemoração, o <b>Blue Bird</b> é o novo tema do menu."}];
+const COLLAB=[{k:"pmmm",tema:"labirinto",n:"Ânima × Puella Magi Madoka Magica",d:"17/12/2026",im:"co_pmmm",imc:"co_pmmm_c",h3:"Collab anunciada!",abre:1,tx:"A quinta collab do Projeto Ânima chega com um contrato: a garota mágica de rosa entra na arena com o arco na mão, e a Mami chega com os mosquetes.",ch:["Madoka Kaname","Mami Tomoe","Homura Akemi","Sayaka Miki","Kyoko Sakura"],sb:"Madoka Kaname, Mami Tomoe, Homura Akemi, Sayaka Miki e Kyoko Sakura já estão jogáveis. Toque em cada nome para ver o anúncio. Em comemoração, o <b>Connect</b> é o novo tema dos menus, o <b>Sis puella magica!</b> toca no draft e o <b>Holly Quintet</b> nas batalhas."},{k:"aot2",n:"Ânima × Attack on Titan · Parte 2",d:"05/12/2026",im:"co_aot2",imc:"co_aot2_c",h3:"Parte 2 da collab anunciada!",abre:1,tx:"A collab com Attack on Titan continua: Reiner e Bertholdt, Armin, Annie, Zeke e Hange estão a caminho do Projeto Ânima.",ch:["Reiner Braun e Bertholdt Hoover","Armin Arlert","Annie Leonhart","Zeke Yeager","Hange Zoë"],sb:"Reiner e Bertholdt, Annie Leonhart, Zeke Yeager, Armin Arlert e Hange Zoë já estão jogáveis! Levi Ackerman, Eren Yeager e Mikasa Ackerman continuam na arena. Toque em cada nome para ver o anúncio."},{k:"aot",n:"Ânima × Attack on Titan",d:"22/11/2026",im:"co_aot",imc:"co_aot_c",tx:"A quarta collab do Projeto Ânima vem de além das muralhas: a Tropa de Exploração entra na arena, e quem abre o caminho é o Soldado Mais Forte da Humanidade.",ch:["Levi Ackerman","Eren Yeager","Mikasa Ackerman"],sb:"Levi Ackerman, Eren Yeager e Mikasa Ackerman já estão jogáveis: o Corte Giratório e o “Não está se divertindo!?” do Levi, o Titã de Ataque e o Tatakae! do Eren, e a Dança das Lâminas e o Se Eu Vencer, Eu Vivo da Mikasa. Em comemoração, o <b>Shinzou wo Sasageyo</b> é o novo tema do menu e o <b>The Rumbling</b> toca nas batalhas."},{k:"sl",n:"Ânima × Solo Leveling",d:"14/11/2026",im:"co_sl",imc:"co_sl_c",tx:"A terceira collab do Projeto Ânima vem das Masmorras: o Caçador de Rank E que virou o Monarca das Sombras está a caminho.",ch:["Jin Woo"],sb:"Jin Woo já está jogável, com as invocações de Igris, Beru e Bellion, o Monarca das Sombras e a Mutilação."},{k:"sao",n:"Ânima × Sword Art Online",d:"14/11/2026",im:"co_sao",imc:"co_sao_c",tx:"Collab surpresa! O espadachim de preto saiu de Aincrad direto para o Projeto Ânima, com as duas espadas na mão.",ch:["Kirito"],sb:"Kirito já está jogável, com Empunhadura Dupla, a Pedra Divina do Retorno da Alma e o Starburst Stream."},{k:"dbxn",n:"Ânima × Naruto Shippuden",d:"08/11/2026",im:"co_dbxn",imc:"co_dbxn_c",tx:"Anunciada a primeira grande collab do Projeto Ânima! Quatro ninjas da saga Naruto estão a caminho para enfrentar os guerreiros de Dragon Ball.",ch:["Sasuke Uchiha","Sakura Haruno","Naruto Uzumaki","Otsutsuki Boruto"],sb:"Sakura Haruno, Sasuke Uchiha, Naruto Uzumaki e Otsutsuki Boruto já estão jogáveis. Em comemoração, o <b>Blue Bird</b> é o novo tema do menu."}];
 IMG.ui_ivbg="media/b64/179afc3ff9b85392.webp";
 IMG.ui_news="media/b64/e83e8fab749c37bb.webp";IMG.tz_jw_c="media/b64/9f16ae9e4a0cc2c9.webp";
 /* collab: nome anunciado -> personagem ja jogavel, para o banner nunca ficar preso em "em breve" */
@@ -6342,8 +6363,8 @@ const CAP=[
 {i:"uq_kyoko_2",c:"un",ck:"kyoko",sk:1,rm:"II",n:"Lança Segmentada!",t:"A HEMORRAGIA espalhada dura +1 turno nos outros inimigos."},
 {i:"uq_kyoko_3",c:"un",ck:"kyoko",sk:"p",rm:"III",n:"Nada se desperdiça",t:"Sempre que a HEMORRAGIA causar dano, recupera 5 de HP."},
 {i:"uq_itachi_1",c:"un",ck:"itachi",sk:2,rm:"I",n:"Tsukuyomi!",t:"O dano contínuo consumido por essa habilidade é aumentado em 50%."},
-{i:"uq_itachi_2",c:"un",ck:"itachi",sk:0,rm:"II",n:"Espada de Totsuka!",t:"A habilidade selada fica bloqueada por 4 turnos."},
-{i:"uq_itachi_3",c:"un",ck:"itachi",sk:1,rm:"III",n:"Espelho de Yata!",t:"Também concede ANULADOR a si mesmo."},
+{i:"uq_itachi_2",c:"un",ck:"itachi",sk:0,rm:"II",n:"Espada de Totsuka!",t:"Causa 35 de DANO (em vez de 25)."},
+{i:"uq_itachi_3",c:"un",ck:"itachi",sk:1,rm:"III",n:"Espelho de Yata!",t:"O HP máximo aumenta em +20 (em vez de +10)."},
 {i:"uq_pain_1",c:"un",ck:"pain",sk:"p",rm:"I",n:"Os Seis Caminhos",t:"Aumenta o limite de CHAKRA ABSORVIDO em +1."},
 {i:"uq_pain_2",c:"un",ck:"pain",sk:1,rm:"II",n:"Bansho Ten'in!",t:"Aplica em +1 inimigo."},
 {i:"uq_pain_3",c:"un",ck:"pain",sk:2,rm:"III",n:"Chibaku Tensei!",t:"Causa +10 de DANO para cada CHAKRA ABSORVIDO gasto."},
@@ -7454,7 +7475,7 @@ const DILMAX=6,DILDANO=5;
 DB.push("DILAC","RESTR");
 Object.assign(NM,{DILAC:"Dilaceração",RESTR:"Restrição"});
 Object.assign(SI,{DILAC:["🩸",1,"DILACERAÇÃO"],RESTR:["⛓️",1,"RESTRIÇÃO"]});
-Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 6). Dura até o fim da batalha ou até ser removida. Ignora IMUNIDADE.",
+Object.assign(GL,{"DILACERAÇÃO":"No início do turno do time do alvo, sofre 5 de DANO FIXO por acúmulo (máximo 6). Dura até o fim da batalha ou até ser removida.",
  "RESTRIÇÃO":"Não pode usar habilidades que não causam dano."});
 Object.assign(SV,{DILAC:-10,RESTR:-14});
 /* ===== fim do Eren Yeager ===== */
@@ -7488,9 +7509,9 @@ C.mik={n:"Mikasa Ackerman (AoT)",cl:"Carregador / Debuffer",
  ld:"Sempre que um inimigo receber um debuff, sofre 3 de DANO FIXO. Cada acúmulo e cada renovação de um debuff contam.",
  ps:{n:"Eu sou extremamente forte",t:"A DILACERAÇÃO causa +1 de DANO FIXO por acúmulo para cada turno que o alvo passou com o efeito. (Máximo de +5) O bônus vale também para o dano consumido por Se Eu Vencer, Eu Vivo, e zera quando os acúmulos são consumidos."},
  sk:[
- {n:"Corte Profundo",ki:1,cd:1,cl:"Corpo a Corpo",tg:"e",
-  t:"Causa 15 de DANO em um inimigo e aplica 1 acúmulo de DILACERAÇÃO. Reduz em 1 a recarga de todas as outras habilidades, exceto Se Eu Vencer, Eu Vivo.",
-  fn:(u,t)=>{hit(u,t,15);if(t&&t.alive)add(t,"DILAC",99,uq(u,"uq_mik_2")?2:1);
+ {n:"Corte Profundo",ki:1,cd:0,cl:"Corpo a Corpo",tg:"e",
+  t:"Causa 20 de DANO em um inimigo e aplica 1 acúmulo de DILACERAÇÃO. Reduz em 1 a recarga de todas as outras habilidades, exceto Se Eu Vencer, Eu Vivo.",
+  fn:(u,t)=>{hit(u,t,20);if(t&&t.alive)add(t,"DILAC",99,uq(u,"uq_mik_2")?2:1);
    u.cd=u.cd.map((c,i)=>i===0||i===3||c>=50?c:Math.max(0,c-1))}},
  {n:"Este Mundo é Cruel",ki:1,cd:4,cl:"Debuff",tg:"e",
   t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 2 acúmulos de DILACERAÇÃO. Concede a si mesmo ESQUIVA por 3 turnos. (Não pode ser removido)",
@@ -8059,7 +8080,7 @@ const mdrNan=k=>!!k&&(/G\.nan=1/.test(String(k.fn))||/não pode ser anulada/.tes
 /* antes da jogada inimiga, para cada alvo: reflexo (Uchiha Gaeshi! / Isō: Susano!) ou anulação do líder.
    Devolve true quando o alvo fica fora da jogada (entra na lista de anulados, com o estado guardado). */
 function mdrAntes(u,k,a,x){if(!u||!k||!x||x.s==u.s||!x.alive||G.nan||mdrNan(k))return false;
- if(x.c=="madara"&&(has(x,"MDIS")||has(x,"MDGA"))){if(!has(x,"MDIS"))rm(x,"MDGA");G.nul.push(x);G.mdrQ.push(x);
+ if(x.c=="madara"&&!G.bp&&(has(x,"MDIS")||has(x,"MDGA"))){if(!has(x,"MDIS"))rm(x,"MDGA");G.nul.push(x);G.mdrQ.push(x);
   pst(x,"refl");if(!G.sim)log((has(x,"MDIS")?"Isō: Susano!":"Uchiha Gaeshi!")+": "+shn(x.c)+" devolveu "+k.n+" para "+shn(u.c));return true}
  if(!(G.lead&&G.lead[x.s]=="madara"))return false;
  const key="|"+(a&&a.i!=null?a.i:C[u.c].sk.indexOf(k))+":"+G.u.indexOf(x)+"|",r=u.mdrL||"";
@@ -8088,12 +8109,12 @@ C.madara={n:"Madara Uchiha (N)",cl:"Blaster / Lutador",
  ld:"Quando um inimigo usa uma habilidade em um aliado, a próxima vez que ele usar essa mesma habilidade no mesmo aliado é anulada.",
  ps:{n:"Com ou sem Susano!?",t:"Para cada aliado derrotado em batalha recebe +10 de DANO em todas as suas habilidades e 15% de REDUÇÃO DE DANO."},
  sk:[
- {n:"Uchiha Gaeshi!",ki:1,cd:3,fm:0,cl:"Buff",tg:"S",
-  t:"Durante 1 turno, a primeira habilidade inimiga usada nele é devolvida inteira para quem a usou, com dano e efeitos.\nEssa habilidade é substituída por “ISŌ: SUSANO!” enquanto o SUSANO existir.",
-  fn:u=>{add(u,"MDGA",1);if(!G.sim)log("Uchiha Gaeshi!: a primeira habilidade inimiga usada em "+shn(u.c)+" volta para quem a usou")}},
- {n:"Isō: Susano!",ki:1,cd:3,fm:1,cl:"Buff",tg:"S",
-  t:"Durante 1 turno, todas as habilidades inimigas usadas nele são devolvidas inteiras para quem as usou, com dano e efeitos.",
-  fn:u=>{add(u,"MDIS",1);if(!G.sim)log("Isō: Susano!: as habilidades inimigas usadas em "+shn(u.c)+" voltam para quem as usou")}},
+ {n:"Uchiha Gaeshi!",iv:1,ki:1,cd:3,fm:0,cl:"Buff",tg:"S",
+  t:"Durante 1 turno, a primeira habilidade inimiga usada nele é devolvida inteira para quem a usou, com dano e efeitos. Essa habilidade é INVISÍVEL.\nEssa habilidade é substituída por “ISŌ: SUSANO!” enquanto o SUSANO existir.",
+  fn:u=>{add(u,"MDGA",1);{const y=u.st.find(z=>z.k=="MDGA");if(y)y.iv=u.s}if(!G.sim)log("Uchiha Gaeshi!: a primeira habilidade inimiga usada em "+shn(u.c)+" volta para quem a usou")}},
+ {n:"Isō: Susano!",iv:1,ki:1,cd:3,fm:1,cl:"Buff",tg:"S",
+  t:"Durante 1 turno, todas as habilidades inimigas usadas nele são devolvidas inteiras para quem as usou, com dano e efeitos. Essa habilidade é INVISÍVEL.",
+  fn:u=>{add(u,"MDIS",1);{const y=u.st.find(z=>z.k=="MDIS");if(y)y.iv=u.s}if(!G.sim)log("Isō: Susano!: as habilidades inimigas usadas em "+shn(u.c)+" voltam para quem as usou")}},
  {n:"Mokuton: Nascimento da Floresta!",ki:2,cd:3,fm:0,cl:"A Distância",tg:"E",
   t:"Causa 15 de DANO ENERGIZADO em todos os inimigos. Recebe 10 de BARREIRA por 2 turnos para cada inimigo atingido.\nEssa habilidade é substituída por “SUSANO: CORTE ABSOLUTO!” enquanto o SUSANO existir.",
   fn:u=>{let n=0;foes(u).forEach(t=>{if(!t.alive)return;const r=hit(u,t,15,"e");if(r&&(r.d||0)+(r.a||0)>0)n++});
@@ -8121,7 +8142,7 @@ Object.assign(GL,{"SUSANO":"Invocação do Madara com HP próprio. Todo dano que
  "MARCA DO UCHIHA GAESHI":"A primeira habilidade inimiga usada no marcado volta inteira para quem a usou, com dano e efeitos.",
  "MARCA DO ISŌ: SUSANO":"Todas as habilidades inimigas usadas no marcado voltam inteiras para quem as usou, com dano e efeitos."});
 RES.madara={t:"Lutador que pune quem insiste: o <b>Uchiha Gaeshi!</b> devolve a habilidade inimiga inteira para quem a usou, e cada aliado derrotado dá +10 de DANO e 15% de REDUÇÃO DE DANO. A ultimate invoca o <b>SUSANO</b>, que segura todo o dano no lugar dele, troca as habilidades pelas do Susano e, quando cai, solta o <b>TENGAI SHINSEI</b> em todos os inimigos.",lg:"A mesma habilidade inimiga usada duas vezes no mesmo aliado é anulada na segunda.",dc:3};
-CTR.madara=[["tr","Ignora o Uchiha Gaeshi! e o Isō: Susano!: as habilidades dele não voltam."],["sas","A Flecha Chidori não pode ser refletida nem anulada."]];
+CTR.madara=[["sas","Enquanto ele estiver vivo, o Madara não usa habilidade INVISÍVEL: o Uchiha Gaeshi! e o Isō: Susano! ficam bloqueados."],["kir","A Starburst Stream não pode ser anulada nem devolvida."]];
 /* ===== fim do Madara Uchiha ===== */
 
 /* ===== Kyoko Sakura (MM) (21/12) ===== */
@@ -8149,35 +8170,35 @@ K3.fim.push(s=>{G.u.filter(x=>x.s==s&&x.alive).forEach(x=>{const y=x.st.find(z=>
  const K=G.u[y.v],src=K||G.u.find(z=>z.s!=x.s&&z.alive)||x;const o={su:G.su,ar:G.ar,nul:G.nul,ic:G.ic,cp:G.cp,ski:G.ski};
  G.su=src;G.ar=0;G.nul=[];G.cp=[];G.ic=IMG.kyoko_p;G.ski=null;let r;try{PVDMQ=K||null;r=hit(src,x,5*n,"f",1)}finally{Object.assign(G,o)}
  const d=(r&&r.d)||0;log(shn(x.c)+" sofreu "+d+" de DANO FIXO da HEMORRAGIA ("+n+" de Energia/Essência gasta"+(n>1?"s":"")+")");
- if(K&&K.c=="kyoko"){pst(K,"hemo",d);if(d>0&&!np(K)){K.kyAc=(K.kyAc||0)+d;while(K.kyAc>=30){K.kyAc-=30;K.kyP=(K.kyP||0)+1}
+ if(K&&K.c=="kyoko"){pst(K,"hemo",d);if(d>0&&!np(K)){K.kyAc=(K.kyAc||0)+d;while(K.kyAc>=20){K.kyAc-=20;K.kyP=(K.kyP||0)+1}
   if(uq(K,"uq_kyoko_3")&&K.alive){const g=heal(K,5);if(g)log(shn(K.c)+" recuperou "+g+" de HP (Eco: Nada se desperdiça)")}}}})});
-/* Nada se desperdiça: a Energia guardada entra no início do turno do time da Kyoko */
-K3.ini.push(s=>{G.u.filter(x=>x.c=="kyoko"&&x.s==s&&x.alive&&x.kyP>0).forEach(x=>{const n=x.kyP;x.kyP=0;G.ki[s]=Math.min(KIMAX,G.ki[s]+n);pst(x,"ki",n);
- log("Nada se desperdiça: "+shn(x.c)+" gerou +"+n+" de Energia")})});
+/* Nada se desperdiça: a Essência guardada entra no início do turno do time da Kyoko */
+K3.ini.push(s=>{G.u.filter(x=>x.c=="kyoko"&&x.s==s&&x.alive&&x.kyP>0).forEach(x=>{const n=x.kyP;x.kyP=0;G.zk[s]+=n;pst(x,"kz",n);
+ log("Nada se desperdiça: "+shn(x.c)+" gerou +"+n+" de Essência")})});
 C.kyoko={n:"Kyoko Sakura (MM)",cl:"Debuffer / Lutador",
  ld:"Todos os buffs do time inimigo duram somente 1 turno.",
- ps:{n:"Nada se desperdiça",t:"A cada 30 de DANO FIXO causado pela HEMORRAGIA, ganha 1 de Energia no início do turno aliado."},
+ ps:{n:"Nada se desperdiça",t:"A cada 20 de DANO FIXO causado pela HEMORRAGIA, ganha 1 de Essência no início do turno aliado."},
  sk:[
- {n:"Estocada da Lança!",ki:1,cd:1,cl:"Corpo a Corpo, Debuff",tg:"e",
-  t:"Causa 20 de DANO em um inimigo e aplica HEMORRAGIA por 3 turnos.",
+ {n:"Estocada da Lança!",ki:1,cd:1,cl:"Corpo a Corpo, Debuff",tg:"e",ii:1,
+  t:"Causa 20 de DANO em um inimigo e aplica HEMORRAGIA por 3 turnos. IGNORA INALVEJÁVEL.",
   dm:u=>uq(u,"uq_kyoko_1")?[{v:10,src:"Eco Despertado: Estocada da Lança!"}]:[],
   fn:(u,t)=>{hit(u,t,uq(u,"uq_kyoko_1")?30:20);kyHemo(u,t,3)}},
  {n:"Lança Segmentada!",ki:2,cd:3,cl:"Corpo a Corpo, Debuff",tg:"e",ii:1,
   t:"Causa 15 de DANO em um inimigo. IGNORA INALVEJÁVEL.\nSe o alvo dessa habilidade estiver sofrendo HEMORRAGIA, espalha o efeito em todos os inimigos pelo mesmo número de turnos restantes no alvo.",
   fn:(u,t)=>{const y=t.st.find(z=>z.k=="HEMO"),n=y?y.t:0;hit(u,t,15);if(n>0){const e=uq(u,"uq_kyoko_2")?1:0;let c=0;
    G.u.filter(x=>x.s!=u.s&&x.alive&&x!==t).forEach(x=>{kyHemo(u,x,n+e);c++});if(c&&!G.sim)log("Lança Segmentada!: a HEMORRAGIA se espalhou por "+c+" inimigo(s) ("+(n+e)+" turno(s))")}}},
- {n:"Cerca de Correntes!",ki:2,cd:4,cl:"Debuff",tg:"e",
-  t:"Aplica HEMORRAGIA e RESTRIÇÃO em um inimigo por 2 turnos.",
+ {n:"Cerca de Correntes!",ki:2,cd:4,cl:"Debuff",tg:"e",ii:1,
+  t:"Aplica HEMORRAGIA e RESTRIÇÃO em um inimigo por 2 turnos. IGNORA INALVEJÁVEL.",
   fn:(u,t)=>{kyHemo(u,t,2);add(t,"RESTR",2)}},
- {n:"Hora de Pagar!",zk:4,cd:3,cl:"Corpo a Corpo, Debuff",tg:"E",
-  t:"Cada inimigo com HEMORRAGIA sofre 25 de DANO para cada Energia guardada.\nFaz com que os efeitos de HEMORRAGIA não possam ser removidos pelo resto da batalha.",
+ {n:"Hora de Pagar!",zk:4,cd:3,cl:"Corpo a Corpo, Debuff",tg:"E",ii:1,
+  t:"Cada inimigo com HEMORRAGIA sofre 25 de DANO para cada Energia guardada. IGNORA INALVEJÁVEL.\nFaz com que os efeitos de HEMORRAGIA não possam ser removidos pelo resto da batalha.",
   dpv:(u,s)=>{const E=G.ki[1-u.s]||0;return pvCada(u,C.kyoko.sk[3],G.u.filter(t=>t.s!=u.s&&t.alive).map(t=>({t,info:has(t,"HEMO")?E+" de Energia guardada × 25":"sem HEMORRAGIA",d:has(t,"HEMO")?25*E+(E?(s||0):0):0})),"Energia guardada do time inimigo")},
-  fn:u=>{const E=G.ki[1-u.s]||0;const F=foes(u).filter(t=>has(t,"HEMO"));G.ar=F.length>1;if(E>0)F.forEach(t=>hit(u,t,25*E));
+  fn:u=>{const E=G.ki[1-u.s]||0;const F=mdrFo(u,has(u,"CTRL")?ctlAlv(u):G.u.filter(x=>x.s!=u.s&&x.alive&&!semCorpo(x))).filter(t=>has(t,"HEMO"));G.ar=F.length>1;if(E>0)F.forEach(t=>hit(u,t,25*E));
    u.kyNr=1;G.u.forEach(x=>{const y=x.st.find(z=>z.k=="HEMO"&&z.v==G.u.indexOf(u));if(y)y.nr=1});
    if(!G.sim)log("Hora de Pagar!: "+F.length+" inimigo(s) com HEMORRAGIA, "+E+" de Energia guardada; a HEMORRAGIA não pode mais ser removida")}}
  ]};
 ROS.push("kyoko");
-RES.kyoko={t:"Pune quem gasta: a <b>HEMORRAGIA</b> causa 5 de DANO FIXO por Energia ou Essência que o alvo gastar no turno, e a cada 30 desse dano a Kyoko ganha 1 de Energia. A <b>Lança Segmentada!</b> espalha a HEMORRAGIA pelo time inimigo e o <b>Hora de Pagar!</b> cobra 25 de DANO por Energia que eles guardaram.",lg:"Os buffs do time inimigo duram só 1 turno.",dc:3};
+RES.kyoko={t:"Pune quem gasta: a <b>HEMORRAGIA</b> causa 5 de DANO FIXO por Energia ou Essência que o alvo gastar no turno, e a cada 20 desse dano a Kyoko ganha 1 de Essência. A <b>Lança Segmentada!</b> espalha a HEMORRAGIA pelo time inimigo e o <b>Hora de Pagar!</b> cobra 25 de DANO por Energia que eles guardaram.",lg:"Os buffs do time inimigo duram só 1 turno.",dc:3};
 CTR.kyoko=[["a17","PURIFICA e dá IMUNIDADE ao time: a HEMORRAGIA sai ou nem entra."],["gbk","Paga as habilidades com HP: quase não gasta Energia, então a HEMORRAGIA quase não causa dano."]];CTR.tu.push(["kyoko","Com ela de líder, os buffs do Fruto da Árvore do Poder duram só 1 turno."]);
 /* ===== fim da Kyoko Sakura ===== */
 
@@ -8188,8 +8209,8 @@ DB.push("ITSEL","IZAN");
 Object.assign(NM,{ITSEL:"Espada de Totsuka!",IZAN:"Izanami!"});
 Object.assign(SI,{ITSEL:["🗡️",1,"MARCA DA ESPADA DE TOTSUKA"],IZAN:["🐦‍⬛",1,"MARCA DO IZANAMI"]});
 SKI.ITSEL=["itachi_0","itachi",0];SKI.IZAN=["itachi_3","itachi",3];
-Object.assign(SV,{ITSEL:-12,IZAN:-24});
-Object.assign(GL,{"MARCA DA ESPADA DE TOTSUKA":"A habilidade selada não pode ser usada enquanto a marca durar.",
+Object.assign(SV,{ITSEL:-16,IZAN:-24});
+Object.assign(GL,{"MARCA DA ESPADA DE TOTSUKA":"A habilidade selada não pode ser usada pelo resto da batalha.",
  "MARCA DO IZANAMI":"O marcado só pode usar a última habilidade que usou no turno anterior."});
 /* habilidade selada (Totsuka) e loop (Izanami) */
 K3.bloq.push((u,i)=>{for(const y of u.st){if(y.k=="ITSEL"&&y.v===i)return true;if(y.k=="IZAN"&&y.v!==i)return true}return false});
@@ -8206,26 +8227,26 @@ C.itachi={n:"Itachi Uchiha (N)",cl:"Tanque / Lutador",
  ps:{n:"Sacrifício",t:"Começa a batalha com 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO permanentes. Não podem ser removidos, roubados ou anulados. No início de cada turno aliado, perde 5 de HP. Os efeitos de cura recebidos são reduzidos pela metade."},
  sk:[
  {n:"Espada de Totsuka!",ki:2,cd:3,cl:"Corpo a Corpo, Debuff",tg:"e",
-  t:"Causa 20 de DANO em um inimigo e sela a última habilidade que ele usou, fazendo com que ela não possa ser usada por 3 turnos.",
-  fn:(u,t)=>{hit(u,t,20);if(t.alive&&t.lsk!=null&&C[t.c].sk[t.lsk]){const n=uq(u,"uq_itachi_2")?4:3;add(t,"ITSEL",n,t.lsk);const y=t.st.find(z=>z.k=="ITSEL");if(y){y.v=t.lsk;pst(u,"sel");if(!G.sim)log("Espada de Totsuka!: "+C[t.c].sk[t.lsk].n+" de "+shn(t.c)+" foi selada por "+n+" turnos")}}}},
+  t:"Causa 25 de DANO em um inimigo e sela a última habilidade que ele usou, fazendo com que ela não possa ser usada pelo resto da batalha.\nSomente uma habilidade pode ser selada por personagem: usada em um alvo que já tem uma habilidade selada, só causa o dano.",
+  fn:(u,t)=>{hit(u,t,uq(u,"uq_itachi_2")?35:25);if(t.alive&&!has(t,"ITSEL")&&t.lsk!=null&&C[t.c].sk[t.lsk]){add(t,"ITSEL",999,t.lsk);if(has(t,"ITSEL")){pst(u,"sel");if(!G.sim)log("Espada de Totsuka!: "+C[t.c].sk[t.lsk].n+" de "+shn(t.c)+" foi selada pelo resto da batalha")}}}},
  {n:"Espelho de Yata!",ki:1,cd:3,cl:"Buff",tg:"S",
-  t:"Concede ANULADOR a todos os aliados. (Exceto a si mesmo)",
-  fn:u=>{const eu=uq(u,"uq_itachi_3");ally(u).forEach(x=>{if(x!==u||eu)add(x,"ANUL",1)})}},
+  t:"Concede ANULADOR a si mesmo e a todos os aliados.\nSempre que um ANULADOR dessa habilidade anular uma habilidade, aumenta o próprio HP máximo em +10.",
+  fn:u=>{const i=G.u.indexOf(u);ally(u).forEach(x=>{add(x,"ANUL",1);const y=x.st.find(z=>z.k=="ANUL");if(y)y.yt=i})}},
  {n:"Tsukuyomi!",ki:2,cd:4,cl:"Debuff",tg:"e",
-  t:"Diminui a duração de todos os buffs em 1 turno.\nSe estiver sofrendo qualquer habilidade, efeito ou debuff que causa dano contínuo, ele é consumido e aplica todo o dano de forma instantânea.\nAplica ATORDOAMENTO por 1 turno.",
+  t:"Diminui a duração de todos os buffs de um inimigo em 1 turno.\nSe o alvo estiver sofrendo qualquer habilidade, efeito ou debuff que causa dano contínuo, ele é consumido e aplica todo o dano de forma instantânea.\nAplica ATORDOAMENTO por 2 turnos.",
   dpv:(u,s)=>{const t=G.sel&&G.sel.t;const m=uq(u,"uq_itachi_1")?1.5:1;return pvCada(u,C.itachi.sk[2],G.u.filter(x=>x.s!=u.s&&x.alive).map(x=>{const d=itDot(x).reduce((a,o)=>a+o.d,0);return{t:x,info:d?"dano contínuo que falta"+(m>1?" (+50%)":""):"sem dano contínuo",d:Math.floor(d*m)}}),"Consumido na hora, de quem aplicou")},
   fn:(u,t)=>{let nb=0;t.st.forEach(y=>{if(!y.nr&&y.t<50&&(y.k=="ARM"||y.k=="BRS"||isb(y))){y.t--;nb++;if(y.k=="BRS"&&y.t<=0)t.br=Math.max(0,t.br-y.v)}});t.st=t.st.filter(y=>y.t>0);
    const L=itDot(t),m=uq(u,"uq_itachi_1")?1.5:1;let tot=0;
    if(L.length){G.rep=G.rep.filter(r=>!L.some(o=>o.r===r));t.st=t.st.filter(y=>!L.some(o=>o.y===y));
     const o={su:G.su,ar:G.ar,nul:G.nul,cp:G.cp};try{L.forEach(q=>{const src=q.src&&q.src.s!=t.s?q.src:u;G.su=src;G.ar=0;G.nul=[];G.cp=[];const r=hit(src,t,Math.floor(q.d*m),q.ty,1);tot+=(r&&r.d)||0})}finally{Object.assign(G,o)}
     pst(u,"tsu",tot);if(!G.sim)log("Tsukuyomi!: "+L.length+" efeito(s) de dano contínuo consumido(s) em "+shn(t.c)+" ("+tot+" de dano na hora)")}
-   if(t.alive)add(t,"ATORD",1);if(nb&&!G.sim)log("Tsukuyomi!: os buffs de "+shn(t.c)+" perderam 1 turno")}},
- {n:"Izanami!",zk:4,cd:99,cl:"Debuff",tg:"e",
-  t:"Prende um inimigo em um loop por 3 turnos, fazendo com que ele só possa usar a última habilidade que usou no turno anterior. (Uso único)",
+   if(t.alive)add(t,"ATORD",2);if(nb&&!G.sim)log("Tsukuyomi!: os buffs de "+shn(t.c)+" perderam 1 turno")}},
+ {n:"Izanami!",zk:3,cd:5,cl:"Debuff",tg:"e",
+  t:"Prende um inimigo em um loop por 3 turnos, fazendo com que ele só possa usar a última habilidade que usou no turno anterior.\nSe a habilidade estiver em tempo de recarga, o alvo não usa nada.",
   fn:(u,t)=>{const i=(t.lsT===G.t-1&&t.lsk!=null)?t.lsk:-1;add(t,"IZAN",3,i);const y=t.st.find(z=>z.k=="IZAN");if(y){y.v=i;if(!G.sim)log("Izanami!: "+shn(t.c)+" ficou preso no loop"+(i>=0?" (só pode usar "+C[t.c].sk[i].n+")":" (não usou habilidade no turno anterior: nenhuma liberada)"))}}}
  ]};
 ROS.push("itachi");
-RES.itachi={t:"Tanque que nasce com 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO, mas perde 5 de HP por turno e recebe metade da cura. A <b>Espada de Totsuka!</b> sela a última habilidade do inimigo, o <b>Tsukuyomi!</b> antecipa todo o dano contínuo e atordoa, e o <b>Izanami!</b> prende o alvo na mesma habilidade.",lg:"O time inimigo só gera até 5 de Essência na partida.",dc:3};
+RES.itachi={t:"Tanque que nasce com 20 de ARMADURA, 20 de BARREIRA e 20% de REDUÇÃO DE DANO, mas perde 5 de HP por turno e recebe metade da cura. A <b>Espada de Totsuka!</b> sela uma habilidade do inimigo pelo resto da batalha, o <b>Espelho de Yata!</b> protege o time e aumenta o HP máximo dele, o <b>Tsukuyomi!</b> antecipa todo o dano contínuo e atordoa, e o <b>Izanami!</b> prende o alvo na mesma habilidade.",lg:"O time inimigo só gera até 5 de Essência na partida.",dc:3};
 CTR.itachi=[["g2","DANO DIRETO do Kamehameha passa pela ARMADURA, pela BARREIRA e pela REDUÇÃO DE DANO."],["lv","Corte Giratório e Manobra Tridimensional são DANO DIRETO: passam pelas defesas da passiva."]];CTR.gg.push(["itachi","Com o Itachi de líder, a Essência do time do Gogeta para em 5."]);
 /* ===== fim do Itachi Uchiha ===== */
 
@@ -8286,7 +8307,7 @@ const mnBon=n=>Math.min(30,5*n);
 const mnAlvos=a=>{const k=C[a.u.c].sk[a.i];return a.ts?a.ts:a.t?[a.t]:k.tg=="E"?foes(a.u):[]};
 function mnLivre(u){if(!u||u.c!="minato"||np(u))return 0;return G.q.some(a=>a.u===u&&!C.minato.sk[a.i].ult&&!C.minato.sk[a.i].zk&&mnAlvos(a).some(x=>x&&x.s!=u.s&&mnTem(x)))?1:0}
 /* quantas jogadas o bot tenta com cada personagem no turno */
-const mnVez=x=>{const n=(has(x,"ACEL")?2:1)+(x.c=="minato"&&!np(x)&&G.u.some(y=>y.s!=x.s&&y.alive&&mnTem(y))?1:0);return Array(n).fill(x)};
+const mnVez=x=>{const n=(has(x,"ACEL")?2:1)+(x.c=="minato"&&!np(x)&&G.u.some(y=>y.s!=x.s&&y.alive&&mnTem(y))?1:0)+(x.c=="rb"&&x.rbUlt?1:0);return Array(n).fill(x)};
 K3.start.push(()=>G.u.filter(x=>x.c=="minato").forEach(x=>G.u.filter(y=>y.s!=x.s).forEach(y=>mnMarca(y,uq(x,"uq_minato_1")?2:1))));
 /* líder: ACELERAÇÃO no primeiro turno do time */
 K3.ini.push(s=>{if(G.tc[s]!=1||!G.lead||G.lead[s]!="minato")return;G.u.filter(x=>x.s==s&&x.alive).forEach(x=>{add(x,"ACEL",1);const y=x.st.find(z=>z.k=="ACEL");if(y&&!y.nr)y.f=0});log("Líder Minato Namikaze: todos os aliados com ACELERAÇÃO neste turno")});
@@ -8296,7 +8317,7 @@ function mnDano(M,d){if(G.mnL||!(d>0)||!M.alive)return;const L=mnLig(M);if(!L.le
  const o={su:G.su,ar:G.ar,nul:G.nul,ic:G.ic,cp:G.cp,ski:G.ski,nan:G.nan,ldd:G.ldd};G.mnL=1;
  try{L.forEach(t=>{G.su=M;G.ar=0;G.nul=[];G.cp=[];G.nan=1;G.ic=IMG.minato_4;G.ski=4;PVDMQ=M;const r=hit(M,t,d,"f",1);pst(M,"shk",(r&&r.d)||0);if(!G.sim)log("Shiki Fūjin!: "+shn(t.c)+" sofreu o mesmo dano ("+((r&&r.d)||0)+")")})}finally{Object.assign(G,o);G.mnL=0}}
 function mnDeb(M,k,t,v){if(G.mnL||k=="MNSHK")return;const L=mnLig(M);if(!L.length)return;G.mnL=1;
- try{L.forEach(x=>{let w=v;if(k=="ITSEL"||k=="IZAN"){if(x.lsk==null)return;w=x.lsk}add(x,k,t,w);if(x.st.some(y=>y.k==k)){pst(M,"shd");if(!G.sim)log("Shiki Fūjin!: "+shn(x.c)+" recebeu o mesmo debuff ("+(NM[k]||k)+")")}})}finally{G.mnL=0}}
+ try{L.forEach(x=>{let w=v;if(k=="ITSEL"||k=="IZAN"){if(x.lsk==null||(k=="ITSEL"&&has(x,"ITSEL")))return;w=x.lsk}add(x,k,t,w);if(x.st.some(y=>y.k==k)){pst(M,"shd");if(!G.sim)log("Shiki Fūjin!: "+shn(x.c)+" recebeu o mesmo debuff ("+(NM[k]||k)+")")}})}finally{G.mnL=0}}
 function mnCura(x,g){if(G.mnL||!(g>0))return;const y=x.st.find(z=>z.k=="MNSHK"),M=y&&G.u[y.v];if(!M||M===x||!M.alive)return;G.mnL=1;
  try{const r=heal(M,g);if(r){pst(M,"shc",r);if(!G.sim)log("Shiki Fūjin!: "+shn(M.c)+" recuperou "+r+" de HP junto com "+shn(x.c))}}finally{G.mnL=0}}
 /* derrota do Minato: DESTRUIÇÃO nele e o marcado cai junto */
@@ -8507,7 +8528,7 @@ CTR.kir=[["ta","Guarda de Ferro impede CRÍTICO em todo o time e seca o líder d
   fn:(u,t)=>hit(u,t,40+((uq(u,"uq_bj_1")&&arm(t)<=0&&t.br<=0)?10:0))});
  /* Trunks do Futuro, 41,0%: a execucao quase nunca alcancava. */
  S("tr",3,{t:"EXECUTA o alvo caso ele esteja com 35 de HP ou menos. Ao EXECUTAR o alvo com esta habilidade, restaura toda a Ess\u00eancia gasta e concede a si mesmo ANULADOR.",
-  fn:(u,t,a)=>{if(t.hp<=(uq(u,"uq_tr_3")?45:35)){if(die(t,u)){log(C[t.c].n+" foi executado");G.zk[u.s]+=cz(u,C.tr.sk[3],a);add(u,"ANUL",99)}}}});
+  fn:(u,t,a)=>{if(t.hp<=(uq(u,"uq_tr_3")?45:35)){if(has(t,"IMORT")){t.hp=1;rvxEv(t,"imort")}else if(die(t,u)){log(C[t.c].n+" foi executado");G.zk[u.s]+=cz(u,C.tr.sk[3],a);add(u,"ANUL",99)}}}});
  /* Goku SSJ Blue Kaioken, 43,8%: o kit custava vida demais. */
  S("gbk",0,{hc:15,t:"Causa 30 de DANO PERFURANTE em um inimigo. Aplica SANGRAMENTO por 2 turnos. Consome 15 de HP."});
  S("gbk",1,{hc:20,t:"Concede a si mesmo RAIVA por 2 turnos. Se algum inimigo estiver sendo afetado por SANGRAMENTO ganha INALVEJ\u00c1VEL por 2 turnos. Consome 20 de HP."});
@@ -8920,13 +8941,13 @@ function bjTiraRd(t){const v0=redSrc(t).reduce((a,x)=>a+x.v,0);t.st=t.st.filter(
  S("mik",1,{t:"Aplica RESTRIÇÃO em um inimigo por 2 turnos e 2 acúmulos de DILACERAÇÃO. Concede a si mesmo ESQUIVA por 1 turno. (Não pode ser removido)",
   fn:(u,t)=>{if(!t)return;add(t,"RESTR",uq(u,"uq_mik_1")?3:2);if(t.alive)add(t,"DILAC",99,2);
    if(u.alive){add(u,"ESQ",1);const e=u.st.find(z=>z.k=="ESQ");if(e)e.nr=1}}});
- S("mik",2,{ki:2,cd:3});
+ S("mik",2,{ki:2,cd:4});
  /* Hange */
  S("hange",0,{t:"Causa 10 de DANO em todos os inimigos.",fn:u=>{foes(u).filter(x=>x.alive).forEach(x=>{const r=hgAcerta(u,x,10);if(r.ok&&x.alive&&!np(u))hgCarga(x,1,u)})}});
  S("hange",1,{t:"Causa 5 de DANO em todos os inimigos e detona a CARGA EXPLOSIVA de cada um antes de deixar uma nova.",
   fn:u=>{const ex=uq(u,"uq_hange_1")?10:0;const A=foes(u).filter(x=>x.alive).filter(x=>hgAcerta(u,x,5).ok);A.forEach(x=>{if(!x.alive)return;hgDetona(x,ex,u);if(x.alive)hgCarga(x,1,u)})}});
- S("hange",2,{t:"Concede ESQUIVA por 2 turnos a todos os aliados. Sempre que um aliado ESQUIVAR de uma habilidade aplica CARGA EXPLOSIVA por 2 turnos em quem a usou.",
-  fn:u=>{const d=uq(u,"uq_hange_2")?3:2,i=G.u.indexOf(u);ally(u).forEach(a=>{add(a,"ESQ",d);add(a,"HGFUM",d);const y=a.st.find(z=>z.k=="HGFUM");if(y)y.v=i})}});
+ S("hange",2,{t:"Concede ESQUIVA por 1 turno a todos os aliados. Sempre que um aliado ESQUIVAR de uma habilidade aplica CARGA EXPLOSIVA por 2 turnos em quem a usou.",
+  fn:u=>{const d=uq(u,"uq_hange_2")?2:1,i=G.u.indexOf(u);ally(u).forEach(a=>{add(a,"ESQ",d);add(a,"HGFUM",d);const y=a.st.find(z=>z.k=="HGFUM");if(y)y.v=i})}});
  RES.hange.t=RES.hange.t.replace("dá ESQUIVA e RAIVA ao time","dá ESQUIVA ao time");
  /* Jin Woo */
  S("jw",0,{ki:2});S("jw",2,{ki:2});
@@ -10052,7 +10073,8 @@ function mxRetroShow(dps){
 let MXGID="";
 function mxDaPartida(gid){try{if(!gid)return[];const M=mxLer();
  return (M.h||[]).filter(x=>x.gid===gid)}catch(e){return[]}}
-function mxGanhoShow(gid,lista){
+function mxGanhoShow(gid,lista){return mxGanhoShow_(gid,lista)}
+function mxGanhoShow_(gid,lista){
  if(G.sim)return null;
  const L=Array.isArray(lista)?lista:mxDaPartida(gid);if(!L.length)return null;
  const velho=document.getElementById("mxgn");if(velho)velho.remove();
@@ -10803,7 +10825,7 @@ async function csComecaBot(nome){const t=csTimeLer();
   oppRank:op.rank||null,oppDiv:op.div||null,oppPc:(op.pc!=null?op.pc:null),sv:(sv&&Number.isInteger(sv.sv))?sv.sv:null};
  botRecAnota(op.id,"cs");   /* a85 */
  if(!csTimeOk(t))return startDraft();          /* não deveria acontecer: a busca só começa com o time pronto */
- const b=csBotTime(),fd=csCampo();await csCampoPronto(fd);
+ const b=csBotTime(),fd=csCampo();bGrava(b);await csCampoPronto(fd);
  G.tm=[t.slice(),b];G.ann=t[0]===b[0]?1:0;G.dsnapN=null;G.intro=1;
  const k=G.fd;G.fd=fd;if(G.csm.sv!=null)G.curF=G.csm.sv&1;try{newGame()}finally{G.fd=k;G.curF=null}}
 /* sala da Fila Ranqueada Rápida: cada jogador publica o próprio time; o líder da sala abre a batalha quando os dois chegam */
@@ -11182,6 +11204,7 @@ function pwaAjudaIOS(){
  ov.onclick=e=>{if(e.target===ov)fecha()};
  document.addEventListener("keydown",function k(e){if(e.key=="Escape"){fecha();document.removeEventListener("keydown",k)}});}
 
+function mnAvisos(){if(!nickOk())nickAsk();else rotAsk();if(BQ==null)BQ=bnBuild();{let pend=0;try{pend=CFG1P||RETROP||CTRETP||ECOAVP}catch(e){}/* avisos pendentes (retroativo, Ecos) abrem mesmo sem banner na fila */if((BQ.length||pend)&&!MSUB)setTimeout(bnNext,700)}nwBadge();invBadge();zHud();lsWarn();}
 function showMenu(){
  try{vozPara()}catch(e){}try{if(FALS.on||FALS.tr||balAtivos.size)falIniPara()}catch(e){}
  try{rvxLimpa()}catch(e){}
@@ -11191,13 +11214,13 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
  const go=sub=>{MSUB=sub;MSEL=0;showMenu()},leave=f=>()=>{MSUB=null;MSEL=0;f()};
  const IT=MSUB=="play"?[["Jogar Offline","Sozinho ou com alguém no mesmo aparelho: Modo Draft e Modo Treino.",()=>go("off"),4,"off"],
   ["Jogar Online","O lobby da arena: entre na Fila Ranqueada Rápida, na Fila Ranqueada Draft valendo rank, ou crie uma sala para jogar com um amigo.",leave(showLobby),7,"gl"],
-  ["Modo PvE","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas contra o bot.",()=>go("dsf"),2,"ui_pve_desafios"],
+  ["Modo PvE","Torre, Sobrevivência, Boss rush, Mutador da semana, Desafio do dia e mais: recordes e recompensas.",()=>go("dsf"),2,"ui_pve_desafios"],
   ["Voltar","Voltar ao menu principal.",()=>go(null),3,"bk"]]
  :MSUB=="off"?[["Modo Draft","Partida competitiva: votação e sorteio do campo, pré-líderes às cegas, bans, picks em dupla e ban final.",leave(()=>mmVs("Modo Draft",startDraft)),4,"dr"],
   ["Modo Treino","Monte os dois times como quiser, escolha o campo e teste combinações.",leave(()=>mmVs("Modo Treino",()=>{G.mode="t";G.scr="b";build()})),1,"tr"],
   ["Voltar","Voltar para a escolha de modo.",()=>go("play"),3,"bk"]]
  :MSUB=="dsf"?PVMS.map((m,i)=>[PVN[m],PVS[m],()=>showDesafios(m),i%7,PVIC[m]]).concat([["Voltar","Voltar para Jogar.",()=>{MSUB="play";MSEL=2;showMenu()},3,"bk"]])
- :[["Jogar","Escolha como quer jogar: offline no seu aparelho, online na arena ou no Modo PvE contra o bot.",()=>go("play"),4,"jg"],
+ :[["Jogar","Escolha como quer jogar: offline no seu aparelho, online na arena ou no Modo PvE.",()=>go("play"),4,"jg"],
   ["Notícias","Novos personagens, o que vem por aí, balanceamentos e eventos.",()=>nwOpen(),0,"nw"],["Personagens","Conheça todos os lutadores: habilidades, passivas e habilidades de líder.",showChars,2,"pe"],
   (ctLiberado("ecos")?["Ecos","Equipe Ecos nos seus personagens e deixe o time mais forte.",showInv,1,"iv"]:["Ecos","Desbloqueia no nível 5. Você ganha EXP de conta em toda partida, em qualquer modo.",()=>zToast("Desbloqueia no nível 5"),1,"iv"]),
   ["Patch de Balanceamento","Todas as mudanças nos personagens e nas regras do jogo, da mais nova para a mais antiga.",showPatch,6,"pa"],
@@ -11208,6 +11231,7 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
     :"Instale o Projeto Ânima no aparelho: abre pelo ícone, sem barra de navegador, e carrega na hora.",
     pwaInstala,2,"dl"]]:[]);
  if(MSEL>=IT.length)MSEL=0;
+ if(temaLer()!=="leg"){if(!window.MNOK){/* o menu abre antes de o arquivo terminar de carregar */setTimeout(()=>{if(G.scr=="m")showMenu()},0);return}mnMonta(r,IT,MSUB=="play"?"Jogar":MSUB=="off"?"Jogar Offline":MSUB=="dsf"?"Modo PvE":"Menu Principal");mnAvisos();return}
  const w=mk("div","mm2");w.innerHTML="<div class='mmcam'><div class='mmbgi' style=\"background-image:url('"+IMG.ui_mbg+"')\"></div></div><div class='mmshaft'></div><div class='mmvig'></div>";
  const art=mk("div","mmart","<img src='"+IMG.ui_poster+"' alt=''>");
  const L=mk("div","mml"),hd=mk("div","mmhd","<span class='mmem'>"+icHTML("ui_marca","","Projeto Ânima")+"</span><h1>"+(MSUB=="play"?"Jogar":MSUB=="off"?"Jogar Offline":MSUB=="dsf"?"Modo PvE":"Menu Principal")+"</h1>");
@@ -11222,11 +11246,11 @@ dClear();pannOff(1);G.rkm=null;G.rkBlv=null;G.rkNome=null;G.csm=null;/* saiu da 
  IT.forEach(([n,d,f,_,ic],x)=>{const b=mk("button","mmit",(ic=="gl"?glb():ic=="off"?glb("ui_off"):ic=="tr"?glb("ui_treino"):ic=="km"?glb("ui_kame"):ic=="op"?glb("ui_gear"):ic=="rk"?glb("ui_rank"):ic=="pa"?glb("ui_patch"):ic=="dr"?glb("ui_draft"):ic=="pe"?glb("ui_pers"):ic=="jg"?glb("ui_arc"):ic=="nw"?glb("ui_news"):ic=="iv"?glb("ui_inv"):ic=="bk"?glb("ui_back"):ic=="dl"?glb("ui_dl"):/^ui_pv[ep]_/.test(ic)?glb(ic):dball(x%7+1))+"<b>"+n+"</b>"+(ic=="nw"?"<i class='mmnwb' hidden></i>":ic=="iv"?"<i class='mmnwb iv' hidden></i>":""));b.setAttribute("role","menuitem");if(ic=="iv"&&!ctLiberado("ecos")){b.classList.add("mmlk");b.querySelector("b").insertAdjacentHTML("afterbegin","<i class='mmcad' aria-hidden='true'>\ud83d\udd12</i>")}b.style.animationDelay=(.08*x+.15)+"s";{const n=IT.length,t=n>1?x/(n-1):.5;const a=Math.sin(Math.PI*t)*.123-t*.066+.066;b.style.setProperty("--arcn",(a/.156).toFixed(4))}
   b.onpointerenter=e=>{if(e.pointerType==="mouse"&&MSEL!==x)sel(x,1)};b.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")window.MMTOQ=Date.now()},true);b.onfocus=()=>{if(Date.now()-(window.MMTOQ||0)<1000)return;if(MSEL!==x)sel(x,1)};b.onclick=()=>{clearInterval(MTY);dt.textContent=d;f()};lst.append(b)});
  up.onclick=()=>sel(MSEL-1,1);dn.onclick=()=>sel(MSEL+1,1);
- L.append(hd,up,lst,dn);mmTfLiga(L);/* as esferas saíram de baixo das opções do menu */w.append(art,L,ds);r.append(w);sel(MSEL,1);if(!nickOk())nickAsk();else rotAsk();if(BQ==null)BQ=bnBuild();{let pend=0;try{pend=CFG1P||RETROP||CTRETP||ECOAVP}catch(e){}/* avisos pendentes (retroativo, Ecos) abrem mesmo sem banner na fila */if((BQ.length||pend)&&!MSUB)setTimeout(bnNext,700)}nwBadge();invBadge();zHud();lsWarn();
+ L.append(hd,up,lst,dn);mmTfLiga(L);/* as esferas saíram de baixo das opções do menu */w.append(art,L,ds);r.append(w);sel(MSEL,1);mnAvisos();
  {let tx=0,ty=0,cx=0,cy=0,raf=0;const tick=()=>{cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;w.style.setProperty("--mx",cx.toFixed(4));w.style.setProperty("--my",cy.toFixed(4));raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.001&&document.body.contains(w)?requestAnimationFrame(tick):0};
   w.addEventListener("pointermove",e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(!raf)raf=requestAnimationFrame(tick)});w.addEventListener("pointerleave",()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick)})}
  w.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<8)return;e.preventDefault();sel(MSEL+(e.deltaY>0?1:-1),1)},{passive:false});
- if(!window._mmk){window._mmk=1;document.addEventListener("keydown",e=>{if(G.scr!="m"||!document.querySelector(".mm2")||document.querySelector(".mmopt"))return;if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.target.closest&&e.target.closest("#och,#nkm"))))return;if(e.key=="Escape"&&MSUB){e.preventDefault();MSUB=null;MSEL=0;return showMenu()}const l=document.querySelectorAll(".mmit");if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();const k=(MSEL+(e.key=="ArrowDown"?1:-1)+l.length)%l.length;l[k]&&l[k].focus()}else if(e.key=="Enter"&&document.activeElement&&!document.activeElement.classList.contains("mmit")){e.preventDefault();l[MSEL]&&l[MSEL].click()}})}}
+ if(!window._mmk){window._mmk=1;document.addEventListener("keydown",e=>{if(G.scr!="m"||!document.querySelector("#dr>.mm2")||document.querySelector(".mmopt"))return;if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.target.closest&&e.target.closest("#och,#nkm"))))return;if(e.key=="Escape"&&MSUB){e.preventDefault();MSUB=null;MSEL=0;return showMenu()}const l=document.querySelectorAll(".mmit");if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();const k=(MSEL+(e.key=="ArrowDown"?1:-1)+l.length)%l.length;l[k]&&l[k].focus()}else if(e.key=="Enter"&&document.activeElement&&!document.activeElement.classList.contains("mmit")){e.preventDefault();l[MSEL]&&l[MSEL].click()}})}}
 function startDraft(){dClear();G.mode="d";PLAST=null;
  D={ph:"fvote",fd:null,fv:[[],[]],pre:[[],[]],pl:[],dup:[],ex:[],bans:[[],[]],picks:[[],[]],lead:[null,null],lban:[null,null],fb:[null,null],nl:[],seq:[],si:0,who:0,sel:[],hide:0,t:0,flt:"all",q:"",bf:Math.random()<.5?0:1,nb:0,av:0,noLead:0,ann:0,act:[[],[]]};
  G.scr="d";dTimer(30);dRender()}
@@ -11264,7 +11288,7 @@ function goSeq(){const bf=D.bf,fp=1-bf;D.seq=[];for(let i=0;i<D.nb;i++)D.seq.pus
  [fp,fp,1-fp,1-fp,fp,fp,1-fp,1-fp].forEach(s=>D.seq.push({t:"pick",s}));D.si=0;D.ph="seq";dStep()}
 function dStep(){if(D.si>=D.seq.length)return blindStart("fban");const st=D.seq[D.si];if(st.t=="rev"){D.ph="banrev";D.hide=0;D.sel=[];dClear();return dRender()}D.who=st.s;D.sel=[];D.hide=0;
  if(!dOpts().length){D.si++;return dStep()}
- dTimer(30);dRender();if(isBot(st.s))setTimeout(()=>{if(D&&D.ph=="seq"&&D.seq[D.si]===st){D.sel=[st.t=="ban"?botBan():botPick()];dConfirm()}},dDisf()?dPensa(2600,8000):900)}
+ dTimer(30);dRender();if(isBot(st.s))setTimeout(()=>{if(D&&D.ph=="seq"&&D.seq[D.si]===st){D.sel=[st.t=="ban"?botBan():botPick()];dConfirm()}},dDisf()?dPensa(2600,8000):tfOk()?1900:900)}
 function resFban(){D.nl=[];[0,1].forEach(t=>{const b=D.fb[1-t];if(b&&b===D.lead[t]){D.lban[t]=b;D.lead[t]=null;D.nl.push(t)}});D.ph="fbanrev";D.hide=0;D.sel=[];dClear();dRender()}
 function nextNl(){if(!D.nl.length)return dFinal();const t=D.nl[0];D.ph="newlead";D.who=t;D.sel=[];D.hide=0;dTimer(30);dRender();
  if(isBot(t))setTimeout(()=>{if(D&&D.ph=="newlead"&&D.who===t){D.sel=[botNewLead(t)];dConfirm()}},dDisf()?dPensa(2200,6000):900)}
@@ -11280,20 +11304,19 @@ function dFoto(X){try{if(!X||!X.bans)return null;
   bans:[((X.bans||[])[0]||[]).slice(),((X.bans||[])[1]||[]).slice()],
   fb:[(X.fb||[])[0]||null,(X.fb||[])[1]||null],lban:[(X.lban||[])[0]||null,(X.lban||[])[1]||null],
   lead:(X.lead||[]).slice(),nb:X.nb}}catch(e){return null}}
-function dBattle(){if(!D)return;G.tm=[0,1].map(t=>[D.lead[t]||"none"].concat(D.act[t]));G.ann=D.ann;const k=G.fd;G.fd=D.fd;
+function dBattle(){if(!D)return;G.tm=[0,1].map(t=>[D.lead[t]||"none"].concat(D.act[t]));G.ann=D.ann;const k=G.fd;G.fd=D.fd;if(G.bot)bGrava(G.tm[1]);
  /* foto do draft: o D some logo abaixo e o historico precisa dela no fim da partida */
  G.dsnapN=dFoto(D);
  D=null;dClear();G.intro=1;
  /* ranqueada contra bot aberta pelo servidor: quem comeca vem do sorteio de la (o servidor confere) */
  const svc=(!G.online&&rkEmJogo()&&G.rkm&&Number.isInteger(G.rkm.sv))?(G.rkm.sv&1):null;if(svc!=null)G.curF=svc;
  try{newGame()}finally{if(svc!=null)G.curF=null}G.fd=k}
-function botPre(){if(bOn())return bChoose(D,1,ROS.slice(),blv());return ROS.slice().sort((a,b)=>nz(LRV,b)-nz(LRV,a)).slice(0,3)}
-function botBan(){if(bOn())return bChoose(D,1,dOpts(),blv());return dOpts().sort((a,b)=>nz(DRV,b)-nz(DRV,a))[0]}
-function botPick(){if(bOn())return bChoose(D,1,dOpts(),blv());const mine=D.picks[1],mc=mine.map(k=>cls(k)[0]),sup=mine.some(k=>cls(k).some(c=>c=="Tanque"||c=="Suporte"));
- return dOpts().map(k=>{let v=nz(DRV,k);if(!mc.includes(cls(k)[0]))v+=1;if(!sup&&cls(k).some(c=>c=="Tanque"||c=="Suporte"))v+=1.5;return[k,v]}).sort((a,b)=>b[1]-a[1])[0][0]}
-function botLead(){if(bOn())return bChoose(D,1,D.pl.slice(),blv());return D.pl.slice().sort((a,b)=>nz(LRV,b)-nz(LRV,a))[0]}
-function botFban(s){if(bOn()){const op=D.picks[1-s].concat(D.lead[1-s]?[D.lead[1-s]]:[]);const X=Object.assign({},D,{ph:"fban"});return bChoose(X,s,op,blv())}const o=1-s,l=D.lead[o];if(l&&(LRV[l]||5)>=8&&Math.random()<.4)return l;return D.picks[o].slice().sort((a,b)=>nz(DRV,b)-nz(DRV,a))[0]}
-function botNewLead(t){if(bOn()){const X=Object.assign({},D,{ph:"newlead"});return bChoose(X,t,D.picks[t].slice(),blv())}const v=k=>(LRV[k]||5)-(DRV[k]||5)*.6;return D.picks[t].slice().sort((a,b)=>v(b)-v(a))[0]}
+function botPre(){return bChoose(D,1,ROS.slice(),blv())}
+function botBan(){return bChoose(D,1,dOpts(),blv())}
+function botPick(){return bChoose(D,1,dOpts(),blv())}
+function botLead(){return bChoose(D,1,D.pl.slice(),blv())}
+function botFban(s){return bChoose(Object.assign({},D,{ph:"fban"}),s,D.picks[1-s].concat(D.lead[1-s]?[D.lead[1-s]]:[]),blv())}
+function botNewLead(t){return bChoose(Object.assign({},D,{ph:"newlead"}),t,D.picks[t].slice(),blv())}
 function dToggle(k){if(D&&D.spec)return;sfx("sel");if(need()==1)D.sel=[k];else{const i=D.sel.indexOf(k);if(i>=0)D.sel.splice(i,1);else if(D.sel.length<need())D.sel.push(k)}dRender()}
 function dStatus(){const w=dn(D.who);switch(D.ph){case"fvote":return w+" escolhe 2 campos às cegas";case"field":return D.rolled?"Campo sorteado · o draft começa em seguida":"Sorteando o campo de batalha";case"pre":return w+" escolhe 3 pré-líderes às cegas";case"prerev":return"Pré-líderes revelados";
  case"seq":{const st=D.seq[D.si],p=D.seq[D.si-1];return st.t=="ban"?"Ban · vez de "+w:"Pick "+(p&&p.t=="pick"&&p.s==st.s?2:1)+" de 2 · vez de "+w}
@@ -11321,7 +11344,7 @@ function dCol(s,lado){if(lado==null)lado=s;const live=!["fvote","field","prerev"
 function dGrid(g){g.innerHTML="";const ph=D.ph,op=dOpts(),bt=isBot(D.who),q=D.q.trim().toLowerCase(),tk=taken();
  (["pre","seq"].includes(ph)?ROS:op).filter(k=>!["pre","seq"].includes(ph)||((D.flt=="all"||cls(k).includes(D.flt))&&hasFx(k,D.fx)&&(!q||C[k].n.toLowerCase().includes(q)))).forEach(k=>{
   const en=op.includes(k)&&!bt;let tag="";if(ph=="seq"&&!en){tag=D.dup.includes(k)?"Banido":D.ex.includes(k)?"Pré-líder":D.bans[0].concat(D.bans[1]).includes(k)?"Banido":D.picks[0].includes(k)?dn(0):D.picks[1].includes(k)?dn(1):""}
-  const sp=!["pre","seq"].includes(ph),e=mk("div","dch"+(sp?" sp":"")+(en?"":" dis")+(D.sel.includes(k)?" sel":""),"<img src='"+(sp?(IMG[k+"_s"]||IMG[k+"_f"]):dFace(k))+"' alt=''><span>"+C[k].n+"</span>"+(tag?"<em>"+tag+"</em>":""));att(e,()=>["pre","lead","newlead"].includes(ph)?ldTip(k):card(k),en?()=>dToggle(k):null);g.append(e)});
+  const sp=!["pre","seq"].includes(ph),e=mk("div","dch"+(sp?" sp":"")+(en?"":" dis")+(D.sel.includes(k)?" sel":""),"<img src='"+(sp?(IMG[k+"_s"]||IMG[k+"_f"]):dFace(k))+"' alt=''><span>"+C[k].n+"</span>"+(tag?"<em>"+tag+"</em>":""));e.dataset.k=k;att(e,()=>["pre","lead","newlead"].includes(ph)?ldTip(k):card(k),en?()=>dToggle(k):null);g.append(e)});
  if(["pre","seq"].includes(ph)&&D.flt=="all"&&(!D.fx||D.fx=="all")&&!q)LCKV.filter(([k,n])=>!q||n.toLowerCase().includes(q)).forEach(([k,n])=>g.append(lkTile(k,n,"dch dis")));
  if(dNbOk())g.prepend(dNbCard());
  if(!g.children.length)g.append(mk("p","dnote","Nenhum personagem com esse filtro."));if(g.isConnected)dFitAgenda()}
@@ -12190,6 +12213,8 @@ function pveBotPensa(){const r0=Math.random;Math.random=pveRng(G.gid+":"+G.t);tr
 function pveAplica(){const P=G.pve;if(!P)return;const m=P.mods||{},mut=P.mut||"";const un=k=>pvUn(P,k);
  /* Boss rush, Corpo resistente: +40 de HP máximo (e de HP) por vez, antes do HP guardado da luta anterior */
  if(un("hpm"))G.u.forEach(u=>{if(u.s!==0||u.sb)return;u.mx+=40*un("hpm");u.hp+=40*un("hpm")});
+ /* Torre: +50 de HP máximo por chefe vencido na subida */
+ if(P.hpj>0)G.u.forEach(u=>{if(u.s!==0||u.sb)return;u.mx+=P.hpj;u.hp+=P.hpj});
  /* o que sobrou da luta anterior: HP de cada personagem, Energia e Essência do time do jogador */
  const car=P.car;if(car){const hp=car.hp||{};G.u.forEach(u=>{if(u.s!==0||u.sb)return;const h=hp[u.c];if(Number.isFinite(h))u.hp=Math.max(1,Math.min(u.mx,Math.floor(h)))});
   if(Number.isInteger(car.ki))G.ki[0]=Math.max(0,Math.min(KIMAX,car.ki));
@@ -12249,34 +12274,36 @@ const PVE={hub:null,fim:null,em:0,erro:""};
 const pvOn=()=>cqOn()||!!PVE.dm;
 const PVN={torre:"Torre de Ânima",sobre:"Sobrevivência",boss:"Boss rush",mut:"Mutador da semana",dia:"Desafio do dia",sorteio:"Sorteio total",espelho:"Modo Espelho"};
 const PVD={
- torre:"15 andares seguidos contra times de bots. Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba. Chefes nos andares 5, 10 e 15, com HP extra e modificadores em cada personagem; checkpoint no 5 e no 10.",
- sobre:"Fila sem fim de bots, cada um mais difícil que o anterior, sempre com o mesmo time. A cada 5 bots vencidos, os personagens de pé recuperam 15% do HP máximo.",
+ torre:"15 andares contra times adversários. Todo andar vencido fica salvo, e cada andar é uma luta nova: o time volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, você repete o andar; na 3ª derrota, a Torre volta ao andar 1. Chefes nos andares 5, 10 e 15. Vencer os andares 5, 10 e 14 abre uma vaga na equipe.",
+ sobre:"Fila sem fim de adversários, cada um mais difícil que o anterior, sempre com o mesmo time. A cada 5 adversários vencidos, os personagens de pé recuperam 15% do HP máximo.",
  boss:"Os 5 times especiais em sequência, sem pausa, cada um com o seu modificador. Um time só, montado antes, e o HP não volta entre as lutas.",
- mut:"Uma regra nova toda segunda-feira (Brasília), igual para todos, contra o bot no nível Extremo. Vale o menor número de turnos seus para vencer.",
- dia:"Um time fixo contra um time fixo de bot, iguais para todos, com uma meta do dia. A primeira tentativa do dia vale EXP; as outras são só para jogar.",
- sorteio:"Os dois times são sorteados na hora e você joga contra o bot no nível Extremo. Dá para sortear de novo uma vez antes de aceitar.",
- espelho:"O bot joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo."};
+ mut:"Uma regra nova toda segunda-feira (Brasília), igual para todos, contra o adversário no nível Extremo. Vale o menor número de turnos seus para vencer.",
+ dia:"Um time fixo contra um time adversário fixo, iguais para todos, com uma meta do dia. A primeira tentativa do dia vale EXP; as outras são só para jogar.",
+ sorteio:"Os dois times são sorteados na hora e você joga contra o adversário no nível Extremo. Dá para sortear de novo uma vez antes de aceitar.",
+ espelho:"O adversário joga com exatamente o mesmo time e o mesmo líder que você montar, no nível Extremo."};
 const PVMS=["torre","sobre","boss","mut","dia","sorteio","espelho"];
-const PVS={torre:"Suba os 15 andares; cada andar é uma luta nova. Chefes no 5, no 10 e no 15.",sobre:"Quantos bots seguidos o seu time aguenta?",
+const PVS={torre:"Suba os 15 andares. Todo andar vencido fica salvo; 3 derrotas e a Torre volta ao andar 1.",sobre:"Quantos adversários seguidos o seu time aguenta?",
  boss:"Os 5 chefes em sequência, cada um com o seu modificador.",mut:"Uma regra nova toda segunda-feira, igual para todos, com ranking.",
- dia:"Os mesmos times para todos, uma meta por dia e sequência de dias.",sorteio:"Os dois times sorteados na hora, contra o bot no Extremo.",
- espelho:"O bot joga com o seu time e o seu líder."};
+ dia:"Os mesmos times para todos, uma meta por dia e sequência de dias.",sorteio:"Os dois times sorteados na hora, contra o adversário no Extremo.",
+ espelho:"O adversário joga com o seu time e o seu líder."};
 const PVC={
- torre:["Monte o time uma vez: líder e 3 personagens. Ele vale até o fim da subida.","Cada andar é uma luta nova: o time inteiro volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta. Se o time cair, a subida acaba.",
-  "São 15 andares: 1 a 4 no nível Médio, 6 a 9 no Difícil, 11 a 14 no Extremo.",
-  "Chefes no andar 5 (3 personagens, +50 de HP, 1 modificador cada), no 10 (2 personagens, +100 de HP, 2 modificadores cada) e no 15 (1 personagem, +200 de HP, imune a debuffs, 3 modificadores). Os chefes mudam a cada subida.",
-  "Checkpoint no andar 5 e no 10: se o time cair, dá para recomeçar dele com o time recuperado, uma vez por dia.","O recorde é o andar mais alto da temporada; quem zera fica com o menor número de turnos."],
- sobre:["Fila sem fim de bots com o mesmo time, sem recuperar entre as lutas.","Bots 1 a 3 no Médio, 4 a 7 no Difícil, 8 em diante no Extremo.",
-  "A cada 5 bots vencidos, quem está de pé recupera 15% do HP máximo.","Do bot 11 em diante, o bot ganha REDUÇÃO DE DANO: +5% a cada 5 bots, até 30%.","O recorde é o número de bots vencidos."],
+ torre:["Todo andar vencido fica salvo: dá para sair e continuar depois.","Se o time cair, você repete o mesmo andar, contra o mesmo adversário. São 3 derrotas por subida: na 3ª, a Torre volta ao andar 1. Empate e sair no meio da luta contam como derrota.",
+  "Comece com 4 personagens: líder e 3. Vencer os andares 5, 10 e 14 abre uma vaga cada, para chamar mais um personagem se quiser. Quem entra fica até o fim da subida.","Cada chefe vencido dá +50 de HP máximo para todos da equipe até o fim da subida: +50 depois do andar 5 e +100 depois do 10.",
+  "Antes de cada andar, troque o time com quem já está na equipe: líder, titulares e reservas.","Cada andar é uma luta nova: o time volta com o HP cheio, e a Energia e a Essência começam como no início de qualquer luta.",
+  "São 15 andares: 1 a 5 no nível Médio, 6 a 10 no Difícil, 11 a 15 no Extremo.",
+  "Chefes no andar 5 (3 personagens, +50 de HP, 1 modificador cada), no 10 (3 personagens, +100 de HP, 1 modificador cada) e no 15 (3 personagens, +150 de HP, 2 modificadores cada). Os chefes mudam a cada subida.",
+  "O recorde é o andar mais alto da temporada; quem zera fica com o menor número de turnos."],
+ sobre:["Fila sem fim de adversários com o mesmo time, sem recuperar entre as lutas.","Adversários 1 a 3 no Médio, 4 a 7 no Difícil, 8 em diante no Extremo.",
+  "A cada 5 adversários vencidos, quem está de pé recupera 15% do HP máximo.","Do adversário 11 em diante, o adversário ganha REDUÇÃO DE DANO: +5% a cada 5 adversários, até 30%.","O recorde é o número de adversários vencidos."],
  boss:["Os 5 chefes em ordem: Guerreiros Z, Deuses do Universo, Vila da Folha, Tropa de Exploração e Convidados.","Cada chefe tem um modificador, mostrado antes da luta. Todos no Extremo.",
   "Um time só, montado antes. Ao vencer um chefe, quem está de pé recupera 50% do HP máximo; quem caiu fica fora.",
   "Antes do primeiro chefe e depois de cada chefe vencido, escolha 1 melhoria entre 3 (dá para sortear de novo 1 vez). Ela vale até o fim da corrida.","O recorde é o menor total de turnos para vencer os 5."],
- mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O bot joga no Extremo.",
+ mut:["Toda segunda-feira à 0h (Brasília) entra uma regra nova, igual para todos.","A regra vale para os dois times. O adversário joga no Extremo.",
   "Pode jogar quantas vezes quiser: o seu recorde é o menor número de turnos para vencer.","Quem vence ganha o título Mestre do Mutador e entra no ranking da semana, na ordem de chegada."],
- dia:["Um time seu e um time do bot, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O bot joga no Difícil.",
+ dia:["Um time seu e um time adversário, iguais para todos, mudam todo dia à 0h (Brasília).","Cada dia tem uma meta. O adversário joga no Difícil.",
   "A primeira tentativa do dia vale EXP; as outras são só para jogar.","Vencer dias seguidos forma uma sequência, com bônus em 3, 7, 14 e 30 dias. Uma falta por semana não quebra a sequência."],
- sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O bot joga no Extremo. A primeira vitória do dia vale EXP."],
- espelho:["Você monta o time e o bot joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O bot joga no Extremo.","A primeira vitória do dia vale EXP."]};
+ sorteio:["Os dois times são sorteados na hora, com líder.","Dá para sortear de novo uma vez antes de aceitar.","O adversário joga no Extremo. A primeira vitória do dia vale EXP."],
+ espelho:["Você monta o time e o adversário joga com o mesmo time e o mesmo líder.","Líderes iguais se anulam, como no draft. O adversário joga no Extremo.","A primeira vitória do dia vale EXP."]};
 const PVCAMPO={torre:"carth",sobre:"maria",boss:"makai",sorteio:"konoha",espelho:"aincrad"};
 Object.assign(IMG,{ui_pve_desafios:"media/c72e14f3e242af224294ed217f035141.png",ui_pve_torre:"media/e866479c8eac965be16ce9c5ad82cc14.png",ui_pve_sobrevivencia:"media/9519867a163eb2de00068875c3f3894d.png",ui_pve_boss_rush:"media/fdfd5c1c05282e499dba80d7f517d942.png",ui_pve_mutadores:"media/78eee7eaea5ddb876c45dbe22a4c59b3.png",ui_pve_desafio_do_dia:"media/fa38c2c1fff91e7bac810a2cc2e99824.png",ui_pve_sorteio_total:"media/3f417b3ddec81a5a36a693974c3c679f.png",ui_pve_espelho:"media/2d729bd9f5ee98f0c02524fea9b90f60.png",ui_pve_desafios_por_personagem:"media/a708741d88bb35948b48cf6f4be4bc28.png",ui_pvp_honra:"media/418a9d0a7e816e1e03d8267f93e6bc40.png",ui_pvp_serie_de_promocao:"media/6bf87d7ce773d20b60183c161089c168.png",ui_pvp_ranking_por_personagem:"media/481c3ca3bbb7f5dcadcd8bdfaace8bc9.png",ui_pvp_inatividade:"media/081887fc1038152b79f55cbf0fe102e7.png",ui_pvp_conquistas:"media/93183f995ca4a0dc8aedb28f0b6fc02f.png",ui_pvp_missoes_semanais:"media/f7d60b732e764fc518f5f560d0bc13eb.png",ui_pvp_recompensa_de_temporada:"media/c374f30bdd3aee57f90a990085772212.png"});
 const PVIC={torre:"ui_pve_torre",sobre:"ui_pve_sobrevivencia",boss:"ui_pve_boss_rush",mut:"ui_pve_mutadores",dia:"ui_pve_desafio_do_dia",sorteio:"ui_pve_sorteio_total",espelho:"ui_pve_espelho",pers:"ui_pve_desafios_por_personagem"};
@@ -12287,7 +12314,7 @@ const PVMOT={time:"Monte o time com o líder e 3 personagens.",personagem:"Esse 
  um_anime:"Pelo mutador da semana, os 4 do time têm de ser do mesmo anime.",sem_tanque:"Pelo mutador da semana, nenhum Tanque pode entrar.",em_andamento:"Já existe uma corrida em andamento.",
  sem_checkpoint:"Não há checkpoint para recomeçar.",checkpoint_usado:"O checkpoint já foi usado hoje.",sem_sorteio:"Sorteie os times primeiro.",limite:"Muitas lutas na última hora. Espere um pouco.",
  desligado:"O Modo PvE está desligado agora.",termos:"Aceite os Termos de Uso para jogar.",
- sem_corrida:"Não há corrida em andamento. Se a última luta ficou aberta, ela contou como derrota.",ja_rerolou:"Você já sorteou de novo uma vez.",fim:"Esta corrida já terminou.",melhoria:"Escolha a primeira melhoria antes do primeiro chefe."};
+ sem_vaga:"A equipe está completa por enquanto.",fora_da_equipe:"Só entra no time quem já está na equipe.",sem_corrida:"Não há corrida em andamento. Se a última luta ficou aberta, ela contou como derrota.",ja_rerolou:"Você já sorteou de novo uma vez.",fim:"Esta corrida já terminou.",melhoria:"Escolha a primeira melhoria antes do primeiro chefe."};
 const pvIc=(k,cls)=>IMG[k]?"<img class='"+(cls||"dsfic")+"' src='"+IMG[k]+"' alt=''>":"";
 const pvFace=(k,cls)=>k&&k!=="none"&&C[k]?"<img class='dsff"+(cls?" "+cls:"")+"' src='"+IMG[k+"_f"]+"' alt='"+escH(shn(k))+"' title='"+escH(C[k].n)+"'>":"<span class='dsff dsff0"+(cls?" "+cls:"")+"' title='Sem líder'></span>";
 const pvCampo=k=>{const f=FDS.find(x=>x.k===k);return f?f.n:"Sem campo"};
@@ -12327,13 +12354,15 @@ function pvUpLista(up){const ks=Object.keys(up||{}).filter(k=>PVUP[k]&&up[k]>0);
 function pvModsTxt(L){const o=[],m=(L&&L.mods)||{};if(!L)return o;Object.keys(PVMOD).forEach(k=>{if(m[k]>0)o.push([PVMOD[k][0],PVMOD[k][1](m[k])])});
  if(L.mut&&PVREG[L.mut])o.push([PVREG[L.mut],(L.mnome||"Mutador")+(L.mdescr?": "+L.mdescr:"")]);if(L.qr)o.push(["ui_coroa","Sem modificador (Quebra-regra)"]);
  pvBmTxt(L).forEach(([k,ms])=>o.push([PVBM[ms[0]]?PVBM[ms[0]][0]:"ui_dmg",shn(k)+": "+ms.map(x=>PVBM[x][1]+" ("+PVBM[x][2]+")").join(", ")]));return o}
-/* dentro da luta: o modificador fica embaixo do nome do bot e as melhorias embaixo do seu */
+/* dentro da luta: o modificador fica embaixo do nome do adversário e as melhorias embaixo do seu */
 function pveChips(s){const P=G.pve;if(!P)return "";let t="";
  if(s===1){const md=pvModsTxt(P);if(md.length)t="<span class='pvchip' data-pv='1'>"+pvIc(md[0][0],"pvchi")+"<b>"+escH(md.length>1?md.length+" modificadores":(P.mut&&PVREG[P.mut]?(P.mnome||"Mutador"):md[0][1]))+"</b></span>"}
+ else if(P.hpj>0)t="<span class='pvchip pvchu' data-pv='0'>"+pvIc("ui_hpm","pvchi")+"<b>+"+P.hpj+" de HP máximo</b></span>";
  else{const ks=Object.keys(P.up||{}).filter(k=>PVUP[k]&&P.up[k]>0);if(ks.length)t="<span class='pvchip pvchu' data-pv='0'>"+pvIc("ui_pve_boss_rush","pvchi")+"<b>"+ks.length+" melhoria"+(ks.length>1?"s":"")+"</b></span>"}
  return t?"<span class='pvchips'>"+t+"</span>":""}
 function pveChipTip(s){const P=G.pve;if(!P)return null;const sub=P.modo==="boss"?"Chefe "+P.rodada+" de 5":P.modo==="torre"?"Andar "+P.rodada+" de 15":"Modo PvE";
  if(s===1){const md=pvModsTxt(P);return md.length?"<b>Modificador</b><small>"+escH(sub)+"</small><p>"+md.map(x=>escH(x[1])).join("<br>")+"</p>":null}
+ if(P.hpj>0)return "<b>Bônus da equipe</b><small>Vale até o fim da subida</small><p>+"+P.hpj+" de HP máximo para cada personagem, por "+(P.hpj>50?P.hpj/50+" chefes vencidos":"1 chefe vencido")+" na Torre.</p>";
  const ks=Object.keys(P.up||{}).filter(k=>PVUP[k]&&P.up[k]>0);return ks.length?"<b>Melhorias</b><small>Valem até o fim da corrida</small><p>"+ks.map(k=>"<b>"+escH(PVUP[k][1])+(P.up[k]>1?" ×"+P.up[k]:"")+"</b>: "+escH(PVUP[k][2])).join("<br>")+"</p>":null}
 /* Boss rush: escolher 1 melhoria entre 3, com 1 sorteio novo por fase. done() segue para a próxima luta */
 function pvEscolheUp(D,done){const old=document.getElementById("surc");if(old)old.remove();
@@ -12387,16 +12416,15 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
  const jogar=(t,f,cl)=>bt.push([t,f,cl||""]);
  if(m==="torre"){const T=H.torre;rec=T.rec?"Recorde da temporada: <b>"+pvTorreRecTx(T.rec)+"</b>":"Ainda sem recorde nesta temporada";
   if(T.rec_ant)rec+="<br><small>Temporada "+escH(T.rec_ant.sea)+": "+pvTorreRecTx(T.rec_ant.valor)+"</small>";
-  if(T.corrida){info="<p class='dsfst'>Subida em andamento: <b>andar "+(T.corrida.n+1)+"</b>"+(T.corrida.ck?" · checkpoint no "+T.corrida.ck:"")+"</p>"+pvTime([T.corrida.time[0]].concat(T.corrida.vivos),T.corrida.car&&T.corrida.car.hp);
-   jogar("Continuar subida",()=>pvLuta("torre",{}),"lam-g");jogar("Encerrar subida",()=>pvEncerra("torre",repinta))}
-  else{jogar("Nova subida",()=>pvEscolhe("torre",null,t=>pvLuta("torre",{time:t})),"lam-g");
-   if(T.ck_pode)jogar("Recomeçar do andar "+(T.ck+1),()=>pvLuta("torre",{checkpoint:true}));else if(T.ck)info="<p class='dsfst'>Checkpoint do andar "+T.ck+" já usado hoje.</p>"}
+  if(T.corrida){const c=T.corrida,E=pvTcRes(c);info="<p class='dsfst'>Subida em andamento: <b>andar "+(c.n+1)+"</b> · derrotas: <b>"+(c.falhas||0)+" de "+(c.falhas_max||3)+"</b>"+(c.hpj?" · bônus: <b>+"+c.hpj+" de HP máximo</b>":"")+"</p>"+pvTime(c.time)+(E.length?"<p class='dsfst'>Reservas: <b>"+E.map(k=>escH(shn(k))).join(", ")+"</b></p>":"");
+   jogar("Continuar subida",()=>pvLuta("torre",{}),"lam-g");jogar(c.vagas?"Chamar personagem":"Trocar time",()=>pvTcEquipe());jogar("Encerrar subida",()=>pvEncerra("torre",repinta))}
+  else jogar("Nova subida",()=>pvEscolhe("torre",null,t=>pvLuta("torre",{time:t})),"lam-g");
   pr=fnum(pvVal("torre_andar"))+" de EXP por andar e "+fnum(pvVal("torre_chefe"))+" por chefe · títulos ao vencer os andares 5, 10 e 15 e baú ao zerar"}
- else if(m==="sobre"){const S=H.sobre;rec=S.rec?"Recorde: <b>"+fnum(S.rec)+" bots</b>":"Ainda sem recorde";
-  if(S.corrida){info="<p class='dsfst'>Corrida em andamento: <b>"+fnum(S.corrida.n)+" bots vencidos</b></p>"+pvTime([S.corrida.time[0]].concat(S.corrida.vivos),S.corrida.car&&S.corrida.car.hp);
+ else if(m==="sobre"){const S=H.sobre;rec=S.rec?"Recorde: <b>"+fnum(S.rec)+" adversários</b>":"Ainda sem recorde";
+  if(S.corrida){info="<p class='dsfst'>Corrida em andamento: <b>"+fnum(S.corrida.n)+" adversários vencidos</b></p>"+pvTime([S.corrida.time[0]].concat(S.corrida.vivos),S.corrida.car&&S.corrida.car.hp);
    jogar("Continuar",()=>pvLuta("sobre",{}),"lam-g");jogar("Encerrar corrida",()=>pvEncerra("sobre",repinta))}
   else jogar("Começar",()=>pvEscolhe("sobre",null,t=>pvLuta("sobre",{time:t})),"lam-g");
-  pr=fnum(pvVal("sobre_bot"))+" de EXP por bot · títulos em 10, 25 e 50 bots"}
+  pr=fnum(pvVal("sobre_bot"))+" de EXP por adversário · títulos em 10, 25 e 50 adversários"}
  else if(m==="boss"){const B=H.boss;rec=B.rec?"Recorde: <b>"+fnum(B.rec)+" turnos</b> para zerar":"Ainda sem recorde";
   info="<div class='dsfchefes'>"+(B.chefes||[]).map((x,i)=>"<span class='"+(B.corrida&&i<B.corrida.n?"ok":"")+"' title='"+escH(x.nome+": "+x.mnome)+"'>"+pvFace(x.time[1])+"<small>"+escH(x.nome)+"</small></span>").join("")+"</div>";
   if(B.corrida){info+="<p class='dsfst'>Em andamento: <b>"+B.corrida.n+" de 5</b> · "+fnum(B.corrida.turnos)+" turnos</p>";jogar("Continuar",()=>pvBossSegue(),"lam-g");jogar("Desistir",()=>pvEncerra("boss",repinta))}
@@ -12404,12 +12432,12 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
   pr=fnum(pvVal("boss_luta"))+" de EXP por chefe e "+fnum(pvVal("boss_zerar"))+" ao zerar · título ao zerar"}
  else if(m==="mut"){const M=H.mut;rec=M.rec!=null?"Seu recorde da semana: <b>"+fnum(M.rec)+" turnos</b>":"Ainda sem vitória nesta semana";
   info="<div class='dsfreg'>"+pvIc(PVREG[M.regra]||"ui_coroa","dsfmi")+"<span><b>"+escH(M.nome)+"</b><br>"+escH(M.descr)+"</span></div>"
-   +"<p class='dsfst'>"+(M.regra==="campo"?"Campo da semana: <b>"+escH(pvCampo(M.campo))+"</b>":"Campo sorteado a cada luta")+" · bot "+pvBlv(4)+"</p>"+pvTime(M.time_bot);
+   +"<p class='dsfst'>"+(M.regra==="campo"?"Campo da semana: <b>"+escH(pvCampo(M.campo))+"</b>":"Campo sorteado a cada luta")+" · adversário "+pvBlv(4)+"</p>"+pvTime(M.time_bot);
   jogar(M.ganhou?"Melhorar o recorde":"Jogar",()=>pvEscolhe("mut",M.regra,t=>pvLuta("mut",{time:t})),"lam-g");
   pr=(M.ganhou?"EXP da semana já recebida":fnum(pvVal("mut_vitoria"))+" de EXP na primeira vitória da semana")+" · título Mestre do Mutador ao vencer"}
  else if(m==="dia"){const D=H.dia,sq=D.seq||{};rec="Sequência: <b>"+fnum(sq.n||0)+" dia"+((sq.n||0)===1?"":"s")+"</b>"+(sq.melhor?" · melhor "+fnum(sq.melhor):"")+(sq.folga?" · dia de folga disponível nesta semana":"");
   info="<p class='dsfst'>Meta: <b>"+escH((D.meta&&D.meta.texto)||"")+"</b></p><div class='dsfvs'>"+pvTime(D.time_jog)+"<i>VS</i>"+pvTime(D.time_bot)+"</div>"
-   +"<p class='dsfst'>Campo: "+escH(pvCampo(D.campo))+" · bot "+pvBlv(3)+" · "+(D.tent?D.tent+" tentativa"+(D.tent>1?"s":"")+" hoje":"nenhuma tentativa hoje")+"</p>";
+   +"<p class='dsfst'>Campo: "+escH(pvCampo(D.campo))+" · adversário "+pvBlv(3)+" · "+(D.tent?D.tent+" tentativa"+(D.tent>1?"s":"")+" hoje":"nenhuma tentativa hoje")+"</p>";
   jogar(D.tent?"Jogar de novo (sem recompensa)":"Jogar",()=>pvLuta("dia",{}),"lam-g");
   pr="Primeira tentativa do dia: "+fnum(pvVal("dia_meta"))+" de EXP com a meta ("+fnum(pvVal("dia_vitoria"))+" só com a vitória) · bônus nas sequências de 3, 7, 14 e 30 dias · títulos em 7 e 30"}
  else if(m==="sorteio"){const S=H.sorteio;rec=S.premio?"Recompensa de hoje já recebida":"Recompensa de hoje disponível";
@@ -12420,6 +12448,7 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
  else if(m==="espelho"){const E=H.espelho;rec=E.premio?"Recompensa de hoje já recebida":"Recompensa de hoje disponível";
   jogar("Montar o time",()=>pvEscolhe("espelho",null,t=>pvLuta("espelho",{time:t})),"lam-g");pr=fnum(pvVal("espelho"))+" de EXP na primeira vitória do dia"}
  if(H.ranking!==false&&PVRKD[m])jogar("Ranking",()=>pvRank(m));
+ if(repinta&&repinta.dados)return{rec,pr,bt};
  const X=H.xp||{};
  c.innerHTML="<div class='dsfban'><div class='dsfbg' style=\"background-image:url('"+(IMG["fd_"+cp]||"")+"')\"></div>"+pvIc(ic,"dsfbi")
   +"<div class='dsfbx'><small>Modo PvE</small><b>"+PVN[m]+"</b><p class='dsfd'>"+PVD[m]+"</p>"
@@ -12428,7 +12457,7 @@ function pvCartao(m,H,repinta){const c=mk("div","dsfc dsfpg dsf-"+m),cp=m==="mut
   +"<div class='dsfsec'><h3>Como funciona</h3><ul class='dsfcf'>"+(PVC[m]||[]).map(x=>"<li>"+escH(x)+"</li>").join("")+"</ul>"
   +"<h3>Recompensas</h3><p class='dsfpr'>"+pr+"<br>Maestria em toda luta: "+PVMX.vit+" na vitória, "+PVMX.der+" na derrota, +"+PVMX.mvp+" para o MVP e +"+PVMX.svp+" para o SVP"+(PVRKD[m]?"<br>Ranking dos 100 primeiros que completaram: a posição não muda as recompensas":"")+"</p></div></div>";
  const row=mk("div","dsfbt");bt.forEach(([t,f,cl])=>{const b=mk("button","lam "+cl,t);b.onclick=f;row.append(b)});c.querySelector(".dsfbx").append(row);return c}
-async function pvEncerra(m,repinta){if(!(await confirmaAdm(m==="torre"?"Encerrar a subida? O recorde fica, e o checkpoint pode ser usado uma vez por dia.":"Encerrar a corrida? O recorde fica.")))return;
+async function pvEncerra(m,repinta){if(!(await confirmaAdm(m==="torre"?"Encerrar a subida? A Torre volta ao andar 1 e você monta outra equipe. O recorde fica.":"Encerrar a corrida? O recorde fica.")))return;
  await pvRpc("pve_encerra",{p_modo:m});await pvHubLer();repinta()}
 
 function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfesc");
@@ -12437,7 +12466,7 @@ function pvEscolhe(m,regra,ok){const ov=document.createElement("div");ov.id="sur
   if(regra==="um_anime"){const u=T.find(x=>x);if(u&&cqUni(u)!==cqUni(k))return false}return true};
  if(T.some(k=>k&&!(()=>{const t=T;T=T.map(x=>x===k?null:x);const p=pode(k);T=t;return p})()))T=[null,null,null,null];
  b.append(pvTopo(m),mk("div","cqbadge",PVN[m]),mk("div","surt","Monte o seu time"));
- const nota=regra==="sem_tanque"?"Mutador da semana: nenhum Tanque.":regra==="um_anime"?"Mutador da semana: os 4 do time do mesmo anime.":m==="espelho"?"O bot vai jogar com este mesmo time e o mesmo líder.":"O time vale até o fim da corrida.";
+ const nota=regra==="sem_tanque"?"Mutador da semana: nenhum Tanque.":regra==="um_anime"?"Mutador da semana: os 4 do time do mesmo anime.":m==="espelho"?"O adversário vai jogar com este mesmo time e o mesmo líder.":m==="torre"?"Esta é a sua equipe na subida. Mais 3 vagas abrem ao vencer os andares 5, 10 e 14.":"O time vale até o fim da corrida.";
  b.append(mk("p","surp",nota));
  const sl=mk("div","dsfslots"),gr=mk("div","dsfgrade"),bt=mk("div","qobt");
  const pinta=()=>{sl.innerHTML="";["Líder","Personagem 1","Personagem 2","Personagem 3"].forEach((n,i)=>{const k=T[i];const e=mk("button","dsfslot"+(k?"":" e"),(k?"<img src='"+IMG[k+"_f"]+"' alt=''>":"")+"<small>"+n+(k?"<br><b>"+escH(shn(k))+"</b>":"")+"</small>");
@@ -12463,20 +12492,46 @@ async function pvLuta(m,args){if(!pvOn())return zToast("Entre com a sua conta pa
 /* recorde da Torre: andar × 10000; quem zerou soma 9999 − turnos (o servidor grava assim) */
 function pvTorreRec(v){v=+v||0;if(v<10000)return{a:v,t:null};const a=Math.floor(v/10000);return{a,t:a>=15?9999-v%10000:null}}
 function pvTorreRecTx(v){const r=pvTorreRec(v);return r.t!=null?"zerada em "+fnum(r.t)+" turnos":"andar "+fnum(r.a)}
-function pvRodada(L){const m=L.modo;return m==="torre"?"Andar "+L.rodada+" de 15":m==="sobre"?"Bot "+L.rodada:m==="boss"?"Chefe "+L.rodada+" de 5":m==="dia"?"Tentativa "+L.rodada:m==="mut"?"Semana de "+escH(L.semana||""):""}
-function pvPre(L,r){const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpre");
+function pvRodada(L){const m=L.modo;return m==="torre"?"Andar "+L.rodada+" de 15":m==="sobre"?"Adversário "+L.rodada:m==="boss"?"Chefe "+L.rodada+" de 5":m==="dia"?"Tentativa "+L.rodada:m==="mut"?"Semana de "+escH(L.semana||""):""}
+function pvPre(L,r){if(L.modo==="torre"&&pvTc()){pvTc().time=L.tm[0].slice();pvTcVe()}const ov=document.createElement("div");ov.id="surc";ov.className="avov cqov dsfov";const b=mk("div","surbox nim cqbox dsfpre");
  b.append(pvTopo(L.modo),mk("div","cqbadge",PVN[L.modo]),mk("div","surt",pvRodada(L)+(L.chefe?"<br><small>"+escH(L.chefe)+"</small>":"")));
- b.append(mk("p","surp","Nível do bot: "+pvBlv(L.blv)+" · Campo: <b>"+escH(pvCampo(L.campo))+"</b> · "+(L.cur===0?"Você começa":"O bot começa")));
+ b.append(mk("p","surp","Nível do adversário: "+pvBlv(L.blv)+" · Campo: <b>"+escH(pvCampo(L.campo))+"</b> · "+(L.cur===0?"Você começa":"O adversário começa")));
  if(L.modo==="boss"||L.chefe)bossPre();
  const md=pvMods(L);if(md)b.append(mk("div","dsfmodbox","<small>"+(L.mut?"Regra da semana":"Modificador")+"</small>"+md));
+ if(L.hpj>0)b.append(mk("p","surp","Bônus da equipe: <b>+"+L.hpj+" de HP máximo</b> para cada personagem"));
  {const uh=pvUpLista(L.up);if(uh)b.append(mk("div","dsfmodbox","<small>Suas melhorias</small>"+uh))}
  if(L.modo==="dia"&&L.mtexto)b.append(mk("p","surp","Meta do dia: <b>"+escH(L.mtexto)+"</b>"+(r&&r.premiada===false?" · esta tentativa não vale recompensa":"")));
  b.append(mk("div","dsfvs dsfvsg",pvTime(L.tm[0],L.car&&L.car.hp)+"<i>VS</i>"+pvTime(L.tm[1])));
  if(L.car&&(L.car.ki||L.car.zk))b.append(mk("p","surp dsfcar",pvIc("ui_ki","dsfmi")+" "+fnum(L.car.ki||0)+" de Energia · "+pvIc("ui_zk","dsfmi")+" "+fnum(L.car.zk||0)+" de Essência guardadas da luta anterior"));
- b.append(mk("p","surp dsfaviso","Sair no meio da luta ou fechar o jogo conta como derrota."));
+ b.append(mk("p","surp dsfaviso","Sair no meio da luta ou fechar o jogo conta como derrota."+(L.modo==="torre"&&pvTc()?" Derrotas nesta subida: <b>"+(pvTc().falhas||0)+" de "+(pvTc().falhas_max||3)+"</b>.":"")));
  const bt=mk("div","qobt"),go=mk("button","","Lutar"),f=mk("button","","Voltar");
  go.onclick=async()=>{go.disabled=true;const c=await pvRpc("pve_comeca",{p_id:L.id});if(!c||!c.ok){go.disabled=false;zToast("Não deu para começar a luta. Confira a conexão.");return}ov.remove();pvComeca(L)};
- f.onclick=()=>ov.remove();bt.append(go,f);b.append(bt);ov.append(b);document.body.append(ov)}
+ f.onclick=()=>ov.remove();bt.append(go);if(L.modo==="torre"&&pvTc()){const e=mk("button","",pvTc().vagas?"Usar vaga":"Trocar time");e.onclick=()=>{ov.remove();pvTcEquipe()};bt.append(e)}bt.append(f);b.append(bt);ov.append(b);document.body.append(ov)}
+/* ---- equipe da Torre: quem joga o próximo andar e as vagas abertas nos andares 5, 10 e 14 ---- */
+const pvTc=()=>(PVE.hub?PVE.hub.torre&&PVE.hub.torre.corrida:PVE.tc)||null;
+const pvTcVe=()=>{try{const v=pv3();if(v&&v.livre)v.atualiza()}catch(e){}};
+const pvTcRes=c=>(c.elenco||c.time).filter(k=>!c.time.includes(k));
+async function pvTcEquipe(){if(!pvTc())await pvHubLer();const c=pvTc();if(!c||document.getElementById("surc"))return;
+ const T=c.time.slice(),ov=mk("div","avov cqov dsfov"),b=mk("div","surbox nim cqbox dsfesc dsftc");ov.id="surc";let sel=0,chama=0,em=0;
+ const tit=mk("div","surt"),nota=mk("p","surp"),sl=mk("div","dsfslots"),gr=mk("div","dsfgrade"),bt=mk("div","qobt");
+ const rosto=k=>"<img src='"+(IMG[k+"_f"]||"")+"' alt=''>";
+ const pinta=()=>{const E=c.elenco||c.time;b.classList.toggle("dsfchama",!!chama);sl.innerHTML=gr.innerHTML=bt.innerHTML="";
+  if(chama){tit.innerHTML="Chamar personagem";nota.innerHTML="Escolha quem entra na equipe. A escolha vale até o fim da subida.";
+   ROS.filter(k=>C[k]&&!E.includes(k)).forEach(k=>{const e=mk("button","dsfpk",rosto(k)+"<small>"+escH(shn(k))+"</small>");e.title=C[k].n+" · "+cls(k).join("/");
+    e.onclick=async()=>{if(em)return;em=1;const sim=await confirmaAdm("Chamar <b>"+escH(C[k].n)+"</b> para a equipe? Não dá para trocar depois.");
+     if(!ov.isConnected)document.body.append(ov);/* a confirmação fecha a janela de trás */if(!sim){em=0;return}const r=await pvRpc("pve_torre_membro",{p_k:k});em=0;
+     if(!r||!r.ok){zToast(pvErro(r));return}Object.assign(c,{elenco:r.elenco,vagas:r.vagas});chama=0;zToast(shn(k)+" entrou na equipe.");pinta();pvTcVe();
+     ecoAviso(k,{antes:()=>ov.remove(),volta:()=>{showDesafios("torre");pvTcEquipe()}})};gr.append(e)});
+   const v=mk("button","","Voltar");v.onclick=()=>{chama=0;pinta()};bt.append(v);return}
+  tit.innerHTML="Time do andar "+(c.n+1);nota.innerHTML=E.length>4?"Toque num lugar e depois em quem vai ocupar ele.":"Toque em dois lugares para trocar. Derrotas: "+(c.falhas||0)+" de "+(c.falhas_max||3)+".";
+  ["Líder","Personagem 1","Personagem 2","Personagem 3"].forEach((n,i)=>{const e=mk("button","dsfslot"+(sel===i?" sel":""),rosto(T[i])+"<small>"+n+"<br><b>"+escH(shn(T[i]))+"</b></small>");e.setAttribute("aria-pressed",sel===i);
+   e.onclick=()=>{if(sel!=null&&sel!==i&&E.length<5){[T[sel],T[i]]=[T[i],T[sel]];sel=null}else sel=sel===i?null:i;pinta()};sl.append(e)});
+  E.forEach(k=>{const j=T.indexOf(k),e=mk("button","dsfpk"+(j<0?"":" on"),rosto(k)+"<small>"+escH(shn(k))+"<br>"+(j<0?"Reserva":j?"No time":"Líder")+"</small>");e.title=C[k]?C[k].n:"";
+   e.onclick=()=>{if(sel==null){if(j>=0)sel=j;return pinta()}if(j>=0)[T[sel],T[j]]=[T[j],T[sel]];else T[sel]=k;sel=null;pinta()};gr.append(e)});
+  for(let i=0;i<(c.vagas||0);i++){const e=mk("button","dsfpk dsfvaga","<i>+</i><small>Chamar<br>personagem</small>");e.onclick=()=>{chama=1;pinta()};gr.append(e)}
+  [5,10,14].filter(a=>c.n<a).forEach(a=>{const e=mk("span","dsfpk off dsfvaga","<i>"+a+"</i><small>Vaga no<br>andar "+a+"</small>");gr.append(e)});
+  const go=mk("button","","Ir para o andar "+(c.n+1)),f=mk("button","","Voltar");go.onclick=()=>{ov.remove();pvLuta("torre",{comp:T.slice()})};f.onclick=()=>ov.remove();bt.append(go,f)};
+ b.append(pvTopo("torre"),mk("div","cqbadge",PVN.torre),tit,nota,sl,gr,bt);ov.append(b);document.body.append(ov);pinta()}
 function pvComeca(L){PVE.fim=null;G.pve=JSON.parse(JSON.stringify(L));G._pveNovo=1;
  G.tm=JSON.parse(JSON.stringify(L.tm));G.bot=1;G.online=0;G.mode="d";G.tutp=0;G.sim=0;G.rkm=null;G.csm=null;G.rkBlv=null;
  const l0=L.tm[0][0],l1=L.tm[1][0];G.ann=(l0&&l0!=="none"&&l0===l1)?1:0;G.intro=1;
@@ -12489,14 +12544,14 @@ function pveFimLuta(id){try{pvDmFecha(id)}catch(e){}PVE.fim={id,st:"conf",r:null
   try{if(r&&r.pve&&r.pve.prog){prgAplica(r.pve.prog);
    /* a barra da tela de fim mostra a EXP que o servidor deu nesta luta */
    if(G.pve&&G._prk===id)try{PVE.mxFim=pvMxLista(r.pve)}catch(e){}
-   const x1=ctLer().xp;if(G.pve&&G._prk===id&&x1>xp0){const a=ctProg(xp0),b=ctProg(x1);G._ctr={antes:a,depois:b,ganho:x1-xp0,desb:ctDesbEntre(a.n,b.n)};G._ctAnim=0}}}catch(e){}if(PVE.fim&&PVE.fim.id===id){PVE.fim.r=r;PVE.fim.st=r?"ok":"erro"}if(r)pvFilaGrava(pvFila().filter(x=>x!==id));PVE.hub=null;
+   const x1=ctLer().xp;if(G.pve&&G._prk===id&&x1>xp0){const a=ctProg(xp0),b=ctProg(x1);G._ctr={antes:a,depois:b,ganho:x1-xp0,desb:ctDesbEntre(a.n,b.n)};G._ctAnim=0}}}catch(e){}if(PVE.fim&&PVE.fim.id===id){PVE.fim.r=r;PVE.fim.st=r?"ok":"erro"}{const c=r&&r.pve&&r.pve.corrida;if(c&&c.modo==="torre")PVE.tc=c.fim?null:c}if(r)pvFilaGrava(pvFila().filter(x=>x!==id));PVE.hub=null;
   try{if(G.scr==="p"&&G.win!=null){endScreen();const M=PVE.mxFim;PVE.mxFim=null;if(M&&M.L.length)setTimeout(()=>{try{if(G.scr==="p"&&G.win!=null&&!document.getElementById("mxgn")){MXSUB=M.sub.length?M.sub:null;mxGanhoShow(null,M.L)}}catch(e){}},450)}
       else if(G.scr==="pve"&&PVE.fim&&PVE.fim.id===id&&!PVE.fim.visto&&r&&r.pve){PVE.fim.visto=1;showDesafios();setTimeout(()=>pvResultado(r.pve),250)}}catch(e){}})()}
 async function pvReenvia(){if(PVE.env)return;PVE.env=1;
  try{for(const id of pvFila()){if(PVE.fim&&PVE.fim.id===id&&PVE.fim.st==="conf")continue;
   if(!recLer(id)){pvFilaGrava(pvFila().filter(x=>x!==id));continue}try{const r=await recConfere(id);if(r)pvFilaGrava(pvFila().filter(x=>x!==id))}catch(e){}}}
  finally{PVE.env=0}}
-function pvInvTx(p){const c=p.corrida;return(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.")+(!c?"":c.fim?(c.modo==="torre"?" A subida acabou.":" A corrida acabou."):" O seu progresso está guardado: você pode repetir a luta.")}
+function pvInvTx(p){const c=p.corrida;return(p.motivo==="rapida"?"A luta acabou rápido demais para o número de turnos e não valeu.":"A luta não passou na conferência do servidor e não valeu.")+(!c?"":c.fim?(c.modo==="torre"?" A Torre volta ao andar 1.":" A corrida acabou."):" O seu progresso está guardado: você pode repetir a luta.")}
 function pveFimTxt(){const F=PVE.fim;if(!F)return "";if(F.st==="conf")return "Conferindo a luta no servidor…";if(F.st==="erro")return "Sem resposta do servidor. A luta fica guardada e é conferida quando a conexão voltar.";
  const p=F.r&&F.r.pve;if(!p)return F.r&&F.r.ok===false?"A luta não passou na conferência do servidor e não valeu.":"";
  if(p.estado==="invalida")return pvInvTx(p);
@@ -12512,12 +12567,13 @@ function pvMxLista(p){const g=p&&p.mxg,L=[],sub=[];if(!g||typeof g!="object")ret
   if(nd>na)sub.push({k,de:na,para:nd});else if(ant<MXAC[MXMAX-1]&&dep>=MXAC[MXMAX-1]&&nd<MXMAX)sub.push({k,missao:1})});
  return{L,sub}}
 function pvMxTxt(p){const g=p&&p.mxg;if(!g||typeof g!="object")return "";const L=Object.keys(g).filter(k=>C[k]&&g[k]>0);if(!L.length)return "";return L.map(k=>shn(k)+" +"+fnum(g[k])).join(", ")}
+const pvTcFalha=p=>{const c=p.corrida;return c.falhas==null?"":c.fim?"Foi a "+c.falhas_max+"ª derrota: a Torre volta ao andar 1.":p.estado==="invalida"?"":"Derrota "+c.falhas+" de "+c.falhas_max+". O andar "+(c.n+1)+" continua salvo."};
 function pvResumo(p,curto){const L=[];const x=p.xp||{};
  if(p.estado==="v")L.push("Vitória conferida.");else if(p.estado==="d")L.push("Derrota.");else if(p.estado==="e")L.push("Empate.");else if(p.estado==="abandono")L.push("A luta contou como derrota (saída no meio).");
  if(x.ganho>0)L.push("+"+fnum(x.ganho)+" de EXP"+(x.pedido>x.ganho?" (limite do Modo PvE)":"")+".");else if(x.pedido>0)L.push("Limite de EXP do Modo PvE alcançado.");
  
  if(p.recorde&&p.recorde.novo)L.push("Novo recorde!");
- if(p.corrida&&p.corrida.fim&&p.estado!=="v")L.push(p.corrida.modo==="torre"?"A subida acabou no andar "+(p.corrida.n+1)+".":"A corrida acabou.");
+ if(p.corrida&&p.estado!=="v"){if(p.corrida.modo==="torre")L.push(pvTcFalha(p));else if(p.corrida.fim)L.push("A corrida acabou.")}
  if(p.corrida&&p.corrida.zerou)L.push(p.corrida.modo==="torre"?"Torre de Ânima zerada!":"Boss rush zerado!");
  return L.join(" ")}
 /* ================= CERIMÔNIA DE PRÊMIO =================
@@ -12668,7 +12724,7 @@ function pvResultado(p,_n){if(!p)return;
  if(C2){const n=C2.n||0,em=rn&&contaRec?"Novo recorde":"";
   if(m==="torre"){F.push([n+" / 15","andares vencidos",em]);S.push([n+" de 15 andares"])}
   else if(m==="boss"){F.push([n+" / 5","chefes derrotados",em]);S.push([n+" de 5 chefes"])}
-  else{F.push([fnum(n),n===1?"bot vencido":"bots vencidos",em]);S.push([fnum(n)+(n===1?" bot":" bots")+" numa corrida"])}}
+  else{F.push([fnum(n),n===1?"adversário vencido":"adversários vencidos",em]);S.push([fnum(n)+(n===1?" adversário":" adversários")+" numa corrida"])}}
  {const tz=zer?C2.turnos:p.turnos;if(tz>0){F.push([fnum(tz),zer?"turnos para zerar":tz===1?"turno":"turnos",rn&&!contaRec?"Novo recorde":""]);S.push([fnum(tz)+(tz===1?" turno":" turnos")])}}
  if(C2&&C2.modo==="boss"&&v&&!C2.fim)F.push([(50+25*Math.min(3,(C2.up&&C2.up.fol)||0))+"%","do HP máximo recuperado"]);
  if(x.ganho>0)F.unshift(["+"+fnum(x.ganho),"de EXP de conta"]);
@@ -12678,19 +12734,20 @@ function pvResultado(p,_n){if(!p)return;
  /* o resto em texto */
  if(p.estado==="invalida")N.push(pvInvTx(p));
  if(x.ganho>0&&x.pedido>x.ganho)N.push("O resto da EXP passou do limite do Modo PvE.");else if(!(x.ganho>0)&&x.pedido>0)N.push("Limite de EXP do Modo PvE alcançado: a luta valeu só para recorde e título.");
- if(Rc&&!rn){const rv=Rc.valor,u=m==="torre"&&!zer?["andar","andares"]:m==="sobre"?["bot","bots"]:["turno","turnos"];N.push("Recorde: "+fnum(rv)+" "+u[rv===1?0:1])}
+ if(Rc&&!rn){const rv=Rc.valor,u=m==="torre"&&!zer?["andar","andares"]:m==="sobre"?["adversário","adversários"]:["turno","turnos"];N.push("Recorde: "+fnum(rv)+" "+u[rv===1?0:1])}
  if(p.meta)N.push("Meta do dia ("+escH(p.meta.texto)+"): "+(p.meta.cumpriu?"<b>cumprida</b>":"não cumprida")+(p.premiada===false?" · tentativa sem recompensa":""));
  if(p.seq&&p.seq.novo)N.push("Sequência: <b>"+fnum(p.seq.n)+" dia"+(p.seq.n===1?"":"s")+"</b>"+(p.seq.folga?" (usou o dia de folga da semana)":""));
  ((p.pm&&p.pm.novas)||[]).forEach(z=>N.push("Desafio do mês concluído: "+escH(z.txt)+" · <b>+"+fnum(z.mx)+" de Maestria</b>"));
- if(C2&&C2.fim&&!v)N.push(p.estado==="invalida"?(C2.ck_pode?"Dá para recomeçar do andar "+(C2.ck+1)+" uma vez hoje.":""):C2.modo==="torre"?"O time caiu: a subida acabou."+(C2.ck_pode?" Dá para recomeçar do andar "+(C2.ck+1)+" uma vez hoje.":""):"O time caiu: a corrida acabou.");
+ if(C2&&m==="torre"){if(!v)N.push(pvTcFalha(p));else if(!C2.fim){N.push("Andar "+C2.n+" salvo.");if(C2.hpj&&C2.n%5===0)N.push("<b>+50 de HP máximo</b> para todos da equipe até o fim da subida"+(C2.hpj>50?" (total: +"+C2.hpj+")":"")+".");if(C2.vagas)N.push("<b>A equipe tem "+(C2.vagas===1?"1 vaga":C2.vagas+" vagas")+"</b>: chame mais um personagem agora ou depois, se quiser.")}}
+ else if(C2&&C2.fim&&!v&&p.estado!=="invalida")N.push("O time caiu: a corrida acabou.");
  /* botões de hoje */
  const B=[];
- if(C2&&!C2.fim&&v){const esc=C2.modo==="boss"&&C2.of&&!C2.of.esc;B.push([esc?"Escolher melhoria":C2.modo==="torre"?"Próximo andar":C2.modo==="sobre"?"Próximo bot":"Próximo chefe",()=>{if(esc)pvEscolheUp(C2,()=>pvLuta("boss",{}));else pvLuta(C2.modo,{})}])}
+ if(C2&&!C2.fim&&v){const esc=C2.modo==="boss"&&C2.of&&!C2.of.esc;B.push([esc?"Escolher melhoria":C2.modo==="torre"?"Próximo andar":C2.modo==="sobre"?"Próximo adversário":"Próximo chefe",()=>{if(esc)pvEscolheUp(C2,()=>pvLuta("boss",{}));else pvLuta(C2.modo,{})}])}
  if(C2&&!C2.fim&&p.estado==="invalida")B.push(["Repetir a luta",()=>pvLuta(C2.modo,{})]);
- if(C2&&C2.modo==="torre"&&C2.ck_pode)B.push(["Recomeçar do andar "+(C2.ck+1),()=>pvLuta("torre",{checkpoint:true})]);
+ if(m==="torre"&&C2&&!C2.fim){if(!v&&p.estado!=="invalida")B.push(["Tentar de novo",()=>pvLuta("torre",{})]);B.push([C2.vagas?"Usar vaga":"Trocar time",()=>pvTcEquipe()])}
  const titulo=zer?(m==="torre"?"Torre zerada!":(PVN[m]||"Modo PvE")+" zerado!"):rn?"Novo recorde!":t1.length?"Moldura e borda liberadas!":v?"Vitória!":t;
  cerAbre({titulo,badge:PVN[m]||"Modo PvE",icone:IMG[PVIC[m]]||IMG.ui_pve_desafios||"",cor:CERCOR[m],selos:S,itens:I,semFesta:!v,
-  res:{titulo:t+(m==="torre"?" · andar "+p.rodada:m==="sobre"?" · bot "+p.rodada:m==="boss"?" · chefe "+p.rodada+" de 5":""),feitos:F,
+  res:{titulo:t+(m==="torre"?" · andar "+p.rodada:m==="sobre"?" · adversário "+p.rodada:m==="boss"?" · chefe "+p.rodada+" de 5":""),feitos:F,
    barras:x.teto_dia?[["EXP do Modo PvE hoje",x.hoje||0,x.teto_dia],["EXP do Modo PvE na semana",x.semana||0,x.teto_semana]]:null,
    etapas:TB?TB.etapas:[],time:TB?TB.time:null,nota:N.filter(Boolean),botoes:B},
   aoFechar:()=>{const g=document.querySelector(".dsfcorpo");if(g)showDesafios();if(p.pm&&p.pm.completo)try{pmConfere(1)}catch(e){}}});
@@ -12699,13 +12756,13 @@ function pvResultado(p,_n){if(!p)return;
 function cerT1(o){const it=[{tipo:"mo",id:o.id,nome:o.nome,t1:1},{tipo:"bo",id:o.id,nome:o.nome,t1:1}];
  cerAbre({titulo:"Moldura e borda liberadas!",badge:o.badge,icone:o.icone||"",rk:o.rk,cor:o.cor,selos:o.selos,itens:it,
   res:{titulo:o.tit,nota:o.nota},aoFechar:o.aoFechar})}
-const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem venceu 25 bots numa corrida","nesta temporada"],
+const PVRKD={torre:["Quem zerou os 15 andares","nesta temporada"],sobre:["Quem venceu 25 adversários numa corrida","nesta temporada"],
  boss:["Quem zerou os 5 chefes","nesta temporada"],mut:["Quem venceu o mutador","nesta semana"],dia:["Quem cumpriu a meta","hoje"],
  sorteio:["Quem venceu no Sorteio total","hoje"],espelho:["Quem venceu no Espelho","hoje"],pm:["Quem completou todos os Desafios por personagem","neste mês"]};
-/* os 15 bots do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
+/* os 15 adversários do ranking: os 15 mais fortes da população da ranqueada desta temporada (mesmos nomes do Top 100) */
 function pvRkBots(){try{const B=rkPopBase().L,t=rkPopTickAgora(),o=(a,b)=>a.ent-b.ent||b.hab-a.hab||a.i-b.i;
  /* so quem ja entrou na ranqueada desta temporada, por ordem de chegada (os 15 primeiros sao os de sempre);
-    depois, os adversarios da Fila Ranqueada Rápida: todo bot dos rankings e alguem que joga no PvP */
+    depois, os adversarios da Fila Ranqueada Rápida: todo adversário dos rankings e alguem que joga no PvP */
  const E=B.filter(x=>x.ent<=t).sort(o).map(x=>x.nome),v=new Set(E.map(n=>n.toLowerCase()));
  return E.concat(CSBOTN.filter(n=>!v.has(n.toLowerCase())))}catch(e){return []}}
 /* o time de quem completou: lider (borda dourada) e os 3 personagens */
@@ -12736,14 +12793,14 @@ async function pvRanking(){const r=await pvRpc("pve_ranking",{p_semana:null});co
 
 function pvPerfilBox(w){if(!w||!w.isConnected||!cqOn())return;const bt=w.querySelector(".pfbot");if(!bt)return;
  const pinta=H=>{if(!H||!bt.isConnected)return;const o=bt.querySelector(".dsfpf");if(o)o.remove();
-  const L=[];if(H.torre.rec){const r=pvTorreRec(H.torre.rec);L.push(["ui_pve_torre","Torre de Ânima",(r.t!=null?"Zerada em "+fnum(r.t)+" turnos":"Andar "+fnum(r.a))+" nesta temporada"])}if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" bots"]);
+  const L=[];if(H.torre.rec){const r=pvTorreRec(H.torre.rec);L.push(["ui_pve_torre","Torre de Ânima",(r.t!=null?"Zerada em "+fnum(r.t)+" turnos":"Andar "+fnum(r.a))+" nesta temporada"])}if(H.sobre.rec)L.push(["ui_pve_sobrevivencia","Sobrevivência",fnum(H.sobre.rec)+" adversários"]);
   if(H.boss.rec)L.push(["ui_pve_boss_rush","Boss rush","Zerado em "+fnum(H.boss.rec)+" turnos"]);if(H.mut.rec!=null)L.push(["ui_pve_mutadores","Mutador da semana",fnum(H.mut.rec)+" turnos"]);
   if(H.dia.seq&&H.dia.seq.melhor)L.push(["ui_pve_desafio_do_dia","Desafio do dia","Sequência "+fnum(H.dia.seq.n)+" · melhor "+fnum(H.dia.seq.melhor)]);
   if(!L.length)return;const b=mk("div","dsfpf");b.append(mk("h3","","Recordes do Modo PvE"));L.forEach(([i,n,v])=>b.append(mk("div","dsfpfi",pvIc(i,"dsfmi")+"<span><b>"+n+"</b><small>"+v+"</small></span>")));bt.append(b)};
  if(PVE.hub)pinta(PVE.hub);pvHubLer().then(pinta)}
 
 const PVREGN={meia_energia:"Energia escassa",campo:"Campo fixo",um_anime:"Um anime só",sem_tanque:"Sem tanques",meio_hp:"Meia vida",recarga:"Recarga lenta",dano20:"Fúria"};
-const PVXPN={torre_andar:"Torre: por andar",torre_chefe:"Torre: por chefe",sobre_bot:"Sobrevivência: por bot",boss_luta:"Boss rush: por chefe",boss_zerar:"Boss rush: ao zerar",
+const PVXPN={torre_andar:"Torre: por andar",torre_chefe:"Torre: por chefe",sobre_bot:"Sobrevivência: por adversário",boss_luta:"Boss rush: por chefe",boss_zerar:"Boss rush: ao zerar",
  mut_vitoria:"Mutador: 1ª vitória da semana",dia_meta:"Desafio do dia: vitória com a meta",dia_vitoria:"Desafio do dia: só a vitória",sorteio:"Sorteio total (1 vez por dia)",
  espelho:"Espelho (1 vez por dia)",seq3:"Sequência de 3 dias",seq7:"Sequência de 7 dias",seq14:"Sequência de 14 dias",seq30:"Sequência de 30 dias"};
 function pvAdmPainel(d){const box=mk("div","cqadm dsfadm");d.append(box);
@@ -12879,7 +12936,7 @@ function pmPainel(){const t=mk("div","rktop pmpan");
   const ag=()=>{if(PM.em)return setTimeout(ag,300);if(PM.d){if(G.scr=="lb"&&LBM=="pm")showLobby()}else pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm")showLobby()})};ag();return t}
  if(Date.now()-PM.at>20000&&!PM.em)pmLer(1).then(d=>{if(d&&G.scr=="lb"&&LBM=="pm"&&PM.at)showLobby()});
  const pc=D.total?Math.round(100*D.feitos/D.total):0;
- t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas do Modo PvE, contra o bot no nível Extremo e no PvP.</p></div>"
+ t.append(mk("div","pmtopo",pvIc("ui_pve_desafios_por_personagem","pmtic")+"<div><h3>Desafios de "+escH(D.nome_mes)+"</h3><p class='rknada'>Personagens em destaque. Contam nas lutas do Modo PvE, contra adversários no nível Extremo e no PvP.</p></div>"
   +"<div class='pmcont'><b>"+D.feitos+"/"+D.total+"</b><small>desafios</small></div>"));
  t.append(mk("div","pmbarra","<div class='cqbar'><i style='width:"+pc+"%'></i></div><span>Vira em <b class='pmfalta'>"+pmFalta(D)+"</b> (dia 1, 0h de Brasília)</span><span>Cada desafio: <b>+"+fnum(D.bonus)+"</b> de Maestria do personagem</span>"));
  if(D.aviso)t.append(mk("p","pmaviso","Faltam "+pmDias(D)+" para a virada. O progresso não passa para o mês seguinte."));
@@ -12897,7 +12954,7 @@ function pmPers(k){const D=PM.d;const p=D&&(D.pers||[]).find(x=>x.k===k);if(!p||
  const n=p.des.filter(d=>d.feito).length;
  b.append(pvTopo("pers"),mk("div","cqbadge","Destaque de "+escH(D.nome_mes)),mk("div","surt",escH(C[k]?C[k].n:p.nome||k)));
  b.append(mk("div","pmpgi",(IMG[k+"_s"]||IMG[k+"_f"]?"<img src='"+(IMG[k+"_s"]||IMG[k+"_f"])+"' alt=''>":"")+"<div><small>"+escH((p.papeis||[]).join(" / "))+"</small><b>"+n+" de 3 desafios</b>"
-  +"<p>Contam nas lutas do Modo PvE, contra o bot no nível Extremo e no PvP, com "+escH(shn(k))+" no time.</p>"
+  +"<p>Contam nas lutas do Modo PvE, contra adversários no nível Extremo e no PvP, com "+escH(shn(k))+" no time.</p>"
   +"<p>Cada desafio concluído dá <b>+"+fnum(D.bonus)+"</b> de Maestria de "+escH(shn(k))+", uma vez neste mês.</p></div>"));
  b.append(mk("div","pmpgd",pmDesHTML(p,"pmdlg")));
  b.append(mk("p","surp","Os desafios valem até a virada do mês (faltam "+pmFalta(D)+"). Completar os "+D.total+" do mês libera o título e a moldura do mês."));
@@ -13035,7 +13092,7 @@ Object.assign(IMG,{pfc_t1_1:"media/0e949477af9d2fa0debd5554c7daf493.webp",pfc_t1
 const T1={rk:null,pv:null,atRk:0,atPv:0,emRk:0,emPv:0,off:0,demo:null,av:{}};
 try{const v=JSON.parse(localStorage.getItem("za_t1rk")||"null");if(v&&typeof v=="object")T1.rk=v}catch(e){}
 const T1PV=[["torre","Torre","pfm_t1_pve_torre","torre",n=>"Chegue ao andar "+n+" da Torre"],
- ["sobre","Sobrevivência","pfm_t1_pve_sobrevivencia","sobre",n=>"Vença "+n+" bots numa corrida da Sobrevivência"],
+ ["sobre","Sobrevivência","pfm_t1_pve_sobrevivencia","sobre",n=>"Vença "+n+" adversários numa corrida da Sobrevivência"],
  ["boss","Boss rush","pfm_t1_pve_boss_rush","boss",()=>"Zere o Boss rush"],
  ["mut","Mutadores","pfm_t1_pve_mutadores","mut",n=>"Vença o mutador em "+n+" semanas diferentes"],
  ["dia","Desafio do dia","pfm_t1_pve_desafio_do_dia","dia",n=>"Cumpra a meta do Desafio do dia em "+n+" dias (não precisam ser seguidos)"],
@@ -13285,15 +13342,7 @@ const OBOT="BOT";
 function oBotSeat(d){d=d||O.d;return!d?-1:d.p0===OBOT?0:d.p1===OBOT?1:-1}
 async function oAddBot(){const d=O.d;if(!d||!oIsHost()||O.busy)return;const me=O.pid;let k=!d.p1?"p1":!d.p0?"p0":d.p1!==me?"p1":"p0";const up={};if(d[k]){const f=["s0","s1","s2","s3","s4","s5"].find(x=>!d[x]);if(!f){O.err="A sala está cheia: libere um lugar de espectador para o jogador que vai sair da vaga.";return oRender()}up[f]=d[k]}const lv=blvGet();O.busy=1;try{await O.ref.update({...up,["lr0"]:false,["lr1"]:false,[k]:OBOT,["lr"+k[1]]:true,["cg"+k[1]]:1,cd:0,blv:lv,mem:oMemJunta(Object.assign({},d,up,{[k]:OBOT}),OBOT,{n:"Bot 🤖 ("+BLVN[lv]+")"})});oAfterWrite()}catch(e){O.busy=0;O.err="Não foi possível adicionar o bot.";oRender()}}
 async function oRemoveBot(){const d=O.d,s=oBotSeat(d);if(!d||!oIsHost()||O.busy||s<0)return;O.busy=1;try{await O.ref.update({["p"+s]:null,["lr"+s]:false,cd:0});oAfterWrite()}catch(e){O.busy=0;oRender()}}
-function oBotChoice(R,s){const op=oOpts(R,s);if(!op.length)return null;if(blv()>=3){const c=bChoose(R,s,op,blv());if(c!=null&&(!Array.isArray(c)||c.length))return c}const by=(m,a)=>a.slice().sort((x,y)=>nz(m,y)-nz(m,x));
- switch(R.ph){case"fvote":return op.sort(()=>Math.random()-.5).slice(0,2);
-  case"pre":return by(LRV,op).slice(0,npre(R));
-  case"lead":return by(LRV,op)[0];
-  case"seq":{const st=R.seq[R.si];if(st.t=="ban")return by(DRV,op)[0];const mine=R.picks[s]||[],mc=mine.map(k=>cls(k)[0]),sup=mine.some(k=>cls(k).some(c=>c=="Tanque"||c=="Suporte"));
-   return op.map(k=>{let v=nz(DRV,k);if(!mc.includes(cls(k)[0]))v+=1;if(!sup&&cls(k).some(c=>c=="Tanque"||c=="Suporte"))v+=1.5;return[k,v]}).sort((a,b)=>b[1]-a[1])[0][0]}
-  case"fban":{const o=1-s,l=R.lead[o];if(l&&(LRV[l]||5)>=8&&Math.random()<.4&&op.includes(l))return l;return by(DRV,(R.picks[o]||[]).filter(k=>op.includes(k)))[0]||op[0]}
-  case"newlead":{const v=k=>(LRV[k]||5)-(DRV[k]||5)*.6;return op.slice().sort((a,b)=>v(b)-v(a))[0]}}
- return oRandFor(R,s)}
+function oBotChoice(R,s){const op=oOpts(R,s);if(!op.length)return null;const c=bChoose(R,s,op,blv());return c!=null&&(!Array.isArray(c)||c.length)?c:oRandFor(R,s)}
 function oBotTick(){const d=O.d;if(!d||!O.ref||!oIsHost()||O.busy)return;const bs=oBotSeat(d);if(bs<0)return;
  if(d.ph=="lobby"){if(!d["lr"+bs]){O.busy=1;O.ref.update({["lr"+bs]:true}).then(oAfterWrite,()=>{O.busy=0})}return}
  if(d.ph=="battle"){if(G.win!=null&&d["rm"+(1-bs)]&&!d["rm"+bs]){O.busy=1;O.ref.update({["rm"+bs]:true}).then(oAfterWrite,()=>{O.busy=0})}return}
@@ -14191,12 +14240,16 @@ const _dStatus=dStatus;dStatus=function(){if(!D||!D.on)return _dStatus();if(D.sp
 const ch2=s=>C[s.u.c].sk[s.i];
 
 /* decisão do dono (04/12): efeitos completos por padrão no celular e no pc. Só o jogador liga o modo leve,
-   na opção "Modo desempenho" (Configurações > Imagem ou no botão Som, dentro ou fora da partida).
-   A escolha fica em za_fx ("leve" ou "completo"); o za_perf antigo era gravado sozinho pela medida automática e não vale mais. */
-window.LITE=false;try{window.LITE=localStorage.getItem("za_fx")==="leve"}catch(e){}if(LITE&&document.body)document.body.classList.add("lite");
-/* liga ou desliga o modo leve (opção do jogador) */
-function fxLeve(v){window.LITE=!!v;document.body.classList.toggle("lite",!!v);try{localStorage.setItem("za_fx",v?"leve":"completo")}catch(e){}
- document.querySelectorAll("input[data-pf]").forEach(x=>x.checked=!!v);try{zfxSync()}catch(e){}}
+   na opção "Gráfico" (Configurações > Imagem ou no botão Som, dentro ou fora da partida).
+   A escolha fica em za_fx ("leve", "medio" ou "ultra"; "completo", de antes de 22/12, vale como o padrão, ultra); o za_perf antigo era gravado sozinho pela medida automática e não vale mais. */
+window.LITE=GFX==="leve";if(LITE&&document.body)document.body.classList.add("lite");
+/* Gráfico: Leve, Médio e Ultra (padrão). O Ultra usa WebGPU (a222) e volta para as do Médio quando o aparelho não aguenta */
+function gfxPinta(w){w.querySelectorAll("button").forEach(b=>{const on=b.dataset.v===GFX;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});let d=GFXN[GFX];if(GFX==="ultra")try{d=UL.diz()}catch(e){}/* antes de o Ultra carregar */w.querySelector("p").textContent=d}
+function gfxSet(v){const era=window.GFX;window.GFX=v;if(v==="ultra")try{UL.zera();ULP.gid=null;AR.lento=0;AR.ruim={};localStorage.removeItem("ul_ar")}catch(e){}window.LITE=v==="leve";document.body.classList.toggle("lite",LITE);try{localStorage.setItem("za_fx",v)}catch(e){}
+ document.querySelectorAll(".gfxr").forEach(gfxPinta);try{if((era==="ultra")!==(v==="ultra")){ULP.gid=null;["kf","gi","zk","sy"].forEach(k=>{if(ZFX.at[k])zfxTira(k)});}if(v==="ultra")ulPrepara();ulConfere()}catch(e){}try{zfxSync()}catch(e){}}
+function gfxRow(){const r=mk("div","gfxr"),w=mk("div","vscope gfxb");w.setAttribute("role","group");w.setAttribute("aria-label","Gráfico");
+ [["leve","Leve"],["medio","Médio"],["ultra","Ultra"]].forEach(([v,n])=>{const b=mk("button","vsc",n);b.type="button";b.dataset.v=v;b.onclick=e=>{e.preventDefault();e.stopPropagation();gfxSet(v)};w.append(b)});
+ r.append(w,mk("p","cfgnote",""));gfxPinta(r);return r}
 (function(){if(typeof Blob=="undefined"||typeof URL=="undefined"||!URL.createObjectURL)return;try{for(const k in IMG){const v=IMG[k];if(typeof v!="string"||v.slice(0,5)!="data:")continue;const c=v.indexOf(","),mt=v.slice(5,v.indexOf(";")),bin=atob(v.slice(c+1)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:mt}))}}catch(e){}})();
 G.tm=[0,1].map(()=>Object.keys(C).sort(()=>Math.random()-.5).slice(0,4));
 try{temaAplica(temaLer())}catch(e){}
@@ -14277,6 +14330,14 @@ FEAT.unshift({k:"csecos",n:"Aviso de Ecos",d:"12/12/2026",sb:"Montagem do time",
   [icHTML("ui_vs","tti",""),"No <b>draft</b>, um aviso rápido que não atrapalha a escolha"],
   [icHTML("ui_rank","tti",""),"No fim da <b>Fila Ranqueada Draft</b>, a lista de quem jogou sem Ecos"]],
  ft:"Vale a partir do nível 5, quando os Ecos liberam.",vm:"Ir para os Ecos",ir:()=>{try{showInv()}catch(e){}}});
+FEAT.unshift({k:"telas2312",n:"Telas novas",d:"23/12/2026",sb:"Menu, draft, lobby e partida",im:"fd_konoha",h:"O Ânima está de cara nova",
+ tx:"O menu, o draft, o lobby da ranqueada e a partida foram refeitos.",
+ li:[[icHTML("ui_vs","tti",""),"<b>Partida</b>: os lutadores aparecem em arte grande, com vida, defesas e efeitos no próprio quadro. No celular em pé, tudo cabe sem rolar a tela"],
+  [icHTML("ui_zk","tti",""),"<b>Ultimates</b>: quem usa e quem recebe vão para o centro da cena, e o dano aparece na hora do golpe"],
+  [icHTML("ui_arc","tti",""),"<b>Menu em 3D</b>, com o tema da collab com Madoka Magica"],
+  [icHTML("ui_draft","tti",""),"<b>Draft</b>: efeitos em cada ban e escolha, tela Times definidos e apresentação nova dos times"],
+  [icHTML("ui_rank","tti",""),"<b>Lobby da ranqueada</b>: partida encontrada, pontos, subida de rank e Maestria com animações novas"]],
+ ft:"Os efeitos em 3D aparecem com o Gráfico em Ultra. No Médio e no Leve as telas são as mesmas, com movimentos mais simples."});
 FEAT.unshift({k:"csrank",n:"Fila Ranqueada Rápida",d:"12/12/2026",sb:"Classificação própria",im:"fd_cell",h:"Fila Ranqueada Rápida com classificação própria",
  tx:"A Fila Ranqueada Rápida agora tem pontos, divisões, classificação e histórico próprios, separados da Fila Ranqueada Draft.",
  li:[[icHTML("ui_fila","tti",""),"<b>Todo mundo começa no Aprendiz V</b>, com as mesmas regras de pontos da Draft"],
@@ -21558,7 +21619,7 @@ function ufxSeq(V,cod,gid,fim,a0,al0){
  ufxEnquadra(a,al);ufxQuadro(cod,a,()=>{if(!ok())return UFXS.fim&&UFXS.fim();ufxAnima(cod,a,al,()=>UFXS.fim&&UFXS.fim())})}
 /* opção "Efeitos de Ultimate": vale na hora. Desligada, fica como antes (vídeo e depois a aplicação). */
 function ufxLiga(v){UFXON=!!v;try{localStorage.setItem("za_ufx",v?"1":"0")}catch(e){}document.querySelectorAll("input[data-uf]").forEach(x=>x.checked=UFXON);if(!UFXON)ufxPula()}
-{const st=document.createElement("style");st.textContent=".ulq{z-index:9400;contain:layout paint;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}.ulq *{box-sizing:border-box}.ulq-f{background:radial-gradient(120% 90% at 50% 50%,rgba(10,6,22,.55),rgba(4,2,10,.82))}.ulq-a img{will-change:transform;user-select:none}.ulq-b,.ulq-s,.ulq-c{background:#120d1c;will-change:transform}.ulq-b{box-shadow:0 0 0 2px rgba(255,214,120,.9)}.ulq-l{background:linear-gradient(90deg,rgba(255,214,120,0),#ffd678 18%,#fff3cf 50%,#ffd678 82%,rgba(255,214,120,0));box-shadow:0 0 10px rgba(255,200,90,.7)}.ulq-fl{background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 76%);mix-blend-mode:screen}.ulq-p{background:#120d1c;will-change:transform}.ulq-pb{box-shadow:inset 0 0 0 3px rgba(255,214,120,.95),inset 0 -80px 60px -40px rgba(8,4,16,.75)}.ulq-pl{background:linear-gradient(90deg,rgba(14,9,24,.92),rgba(14,9,24,.78));border-top:2px solid #ffd678;border-bottom:2px solid #ffd678}.ulq-bar{background:#050308}.ulq-n{color:#fff;line-height:1.04;z-index:2}.ulq-n small{color:#ffd678;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.18em;text-shadow:0 1px 3px #000}.ulq-n b{font-weight:900;font-style:italic;letter-spacing:-.01em;overflow-wrap:break-word;text-wrap:balance;text-shadow:0 2px 0 #1a0f05,0 0 14px rgba(0,0,0,.9),0 0 2px #000;-webkit-text-stroke:.5px rgba(0,0,0,.6)}.ulq-ic{border-radius:10px;box-shadow:0 0 0 2px #ffd678,0 4px 14px rgba(0,0,0,.7);background:#1a1326;object-fit:cover}.o1 .ulq-n b,.o4 .ulq-n b{text-shadow:0 2px 0 #1a0f05,0 0 18px rgba(0,0,0,1),0 0 4px #000}.ulq-bl{filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.08)}"+"#ufxC{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9300}#ufxTap{position:fixed;inset:0;z-index:9500;background:transparent;cursor:default;touch-action:none}";document.head.append(st)}
+{const st=document.createElement("style");st.textContent=".ulq{z-index:9400;contain:layout paint;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}.ulq *{box-sizing:border-box}.ulq-f{background:radial-gradient(120% 90% at 50% 50%,rgba(10,6,22,.55),rgba(4,2,10,.82))}.ulq-a img{will-change:transform;user-select:none}.ulq-b,.ulq-s,.ulq-c{background:#120d1c;will-change:transform}.ulq-b{box-shadow:0 0 0 2px rgba(255,214,120,.9)}.ulq-l{background:linear-gradient(90deg,rgba(255,214,120,0),#ffd678 18%,#fff3cf 50%,#ffd678 82%,rgba(255,214,120,0));box-shadow:0 0 10px rgba(255,200,90,.7)}.ulq-fl{background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 76%);mix-blend-mode:screen}.ulq-p{background:#120d1c;will-change:transform}.ulq-pb{box-shadow:inset 0 0 0 3px rgba(255,214,120,.95),inset 0 -80px 60px -40px rgba(8,4,16,.75)}.ulq-pl{background:linear-gradient(90deg,rgba(14,9,24,.92),rgba(14,9,24,.78));border-top:2px solid #ffd678;border-bottom:2px solid #ffd678}.ulq-bar{background:#050308}.ulq-n{color:#fff;line-height:1.04;z-index:2}.ulq-n small{color:#ffd678;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.18em;text-shadow:0 1px 3px #000}.ulq-n b{font-weight:900;font-style:italic;letter-spacing:-.01em;overflow-wrap:break-word;text-wrap:balance;text-shadow:0 2px 0 #1a0f05,0 0 14px rgba(0,0,0,.9),0 0 2px #000;-webkit-text-stroke:.5px rgba(0,0,0,.6)}.ulq-ic{border-radius:10px;box-shadow:0 0 0 2px #ffd678,0 4px 14px rgba(0,0,0,.7);background:#1a1326;object-fit:cover}.o1 .ulq-n b,.o4 .ulq-n b{text-shadow:0 2px 0 #1a0f05,0 0 18px rgba(0,0,0,1),0 0 4px #000}.ulq-bl{filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.08)}"+".ulC{position:fixed;left:0;top:0;transform-origin:0 0;pointer-events:none;z-index:9300}.ulB{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}.ulS{position:fixed;pointer-events:none;z-index:13}#arC,#arV,#arV::before,#arV::after{position:fixed;inset:0;pointer-events:none}#arC{width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .8s}#arV{z-index:-1;opacity:0;transition:opacity .8s}#arV::before,#arV::after{content:'';transition:opacity 4s}#arV::before{background:radial-gradient(ellipse at 50% 45%,#05070c33 0%,#05070c85 58%,#05070cc4 100%)}#arV::after{opacity:0;background:radial-gradient(ellipse at 50% 45%,#05070c1c 0%,#05070c4d 60%,#05070c94 100%)}#arV.nt::before{opacity:0}#arV.nt::after{opacity:1}body.arOn #arC,body.arOn #arV{opacity:1}body.bt::before{transition:opacity .8s}body.arOn.bt::before{opacity:0}body:not(.bt) #arC,body:not(.bt) #arV{display:none}#ufxC{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9300}#ufxTap{position:fixed;inset:0;z-index:9500;background:transparent;cursor:default;touch-action:none}";document.head.append(st)}
 /* ===== renascimentos do Turles e do Gohan SSJ2 (14/12): vídeo > quadro > animação > HP enche =====
    A barra de HP fica segurada em 0 (como o Gohan já fazia durante o vídeo) até o fim da animação. */
 function ufxSeguraHP(i){const a=ANI.get(i+":h");if(a){a.cur=0;a.hold=1;const el=document.querySelector('#b .bar[data-k="'+i+':h"]');if(el){el.querySelector("i").style.width="0%";el.querySelector("span").innerHTML="<b class='brl'>"+a.n+" </b>0/"+a.mx;el.classList.add("z")}}}
@@ -21570,6 +21631,702 @@ function ufxRevive(k,i,solta){const cod=k=="tu"?"tuR":"g2R";if(!ufxOk()||!G.u[i]
   const fim=()=>{UFXS.sol=null;RFZ=0;try{solta()}catch(e){}if(G.gid===gid&&G.scr=="p")render()};
   ufxSeq({c:k},cod,gid,fim,{u:i,c:k,n:C[k].ps.n,cod,sg:null},{en:[],al:[],vivosE:G.u.map((q,j)=>j).filter(j=>G.u[j].s!==G.u[i].s&&ufxVivo(G.u[j]))})};
  go()}
+/* ===== a222: Gráfico "Ultra": as animações em WebGPU do dono =====
+   Motores e mídia ficam em arquivos à parte e só baixam no Ultra. Cada efeito roda num canvas transparente, encaixado
+   em quem usa e no alvo. Sem WebGPU, com placa fraca ou se algo falhar, vale a animação do Médio. */
+const UL=(()=>{
+ const c={},guarda=new Map(),um=(k,f)=>{let p=guarda.get(k);if(!p){p=Promise.resolve().then(f);guarda.set(k,p);p.catch(()=>guarda.delete(k))}return p};
+ let aparelho=null,quedas=0,lentos=0,erro="";/* o Ultra é o padrão: aparelho que já ficou lento não repete o teste a cada partida (fora do za_, para não ir para os outros aparelhos da conta) */try{if(localStorage.getItem("ul_lento"))lentos=3}catch(e){}
+const MOT=new Map(),RUIM=new Set();
+ const pode=()=>window.GFX==="ultra"&&!!navigator.gpu&&quedas<2,emCompat=()=>!!modo;
+ /* placa que o navegador só libera no modo de compatibilidade (parte dos Samsung com Exynos): pede os limites que os motores
+    usam e ajusta os shaders para as regras desse modo. Qualquer erro da placa ali faz valer o Médio */
+ const compat=async a=>{const lim={};for(const k of ["maxStorageBuffersInVertexStage","maxStorageBuffersInFragmentStage"])if(k in a.limits){if(!a.limits[k])throw Error("placa sem suporte");lim[k]=a.limits[k]}
+  const d=await a.requestDevice({requiredFeatures:[...a.features],requiredLimits:lim}),cs=d.createShaderModule.bind(d),cl=d.createBindGroupLayout.bind(d);
+  d.createShaderModule=o=>{let w=o.code.replace(/@interpolate\(flat\)/g,"@interpolate(flat,either)");if(w.includes("var pr:texture_depth_2d"))w=w.replaceAll("textureLoad(pr,","prL(").replace("var pr:texture_depth_2d","var pr:texture_2d<f32>")+"\nfn prL(p:vec2i,l:i32)->f32{return textureLoad(pr,p,l).r;}";return cs({...o,code:w})};
+  d.createBindGroupLayout=o=>cl({...o,entries:[...o.entries].map(e=>e.binding==2&&e.texture&&e.texture.sampleType=="depth"?{...e,texture:{sampleType:"unfilterable-float"}}:e)});
+  d.addEventListener("uncapturederror",e=>{quedas=9;erro=String(e.error&&e.error.message).replace(/\s+/g," ").slice(0,140)});return d};
+ let placa="",modo="";
+ const dev=()=>aparelho||(aparelho=(async()=>{const g=navigator.gpu;let a=await g?.requestAdapter({powerPreference:"high-performance"});
+  if(!a&&g){const ra=g.requestAdapter.bind(g);if(await ra({featureLevel:"compatibility"})){/* os motores da coleção pedem a placa sozinhos: passam pelo mesmo caminho */modo=", modo de compatibilidade";g.requestAdapter=async()=>{const x=await ra({featureLevel:"compatibility"});return x&&{info:x.info,requestDevice:()=>compat(x)}};a=await g.requestAdapter()}}
+  if(!a)throw Error("sem WebGPU");const n=a.info||{};placa=(n.description||[n.vendor,n.architecture].filter(Boolean).join(" ")).slice(0,60)+modo;const RG="rg11b10ufloat-renderable",d=await a.requestDevice({requiredFeatures:a.features&&a.features.has(RG)?[RG]:[]});
+  d.lost.then(()=>{quedas++;aparelho=null;MOT.forEach(p=>{if(p.x)p.x.morto=1});guarda.clear();MOT.clear();for(const k in c)delete c[k]});return d})().catch(e=>{quedas=9;erro=String(e&&e.message||e).slice(0,90);throw e}));
+ /* mídia pesada: gzip em base64 dentro de um .txt */
+ const bytes=async u=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob((await(await fetch(u)).text()).trim()),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+ const busca=async u=>u.startsWith("z:")?new Response(await bytes(u.slice(2))):fetch(u);
+ /* a coleção recebe os dados prontos, por família */
+ const FAM={mamiU:2,black3:2,madara7:2,mdR:0,mdD:0,beast3:1,hoE:3},DADOS={0:["m29"],1:["m29"],2:["m17","m20","m25"],3:["m29"]};
+ const mod=(m,k)=>{const f=m=="colecao"?FAM[k]:"";return um("mod:"+m+f,async()=>{
+  if(!window.ANIMAU||!window.ANIMAU[m])await um("js:"+m,()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=ULJS[m];s.onload=ok;s.onerror=()=>{s.remove();no(Error("motor "+m))};document.head.append(s)}));
+  const M=Object.assign({},ULMD);if(f!=="")await Promise.all(DADOS[f].map(async x=>{M[x]=await um("d:"+x,()=>bytes(ULMD[x].slice(2)))}));
+  return window.ANIMAU[m](M,{dev,um,c,get espelho(){return UL.espelho}},busca)})};
+ /* prepara um efeito (baixa, compila e mede uma vez) e o deixa guardado, sem ocupar a memória de vídeo dos quadros */
+ let fila=Promise.resolve();
+ const motor=(m,k,z,W,H)=>{const id=m+":"+k+":"+(z||0);if(RUIM.has(id)||(lentos>2&&m!="status"))return Promise.reject(Error("ruim"));/* três efeitos grandes lentos: ficam só os dos retratos */let p=MOT.get(id);if(p)return p;
+  p=fila.then(async()=>{UL.espelho=k=="ar"&&z==1;/* letras do POW! */const M=await mod(m,k),f=M.fx(k,z),cv=m=="colecao"?document.createElement("canvas"):{width:W,height:H},x={id,f,W,H,dur:f.dur,uso:0};if(m=="colecao")document.createElement("div").append(cv);
+   const e=await M.motor(cv,f,()=>{x.morto=1;MOT.delete(id)});x.e=e;try{await tfLivre()}catch(_){}if(!UL.semMedir&&!(await e.mede())){e.dispose();throw Error("lento")}x.k=ESC.indexOf(e.escala);if(e.solta)e.solta();x.pronto=1;p.x=x;return x});
+  fila=p.catch(()=>{});MOT.set(id,p);p.catch(er=>{MOT.delete(id);RUIM.add(id);if(er&&er.message=="lento"){if(m!="status"&&++lentos==3)try{localStorage.setItem("ul_lento","1")}catch(e){}}else if(!erro)erro=k+": "+String(er&&er.message||er).replace(/\s+/g," ").slice(0,140);try{console.warn("ultra",id,er&&er.message)}catch(_){}});return p};
+ const ESC=[1,.85,.7,.58,.48,.4,.33];
+ const agora=(m,k,z)=>{const p=MOT.get(m+":"+k+":"+(z||0));return p&&p.x};
+ /* o que aparece embaixo da opção Gráfico: diz se o Ultra está valendo neste aparelho, e por que não */
+ const diz=()=>{if(!navigator.gpu)return "Este navegador ou app não libera o WebGPU, então valem as animações do Médio. No Android, abra o jogo no Chrome. No iPhone, precisa do iOS 26 ou mais novo.";
+  if(quedas>1)return "O navegador não liberou a placa de vídeo deste aparelho, então valem as animações do Médio. Alguns celulares Samsung com processador Exynos ainda não têm essa liberação."+(erro?" ("+erro+(placa?", "+placa:"")+")":"");
+  let p=0;MOT.forEach(q=>{if(q.x)p++});return "Ultra ligado neste aparelho"+(placa?" ("+placa.trim()+")":"")+"."+(lentos>2?" As ultimates usam o Médio, porque ficaram lentas aqui. Toque em Ultra para testar de novo.":"")+(p?" Animações prontas: "+p+".":" As animações são preparadas quando a partida começa.")+(RUIM.size?" Usando o Médio em "+RUIM.size+".":"")+(erro?" ("+erro+")":"")};
+ const zera=()=>{lentos=0;RUIM.clear();try{localStorage.removeItem("ul_lento")}catch(e){}};
+ return{compat:emCompat,c,um,diz,zera,dev,pode,motor,agora,mod,bytes,ESC,RUIM,MOT,semMedir:false,get quedas(){return quedas}}})();
+const ULMD={"m0":"media/2e2b5b08c79a8ac24fb5aa3e8bc88937.webp","m1":"media/d9339f4ef34b9ea74759f55f3ae8af2d.webp","m2":"media/b8ef963555bc24523ad21cb199d9318d.webp","m3":"data:image/jpeg;base64,","m4":"media/e491bdb27223f141de755c1119a2ba5b.webp","m5":"media/d896726bae7cd659084205885b8adeae.webp","m6":"media/1824c1299d4309882dc99c4c962f5c63.webp","m7":"media/27fa83288bfd0943d341d63028aae66f.webp","m8":"media/cc9843ba1c132960165cb282835e3671.webp","m9":"media/d3370f2a5d424a94773e455aac4e7bc7.webp","m10":"media/81f49305e30c1d9b1f1f7a3d288ac761.webp","m11":"z:media/3e3380315be798bfe4b68a1cb047456a.txt","m13":"media/977a888aee2a00d6b60129df431b05f2.webp","m14":"media/edc93edd4f8677b078ec834a58ebb5cc.webp","m15":"z:media/2243755d14aa409f53ff4ed357e0f152.txt","m17":"z:media/2191877e375af536be9da53cfda83ddd.txt","m18":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m19":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m20":"z:media/7c9db818cf67854893f89ddd41efa58c.txt","m21":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m22":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m23":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m24":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==","m25":"z:media/ea890e0bc668db10cb5556dd38882bc0.txt","m26":"data:image/jpeg;base64,","m27":"data:image/webp;base64,","m28":"data:image/jpeg;base64,","m29":"z:media/e28ee8a73d8dbfd4170a7cd977c8c8e2.txt","m30":"data:image/jpeg;base64,","m31":"data:image/webp;base64,","m32":"data:image/jpeg;base64,","m33":"data:image/jpeg;base64,","m34":"media/d53e4736ecc3e46e7d7523a284bd2152.png","m35":"data:image/jpeg;base64,","m36":"data:image/webp;base64,","m37":"media/93ab12bfe8826bf50bb7e0992ec18302.webp"},ULJS={"androides":"media/12fae6e335f2996991f3db26d5721d97.js","chidori":"media/9fe54338b23f29063f6484ee2c4a17e6.js","colecao":"media/f42bc21eb34936062f7b127a6d9f9ec2.js","gogeta":"media/81420df763fe4874fe191775e9c91af6.js","novas":"media/352f01a2628cfacf513f6665b9d38036.js","revives":"media/064cd72cfe510079a30ce97a5c2e0599.js","saiyajins":"media/5d86a8ab8d2265dd170c61d7eec93a2a.js","status":"media/7f336f99a060c544d9ef4cd167a2f52b.js","v11":"media/7126e35226d8f1bd950f83948bc5429e.js"};
+/* ---- encaixe na partida ---- código da ultimate → [motor, efeito, jeito de encaixar] */
+const ULX=(()=>{const o={};"armin3:armin eren7:er lv3:lv hange3:hange kf4:kf mg3:mg gu3:gu gi4:gi za3:za jw6:jw mik3:mik zeke5:zeke tu4:tu cl4:cl mv3:mv ar3:ar annieU:an okU:say bo3:bo kir4:kir gd3:gd sak3:sak".split(" ").forEach(p=>{const [c,k]=p.split(":");o[c]=["v11",k,"par"]});
+ "eren3:et erVolta:ev gbk3:gbk sas6:sas nar6:nar rbU:rb sayT:ok".split(" ").forEach(p=>{const [c,k]=p.split(":");o[c]=["v11",k,"eu"]});
+ return Object.assign(o,{madara6:["novas","mds","eu"],mnrU:["novas","mnr","par"],kyuU:["novas","kyu","par"],mdtU:["colecao","madara7","tri"],black3:["colecao","black3","tri"],mamiU:["colecao","mamiU","tri"],beast3:["colecao","beast3","fio"],mdR:["colecao","mdR","fio"],mdD:["colecao","mdD","asas"],hoE:["colecao","hoE","meio"],
+  chidU:["chidori","chidori","arco"],tr3:["saiyajins","tr","par"],g23:["saiyajins","g2","par"],rd3:["saiyajins","rd","par"],ab5:["androides","ab","par"],a173:["androides","a17","par"],bj3:["gogeta","bj","par"],gg3:["gogeta","gg","par"],g2R:["revives","gohan","aura"],tuR:["revives","turles","aura"]})})();
+/* só existem no Ultra: no Leve e no Médio continua só o vídeo */
+const ULSO={"minato|Hiraishin: Rasengan Relâmpago!":"mnrU","kyoko|Hora de Pagar!":"kyuU","madara|Tengai Shinsei":"mdtU","sas|Flecha Chidori":"chidU"};
+try{[["mnrU","minato","all"],["kyuU","kyoko","all"],["mdtU","madara","all"],["chidU","sas","one"]].forEach(([c,k,mode])=>{const n=Object.keys(ULSO).find(x=>ULSO[x]===c).split("|")[1],i=C[k].sk.findIndex(s=>s.n==n);
+  UFXCAT[c]={code:c,key:k,index:i<0?4:i,mode,actor:C[k].n,colors:["#9fd8ff","#ffffff"],title:n,face:k+"_f",version:0,ul:1}});
+ {const _c=ufxCod;ufxCod=function(c,n){return _c(c,n)||(UL.pode()&&ULSO[c+"|"+n])||null}}
+ ULTN.push({c:"sas",id:"chidU",re:new RegExp(ufxEsc(shn("sas"))+".* usa Flecha Chidori"),n:"Flecha Chidori",get cod(){return UL.pode()?"chidU":null}})}catch(e){try{console.warn("ultra",e)}catch(_){}}
+const ulZ=(cod,a)=>{if(cod=="gg3"){let n=3;try{const o=ufxPar(cod,a);if(o.power)n=o.power}catch(e){}return Math.max(1,Math.min(6,Math.round(n)))}return 0};
+/* no celular o efeito é desenhado menor: a tela é pequena e a placa também */
+const ULTAM=Math.min(innerWidth,innerHeight)<560?[1120,630]:[1600,900];
+const ulMotor=(cod,z)=>{const d=ULX[cod];return UL.motor(d[0],d[1],z||0,...ULTAM)};
+/* retrato de verdade: no PC ele é só uma parte da moldura */
+function ulRet(i){const f=rvxRet(i),g=f&&(f.querySelector("img.f")||f);if(!g)return null;const r=g.getBoundingClientRect();return r.width?{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,img:g.tagName=="IMG"?g:null}:null}
+/* posições na tela: quem usa, alvo principal, os outros, e o tamanho de uma fileira */
+function ulLugar(u,en,al,modo){const W=innerWidth,H=innerHeight,s=G.u[u].s,pos=L=>L.map(ulRet).filter(Boolean).sort((a,b)=>a.y-b.y||a.x-b.x),lado=t=>pos(G.u.map((x,i)=>i).filter(i=>G.u[i].s===t));
+ const A=ulRet(u)||{x:W*.16,y:H*.5,w:60},meus=lado(s),deles=lado(1-s),mx=L=>L.reduce((a,p)=>a+p.x,0)/(L.length||1),my=L=>L.reduce((a,p)=>a+p.y,0)/(L.length||1);
+ const fil=L=>L.length>1?(L[L.length-1].y-L[0].y)/(L.length-1):0,fi=fil(meus)||fil(deles)||H*.2,emPe=deles.length&&meus.length&&Math.abs(my(deles)-my(meus))>Math.abs(mx(deles)-mx(meus))*1.2;
+ let F=pos(en||[]);const T=pos((al&&al.length?al:G.u.map((x,i)=>i).filter(i=>G.u[i].s===s&&i!==u&&G.u[i].alive!==false)));
+ if(modo=="eu"){/* em si mesmo: sempre de pé; o meio do palco puxa para o meio da tela */
+  if(emPe||!deles.length)F=[{x:A.x+(A.x>W/2?-1:1)*900*Math.max(.34,W/1150),y:A.y}];else F=[{x:mx(deles),y:A.y+(my(meus)-A.y)*.8}]}
+ else if(!F.length)F=deles.length?deles:[{x:W-A.x,y:A.y}];
+ const B=F[Math.floor((F.length-1)/2)],o=F.filter(p=>p!==B);
+ return{W,H,A,B,T:[T[0]||A,T[1]||T[0]||A],F:[o[0]||B,o[1]||o[0]||B],fi,emPe:emPe&&modo!="eu"}}
+/* leva o palco (quem usa em E, alvo em L px à direita) para a tela: colunas ex e ey da matriz */
+function ulEixos(g,L,fila){const dx=(g.B.x-g.A.x)/L,dy=(g.B.y-g.A.y)/L;
+ if(g.emPe){const v=dx>=0?1:-1,p=[-dy,dx];if(p[1]<0||(p[1]==0&&p[0]<0)){p[0]*=-1;p[1]*=-1}return{ex:[dx,dy],ey:p}}
+ const a=Math.abs(dx);return{ex:[dx,dy],ey:[0,Math.min(a*1.3,Math.max(a*.75,g.fi/fila))]}}
+/* prepara o canvas de uma ultimate: devolve {cv, quadro(t)} */
+async function ulPalco(x,d,u,en,al){const [m,k,jeito]=d,cv=x.e.cv||document.createElement("canvas"),W=innerWidth,H=innerHeight,st=(a,b,c,e,f,h,w1,h1)=>{cv.style.cssText="width:"+w1+"px;height:"+h1+"px;transform:matrix("+[a,b,c,e,f,h].map(v=>v.toFixed(5)).join(",")+")"};
+ cv.className="ulC";cv.setAttribute("aria-hidden","true");let lug=null,q;
+ const g=ulLugar(u,en,al,jeito=="eu"?"eu":"");
+ if(jeito=="fio"||jeito=="asas"||jeito=="meio"){/* a coleção já desenha em qualquer lugar: recebe os dois pontos da tela */
+  let a={x:g.A.x,y:g.A.y},b={x:g.B.x,y:g.B.y},esp=0;const men=Math.min(W,H);
+  if(jeito=="asas"){const D=Math.max(g.A.w*3.4,men*.5);a={x:g.A.x-D/2,y:g.A.y};b={x:g.A.x+D/2,y:g.A.y}}
+  else if(jeito=="meio"){const D=Math.min(W,H*1.6)*.56;a={x:W/2-D/2,y:H/2};b={x:W/2+D/2,y:H/2}}
+  else{if(k=="mdR"){const t=g.T[0],l=t.x>W/2?-1:1;b={x:t.x,y:t.y};a={x:t.x+l*Math.max(men*.62,W*.42),y:t.y+(H/2-t.y)*.25}}
+   if(!g.emPe&&a.x>b.x){esp=1;a.x=W-a.x;b.x=W-b.x}}
+  x.f.pts={a:{x:a.x/W,y:a.y/H},b:{x:b.x/W,y:b.y/H}};const r=Math.min(2,devicePixelRatio||1,1920/Math.max(W,H));x.e.tamanho(W*r,H*r);st(esp?-1:1,0,0,1,esp?W:0,0,W,H);q=t=>x.e.quadro(t)}
+ else{let E=[350,440],L=900,F=150,w=1600,h=900;if(jeito=="tri"){E=[175,360];L=850;F=194;w=1280;h=720;x.e.tamanho(1280,720)}else if(jeito=="arco"){E=[405,418];L=763}
+  let ex,ey,A=g.A;if(jeito=="aura"){const s=W>H?Math.max(.55,H/900):Math.max(.5,W/640);ex=[s,0];ey=[0,s];E=[800,520]}else({ex,ey}=ulEixos(g,L,F));
+  st(ex[0],ex[1],ey[0],ey[1],A.x-ex[0]*E[0]-ey[0]*E[1],A.y-ex[1]*E[0]-ey[1]*E[1],w,h);if(m=="colecao")cv.classList.add("ulB");else cv.classList.add("ulB");
+  if(m=="v11"||m=="novas"){const D=ex[0]*ey[1]-ex[1]*ey[0],inv=p=>{const X=p.x-A.x,Y=p.y-A.y;return[190+(X*ey[1]-Y*ey[0])/D,350+(Y*ex[0]-X*ex[1])/D,0,0]},T=g.T.slice().sort((p,q)=>p.y-q.y);
+   const f=jeito=="eu"?[[1090,200,0,0],[1090,350,0,0],[1090,500,0,0]]:[inv(g.F[0]),[1090,350,0,0],inv(g.F[1])];lug=[-160,-90,1600,900,...inv(T[0]),190,350,0,0,...inv(T[1]),...f[0],...f[1],...f[2]]}
+  if(x.e.cv)q=t=>x.e.quadro(t);
+  else{const dv=await UL.dev(),r=Math.min(1,Math.max(Math.hypot(...ex),Math.hypot(...ey))*(devicePixelRatio||1));cv.width=Math.round(1600*Math.max(.5,r));cv.height=Math.round(900*Math.max(.5,r));const ctx=cv.getContext("webgpu");ctx.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});
+   q=t=>x.e.quadro(t,ctx.getCurrentTexture().createView(),null,lug)}}
+ return{cv,quadro:q}}
+/* toca do começo ao fim; UL.para() tira na hora */
+const ULT={v:0,raf:0,cv:null,x:null};
+function ulPara(){ULT.v++;cancelAnimationFrame(ULT.raf);ULT.raf=0;if(ULT.cv)ULT.cv.remove();ULT.cv=null;const x=ULT.x;ULT.x=null;if(x)ulLarga(x)}
+const ulPega=x=>{if(!x.uso++&&x.e.monta)x.e.monta(Math.max(0,x.k))},ulLarga=x=>{x.uso=Math.max(0,x.uso-1);if(!x.uso&&x.e.solta&&!x.morto)try{x.e.solta()}catch(e){}};
+async function ulRoda(x,d,u,en,al,fim){ulPara();const v=++ULT.v;ULT.x=x;ulPega(x);let P;const acaba=er=>{if(ULT.v!==v)return;ulPara();fim(er)};
+ try{P=await ulPalco(x,d,u,en,al);if(ULT.v!==v)return;await P.quadro(0)}catch(e){try{console.warn("ultra",x.id,e)}catch(_){}UL.RUIM.add(x.id);return acaba(1)}
+ if(ULT.v!==v)return;document.body.append(P.cv);ULT.cv=P.cv;const ini=d[0]=="colecao"?1.02:0,t0=performance.now();let ult=0,voo=0;
+ const passo=now=>{if(ULT.v!==v)return;const t=ini+Math.max(0,now-t0)/1000;if(t>=x.dur-.02)return acaba();ULT.raf=requestAnimationFrame(passo);
+  if(ult&&!x.e.ritmo(now-ult))UL.RUIM.add(x.id);ult=now;if(voo>1||x.morto)return;
+  voo++;try{Promise.resolve(P.quadro(t)).then(()=>voo--,()=>voo--)}catch(e){UL.RUIM.add(x.id);acaba(1)}};ULT.raf=requestAnimationFrame(passo)}
+{const _t=ufxTira;ufxTira=function(){ulPara();return _t.apply(this,arguments)}}
+{const _u=ufxUsuario;ufxUsuario=function(V,cod){const a=_u.apply(this,arguments);if(a&&!a.n)a.n=V.n;return a}}
+/* a ultimate no Ultra; se o motor não estiver pronto em 1,5 s (primeira vez, conexão lenta), toca a do Médio */
+{const _a=ufxAnima;ufxAnima=function(cod,a,al,fim){const so=UFXCAT[cod]&&UFXCAT[cod].ul,med=()=>so?fim():_a(cod,a,al,fim);if(!ULX[cod]||!UL.pode()||rvxLeve())return med();
+ const dono=UFXS.fim,vale=()=>UFXS.on&&UFXS.fim===dono;let foi=0;const plano=()=>{if(foi)return;foi=1;clearTimeout(tm);if(vale())med()},tm=setTimeout(plano,1500);
+ if(cod=="eren3")ULT.er={gid:G.gid,i:a.u,t:G.t};const eu=ulRet(a.u);let z=cod=="ar3"&&eu&&eu.x>innerWidth/2&&innerWidth>innerHeight?1:ulZ(cod,a);/* Gogeta: o feixe muda com a Essência gasta; se o tamanho certo não estiver pronto, usa o maior */
+ if(cod=="gg3"&&z!=6&&!UL.agora("gogeta","gg",z)&&UL.agora("gogeta","gg",6)){ulMotor(cod,z).catch(()=>{});z=6}
+ ulMotor(cod,z).then(x=>{if(foi)return;foi=1;clearTimeout(tm);if(vale())ulRoda(x,ULX[cod],a.u,al.en,al.al,er=>{if(er&&vale()&&!so)_a(cod,a,al,fim);else fim()})},plano)}}
+/* Eren vira titã e volta à forma humana: animação depois do vídeo, sem quadro */
+function ulEren(i,tita,gid){try{if(!UL.pode()||rvxLeve()||!ufxOk()||UFXS.on||G.gid!==gid||!G.u[i]||!G.u[i].alive)return;if(tita&&ULT.er&&ULT.er.gid===gid&&ULT.er.i===i&&G.t-ULT.er.t<=1)return;/* o Tatakae! acabou de mostrar a transformação */
+ const cod=tita?"eren3":"erVolta";let foi=0;const tm=setTimeout(()=>{foi=1},900);ulMotor(cod).then(x=>{clearTimeout(tm);if(foi||UFXS.on||G.gid!==gid||G.scr!="p")return;UFXS.on=1;G.holdT=Math.max(G.holdT||0,Date.now()+20000);
+  UFXS.fim=()=>{if(!UFXS.on)return;UFXS.on=0;UFXS.fim=null;ufxTira();G.holdT=Math.min(G.holdT||0,Date.now()+600);if(G.bot&&G.cur==1&&typeof botPlay=="function")setTimeout(botPlay,700)};ulRoda(x,ULX[cod],i,[],[],()=>UFXS.fim&&UFXS.fim())},()=>{})}catch(e){}}
+/* ---- buffs, debuffs e marcas ---- cada um no seu canvas, com o rosto de verdade; no mesmo retrato, um depois do outro */
+const ULST=new Set("REFL IMORT INV LIM RESIST ANUL ESQ CDAN ARM BAR RD INVIS INVEST AURA RAIVA DESC ACEL TRD TROC REVV REGEN CURA CRIT KARMA BYAK JSELO MARC RAJ CAOS SCOUT TOON FNOVA IKAZ CHIB ALVO HEMO EXEC HER NVP PARM KDESP LVRD TITA SACN ERESP ERTK HGFUM ZKMAS TUFR BJRD CARGA CARGA_X CTRL ATORD SOBR SANG EXAU FRAG BKI ANTIB BCURA DREN PROV DILAC EXP PARAL PAVOR RESTR DESTR PURIF IMUN".split(" "));
+const ULS={L:[],raf:0,ult:0};
+const ulSt=k=>UL.pode()&&!G.sim&&!rvxLeve()&&ULST.has(k)&&UL.agora("status",k)||null;
+function ulPede(k){if(UL.pode()&&ULST.has(k))UL.motor("status",k,0,...(ULTAM[0]<1600?[448,448]:[640,640])).catch(()=>{})}
+function ulStatus(i,k,depois){const x=ulSt(k);if(!x){ulPede(k);return false}const r=ulRosto(i);if(!r||!r.img)return false;const fila=ULS.L.filter(e=>e.i===i);if(fila.length>2)return true;
+ const e={i,k,x,gid:G.gid,t0:0,cv:null};ULS.L.push(e);ulPega(x);
+ const src=(r.img.currentSrc||r.img.src)+(r.c?"#"+r.c.map(Math.round):"");UL.um("rosto:"+src,()=>createImageBitmap(r.img,...(r.c||[]),{resizeWidth:256,resizeHeight:256,resizeQuality:"high"})).then(b=>x.e.rosto(b,src)).then(async bg=>{const dv=await UL.dev();e.bg=bg;const cv=document.createElement("canvas");cv.className="ulS";cv.setAttribute("aria-hidden","true");const c=ulCx(r),n=Math.round(Math.min(640,c*Math.min(2,devicePixelRatio||1)));cv.width=cv.height=n;e.ctx=cv.getContext("webgpu");e.ctx.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});e.cv=cv},()=>{e.fora=1;if(depois)depois()});
+ if(!ULS.raf){ULS.ult=0;ULS.raf=requestAnimationFrame(ulStPasso)}return true}
+/* o retrato do efeito tem 252 dos 760 px do quadro; no PC, onde a foto é pequena, ele cresce um pouco */
+const ulCx=r=>Math.max(r.w,Math.min(88,innerHeight*.115))*760/252;
+function ulStPasso(now){const dt=ULS.ult?now-ULS.ult:0;ULS.ult=now;const vez=new Map();
+ ULS.L=ULS.L.filter(e=>{const sai=()=>{if(e.cv)e.cv.remove();ulLarga(e.x);return false};if(e.fora||e.x.morto||e.gid!==G.gid||G.scr!="p"||document.hidden)return sai();
+  const ant=vez.get(e.i);if(!ant)vez.set(e.i,e);if(!e.bg||!e.cv)return true;
+  if(!e.t0){if(ant&&(!ant.t0||now-ant.t0<1350))return true;if(ant)ant.corta=ant.corta||now;const r=ulRosto(e.i);if(!r)return sai();const c=ulCx(r);e.cv.style.cssText="left:"+(r.x-c/2)+"px;top:"+(r.y-c/2)+"px;width:"+c+"px;height:"+c+"px";document.body.append(e.cv);e.t0=now}
+  const t=(now-e.t0)/1000;if(t>=e.x.dur-.02)return sai();if(e.corta){const o=1-(now-e.corta)/240;if(o<=0)return sai();e.cv.style.opacity=o}
+  if((e.voo||0)<2){e.voo=(e.voo||0)+1;const f=()=>{e.voo--};try{e.x.e.quadro(t,e.ctx.getCurrentTexture().createView(),e.bg).then(f,f)}catch(er){return sai()}}return true});
+ if(dt&&ULS.L.length&&!ULS.L[0].x.e.ritmo(dt))UL.RUIM.add(ULS.L[0].x.id);
+ ULS.raf=ULS.L.length?requestAnimationFrame(ulStPasso):0}
+{const _c=cxStatus;cxStatus=function(i,k){return ulStatus(i,k,()=>_c(i,k))||_c(i,k)}}
+{const _a=atdAtordoa;atdAtordoa=function(i,n,o){const c=rvxCard(i);if(!(c&&c.classList.contains("atOn"))&&ulStatus(i,"ATORD",()=>_a(i,n,o))){rvxPulsa(rvxIcone(i,"ATORD"),1.6);setTimeout(()=>{if(G.u[i]&&G.u[i].alive&&has(G.u[i],"ATORD"))atdLiga(i)},2500);return}return _a(i,n,o)}}
+{const _a=ctAplica;ctAplica=function(i,n){if(ulStatus(i,"CTRL",()=>_a(i,n))){ctPre();rvxPulsa(rvxIcone(i,"CTRL"),1.6);setTimeout(()=>{if(G.u[i]&&G.u[i].alive&&has(G.u[i],"CTRL"))ctLiga(i)},2400);return}return _a(i,n)}}
+{const _a=bmbAplica;bmbAplica=function(i,n){if(ulStatus(i,"CARGA",()=>_a(i,n))){rvxPulsa(rvxIcone(i,"CARGA"),1.6);return}return _a(i,n)}}
+{const _a=bmbExplode;bmbExplode=function(i,d,viz,at){if(ulStatus(i,"CARGA_X",()=>_a(i,d,viz,at))){const c=rvxCard(i);if(c)c.classList.remove("bUrg");setTimeout(()=>{bmbPop(i,"-"+d);(viz||[]).forEach((v,k)=>setTimeout(()=>bmbPop(v[0],"-"+v[1]),150+k*90));if(at)setTimeout(()=>atdAtordoa(i,at,{semPancada:1}),900)},420);return}return _a(i,d,viz,at)}}
+/* ---- Zonas ---- o cenário fica aberto enquanto a Zona durar, com os seis retratos nos lugares de verdade */
+const ULZN={kf:"zkf",gi:"zgi",zk:"zzk",sy:"zsy"};
+{const _z=cxZLoop;cxZLoop=function(k){const z=ZFX.at[k],cv=z&&z.L[0].querySelector("canvas");if(!cv||cv.__cx||cv.__ul)return;if(!UL.pode()||rvxLeve())return _z(k);
+ cv.__ul=1;const aberta=!!z.L[0].dataset.s,dono=z.i;let foi=0;const med=()=>{if(foi==2)return;const novo=foi?document.createElement("canvas"):cv;foi=2;clearTimeout(tm);if(!cv.isConnected)return;if(novo!==cv){novo.className="zfxSyC";cv.replaceWith(novo)}cv.__ul=0;_z(k)},tm=setTimeout(med,1200);
+ UL.motor("v11",ULZN[k],0,1280,720).then(async x=>{if(foi)return;const dv=await UL.dev();if(foi)return;foi=1;clearTimeout(tm);if(!cv.isConnected)return;ulPega(x);let W=0,H=0,lug=null,ul=0,ult=0,voo=0;const ctx=cv.getContext("webgpu");ctx.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});
+  const t0=performance.now()-(aberta?4000:0),conta=()=>{if(innerWidth!==W||innerHeight!==H){W=innerWidth;H=innerHeight;const r=Math.min(1,Math.sqrt(921600/(W*H*(devicePixelRatio||1)**2)))*(devicePixelRatio||1);cv.width=Math.max(2,Math.round(W*r));cv.height=Math.max(2,Math.round(H*r));x.e.tam(cv.width,cv.height)}
+   const s=Math.max(W/1280,H/720),kw=W/s,kh=H/s,kx=640-kw/2,ky=360-kh/2,u=G.u[dono];if(!u)return;const P=t=>G.u.map((v,i)=>i).filter(i=>G.u[i].s===t&&i!==dono).map(ulRet).filter(Boolean).sort((a,b)=>a.y-b.y||a.x-b.x).map(p=>[p.x/s+kx,p.y/s+ky,0,0]),o=ulRet(dono);if(!o)return;const S=[o.x/s+kx,o.y/s+ky,0,0],A=P(u.s),E=P(1-u.s),F=E.length?E:[[1090,350,0,0]];
+   lug=[kx,ky,kw,kh,...(A[0]||S),...S,...(A[1]||A[0]||S),...F[0],...(F[1]||F[0]),...(F[2]||F[1]||F[0])]};
+  const sai=()=>ulLarga(x),passo=now=>{if(!cv.isConnected)return sai();if(x.morto||UL.RUIM.has(x.id)){sai();return med()}requestAnimationFrame(passo);if(now-ul>400){ul=now;try{conta()}catch(e){}}if(!lug)return;if(ult&&!x.e.ritmo(now-ult))UL.RUIM.add(x.id);ult=now;if(voo>1)return;voo++;const f=()=>{voo--};
+   try{x.e.quadro((now-t0)/1000%900,ctx.getCurrentTexture().createView(),null,lug).then(f,f)}catch(e){UL.RUIM.add(x.id)}};requestAnimationFrame(passo)},med)}}
+/* ---- preparo ---- no começo da partida, com calma: ultimates e Zonas de quem está em campo, depois os efeitos que os kits citam */
+const ULP={gid:null};
+function ulPrepara(){if(!UL.pode()||rvxLeve()||G.sim||G.scr!="p"||ULP.gid===G.gid)return;const gid=ULP.gid=G.gid,cs=[...new Set(G.u.map(u=>u.c))],F=[],por=f=>F.push(f),querem=new Set();
+ const ult=(cod,z)=>{const d=ULX[cod];if(!d)return;querem.add(d[0]+":"+d[1]+":"+(z||0));por(()=>ulMotor(cod,z))};
+ cs.forEach(c=>{Object.keys(UFXCOD).concat(Object.keys(ULSO)).forEach(k=>{if(k.split("|")[0]===c){const cod=UFXCOD[k]||ULSO[k];ult(cod,cod=="gg3"?6:0)}});({g2:["g2R"],tu:["tuR"],eren:["erVolta"],madoka:["mdR","mdD"],sayaka:["sayT"]}[c]||[]).forEach(x=>ult(x));
+  const z={kf:"zkf",gi:"zgi",zeke:"zzk",sayaka:"zsy"}[c];if(z){querem.add("v11:"+z+":0");por(()=>UL.motor("v11",z,0,1280,720))}});
+ const ST=[];let tx="";cs.forEach(c=>{const K=C[c];tx+=JSON.stringify([(K.sk||[]).map(s=>[s.t,s.t2]),K.ps&&K.ps.t,K.ps2&&K.ps2.t])});tx=tx.toUpperCase();ULST.forEach(k=>{const n=typeof NM!="undefined"&&NM[k];if(k=="CARGA_X"?tx.includes("CARGA EXPLOSIVA"):n&&tx.includes(String(n).toUpperCase()))ST.push(()=>UL.motor("status",k,0,...(ULTAM[0]<1600?[448,448]:[640,640])))});for(let i=1;ST.length;i+=3)F.splice(i,0,...ST.splice(0,2));/* intercala: os buffs aparecem o tempo todo e são leves */
+ for(const [id,p] of UL.MOT)if(!id.startsWith("status:")&&!querem.has(id)&&p.x&&!p.x.uso){UL.MOT.delete(id);try{p.x.e.dispose()}catch(e){}}
+ const livre=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):setTimeout(f,120);
+ (function vai(){if(ULP.gid!==gid||G.gid!==gid||!UL.pode()||!F.length)return;const f=F.shift();Promise.resolve().then(f).catch(()=>{}).then(()=>livre(vai))})()}
+{const _z=zaCheck;zaCheck=function(){const r=_z.apply(this,arguments);try{ulPrepara()}catch(e){}return r}}
+/* confere já ao abrir se o aparelho libera a placa, para a opção Gráfico dizer a verdade */
+function ulConfere(){const p=()=>document.querySelectorAll(".gfxr").forEach(gfxPinta);if(window.GFX==="ultra"&&navigator.gpu)UL.dev().then(p,p);else p()}
+setTimeout(ulConfere,0);
+const ULAR={"js":"media/1897a0d974511ac82c533721470bafd7.js","maria":"media/b77889f2ab331bb564c483d4c9c1375b.json","cell":"media/8c02ff615863fffad790f8a18feeab7f.json","konoha":"media/a05149848424360137581de0a0e1f775.json","carth":"media/4d6736a549a81c0b04fb9ace1e895bb3.json","aincrad":"media/3f2c62657df8f0efa58522203b1a6294.json","makai":"media/cdacb88f5b364c3d5db8ceffaa61b6e3.json"};
+/* ===== a224: campos com clima e destruição (Gráfico Ultra) =====
+   Só visual: o clima troca a cada 6 turnos ou 20% do HP dos dois times em dano, o campo se quebra conforme o dano entra
+   (cura não conserta) e, quando a regra do campo age, ele reage. No Médio e no Leve fica a imagem parada de sempre. */
+const AR={a:null,cv:null,k:"",id:null,t:0,dano:0,vis:0,hpt:600,hp:[],esc:1,med:[],pul:0,voo:0,ri:-9e9,lado:0,cl:-1,vez:0,t0:0,ult:0,desde:0,ruim:{},lento:0};
+try{if(localStorage.getItem("ul_ar"))AR.lento=1}catch(e){}
+const ARNT=["noite","viol","temp","chuva","silencio","nevoa","julg"];/* climas em que a arte já é escura: o véu alivia */
+const arPode=()=>!AR.lento&&G.scr=="p"&&!!ULAR[G.cf]&&!AR.ruim[G.cf]&&UL.pode()&&!rvxLeve();
+const arAgora=()=>(performance.now()-AR.t0)/1000+7,arDes=()=>Math.min(1,AR.vis/(AR.hpt*.5))**.8;/* metade do HP dos dois times em dano = campo todo destruído */
+const arMeu=()=>G.online&&G.me===1?1:0,arLado=s=>s===arMeu()?0:1;/* o jogador joga sempre pelo lado esquerdo */
+/* dano da partida até agora: soma o HP que cada um perdeu; guardado na aba para recarregar a página não consertar o campo */
+function arConta(){const id=String(G.gid||""),U=G.u||[];
+ if(AR.id!==id||G.t+1<AR.t){let v=null;try{v=JSON.parse(sessionStorage.getItem("ul_ar")||"null")}catch(e){}const m=v&&id&&v.id===id&&v.t<=G.t+1;
+  AR.id=id;AR.dano=AR.vis=m?v.d:0;AR.hpt=m?v.h:Math.max(1,U.reduce((a,x)=>a+(x.sb?0:x.mx||0),0));AR.hp=[];AR.novo=1}
+ AR.t=G.t;let mudou=0;U.forEach((x,i)=>{if(x.sb)return;const a=AR.hp[i],h=Math.max(0,x.hp||0);if(a!=null&&h<a){AR.dano+=a-h;mudou=1}AR.hp[i]=h});
+ if(mudou)try{sessionStorage.setItem("ul_ar",JSON.stringify({id,t:G.t,d:AR.dano,h:AR.hpt}))}catch(e){}}
+const arClima=()=>Math.min(ANIMAR.ARENAS[AR.k].ordem.length-1,Math.floor(Math.max(0,G.t-1)/6+AR.vis/(AR.hpt*.2)));
+function arSegue(dur){if(!AR.a)return;const i=arClima();if(i===AR.cl)return;AR.cl=i;const k=ANIMAR.ARENAS[AR.k].ordem[i];AR.a.clima(k,arAgora(),dur);AR.veu.classList.toggle("nt",ARNT.includes(k))}
+function arGolpe(n,s){arConta();const v=Math.min(AR.dano,AR.vis+n);if(!AR.a){AR.vis=v;return}AR.vis=v;AR.a.golpe(arAgora(),arDes(),arLado(s),Math.min(1.4,.25+n/45));arSegue(5)}
+/* a regra do campo agiu: uma reação por vez */
+function arReage(cf,s){if(!AR.a||AR.k!==cf||G.cf!==cf)return;const A=ANIMAR.ARENAS[cf];if(!A.reacao||performance.now()-AR.ri<(A.dur||3)*1000)return;AR.lado=arLado(s);AR.ri=performance.now()}
+function arTam(){const W=innerWidth,H=innerHeight,k=Math.min(devicePixelRatio||1,1920/Math.max(W,H))*AR.esc,w=Math.max(320,Math.round(W*k)),h=Math.max(180,Math.round(H*k));if(AR.cv&&(AR.cv.width!==w||AR.cv.height!==h)){AR.cv.width=w;AR.cv.height=h}}
+function arFecha(){AR.vez++;AR.k="";const a=AR.a,cv=AR.cv,v=AR.veu;AR.a=AR.cv=AR.veu=null;document.body.classList.remove("arOn");if(cv)cv.remove();if(v)v.remove();if(a)try{a.fim()}catch(e){}}
+async function arAbre(){const k=G.cf,v=++AR.vez;AR.k=k;
+ try{if(!window.ANIMAR)await UL.um("js:arenas",()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=ULAR.js;s.onload=ok;s.onerror=()=>{s.remove();no(Error("arenas"))};document.head.append(s)}));
+  const [d,D]=await Promise.all([UL.dev(),fetch(ULAR[k]).then(r=>{if(!r.ok)throw Error("mídia "+r.status);return r.json()})]);if(v!==AR.vez)return;
+  const cv=document.createElement("canvas"),ve=document.createElement("div");cv.id="arC";ve.id="arV";cv.setAttribute("aria-hidden","true");AR.cv=cv;AR.esc=Math.min(innerWidth,innerHeight)<560?.8:1;arTam();
+  arConta();const i=arClima(),a=await ANIMAR.arena(d,cv,D,k,ANIMAR.ARENAS[k].ordem[i]);if(v!==AR.vez){a.fim();return}
+  Object.assign(AR,{a,veu:ve,cl:i,t0:performance.now(),ri:-9e9,med:[],pul:0,voo:0,ult:0,desde:performance.now()+6000});ve.classList.toggle("nt",ARNT.includes(ANIMAR.ARENAS[k].ordem[i]));
+  a.golpe(-99,arDes(),0,0);d.lost.then(()=>{if(AR.a===a)arFecha()});document.body.append(cv,ve);a.quadro(arAgora(),-1,0);requestAnimationFrame(()=>{if(AR.a===a)document.body.classList.add("arOn")});requestAnimationFrame(arLaco)
+ }catch(e){if(v!==AR.vez)return;AR.ruim[k]=1;try{console.warn("ultra campo",k,e)}catch(_){}arFecha()}}
+function arLaco(now){if(!AR.a)return;requestAnimationFrame(arLaco);const dt=AR.ult?now-AR.ult:0;AR.ult=now;if(AR.voo>1||G.g2v)return;/* o vídeo da ultimate cobre a tela */
+ /* se o aparelho não acompanha, a arena baixa a resolução; se nem assim, volta a imagem parada */
+ if(now>AR.desde&&dt>0&&dt<250&&!ULT.raf&&AR.med.push(dt)>=45){const m=AR.med.sort((a,b)=>a-b)[22];AR.med=[];AR.pul=m>19.5?AR.pul+1:0;
+  if(AR.pul>1){AR.pul=0;if(AR.esc>.45){AR.esc*=.8;arTam()}else if(m>45){AR.lento=1;try{localStorage.setItem("ul_ar","1")}catch(e){}return arFecha()}}}
+ const q=(now-AR.ri)/1000,G_=ANIMAR.ARENAS[AR.k],a=AR.a,f=()=>{if(AR.a===a)AR.voo--};try{a.quadro(arAgora(),q>=0&&q<(G_.dur||3)?q:-1,AR.lado);AR.voo++;a.device.queue.onSubmittedWorkDone().then(f,f)}catch(e){AR.ruim[AR.k]=1;arFecha()}}
+function arTick(){try{if(!arPode()){if(AR.k)arFecha();return}if(AR.k!==G.cf){if(AR.k)arFecha();arAbre();return}
+ arConta();if(!AR.a)return;if(AR.novo){AR.novo=0;AR.a.golpe(arAgora(),arDes(),0,0);AR.cl=-1;arSegue(2)}
+ if(AR.vis<AR.dano&&Date.now()>RVXTL+500&&!G.g2v&&!UFXS.on){const n=AR.dano-AR.vis;AR.vis=AR.dano;AR.a.golpe(arAgora(),arDes(),0,Math.min(.6,n/90))}arSegue(5)}catch(e){try{console.warn("ultra campo",e)}catch(_){}}}
+if(typeof document!="undefined"&&document.body){setInterval(arTick,400);addEventListener("resize",arTam)}
+{const _d=RVXF.dano,_p=RVXF.pinga,_q=RVXF.derrota,lado=e=>G.u[e.i]?G.u[e.i].s:1;
+ RVXF.dano=e=>{if(e.n>0)arGolpe(e.n,lado(e));return _d(e)};
+ RVXF.pinga=e=>{if(e.n>0&&!e.mx)arGolpe(e.n,lado(e));return _p(e)};
+ RVXF.derrota=e=>{const s=lado(e);arReage("konoha",s);arReage("aincrad",s);return _q(e)}}
+/* Muralha Maria: o começo do turno tira HP máximo; a reação espera os efeitos do turno que acabou */
+{const _b=begin0,tira=()=>G.u.reduce((a,x)=>a+(x.mrP||0),0);begin0=function(){if(G.sim||G.cf!="maria")return _b.apply(this,arguments);const s=G.cur,a=tira(),r=_b.apply(this,arguments);if(tira()>a)setTimeout(()=>setTimeout(()=>arReage("maria",s),Math.min(9000,Math.max(0,RVXTL-Date.now()-300))),80);return r}}
+{const _r=run;run=function(){const s=G.cur,n=!G.sim&&G.cf=="makai"?G.q.filter(a=>fk(a.u)>0).length:0,r=_r.apply(this,arguments);if(n)setTimeout(()=>arReage("makai",s),60);return r}}
+{const _p=pick;pick=function(u,i){try{if(!G.sim&&cfBloq(u,C[u.c].sk[i]))arReage("carth",u.s)}catch(e){}return _p.apply(this,arguments)}}
+const PVM3={"js":"media/2859588b1f9f44e8a4332406e16b7654.js","img":"media/0a5a362beca1780be79275406728e836.json","par":{"torre":"media/56e7344604555a0685cd3d9599007df3.jpg","boss":"media/32fd6643e251b518c45079a7e79b9497.jpg","portao":"media/7cdf030615cce240f628cf9bd07da7c3.jpg","mascara":"media/66b580f46dd9947934a28a52869e1c3d.jpg","sobre":"media/69abacb330cdd4b9548bfdc190faa844.jpg","mut":"media/22d40f8ba4656fc2b3695918781d6c15.jpg","dia":"media/4958ffcaf27a737ebb94f05c7cf11816.jpg","sorteio":"media/725d644f0b4196ae274291d168e23f90.jpg","espelho":"media/e0e2cf20567ed8be5a83097517ecb9da.jpg"}};
+/* ===== a225: lobbies novos do Modo PvE ===== cenas e interface num arquivo à parte (window.PV3), que só baixa ao abrir um modo.
+   No Ultra a cena é 3D; no Médio, no Leve ou sem WebGPU, a mesma tela usa a imagem parada. Se o arquivo não carregar, vale a tela antiga. */
+const PV3L={ruim:0,gpu:{},pega:null},pv3=()=>window.PV3&&window.PV3.modo?window.PV3:null;
+const pv3Tx=t=>String(t).replace(/\bbots\b/g,"adversários").replace(/\bbot\b/g,"adversário").replace(/\bBots\b/g,"Adversários").replace(/\bBot\b/g,"Adversário");
+const pv3Time=()=>{try{const v=JSON.parse(localStorage.getItem("za_pve_time")||"null");return Array.isArray(v)&&v.length===4&&v.every(k=>k&&C[k])?v:null}catch(e){return null}};
+/* o que a tela antiga mostrava (recorde, recompensa e botões) vem da mesma função */
+function pv3Dados(m,H){const f=()=>{const v=pv3();if(v)v.atualiza()};f.dados=1;const D=pvCartao(m,H,f);return{rec:pv3Tx(D.rec),pr:pv3Tx(D.pr),bt:D.bt.map(b=>[pv3Tx(b[0]),b[1],b[2]])}}
+/* resultado conferido no servidor: os textos e prêmios de sempre, com a abertura do modo no lugar das cartas */
+function pv3Resultado(p){let X=null;PV3L.pega=P=>{X=P};try{pv3Res(p)}finally{PV3L.pega=null}if(!X)return{itens:[],painel(){}};
+ const I=X.itens||[],R=X.res||{},xp=(p.xp&&p.xp.ganho)||0;return{titulo:X.titulo,xp,itens:I,feitos:(R.feitos||[]).filter(f=>!/EXP/.test(f[1])).map(f=>[pv3Tx(f[0]),pv3Tx(f[1])]),
+  painel(){cerAbre(Object.assign({},X,{itens:p.estado==="v"&&I.length?[]:I,res:Object.assign({},R,{titulo:pv3Tx(R.titulo||""),feitos:(R.feitos||[]).map(f=>[pv3Tx(f[0]),pv3Tx(f[1]),f[2]]),nota:(R.nota||[]).map(pv3Tx),botoes:(R.botoes||[]).map(b=>[pv3Tx(b[0]),b[1]])})}))}}}
+const PV3A={img:k=>IMG[k]||"",nome:k=>shn(k),esc:t=>escH(String(t==null?"":t)),num:v=>fnum(v),leve:()=>cerLeve(),ultra:()=>UL.pode()&&!cerLeve(),dev:()=>UL.dev(),ruim:PV3L.gpu,nomes:PVN,icones:PVIC,
+ elenco:()=>ROS.filter(k=>C[k]&&IMG[k+"_f"]),hub:()=>PVE.hub,conta:()=>pvOn(),fora:()=>G.scr!=="pve",dados:pv3Dados,campo:pvCampo,regraIcone:r=>PVREG[r]||"ui_coroa",meuTime:pv3Time,vis:it=>cerVis(it),equipado:cerEquipado,equipavel:cerEquipavel,equipa:cerEquipa,resultado:pv3Resultado,
+ aviso:()=>!pvOn()?"<b>Entre com a sua conta.</b> No Modo PvE, os recordes e as recompensas ficam guardados no servidor.":PVE.erro==="desligado"?"O Modo PvE está desligado agora.":PVE.erro?"Modo PvE indisponível agora. Confira a conexão e abra de novo.":"Carregando…",
+ como:m=>({regras:(PVC[m]||[]).map(pv3Tx),maestria:"Maestria em toda luta: "+PVMX.vit+" na vitória, "+PVMX.der+" na derrota, +"+PVMX.mvp+" para o MVP e +"+PVMX.svp+" para o SVP."+(PVRKD[m]?" O ranking mostra os 100 primeiros que completaram; a posição não muda as recompensas.":"")}),
+ som:q=>{if(q==="sai")try{sfx(CERSOM.vira)}catch(e){}},
+ async carrega(){if(!pvOn())return;try{await pvReenvia()}catch(e){}await pvHubLer();for(let i=0;i<40&&PVE.em;i++)await new Promise(r=>setTimeout(r,250))},
+ sai:m=>{MSUB="dsf";MSEL=Math.max(0,PVMS.indexOf(m));showMenu()},troca:m=>showDesafios(m)};
+{const _s=showDesafios,velha=(m,res)=>{_s(m);if(res){delete res._p3;setTimeout(()=>pvResultado(res),250)}};
+ showDesafios=function(m){m=m||PVE.modo;if(!PVN[m]||PV3L.ruim)return _s.apply(this,arguments);PVE.modo=m;G.scr="pve";MSUB=null;
+  const F=PVE.fim,r=F&&F.st==="ok"&&F.r&&F.r.pve,v=pv3();let res=null;if(r&&!F.p3&&r.modo===m){F.p3=1;F.visto=1;r._p3=1;res=r}
+  if(v&&v.modo===m&&!res){(async()=>{await PV3A.carrega();if(pv3())pv3().atualiza()})();return}
+  if(!v||!document.querySelector(".p3pg #pv3")){const w=pgShell(PVN[m],"msn dsfn p3pg");const h=mk("div","p3host");w.append(h);PV3A.host=h;zHud()}
+  const t=PV3L.n=(PV3L.n||0)+1,vai=()=>{if(t===PV3L.n&&G.scr==="pve"&&PV3A.host.isConnected)window.PV3.abre(Object.assign({midia:PVM3},PV3A),m,res).catch(e=>{try{console.warn("lobby",e)}catch(_){}PV3L.ruim=1;window.PV3.fecha();if(G.scr==="pve")velha(m,res)})};
+  if(window.PV3)return vai();
+  UL.um("js:pve",()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=PVM3.js;s.onload=ok;s.onerror=()=>{s.remove();no(Error("lobby"))};document.head.append(s)})).then(vai,()=>{if(t===PV3L.n&&G.scr==="pve"){PV3L.ruim=1;velha(m,res)}})}}
+{const _c=cerAbre;cerAbre=function(P){if(PV3L.pega)return PV3L.pega(P);return _c.apply(this,arguments)}}
+const TFM={"js":"media/a054af397ddb5295ec7ece555f8d0120.js"};
+const MNM={"js":"media/cc5544a9a4f118bae598c8d67528ca08.js","cartas":["media/f7fc75c541d23c5e861fa175301d9b14.webp","media/4bcebd4aa2f580dbeaae2f249d040b0b.webp","media/c8448239cb0e7430c0261cb3f18d0c04.webp","media/442947138f1070e273fd23016a8c3e65.webp","media/f3ba69d75839ce7ed635fd38ce750600.webp","media/91b994f68134b5b1aecf2768aea6a1ee.webp","media/c5522e67519a77d4bd59d6b632c6e933.webp","media/d5d403d0ecc599e336f34ff4bab74129.webp","media/0af3f9e61f97dbfbbe18ae69cc9a1b67.webp","media/ecc8413ca4206700d1890587b904f053.webp","media/18a8f91ce4762ba322f50fd11031a92e.webp","media/93ae01375d4efd1c1fec0caf1e43563b.webp","media/c959978cd576c552ad3ea548755b1f7c.webp","media/2022b063d5ec9523c3e2caa1e4b66abd.webp","media/821c80adb65762e93cd092c6d0d40d59.webp","media/b104ea97ec8477a929c578d86a28f426.webp","media/9020bc767d4e044b0eaaa1daf64ea45e.webp"],"portal":["media/02f831bfa09f8198263f5a89dae60c9c.webp","media/9b439c73c76663884f1080ebc1181276.webp","media/45ccb2f0c076b2cbe07fb420eeb72c0d.webp","media/2fb32862bb734a1bb6327ca62580ee4c.webp","media/47a87e77070d380c42bdc1350076a7ae.webp","media/fb81cbd8fffba298f3581f03fb0ac9cb.webp","media/78794cfb7fddea88eb405a44bd68b862.webp","media/9b05f1791d3c8e24b62a95b50a1cc5a7.webp","media/dfdfee3034136ccfc14d8ff7bc122f32.webp","media/a0ae77453a0a3b078880f8be279b62f9.webp"],"par":{"5":"media/bff08726356d63902339c40d450982f3.webp","geral":"media/69640e362efd2bca4b5eba83d4321c01.webp","3":"media/3d20de6c8066c955e5df9979eaf6d836.webp","j4":"media/6c04b6184cacdb8edd20755dde1ab2a2.webp","9":"media/27f71dba2e35fd44ae8bb6b2fbc907d0.webp","j-1":"media/481d2015e121ac048f33805a653e197b.webp","0":"media/11931b46b16e49118dcd4e334416e2e2.webp","j3":"media/97497abfa701690eea806f7c85006086.webp","j1":"media/e02f3cab6395fdd1e2b80c1878e4fff2.webp","6":"media/fb08c9347946befd67c8edd4a7604a90.webp","t2":"media/a1fc9d58dd94ccf78534d668c07afe5c.webp","7":"media/94df9fa16a159fc3f315262bac8d43a2.webp","4":"media/2d06a0b6ca6851d5bd64763df79995a4.webp","j2":"media/c8395ea1e306e99b98d232c52c08a3b5.webp","13":"media/eaf27e89d3654bac61c65e3eb024e5a5.webp","12":"media/38ec2824666c5db41a92be8f25379b50.webp","1":"media/159abf83d85cf5eb6b7b9bd5eb894fa5.webp","10":"media/fa23fd4f4578b13da5484e2b329a0c4e.webp","11":"media/ac2856ea0a1fe33b03369628a8488942.webp","8":"media/14d78758626fdd8dc2a6fdaee527b840.webp","2":"media/837f4c6c99e83d0e9e7f6a2982db9f37.webp","j0":"media/753994d822e8a65a531b659f59161f42.webp"}};
+/* ===== a230: menu principal, Jogar e lista do Modo PvE no desenho novo (Cinema) =====
+   Itens, textos, ícones e ações continuam vindo do IT do showMenu. A imagem parada aparece na hora; no Ultra, o cenário 3D baixa depois e entra por cima.
+   O tema "Legado" não passa por aqui. */
+/* TEMAS DO MENU: um por collab. n = número do tema no mundo.js (céu, estampas e peças), cartas = as que giram na praça (posições em MNM.cartas), foto = imagem parada */
+const MNTEMAS={padrao:{n:0,cartas:[0,1,2,3,4,5,6,7,8,9,10,11]},labirinto:{n:2,cartas:[12,13,14,15,16],foto:"t2"}};
+/* a collab que está no ar: a primeira do COLLAB com tema e ainda sem passar da data final ("DD/MM/AAAA", vale até o fim do dia) */
+const mnCollab=(hj=new Date())=>COLLAB.find(c=>c.tema&&MNTEMAS[c.tema]&&(!c.ate||(()=>{const[d,m,a]=c.ate.split("/");return hj<new Date(+a,m-1,+d+1)})()))||null;
+const telasCalmas=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,telasUltra=()=>{try{return UL.pode()&&!telasCalmas()}catch(e){return false}};
+/* a placa do jogo; no modo de compatibilidade as telas novas ficam com a imagem parada */
+const telasPlaca=async()=>{const d=await UL.dev();if(UL.compat())throw Error("modo de compatibilidade");return d};
+const telasScript=(n,src)=>UL.um("js:"+n,()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(Error("arquivo "+n))};document.head.append(s)}));
+const MN={IT:[],lug:[],el:null,cena:null,abrindo:0,ruim:0,sai:0,v:0};
+const mnLugar=(it,i)=>{const ic=it[4];if(MSUB=="dsf")return ic=="bk"?{l:"geral",c:[.95,.35,.6]}:{l:7+i};
+ if(MSUB=="play"||MSUB=="off")return{l:"jogar",...({off:{im:0,c:[1,.72,.3]},gl:{im:1,c:[.2,.95,.7]},ui_pve_desafios:{im:2,c:[.62,.42,1]},dr:{im:3,c:[1,.45,.3]},tr:{im:4,c:[.3,.9,.6]}}[ic]||{im:-1,c:[.9,.4,.5]})};
+ return{l:{jg:0,nw:1,pe:2,iv:3,pa:4,km:5,op:6}[ic]||0}};
+const MNCOR=[[.16,.95,.6],[1,.66,.2],[.62,.4,1],[1,.56,.2],[.25,.95,.55],[.25,.7,1],[.46,.52,1],[.34,.48,1],[1,.26,.07],[1,.12,.34],[.22,1,.34],[1,.66,.16],[.12,.6,1],[.12,.9,.95]];
+const mnRgb=(o,tm)=>"rgb("+(o.c||(o.l===0&&tm?[1,.24,.55]:MNCOR[o.l])).map(x=>Math.round(255*Math.min(1,x*.8+.2)))+")";
+function mnFundo(){let f=MN.fundo;if(!f){f=MN.fundo=mk("div","","<div id='mnFoto'></div><canvas id='mnMundo'></canvas><div id='mnVeu'></div>");f.id="mnFundo";f.setAttribute("aria-hidden","true")}return f}
+function mnFoto(){const o=MN.lug[MSEL],c=mnCollab(),tm=c&&MNTEMAS[c.tema];let k=o.l=="jogar"?"j"+Math.max(-1,o.im):String(o.l);if(tm&&tm.foto&&MSUB!="dsf")k=tm.foto;
+ const cx=mnFundo().firstChild;let i=cx.querySelector('[data-k="'+k+'"]');if(!i){i=new Image;i.alt="";i.dataset.k=k;i.src=MNM.par[k];cx.append(i);void i.offsetWidth}if(!MN.cena)[...cx.children].forEach(x=>x.classList.toggle("on",x===i))}
+function mnSel(k){const n=MN.IT.length;if(!n||MN.cena&&MN.cena.voando)return;MSEL=(k+n)%n;const it=MN.IT[MSEL],o=MN.lug[MSEL],e=MN.el,h=e.querySelector("h1"),p=e.querySelector("p"),b=e.querySelector(".ir");
+ h.textContent=it[0];p.textContent=it[1];b.textContent=it[4]=="bk"?"Voltar":it[4]=="dl"?"Instalar":o.l=="jogar"||o.l>6||it[4]=="jg"?"Jogar":"Abrir";
+ if(!telasCalmas()){const a=[{opacity:0,transform:"translateX(-22px)"},{opacity:1,transform:"none"}];h.animate(a,{duration:260,easing:"cubic-bezier(.2,.8,.3,1)"});p.animate(a,{duration:300,delay:50,fill:"backwards",easing:"cubic-bezier(.2,.8,.3,1)"})}
+ const v=e.querySelector("nav");[...v.children].forEach((x,i)=>{x.classList.toggle("on",i===MSEL);if(i===MSEL){x.setAttribute("aria-current","true");if(v.scrollWidth>v.clientWidth+4)v.scrollTo({left:x.offsetLeft-v.clientWidth/2+x.offsetWidth/2,behavior:telasCalmas()?"auto":"smooth"})}else x.removeAttribute("aria-current")});
+ mnFoto();if(MN.cena)MN.cena.olha(o,MSUB=="dsf")}
+/* entra na opção escolhida; ir e voltar do Modo PvE atravessa o portal */
+function mnEntra(){const it=MN.IT[MSEL],c=MN.cena;if(!it||c&&c.voando)return;if(c){c.toca();const ip=MSUB=="play"&&it[4]=="ui_pve_desafios";if(ip||MSUB=="dsf"&&it[4]=="bk"){c.atravessa(ip,()=>{if(G.scr=="m"&&MN.el.isConnected)it[2]()});return}}it[2]()}
+function mnMonta(r,IT,tit){MN.IT=IT;MN.lug=IT.map(mnLugar);const c=mnCollab(),tm=c?MNTEMAS[c.tema]:MNTEMAS.padrao,f=mnFundo();f.dataset.tema=tm.n;
+ const w=MN.el=mk("div","cin","<div class='tx'><div class='on_'>"+icHTML("ui_marca","","")+"<span></span></div><h1 aria-live='polite'></h1><p></p><button class='ir' type='button'></button></div><nav aria-label='Opções'></nav>");
+ w.querySelector(".on_ span").textContent=tit;const v=w.querySelector("nav");
+ IT.forEach(([n,,,,ic],i)=>{const tr=ic=="iv"&&!ctLiberado("ecos"),b=mk("button",tr?"trava":"",glb({gl:"ui_globe",off:"ui_off",tr:"ui_treino",km:"ui_kame",op:"ui_gear",pa:"ui_patch",dr:"ui_draft",pe:"ui_pers",jg:"ui_arc",nw:"ui_news",iv:"ui_inv",bk:"ui_back",dl:"ui_dl"}[ic]||ic)+"<span class='nm'>"+(tr?"<i class='cad' aria-hidden='true'>\ud83d\udd12</i>":"")+escH(n)+"</span>"+(ic=="nw"?"<i class='mmnwb' hidden></i>":ic=="iv"?"<i class='mmnwb iv' hidden></i>":""));
+  b.type="button";b.style.setProperty("--c",mnRgb(MN.lug[i],tm.n));b.onpointerdown=()=>{window.MMTOQ=Date.now()};b.onclick=()=>MSEL===i?mnEntra():mnSel(i);b.onfocus=()=>{if(Date.now()-(window.MMTOQ||0)>1000&&b.matches(":focus-visible")&&MSEL!==i)mnSel(i)};v.append(b)});
+ w.querySelector(".ir").onclick=mnEntra;
+ if(c&&MSUB!="dsf"){const s=mk("button","","<small>Collab no ar</small>"+escH(c.n.replace(/^Ânima × /,"")));s.id="mnSelo";s.type="button";s.onclick=()=>bnShow({ty:"co",k:c.k,c});w.append(s)}
+ r.append(f,w);
+ w.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)<8||performance.now()-(MN.rd||0)<130)return;MN.rd=performance.now();mnSel(MSEL+(e.deltaY>0?1:-1))},{passive:true});
+ {let x0=null,y0=0;const de=e=>{x0=e.target.closest("nav")?null:e.touches[0].clientX;y0=e.touches[0].clientY},ate=e=>{if(x0==null)return;const t=e.changedTouches[0],d=t.clientX-x0;if(Math.abs(d)>46&&Math.abs(d)>Math.abs(t.clientY-y0))mnSel(MSEL+(d<0?1:-1));x0=null};w.style.pointerEvents="auto";w.addEventListener("touchstart",de,{passive:true});w.addEventListener("touchend",ate,{passive:true})}
+ mnSel(MSEL);mnMede();mnLiga(tm)}
+const mnMede=()=>{const n=MN.el&&MN.el.querySelector("nav");if(n)document.body.style.setProperty("--mnb",Math.round(innerHeight-(innerWidth<innerHeight?MN.el.querySelector(".tx"):n).getBoundingClientRect().top)+"px");if(MN.cena&&n)MN.cena.corta(innerWidth<=820&&innerWidth<innerHeight?Math.max(0,Math.min(.4,(innerHeight-n.getBoundingClientRect().top-4)/innerHeight)):0)};
+/* liga o cenário 3D: o que já está pronto continua; senão baixa, compila e entra por cima da imagem */
+function mnLiga(tm){clearInterval(MN.sai);MN.sai=setInterval(mnVigia,400);MN.fora=0;const cv=mnFundo().children[1];
+ if(MN.cena){MN.cena.tema(tm.n);MN.cena.refaz();MN.cena.liga();mnMede();return}
+ cv.classList.remove("on");if(!telasUltra()||MN.ruim||MN.abrindo)return;const v=++MN.v;MN.abrindo=1;
+ (async()=>{const d=await telasPlaca();if(v!==MN.v)return;await telasScript("menu",MNM.js);if(v!==MN.v)return;const leve=ISPH,c=window.MN3;c.tema(tm.n);
+  const n=await c.abre(d,cv,{leve,cartas:MNM.cartas,portal:MNM.portal,aoCair:m=>{MN.cena=null;if(m=="lento")MN.ruim=1;cv.classList.remove("on");if(MN.el&&MN.el.isConnected)mnFoto()}});
+  if(v!==MN.v||!telasUltra()){n.fecha();return}MN.cena=n;n.olha(MN.lug[MSEL],MSUB=="dsf");mnMede();if(cv.isConnected){n.liga();setTimeout(()=>cv.classList.add("on"),60)}})()
+ .catch(e=>{if(v===MN.v)MN.ruim=1;try{console.warn("menu",e&&e.message)}catch(_){}}).finally(()=>{MN.abrindo=0;if(G.scr=="m"&&v!==MN.v&&MN.el&&MN.el.isConnected)mnLiga(tm)})}
+/* saiu do menu: para de desenhar na hora. Em partida ou draft, ou depois de 1 minuto fora, devolve a memória da placa */
+function mnVigia(){const dentro=G.scr=="m"&&MN.el&&MN.el.isConnected;if(dentro)return;if(!MN.fora){MN.fora=Date.now();if(MN.cena)MN.cena.para()}if(G.scr=="p"||G.scr=="d"||Date.now()-MN.fora>60000)mnFecha()}
+function mnFecha(){clearInterval(MN.sai);MN.v++;const c=MN.cena;MN.cena=null;if(c)c.fecha();else if(window.MN3)window.MN3.fecha();if(MN.fundo)MN.fundo.children[1].classList.remove("on")}
+{const _g=gfxSet;gfxSet=function(v){_g.apply(this,arguments);if(v==="ultra")MN.ruim=0;if(!telasUltra())mnFecha();if(G.scr=="m"&&MN.el&&MN.el.isConnected){const c=mnCollab();mnFoto();mnLiga(c?MNTEMAS[c.tema]:MNTEMAS.padrao)}}}
+document.addEventListener("keydown",e=>{const w=MN.el;if(G.scr!="m"||!w||!w.isConnected||[...document.querySelectorAll(".mmopt,#nws,#bnr,#pann")].some(x=>x.getClientRects().length))return;if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.closest&&e.target.closest("#och,#nkm,[role=dialog]")))return;
+ const f=document.activeElement,meu=f&&w.contains(f),vai=d=>{e.preventDefault();mnSel(MSEL+d);if(meu)w.querySelectorAll("nav button")[MSEL].focus({preventScroll:true})};
+ if(e.key=="ArrowDown"||e.key=="ArrowRight")vai(1);else if(e.key=="ArrowUp"||e.key=="ArrowLeft")vai(-1);
+ else if(e.key=="Escape"&&MSUB){e.preventDefault();if(MN.cena&&MN.cena.voando)return;MSEL=MN.IT.length-1;mnSel(MSEL);mnEntra()}
+ else if(e.key=="Enter"&&(!f||f===document.body)){e.preventDefault();mnEntra()}});
+addEventListener("pointermove",e=>{if(e.pointerType=="mouse"&&MN.cena)MN.cena.mouse(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
+{let z=0;addEventListener("resize",()=>{clearTimeout(z);z=setTimeout(()=>{if(MN.el&&MN.el.isConnected){if(MN.cena)MN.cena.refaz();mnMede()}},120)})}
+window.MNOK=1;
+/* ===== a233: partida no desenho Duelo =====
+   O render() continua montando tudo a partir do estado (G) com as peças e os toques de sempre; dlVeste só arruma essas peças no desenho novo. */
+const DLCOR={gbk:"#ff5a4a",g2:"#ffd34d",bj:"#ff6a8a",cl:"#b98cff",a17:"#ffb04a",beast:"#b58cff",gu:"#ff9a4a",black:"#ff7ad1",mv:"#ffb14a",mg:"#ff5d7a",gg:"#4fc3ff",ar:"#ff8fb8",kf:"#a8f04a",gd:"#ff4f5e",gi:"#c9dcff",rd:"#ff8a5a",tr:"#ffc94a",tu:"#d06bff",za:"#ff9ecb",ab:"#4fd0ff",sak:"#ff86a8",sas:"#a06bff",nar:"#ffc04a",kir:"#35c3ff",jw:"#4f8dff",bo:"#5fb4ff",lv:"#45c98b",eren:"#ff8a4a",mik:"#ff5a6a",hange:"#e0a35a",armin:"#ffc56a",zeke:"#d9c08a",annie:"#ffd27a",rb:"#ffad5a",madoka:"#ff86b4",mami:"#ffd05e",homura:"#b48cff",sayaka:"#5aa8ff",madara:"#5b8bff",kyoko:"#ff4356",itachi:"#ff4a4a",pain:"#ff8a4a",minato:"#ffd84a"};
+const dlCor=c=>DLCOR[c]||"#cf566c",dlRgb=c=>[1,3,5].map(i=>Math.pow(parseInt(dlCor(c).slice(i,i+2),16)/255,1.6));
+const DL={sel:-1,gid:null,hv:null,abre:0},dlOn=()=>document.body.classList.contains("dl");
+const dlTela=()=>innerHeight>innerWidth*1.02?"php":innerHeight<540?"ph":"pc";
+/* a arte grande já mostra as duas formas; na dupla ela enquadra quem está em campo e, nas outras, um selo mostra o rosto da forma ativa */
+const DLFOCO={ab:["80%","20%"],rb:["82%","22%"]},dlForma2=(c,f2)=>f2&&IMG[c+"_f2"]&&IMG[c+"_f2"]!==IMG[c+"_f"]&&!C[c].fms;
+const dlUn=k=>{const f=k&&k.querySelector(".fw");return f?+f.dataset.bu:-1};
+/* a barreira desenha por cima da barra de HP e a cor muda com o que resta */
+function dlBarra(i){const e=document.querySelector('#b .bar[data-k="'+i+':h"]'),h=ANI.get(i+":h"),b=ANI.get(i+":b");if(!e||!h)return;const p=100*h.cur/h.mx;e.classList.toggle("meia",p>30&&p<=55);e.style.setProperty("--b",Math.min(100,b?100*b.cur/h.mx:0)+"%")}
+{const _a=aniTick;aniTick=function(){const m=dlOn()?[...ANI].filter(([k,a])=>a.cur!==a.to&&!a.hold).map(([k])=>+k.split(":")[0]):[];const r=_a.apply(this,arguments);new Set(m).forEach(dlBarra);return r}}
+function dlBt(cls,ic,txt,f,tt){const b=mk("button",cls,(ic?"<img src='"+ic+"' alt=''>":"")+"<span>"+txt+"</span>");if(tt)b.title=tt;b.onclick=e=>{e.stopPropagation();f(b)};return b}
+function dlMais(v){DL.abre=v==null?!DL.abre:v;const m=document.querySelector("main");if(m)m.classList.toggle("abre",!!DL.abre)}
+/* texto da habilidade escolhida (ou da que está embaixo do mouse); sem nenhuma, a dica do momento */
+function dlInfo(h){const e=document.getElementById("dlinfo");if(!e)return;let t=h||"";const S=G.sel;
+ if(!t&&S&&S.u&&C[S.u.c]){const d=DL.dica?"<p class='dlcm'>"+DL.dica+"</p>":"";t=d+sTip(ch2(S),S.u)}
+ if(!t)t="<p class='dica'>"+(G.win!=null?"Partida encerrada.":DL.dica||(!ehEu(G.cur)||G.online&&G.me<0?"Vez de <b>"+pn(G.cur)+"</b>.":G.q.length?"Toque numa habilidade da fila para cancelar.":HOVPC&&DL.t=="pc"?"Escolha uma habilidade e depois o alvo. Passe o mouse para ler.":"Toque numa habilidade para ler e depois no alvo."))+"</p>";
+ if(e._h!==t){e._h=t;e.innerHTML=t;e.scrollTop=0}return e}
+/* no computador, passar o mouse mostra o texto no painel de baixo; se não couber (ou com Shift), abre a janela de sempre */
+{const _s=hovShow,_h=hovHide,_l=hovLock;
+ hovShow=function(el){if(dlOn()&&DL.t=="pc"&&!HVLK&&el&&el._hv&&el.closest&&el.closest("main")){const h=el._hv();if(h==null)return;const e=dlInfo(h+"<em class='hvk'><kbd>Shift</kbd> segure para travar e ver os efeitos</em>");if(e&&e.offsetHeight&&e.scrollHeight<=e.clientHeight+3){HVON=el;DL.hv=el;return}dlInfo()}DL.hv=null;return _s.apply(this,arguments)};
+ hovHide=function(){if(DL.hv&&!HVLK){DL.hv=null;HVON=null;dlInfo();return}return _h.apply(this,arguments)};
+ hovLock=function(on){if(on&&DL.hv&&HVON===DL.hv){const el=DL.hv;DL.hv=null;dlInfo();_s(el)}return _l.apply(this,arguments)}}
+/* celular: as habilidades de quem está escolhido descem para a mão */
+function dlMao(){const m=document.getElementById("dlmao"),b=document.getElementById("b");if(!m||!b)return;const pc=DL.t=="pc";
+ const fora=m.firstElementChild;if(fora&&fora._dono&&fora._dono.isConnected)fora._dono.append(fora);m.innerHTML="";
+ const Us=[...b.querySelectorAll(".u")];let k=null;if(!pc){k=Us.find(x=>dlUn(x)===DL.sel);if(k){const s=k.querySelector(":scope>.sk");if(s&&!s.classList.contains("fog")){s._dono=k;m.append(s);const n=s.querySelectorAll(".w[data-i]").length;m.className=n>=7?"n8":n>=5?"n6":"";m.style.setProperty("--c",dlCor(s._dono.dataset.c))}}}
+ Us.forEach(x=>x.classList.toggle("dlsel",!pc&&x===k))}
+/* as habilidades de um quadro, esteja a barra nele ou na mão */
+function dlSk(k){if(dlOn()&&DL.t!="pc"&&!G.sel){const i=dlUn(k);if(i>=0&&DL.sel!==i){DL.sel=i;dlMao()}}const s=k.querySelector(":scope>.sk")||document.querySelector("#dlmao>.sk");return s&&(!s._dono||s._dono===k||s.parentNode===k)?s:null}
+function dlEscolhe(){const ok=i=>{const u=G.u[i];return u&&(!u.sb||u.alive)&&!fogHid(u.s)&&document.querySelector('#b .fw[data-bu="'+i+'"]')},viv=i=>ok(i)&&G.u[i].alive;
+ const meu=G.online?(G.me===1?1:0):G.bot?0:G.cur;if(DL.gid!==G.gid||DL.vez!==meu){DL.gid=G.gid;DL.vez=meu;DL.sel=-1}
+ if(G.sel){const i=G.u.indexOf(G.sel.u);if(ok(i))return DL.sel=i}if(viv(DL.sel))return DL.sel;const F=[...document.querySelectorAll("#b .fw")].map(f=>+f.dataset.bu),a=F.filter(i=>G.u[i]&&G.u[i].s===meu);
+ return DL.sel=a.find(viv)??F.find(viv)??a[0]??-1}
+function dlPreco(w,u,k){if(!k||k.pv||w.querySelector(".dlpc"))return;let c="",t="";if(k.hc&&!u.sb&&!u.kfree){c=" hp";t=hcOf(u,k)}else{const z=cz(u,k,{u,z:1}),e=ck(u,k,{u,z:1});if(k.vz){c=" zk";t="X"}else if(k.zk||z){c=" zk";t=z}else t=e}w.append(mk("span","dlpc"+c,String(t)))}
+function dlVeste(){const B=document.body,b=document.getElementById("b"),bar=document.getElementById("bar"),M=b&&b.parentNode;if(!b||!bar||G.scr!="p")return;
+ DL.t=B.dataset.dt=dlTela();B.classList.add("dl");dlSobre();
+ const P=G.win==null&&ehEu(G.cur)?spent():[0,0],vis=fogView();
+ b.querySelectorAll(":scope>.row").forEach(row=>{const hd=row.querySelector(".hd"),t1=row.classList.contains("t1"),k0=row.querySelector(".fw"),s=k0?G.u[+k0.dataset.bu0].s:t1?1:0;
+  /* cabeçalho: líder, perfil, nome, nível e recursos */
+  const lf=hd.children[0],in_=hd.children[1],L0=(G.ldisp||G.lead)[s],lid=C[L0],li=mk("div","dlli");lf.className="dll";lf.alt=lid?"Líder: "+lid.n:"";if(lid){li.style.setProperty("--c",dlCor(L0));li.append(lf);if(G.lead[s]!="none")li.insertAdjacentHTML("beforeend","<img class='co' src='"+IMG.ui_coroa+"' alt=''>");else li.insertAdjacentHTML("beforeend","<i class='dlan'>anulado</i>")}else li.hidden=true;
+  const no=mk("div","dlno"),re=mk("div","dlre"),nm=in_.querySelector(":scope>b"),pega=q=>in_.querySelector(q),rsc=pega(".rsc");if(nm)nm.textContent=pn(s);
+  [pega(".pfch"),nm,pega(".pfci")].forEach(e=>e&&no.append(e));
+  if(rsc){const eb=rsc.querySelector(".rsk b"),zb=rsc.querySelector(".rsz b");if(s===G.cur&&!fogRes(s)&&(P[0]||P[1])){eb.textContent=G.ki[s]-P[0];zb.textContent=G.zk[s]-P[1]}const zg=rsc.querySelector(".rszg");if(zg)zg.textContent=G.zg[s]+"/"+zgMax(s)+(DL.t=="pc"?" geradas":"");
+   if(!fogRes(s)){const p=mk("span","dlpip");for(let n=0;n<KIMAX;n++)p.append(mk("i",n<G.ki[s]-(s===G.cur?P[0]:0)?"on":""));rsc.querySelector(".rsk").append(p)}re.append(rsc)}
+  const pv=pega(".pvchips");if(pv){/* no celular o selo do PvE vira ícone e número; tocar abre o texto inteiro */if(DL.t!="pc")pv.querySelectorAll("b").forEach(x=>{const m=x.textContent.match(/^\+?\d+/);x.textContent=m?m[0]:"";x.hidden=!m});re.append(pv)}
+  const jg=mk("div","dljg");jg.append(no,re);hd.innerHTML="";hd.append(li,jg);
+  /* quadros */
+  row.querySelectorAll(".us>.u").forEach(k=>{const fw=k.querySelector(".fw"),i=+fw.dataset.bu,u=G.u[i],ch=C[u.c],f=fw.querySelector(":scope>img.f"),f2=ch.fms?f.getAttribute("src")===IMG[u.c+"_f2"]:u.fm&&IMG[u.c+"_f2"],src=IMG[u.c+"_s"]||IMG[u.c+"_f"];k.dataset.c=u.c;k.style.setProperty("--c",dlCor(u.c));
+   const ar=mk("div","arte");f.src=src;if(DLFOCO[u.c])f.style.objectPosition=DLFOCO[u.c][f2?1:0]+" 12%";f.draggable=false;f.alt="";ar.append(f);fw.prepend(ar);if(dlForma2(u.c,f2))fw.append(mk("b","dlfm","<img src='"+IMG[u.c+"_f2"]+"' alt=''>"));k.insertBefore(mk("i","fio"),fw.nextSibling);
+   const n=k.querySelector(":scope>.nm"),bs=k.querySelector(":scope>.bars"),pl=mk("div","pl"),ln=mk("div","dlnm"),df=mk("div","dldf");
+   if(n){const sm=n.querySelector("small");if(!ch.fms){n.textContent=u.sb?"Sombra: "+shn(u.c):shn(u.c)}if(n.firstChild&&n.firstChild.textContent.length>9)n.classList.add("lg");ln.append(n)}
+   if(ch.fms){const md=fw.querySelector('.dpMini'),h2=n&&n.querySelector('small'),v=h2&&h2.textContent.match(/(\d+)\/\d+ HP/);if(md&&v)md.append(mk('em','',v[1]))}const cs=k.querySelector(".ch");if(cs){k.append(cs);const m=cs.children.length;if(m>5){cs.classList.add("two");cs.style.setProperty("--l",Math.max(5,Math.ceil(m/2)))}}
+   if(bs){const q=c=>bs.querySelector(":scope>.bar."+c),h=q("h")||q("sbv");[["b","ui_bar"],["a","ui_arm"],["r"]].forEach(([c,ic])=>{const e=q(c);if(e){if(ic)e.style.setProperty("--ic",'url("'+IMG[ic]+'")');df.append(e)}});ln.append(df);pl.append(ln);if(h)pl.append(h);bs.remove()}else pl.append(ln);
+   k.insertBefore(pl,k.querySelector(":scope>.sk"));dlBarra(i);
+   const sk=k.querySelector(":scope>.sk");if(sk&&!sk.classList.contains("fog")){const W=sk.querySelectorAll(".w[data-i]");if(W.length>4)k.classList.add(W.length>5?"muitas":"cinco");W.forEach(w=>{const j=+w.dataset.i;dlPreco(w,u,ch.sk[j]);if(G.sel&&G.sel.u===u&&G.sel.i===j)w.classList.add("dlarm")})}
+   const fila=fogHid(u.s)?[]:G.q.filter(a=>a.u===u);if(fila.length){const e=mk("div","dlesc");fila.forEach(a=>e.insertAdjacentHTML("beforeend","<img src='"+IMG[u.c+"_"+a.i]+"' alt=''>"));k.append(e)}
+   if(G.sel&&G.sel.u===u)k.classList.add("dlarma");
+   /* alvo aceso: o quadro inteiro vale, até por cima dos ícones; fora disso, tocar no quadro escolhe quem aparece na mão */
+   k.addEventListener("click",ev=>{if(shown||!k.isConnected)return;if(k.onclick&&k.classList.contains("tg")&&!(G.sel&&G.sel.u===u&&ev.target.closest(".sk"))&&!ev.target.closest(".sbt")){ev.stopPropagation();ev.preventDefault();k.onclick();return}
+    if(!k.onclick&&ev.target.closest(".fw")&&!ev.target.closest(".jwsb")&&!fogHid(u.s)&&DL.t!="pc"&&u.alive){ev.stopPropagation();DL.sel=i;if(G.sel&&G.sel.u!==u){G.sel=null;render()}else{dlMao();dlInfo()}}},true)})});
+ /* centro */
+ const q=s=>bar.querySelector(s),tira=s=>bar.querySelectorAll(s).forEach(e=>e.remove());tira(".rsbar");tira(".qfila");tira(".tgl");
+ const hint=[...bar.children].find(e=>e.tagName=="SPAN"&&!e.className);DL.dica=hint?hint.textContent.replace(/ ?\(contorno vermelho\)/,""):"";if(hint)hint.remove();
+ const gs=[...bar.children].filter(e=>e.tagName=="BUTTON"&&/^Gastar /.test(e.textContent));if(gs.length){const w=mk("div","gz");gs.forEach(e=>{const n=e.textContent.match(/\d+/)[0];e.innerHTML="<img src='"+IMG.ui_zk+"' alt=''>"+n;e.title="Gastar "+n+" Essência";e.setAttribute("aria-label",e.title);w.append(e)});bar.append(w);DL.dica="Escolha quanta Essência gastar."}
+ const ac=mk("div","dlac"),de=[...bar.children].find(e=>/Desfazer/.test(e.textContent)&&e.tagName=="BUTTON"),pv=q(".pvb");
+ if(de){de.className="dlde";de.title="Desfazer";de.setAttribute("aria-label","Desfazer");de.innerHTML="<img src='"+IMG.ui_back+"' alt=''><span>Desfazer</span>";ac.append(de)}if(pv){pv.innerHTML="<img src='"+IMG.ui_baba+"' alt=''><span>Prever</span>";ac.append(pv)}
+ if(G.win==null&&!q(".endt")){const e=mk("button","dlend","Encerrar turno");e.disabled=true;bar.append(e)}
+ const mb=mk("button","dlmb");mb.title="Mais opções";mb.setAttribute("aria-label","Mais opções");mb.onclick=e=>{e.stopPropagation();dlMais()};ac.append(mb);bar.append(ac);
+ const tm=q("#tmrb");if(tm)bar.append(tm);
+ /* mais opções: os mesmos botões, num lugar só */
+ const novo=(id,tag)=>{let e=document.getElementById(id);if(!e){e=mk(tag||"div","");e.id=id;M.append(e)}return e},mais=novo("dlmais","nav");mais.innerHTML="";
+ const cp=FDS.find(x=>x.k==G.cf);if(cp){const e=dlBt("dlcp",IMG.ui_tt_campo||IMG.ui_arc,cp.n,()=>dlTip("<b>"+cp.n+"</b><small>Campo</small><p>"+cp.d+"</p>"),"Regra do campo");mais.append(e)}
+ const so=q(".skordb"),su=q(".surfix"),bb=q(".blvl.opt"),sl=q(".odim2");if(so){so.innerHTML="<img src='"+IMG.ui_ord+"' alt=''><span>Habilidades</span>";so.removeAttribute("style");mais.append(so)}
+ mais.append(dlBt("dlhi",IMG.ui_hist,"Histórico",()=>dlHist()));
+ const lig=(id,txt,ic)=>{const e=document.getElementById(id);if(e)mais.append(dlBt("dl"+id,ic,txt,()=>{dlMais(0);e.click()},txt))};lig("sndb","Som",IMG.ui_snd);lig("fsb","Letra",IMG.ui_fs);
+ if(typeof document.documentElement.requestFullscreen=="function")mais.append(dlBt("dlfs","data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#f5ecdf' stroke-width='2.4'><path d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/></svg>").replace(/'/g,"%27"),document.fullscreenElement?"Sair da tela cheia":"Tela cheia",()=>{dlMais(0);const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen({navigationUI:"hide"})).catch(()=>{})},"Tela cheia"));
+ if(document.getElementById("och")||document.getElementById("ofr"))mais.append(dlBt("dlhu",null,B.classList.contains("hudmin")?"Mostrar HUD":"Ocultar HUD",()=>{hudSet(!B.classList.contains("hudmin"));dlMais(0);render()},"Amigos e chat"));
+ if(su)mais.append(su);if(bb)mais.append(bb);if(sl)mais.append(sl);
+ mais.querySelectorAll(".surfix,.skordb").forEach(e=>e.addEventListener("click",()=>dlMais(0),true));
+ const inf=novo("dlinfo");inf._h=null;novo("dlmao");const fi=novo("dlfila");fi.innerHTML="";if(!fogHid(G.cur))G.q.forEach((a,n)=>{if(!a.u||!C[a.u.c])return;const e=mk("button","","<i>"+(n+1)+"</i><img src='"+IMG[a.u.c+"_f"]+"' alt=''><img src='"+IMG[a.u.c+"_"+a.i]+"' alt=''>"+(a.t&&a.t!==a.u?"<span></span><img src='"+IMG[a.t.c+"_f"]+"' alt=''>":""));e.title="Cancelar "+((C[a.u.c].sk[a.i]||{}).n||"");e.onclick=()=>pick(a.u,a.i);fi.append(e)});
+ M.classList.toggle("mira",!!b.querySelector(".u.tg"));M.classList.toggle("gasta",gs.length>0);M.classList.toggle("abre",!!DL.abre);M.dataset.vez=ehEu(G.cur)?0:1;
+ dlEscolhe();dlMao();dlInfo()}
+function dlTip(h){dlMais(0);tip.innerHTML=h;tip.style.display="block";const r=tip.getBoundingClientRect();tip.style.left=(innerWidth-r.width)/2+"px";tip.style.top=(innerHeight-r.height)/2+"px";setTimeout(()=>addEventListener("pointerdown",()=>{tip.style.display="none"},{once:true,capture:true}),0)}
+function dlHist(){dlMais(0);const l=document.getElementById("lg");if(!l)return;l.classList.add("dlab");const f=e=>{if(e.type=="keydown"?e.key!="Escape":l.contains(e.target))return;l.classList.remove("dlab");removeEventListener("pointerdown",f,true);removeEventListener("keydown",f,true)};setTimeout(()=>{addEventListener("pointerdown",f,true);addEventListener("keydown",f,true)},0)}
+document.addEventListener("click",e=>{if(DL.abre&&!e.target.closest("#dlmais,.dlmb"))dlMais(0)});
+/* sai da partida: a página volta ao que era */
+function dlSai(){document.body.classList.remove("dl");delete document.body.dataset.dt;DL.abre=0;document.querySelectorAll("#dlmais,#dlinfo,#dlmao,#dlfila,#dlsobre").forEach(e=>e.remove());const m=document.querySelector("main");if(m)m.classList.remove("mira","abre","gasta");const l=document.getElementById("lg");if(l)l.classList.remove("dlab")}
+new MutationObserver(()=>{if(dlOn()&&!document.body.classList.contains("bt"))dlSai()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+{let z=0;addEventListener("resize",()=>{if(!dlOn())return;clearTimeout(z);z=setTimeout(()=>{if(dlOn()&&G.scr=="p"&&dlTela()!==DL.t){if(RFZ){DL.t=document.body.dataset.dt=dlTela();dlMao()}else render()}},120)})}
+/* a barra do tempo: quanto resta do turno */
+{const _t=tPinta;tPinta=function(){const r=_t.apply(this,arguments);try{const e=document.getElementById("tmrb");if(e&&dlOn()&&!e.hidden&&TMR.fim){const n=Math.max(0,(TMR.fim-Date.now())/1000);if(DL.tk!==TMR.fim){DL.tk=TMR.fim;DL.tt=Math.max(n,DL.tn==G.t+"|"+G.cur?DL.tt||0:0);DL.tn=G.t+"|"+G.cur}e.style.setProperty("--tp",Math.min(100,100*n/(DL.tt||60))+"%")}}catch(x){}return r}}
+/* ---- por cima: nome do golpe, números e avisos ---- */
+function dlSobre(){let e=document.getElementById("dlsobre");if(!e){e=mk("div","","<div id='dlgolpe'></div><div id='dlaviso'></div>");e.id="dlsobre";e.setAttribute("aria-hidden","true");document.body.append(e)}return e}
+/* ---- efeitos da partida (efeitos.js aprovado), presos à fila de efeitos que já existe: a ordem e a conta não mudam ----
+   Sem WebGPU ficam só os movimentos simples. */
+const DLA=new Map(),DLV={viva:new Map(),vez:null,tm:[]},DLC={VERM:[1,.16,.2],OURO:[1,.70,.30],VERDE:[.30,1,.55],AZUL:[.35,.75,1]};
+const dlCd=i=>{const f=rvxRet(i);return f&&f.closest(".u")},dlAr=i=>{const k=dlCd(i);return k&&k.querySelector(".arte")},dlVE=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height]},dlF=()=>dlOn()&&tfOk()?TF.F:null,dlCalmo=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function dlTreme(e,f,ms){if(!e||dlCalmo())return;e.animate([[0,0],[-f,f*.5],[f*.8,-f*.5],[-f*.5,f*.3],[f*.25,0],[0,0]].map(([x,y])=>({transform:`translate(${x}px,${y}px)`})),{duration:ms||280})}
+function dlBatida(F,p,c,k){F.q({tipo:1,r:[p[0],p[1],460*k,460*k],cor:c,f:1,dur:520,so:2});const g=F.q({tipo:0,r:[p[0],p[1],400*k,400*k],cor:c,f:1.4,d:[1.2],dur:280,so:2});F.anima(280,z=>{g.f=1.4*(1-z)*(1-z)});F.p({r:[p[0],p[1],p[2]*.4,p[3]*.3],n:Math.round(130*k),vel:760*k,grav:520,dur:760,tam:2.4,cor:c,f:1.3});F.p({r:[p[0],p[1],p[2]*.7,p[3]*.6],n:26,tipo:3,vel:150,dur:1200,tam:3.6,cor:c,f:1})}
+function dlRastro(F,a,b,c,ms,arco){F.p({r:[0,0,12,12],n:220,tipo:0,trilha:[a[0],a[1],b[0],b[1]],arco,jan:ms,vel:130,grav:120,dur:460,tam:2.1,cor:c,f:1.2});F.p({r:[0,0,26,26],n:110,tipo:1,trilha:[a[0],a[1],b[0],b[1]],arco,jan:ms,vel:30,dur:700,tam:4.6,cor:c,f:.9})}
+function dlEscudo(F,i,so){const p=dlVE(dlAr(i));F.q({tipo:8,r:[p[0],p[1],p[3]*1.15,p[3]*1.15],cor:DLC.AZUL,f:so?1.2:.9,dur:so?420:520,so:2});F.p({r:[p[0],p[1],p[2]*.8,p[3]*.7],n:so?90:30,tipo:5,vel:so?520:260,grav:620,dur:950,tam:so?4.6:3.2,cor:[.5,.82,1],f:1})}
+/* números por cima de tudo, inclusive da ultimate */
+function dlNum(i,t,cl,at,gr){const a=dlAr(i)||rvxRet(i);if(!a)return;const v=dlVE(a),n=mk("div","dlnum "+cl+(gr?" gr":""),t);n.style.left=v[0]+(Math.random()-.5)*v[2]*.25+"px";n.style.top=v[1]-v[3]*.08+"px";dlSobre().append(n);
+ const an=n.animate([{opacity:0,transform:"translate(-50%,-30%) scale(2.1)"},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.16},{opacity:1,transform:"translate(-50%,-62%) scale(1)",offset:.7},{opacity:0,transform:"translate(-50%,-120%) scale(.9)"}],{duration:gr?2000:1250,delay:at||0,fill:"both",easing:"cubic-bezier(.2,.8,.3,1)"});an.onfinish=()=>n.remove();setTimeout(()=>n.remove(),3600+(at||0))}
+{const _n=rvxNum;rvxNum=function(f,sm,som){if(!dlOn())return _n.apply(this,arguments);if(!G.u[f.i])return;if(som)sfx(f.h?"heal":f.m?(f.cr?"mcrit":"melee"):f.cr?"crit":"hit",0);
+ const a=DLA.get(f.sg);dlNum(f.i,f.h?"+"+f.h:(f.cr?"<small>Crítico!</small>":"")+(f.d>0?"−"+f.d:"0"),f.h?"cur":f.cr?"crt":a&&/DANO DIRETO/.test(a.sk.t||"")?"dir":"dan",(sm%4)*160,a&&a.sk.ult)}}
+/* o quadro inteiro reage, e a cor do golpe respeita o recorte inclinado */
+{const _r=rvxReage,_t=rvxTinge;rvxReage=function(i,t){const k=dlOn()&&dlCd(i),R=RVXREA[t];if(!k||!R)return _r.apply(this,arguments);try{k.animate(R[0](rvxLadoS(i)),{duration:rvxLeve()?Math.min(R[1],300):R[1],easing:"ease-out"})}catch(e){}};
+ rvxTinge=function(i,cor,ms,op){const a=dlOn()&&dlAr(i);if(!a)return _t.apply(this,arguments);const e=mk("i","dltg");e.style.background=cor;a.append(e);e.animate([{opacity:op||.6},{opacity:0}],{duration:ms||350,fill:"both"}).onfinish=()=>e.remove()}}
+/* quem agiu e com qual habilidade, por trecho da fila */
+{const _r=rvxRe;rvxRe=function(ctx){const r=_r.apply(this,arguments);try{if(ctx&&ctx.k=="acao"&&ctx.sk&&G.u[ctx.u]&&!G.sim){if(DLA.size>60)DLA.clear();DLA.set(RVXS.sg,{u:ctx.u,sk:ctx.sk,t:ctx.t})}}catch(e){}return r}}
+const dlForma=k=>/Corpo/.test(k.cl||"")?"corte":/Dist/.test(k.cl||"")?"tiro":/Debuff/.test(k.cl||"")?"sombra":"sobe";
+/* antes do resultado de cada ação: o nome do golpe entra e o golpe viaja até o alvo. Devolve quanto tempo isso leva */
+function dlEntra(sg,base,B){if(!dlOn())return 0;const a=DLA.get(sg);if(!a||!G.u[a.u])return 0;const cor=dlCor(G.u[a.u].c),ult=typeof ufxCod=="function"&&ufxCod(G.u[a.u].c,a.sk.n)&&ufxOk();if(ult)return 0;
+ const atr=base-Date.now()>RVXTP.atraso,A=[...new Set(B.flat(2).filter(e=>e.i!=null&&["dano","cura","debuff","buff","barG","armG","barQ","armQ","atord","_fx"].includes(e.t)).map(e=>e.i))].slice(0,6),t=atr?260:rvxLeve()?420:640;
+ rvxAgenda(base,()=>dlUsa(a,A,t,cor));return t}
+function dlUsa(a,A,t,cor){const u=G.u[a.u],j=C[u.c].sk.indexOf(a.sk),k=dlCd(a.u),F=dlF(),s=k&&k.closest(".row.t1")?1:0;if(!k||a.sk.iv&&fogHid(u.s))return;
+ const g=dlSobre().querySelector("#dlgolpe");g.className="g"+s;g.style.setProperty("--c",cor);g.innerHTML="<img src='"+(IMG[u.c+"_"+j]||IMG[u.c+"_f"])+"' alt=''><div><small>"+shn(u.c)+"</small><b>"+escH(a.sk.n)+"</b></div>";void g.offsetWidth;g.classList.add("on");clearTimeout(DLV.g);DLV.g=setTimeout(()=>{g.classList.remove("on");document.querySelectorAll("#b .u.age").forEach(e=>e.classList.remove("age"))},t+720);k.classList.add("age");
+ if(!F||document.hidden)return;const c=dlRgb(u.c),de=dlVE(dlAr(a.u)),f=dlForma(a.sk);F.p({r:[de[0],de[1]+de[3]*.45,de[2]*.8,8],n:50,tipo:3,vel:150,abre:.6,grav:-160,dur:850,tam:3.2,cor:c,f:1.1});
+ setTimeout(()=>{if(!dlF()||G.scr!="p")return;A.forEach((i,n)=>{const ar=dlAr(i);if(!ar||i===a.u&&f!="sobe")return;const p=dlVE(ar),so=G.u[i].s===u.s;setTimeout(()=>{if(!dlF())return;
+   if(so){if(i!==a.u)dlRastro(F,de,p,c,260,40)}else if(f=="sombra"){F.q({tipo:14,r:[p[0],p[1],p[3]*1.5,p[3]*1.5],cor:c,f:1.1,dur:700,so:1});F.p({r:[p[0],p[1],p[3]*1.4,p[3]*1.4],n:170,tipo:4,alvo:[p[0],p[1]],dur:520,jan:200,tam:2.4,cor:c,f:1.3})}else dlRastro(F,de,p,c,f=="tiro"?300:210,f=="tiro"?50:10)},n*70)})},Math.max(0,t-320))}
+/* as barras esperam o golpe chegar: só o momento em que aparecem */
+function dlSegura(H,base,k){if(!dlOn())return;const ag=Date.now();H.forEach(([dt,e])=>{if(e.i==null||!(e.fx||["dano","cura","pinga","barG","barQ","armG","armQ","derrota"].includes(e.t)))return;const at=base+dt*k;["h","b","a"].forEach(q=>{const a=ANI.get(e.i+":"+q);if(a&&!(a.esp>ag)&&a.cur!==a.to)a.esp=Math.min(at,ag+9000)});if(e.t=="derrota"){DLU.morreu=1;DLV.viva.set(e.i,at);const c=dlCd(e.i);if(c)c.classList.add("dlviva");setTimeout(()=>{DLV.viva.delete(e.i);const c=dlCd(e.i);if(c)c.classList.remove("dlviva")},Math.max(0,at-ag)+30)}})}
+{const E=(t,f)=>{const _o=RVXF[t];RVXF[t]=e=>{if(!dlOn())return _o(e);return f(e,_o)}},cc=e=>{const a=DLA.get(e.sg);return a&&/DANO DIRETO/.test(a.sk.t||"")?DLC.OURO:a&&G.u[a.u]?dlRgb(G.u[a.u].c):DLC.VERM},K=p=>Math.max(.42,Math.min(.95,p[3]/300));
+ E("dano",(e,o)=>{o(e);const F=dlF(),a=dlAr(e.i);if(!a||!(e.n>0))return;const p=dlVE(a),A=DLA.get(e.sg),c=cc(e),z=K(p)*(e.n>=30?1.15:1);if(F){if(A&&dlForma(A.sk)=="corte")for(const[x,at]of[[-.72,0],[.62,110]])F.q({tipo:2,r:[p[0],p[1],p[3]*1.35,p[3]*.24],giro:x,cor:c,f:1.7,dur:320,at,so:3});dlBatida(F,p,c,z)}if(e.n>=30)dlTreme(document.querySelector("main"),4,240)});
+ E("cura",(e,o)=>{const F=dlF(),a=dlAr(e.i);if(!F||!a)return o(e);const p=dlVE(a);F.q({tipo:4,r:[p[0],p[1]-p[3]*.1,p[2]*1.5,p[3]*1.7],cor:DLC.VERDE,f:.95,dur:900,so:2});F.p({r:[p[0],p[1]+p[3]*.45,p[2]*.9,10],n:70,tipo:3,vel:190,abre:.35,grav:-120,dur:1100,tam:3.8,cor:DLC.VERDE,f:1.1});if(e.rem)rvxPop(e.i,"+"+e.n,"hl");rvxBarPisca(e.i,"h","#7dffa6")});
+ for(const t of["barG","armG"])E(t,(e,o)=>{const F=dlF(),a=dlAr(e.i);if(!F||!a)return o(e);const p=dlVE(a);F.q({tipo:4,r:[p[0],p[1]-p[3]*.1,p[2]*1.5,p[3]*1.7],cor:DLC.AZUL,f:.85,dur:900,so:2});F.q({tipo:8,r:[p[0],p[1],p[3]*1.15,p[3]*1.15],cor:DLC.AZUL,f:.7,dur:700,so:2});dlNum(e.i,"<img src='"+IMG[t=="barG"?"ui_bar":"ui_arm"]+"' alt=''>+"+e.n,"esc_");rvxBarPisca(e.i,t=="barG"?"b":"df","#6cbcff")});
+ for(const t of["barQ","armQ"])E(t,(e,o)=>{const F=dlF();if(!F||!dlAr(e.i))return o(e);dlEscudo(F,e.i,1);dlTreme(dlCd(e.i),6)});
+ E("derrota",(e,o)=>{const F=dlF(),a=dlAr(e.i),k=dlCd(e.i);o(e);if(!a)return;const im=a.querySelector("img.f"),v=dlVE(a),M=document.querySelector("main");k.animate([{filter:"brightness(2.4)"},{filter:"none"}],{duration:500});dlTreme(M,8);
+  if(F&&im&&!document.hidden)F.tex(im.currentSrc||im.src).then(x=>{if(!dlF())return;const c=F.carta({r:v.slice(),im:x,raio:4,cor:DLC.VERM,so:5,ix:.5,iy:.42,forca:640,peso:900,foco:.2});F.q({tipo:2,r:[v[0],v[1],Math.max(v[2],v[3])*1.6,Math.max(v[2],v[3])*.22],giro:-.6,cor:DLC.VERM,f:1.7,dur:340,so:6});return F.anima(260,z=>{c.racha=z*.9;c.tinta=z*.35;c.z=Math.sin(z*3.14)*30}).then(()=>{dlBatida(F,v,DLC.VERM,.9);return F.anima(900,z=>{c.quebra=z*1.7+.001})}).then(()=>F.tira(c))}).catch(()=>{})})}
+/* avisos: começo, troca de vez e fim */
+function dlAviso(cl,t,s,ms){const v=dlSobre().querySelector("#dlaviso");v.className=cl;v.innerHTML="<span></span><b>"+t+"</b>"+(s?"<small>"+s+"</small>":"");void v.offsetWidth;v.classList.add("on");clearTimeout(DLV.a);DLV.a=setTimeout(()=>v.classList.remove("on"),ms);return v}
+function dlVez(s,t,sub){dlAviso("s"+s,t,sub,1050);const F=dlF();if(!F||document.hidden)return;const L=innerWidth,H=innerHeight,c=s?DLC.VERM:[.55,.72,1],x0=s?0:L,x1=s?L:0;F.q({tipo:7,r:[L/2,H/2,L*1.3,120],cor:c,f:1,dur:760,so:2});F.p({r:[0,0,20,H*.9],n:240,tipo:0,trilha:[x0,H/2,x1,H/2],arco:0,jan:420,vel:240,ang:s?0:Math.PI,abre:.3,dur:520,tam:2.2,cor:c,f:1});const w=F.q({tipo:9,r:[x0,H/2,L*.6,H*1.1],giro:s?0:Math.PI,cor:c,f:.55,d:[1],dur:560,so:1});F.anima(460,x=>{w.r[0]=x0+(x1-x0)*x})}
+function dlComeca(){const L=innerWidth,H=innerHeight,ve=DL.t=="php",M=document.querySelector("main");if(!M)return;if(!dlCalmo()){M.classList.add("intro");setTimeout(()=>M.classList.remove("intro"),1900);document.querySelectorAll("#b .u").forEach(e=>{const s=e.closest(".t1")?1:0,n=[...e.parentNode.children].indexOf(e);e.animate([{opacity:0,transform:ve?`translateY(${s?-120:120}%)`:`translateX(${s?160:-160}%)`},{opacity:1,transform:"none"}],{duration:520,delay:n*110,fill:"backwards",easing:"cubic-bezier(.16,.9,.3,1.06)"})})}
+ setTimeout(()=>{if(!dlOn())return;dlAviso("ini","Que comece a batalha!","",1600);dlTreme(M,7);const F=dlF();if(F){dlBatida(F,[L/2,H/2,L*.4,60],[1,.42,.45],Math.min(1.4,Math.min(L,H)/520));F.q({tipo:7,r:[L/2,H/2,L*1.4,150],cor:[1,.4,.45],f:1.3,dur:1100,so:2});F.q({tipo:12,r:[L/2,H/2,L,L],cor:DLC.OURO,f:.35,dur:1300})}},dlCalmo()?0:640)}
+function dlFim(t,s,cl){const L=innerWidth,H=innerHeight,vit=cl!="plose",c=vit?DLC.OURO:[.45,.5,.7];dlAviso(vit?"vi":"de",t,s,60000);const M=document.querySelector("main");if(M)M.classList.add("acabou");const F=dlF();if(!F)return;dlBatida(F,[L/2,H/2,L*.5,80],c,Math.min(1.5,Math.min(L,H)/480));F.q({tipo:12,r:[L/2,H/2,Math.max(L,H)*1.2,Math.max(L,H)*1.2],cor:c,f:.5,dur:2600});if(vit)for(let i=0;i<3;i++)F.p({r:[L/2,-10,L,10],n:120,tipo:2,vel:60,ang:Math.PI/2,abre:.6,grav:120,dur:2600,jan:900,tam:5,cor:[DLC.OURO,[1,.35,.45],[.95,.9,.8]][i],f:1})}
+{const _p=phaseAnn;phaseAnn=function(k){const r=_p.apply(this,arguments);try{const o=document.getElementById("pann");if(o)o.classList.remove("dlno");if(dlOn()&&["battle","yt","win"].includes(k)&&PANN[k]){if(o)o.dataset.dl="1";const t=PANN[k];if(k=="battle")dlComeca();else if(k=="yt")dlVez(0,t[0],["Turno "+G.t,t[1]].filter(Boolean).join(" · "));else dlFim(t[0],t[1],t[2])}else if(o)delete o.dataset.dl}catch(e){}return r}}
+/* a vez passou para o adversário */
+function dlOlhaVez(){const k=G.gid+"|"+G.t+"|"+G.cur,a=DLV.vez;DLV.vez=k;if(!a||a===k||a.split("|")[0]!==String(G.gid)||G.win!=null||G.inOn||ehEu(G.cur)||!G.bot&&!G.online)return;clearTimeout(DLV.v);
+ /* depois dos efeitos do turno que acabou */const vai=n=>{if(!dlOn()||DLV.vez!==k||G.win!=null)return;const t=Math.max(RVXTL,G.holdT||0)-Date.now();if(RFZ||t>30)return n<60?void(DLV.v=setTimeout(vai,Math.max(150,Math.min(t+40,900)),n+1)):0;dlVez(1,"Vez de "+pn(G.cur),"Turno "+G.t)};DLV.v=setTimeout(vai,120,0)}
+{const _v=dlVeste;dlVeste=function(){if(telasUltra()&&!TF.F&&!TF.ruim)tfAbre().catch(()=>{});_v.apply(this,arguments);const M=document.querySelector("main");if(M&&G.win==null)M.classList.remove("acabou");if(G.win==null){const v=document.getElementById("dlaviso");if(v&&/vi|de/.test(v.className))v.className=""}DLV.viva.forEach((at,i)=>{const c=dlCd(i);if(c&&at>Date.now())c.classList.add("dlviva")});dlOlhaVez()}}
+/* ===== a234: palco das ultimates e dano na hora do golpe =====
+   vídeo > faixa com a arte > animação; quando o relógio do efeito chega no golpe (BATE), a partida mostra o resultado, e o efeito ainda dura mais um pouco por cima.
+   Só o momento em que aparece muda: conta, ordem e histórico são os de sempre. */
+/* Segundo exato em que o golpe acerta (ou o buff fecha) em cada animação, no relógio do próprio efeito.
+   É nesse momento, + 0,12 s, que dano, barreira, cura e estados entram. O efeito continua por cima por mais 2 s (1,2 s se alguém morreu) e some em 0,35 s.
+   Medidos nos motores da versão de teste. "olho" = tirado do roteiro da animação: confira tocando uma vez e ajuste se o dano parecer adiantado ou atrasado. */
+const BATE={
+ // v11
+ za3:4.16,ar3:3.95,gu3:4.02,okU:5.02,eren3:2.30,eren7:2.60,mv3:4.22,annieU:4.92,rbU:3.02,cl4:4.72,gd3:4.30,sas6:4.86,nar6:4.30,bo3:3.98,mg3:4.05,kir4:3.95,jw6:4.15,gbk3:3.45,gi4:2.52,kf4:3.72,tu4:2.55,sak3:2.45,lv3:2.98,mik3:3.26,hange3:3.30,armin3:1.98,zeke5:3.30,sayT:4.30,
+ // novas e chidori
+ madara6:5.00,mnrU:4.05,kyuU:3.80,chidU:2.44,
+ // saiyajins, androides e gogeta
+ g23:2.24,rd3:3.55,tr3:3.40,a173:3.72,ab5:4.72,bj3:3.45,gg3:[2.74,3.58,4.17,4.76,5.35,5.94],// gg3: conforme a Essência gasta, 1 a 6
+ // coleção (o relógio dela começa em 1,02 s: compare com o mesmo t que vai para quadro)
+ black3:3.22,beast3:4.15,mamiU:4.70/* olho */,mdtU:6.51/* olho */,mdR:4.87/* olho */,mdD:3.10/* olho */,hoE:6.20/* olho */
+};
+/* Ultimates em volta de quem usa: o personagem vai para o centro e cresce, e o efeito nasce nele.
+   "eu"  = o corpo do efeito já fica no meio do palco (precisa da troca de motores)
+   "eu0" = o corpo do efeito já nasce no ponto de quem usa: só centraliza a janela */
+const CENTRO={sas6:"eu",madara6:"eu",nar6:"eu",rbU:"eu",sayT:"eu",eren3:"eu0",erVolta:"eu0",gbk3:"eu0"};
+
+const BATEM={"sayT":2.54,"hoE":3.09,"okU":3.79,"annieU":1.89,"rbU":1.24,"mdD":1.84,"mamiU":2.94,"za3":1.94,"hange3":2.04,"sas6":2.14,"nar6":2.24,"armin3":2.89,"eren3":1.84,"eren7":1.44,"lv3":1.94,"mik3":1.79,"zeke5":2.64,"black3":1.84,"gbk3":1.74,"g23":1.99,"bj3":2.34,"cl4":2.09,"a173":2.24,"beast3":1.84,"gu3":1.94,"mv3":1.84,"mg3":1.94,"gg3":1.94,"ar3":1.79,"kf4":1.84,"gd3":2.09,"gi4":1.79,"rd3":2.19,"tr3":1.89,"ab5":2.49,"sak3":2.14,"bo3":2.04,"kir4":2.84,"jw6":2.19,"tu4":1.99,"madara6":2.14},NIV7=[1,.85,.7,.58,.48,.4,.33];
+var DLU={v:0,passa:0,lim:null,cod:null,u:-1,morreu:0,pos:null,tm:0};
+{const e=CENTRO;Object.keys(e).forEach(c=>{if(ULX[c]&&ULX[c][0]!="chidori")ULX[c]=[ULX[c][0],ULX[c][1],ULX[c][2],e[c]]})}
+/* quem usa e quem é alvo crescem e vão para pontas opostas; em área, os alvos ficam em fila; "em si" vai para o centro */
+function ulAbre(u,A,eu){const M=document.querySelector("main");if(!M)return;const W=innerWidth,H=innerHeight,pe=DL.t=="php",lado=i=>{const k=dlCd(i);return k&&k.closest(".row.t1")?1:0},s=lado(u),alvo=[...new Set(A)].filter(i=>i!==u&&dlCd(i)!==dlCd(u));DLU.pos=new Map();
+ const vai=(i,f)=>{const e=dlCd(i),ar=dlAr(i);if(!e||!ar)return;e.style.transition="none";e.style.translate="0 0";e.style.scale="1";const c=e.getBoundingClientRect(),a=ar.getBoundingClientRect(),[x,y,z]=f(a),cx=c.x+c.width/2,cy=c.y+c.height/2;e.style.translate=e.style.scale="";void e.offsetWidth;e.style.transition="";
+   const p=[`${x-cx-(a.x+a.width/2-cx)*z}px ${y-cy-(a.y+a.height/2-cy)*z}px`,z];e.style.translate=p[0];e.style.scale=z;DLU.pos.set(i,p)};
+ const z=a=>pe?Math.min(1.4,H*.34/a.height):Math.min(1.15,H*.74/a.height),yp=(a,k,t)=>t?a.height*k/2+10:H-a.height*k/2-10,dono=1-s;
+ M.classList.add("emult");document.body.classList.add("dlult");document.querySelectorAll("#b .u").forEach(e=>e.classList.remove("nault"));[u,...alvo].forEach(i=>{const e=dlCd(i);if(e)e.classList.add("nault");if(!DLU.pos.has(i))DLU.pos.set(i,null)});
+ if(eu)return vai(u,a=>[W/2,H*.52,z(a)]);
+ vai(u,a=>{const k=z(a);return pe?[W/2,yp(a,k,s),k]:[s?W*.86:W*.14,H*.5,k]});
+ /* aliado que recebe vai para a ponta oposta também: o efeito precisa da distância */
+ if(alvo.length==1)vai(alvo[0],a=>{const k=z(a);return pe?[W/2,yp(a,k,dono),k]:[s?W*.14:W*.86,H*.5,k]});else alvo.forEach(i=>{const l=lado(i);if(l===s)return;vai(i,a=>pe?[a.x+a.width/2,yp(a,1,dono),1]:[a.x+a.width/2,H*.5,1])})}
+/* o render refaz os quadros: os que estão no palco voltam para o lugar deles na mesma hora */
+function ulReabre(){if(!DLU.pos)return;const M=document.querySelector("main");if(M)M.classList.add("emult");DLU.pos.forEach((p,i)=>{const e=dlCd(i);if(!e)return;e.classList.add("nault");if(p){e.style.transition="none";e.style.translate=p[0];e.style.scale=p[1];void e.offsetWidth;e.style.transition=""}})}
+function ulFecha(){if(!DLU.pos)return;DLU.pos=null;const M=document.querySelector("main");if(M)M.classList.remove("emult");document.body.classList.remove("dlult");document.querySelectorAll("#b .u").forEach(e=>{e.classList.remove("nault");e.style.translate=e.style.scale=""});const c=document.getElementById("dlcorte");if(c)c.remove()}
+{const _v=dlVeste;dlVeste=function(){_v.apply(this,arguments);ulReabre()}}
+{const _t=ufxTira;ufxTira=function(){clearTimeout(DLU.tm);const r=_t.apply(this,arguments);ulFecha();return r}}
+/* a faixa com a arte de quem usa e o nome da ultimate */
+function ulFaixa(cod,a,pronto){const u=G.u[a.u],k=UFXCAT[cod].key,ti=cod=="eren7",k0=dlCd(a.u),s=k0&&k0.closest(".row.t1")?1:0,c=mk("div","c"+s),cor=dlCor(k);c.id="dlcorte";c.style.setProperty("--c",cor);const bg=(typeof dBan=="function"&&dBan(k))||IMG[k+"_s"]||IMG[k+"_f"];
+ c.innerHTML="<div class='fa'><img src='"+(ti?UFXMED.erent:IMG[k+"_s"]||IMG[k+"_f"])+"' alt=''><img class='bb' src='"+bg+"' alt=''></div><div class='tt'><small>"+escH(shn(k)+(ti?" · Titã":""))+"</small><b>"+escH(a.n||"")+"</b></div>";const old=document.getElementById("dlcorte");if(old)old.remove();dlSobre().append(c);void c.offsetWidth;c.classList.add("on");
+ const F=dlF();if(F&&!document.hidden){const W=innerWidth,H=innerHeight,q=dlRgb(k);F.q({tipo:7,r:[W/2,H*.29,W*1.4,70],cor:q,f:1.1,dur:900,so:2});F.q({tipo:7,r:[W/2,H*.71,W*1.4,70],cor:q,f:1.1,dur:900,at:90,so:2});F.p({r:[W/2,H/2,W,H*.42],n:120,tipo:0,vel:900,ang:s?Math.PI:0,abre:.05,dur:700,jan:500,tam:2.2,cor:q,f:1})}
+ DLU.tm=setTimeout(()=>{c.classList.remove("on");setTimeout(()=>c.remove(),260);pronto()},rvxLeve()?900:1350)}
+/* o trecho da fila que é desta ultimate; no Clash ele só existe depois que a conta roda */
+function dlLim(){if(!DLU.passa)return null;if(DLU.lim==null&&DLU.cod){for(let j=UFXA.length-1;j>=0;j--){const a=UFXA[j];if(a.cod==DLU.cod&&a.u===DLU.u&&!a.feito){a.feito=1;DLU.lim=a.sg;break}}DLU.cod=null}return DLU.lim}
+/* o que fica para depois da ultimate (outros golpes do mesmo turno) ainda não aparece nas barras nem derruba ninguém */
+function dlParcial(FX,L,fica,ficaF){/* a fila volta a olhar a cada instante: a conta das barras é uma vez só */if(DLU.parc===DLU.lim)return;DLU.parc=DLU.lim;const P=new Set(fica.concat(ficaF).map(e=>e.i).filter(i=>i!=null));P.forEach(i=>{const h=ANI.get(i+":h");if(h&&!h.hold){const d=FX.filter(f=>f.i===i).reduce((s,f)=>s+(f.h?f.h:-(f.d||0)),0);h.to=Math.max(0,Math.min(h.mx,h.cur+d))}for(const[q,t]of[["b","barQ"],["a","armQ"]]){const x=ANI.get(i+":"+q);if(x)x.to=L.some(e=>e.i===i&&e.t==t)?0:x.cur}});
+ fica.forEach(e=>{if(e.t=="derrota"){DLV.viva.set(e.i,Date.now()+60000);const c=dlCd(e.i);if(c)c.classList.add("dlviva")}})}
+{const _s=ufxSeq;ufxSeq=function(V,cod,gid,fim,a0,al0){if(!dlOn()||cod=="g2R"||cod=="tuR"||!ufxOk())return _s.apply(this,arguments);
+ const a=a0||ufxUsuario(V,cod);if(!a||!UFXCAT[cod]){UFXS.on=0;return fim()}
+ const d=UFXCAT[cod],al=al0||ufxAlvos(a,d),v=++DLU.v,ok=()=>UFXS.on&&DLU.v===v&&G.gid===gid&&G.scr=="p";let bateu=0;
+ UFXS.on=1;G.holdT=Math.max(G.holdT||0,Date.now()+60000);clearTimeout(G._bpw);DLU.passa=0;DLU.lim=DLU.cod=DLU.parc=null;DLU.morreu=0;
+ UFXS.bate=()=>{if(bateu||!ok())return;bateu=1;DLU.passa=1;DLU.lim=a.sg;DLU.cod=a.sg==null&&a0?cod:null;DLU.u=a.u;fim()};
+ UFXS.fim=()=>{if(!UFXS.on)return;const c=DLU.passa&&bateu;UFXS.on=0;UFXS.fim=UFXS.bate=null;ufxTira();DLU.passa=0;DLU.lim=DLU.cod=null;clearTimeout(G._bpw);G.holdT=Math.min(G.holdT||0,Date.now()+1200);
+  /* os quadros voltam ao lugar e o resto do turno segue */if(!bateu){bateu=1;fim()}else if(c)setTimeout(()=>{if(G.gid===gid&&G.scr=="p"&&!UFXS.on)render()},420);
+  if(G.bot&&G.cur==1&&typeof botPlay=="function")setTimeout(botPlay,1300)};
+ try{ufxArtes()}catch(e){}
+ const tp=document.createElement("div");tp.id="ufxTap";tp.setAttribute("aria-hidden","true");tp.onpointerdown=e=>{e.preventDefault()};document.body.append(tp);UFXS.tap=e=>{if(e.key=="Escape"||e.key==" "){e.preventDefault();ufxPula()}};addEventListener("keydown",UFXS.tap,true);
+ ulAbre(a.u,al.en.length?al.en:["team"].includes(d.mode)||cod=="mdR"?al.al:[],!!CENTRO[cod]||d.mode=="self");
+ ulFaixa(cod,a,()=>{if(!ok())return UFXS.fim&&UFXS.fim();ufxAnima(cod,a,al,()=>UFXS.fim&&UFXS.fim())})}}
+/* girar ou mudar o tamanho da tela no meio: o palco fecha e o resultado entra na hora */
+{let w=innerWidth,h=innerHeight;addEventListener("resize",()=>{const m=innerWidth!==w||Math.abs(innerHeight-h)>120;w=innerWidth;h=innerHeight;if(m&&DLU.pos&&UFXS.on&&dlOn())ufxPula()})}
+/* aba em segundo plano: o relógio do efeito para, então o resultado não espera por ele */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&DLU.pos&&UFXS.on)ufxPula()});
+/* Médio e Leve: o resultado entra no impacto da animação deles */
+{const _u=ufxAnima;ufxAnima=function(cod,a,al,fim){const B=UFXS.bate;if(!B||!dlOn())return _u.apply(this,arguments);DLU.ul=0;const r=_u.apply(this,arguments);
+ const olha=()=>{if(UFXS.bate!==B)return;if(DLU.ul)return;if(!document.getElementById("ufxC"))return void requestAnimationFrame(olha);const dd=UFXCAT[cod],dur=ufxDur(dd),t=rvxLeve()?.36:(BATEM[cod]||dur*.62)/Math.max(1,dur/2.8);DLU.tm=setTimeout(B,t*1000)};requestAnimationFrame(olha);return r}}
+/* encaixe dos motores v11 e novas: só a parte que cabe na tela é calculada */
+{const _p=ulPalco;ulPalco=async function(x,d,u,en,al){const[m,,,cen]=d;if(!dlOn()||m!="v11"&&m!="novas"||!x.e.tam)return _p.apply(this,arguments);
+ const W=innerWidth,H=innerHeight,ord=L=>L.map(ulRet).filter(Boolean).sort((a,b)=>a.y-b.y||a.x-b.x),A=ulRet(u)||{x:W*.16,y:H*.5},eu=!!cen,noPe=cen=="eu0",dpr=devicePixelRatio||1;let B=ord(en||[]),T=ord(al&&al.length?al:G.u.map((_,i)=>i).filter(i=>G.u[i].s===G.u[u].s&&i!==u&&G.u[i].alive!==false)),E,ex,ey;if(!B.length)B=[{x:W-A.x,y:H-A.y}];
+ const b=B[Math.floor((B.length-1)/2)],o=B.filter(p=>p!==b);
+ if(eu){const e=H>W?W/660:H/690;E=noPe?[350,440]:[800,440];ex=[e,0];ey=[0,e]}else{E=[350,440];const L=900;ex=[(b.x-A.x)/L,(b.y-A.y)/L];if(Math.abs(ex[1])>Math.abs(ex[0])*1.2){ey=[-ex[1],ex[0]];if(ey[1]<0||ey[1]==0&&ey[0]<0)ey=ey.map(v=>-v)}else ey=[0,Math.abs(ex[0])]}
+ const D=ex[0]*ey[1]-ex[1]*ey[0],inv=(X,Y)=>[(X*ey[1]-Y*ey[0])/D,(Y*ex[0]-X*ex[1])/D],esc=Math.hypot(...ex),cv=document.createElement("canvas"),L0=noPe?-450:0,L1=L0+1600,q=[[0,0],[W,0],[0,H],[W,H]].map(([X,Y])=>inv(X-A.x,Y-A.y));
+ const x0=Math.max(L0,Math.floor(E[0]+Math.min(...q.map(v=>v[0]))-8)),x1=Math.min(L1,Math.ceil(E[0]+Math.max(...q.map(v=>v[0]))+8)),y0=Math.max(0,Math.floor(E[1]+Math.min(...q.map(v=>v[1]))-8)),y1=Math.min(900,Math.ceil(E[1]+Math.max(...q.map(v=>v[1]))+8));
+ const w=x1-x0,h=y1-y0,r=Math.min(1,esc*Math.min(dpr,1.75)),k=ULTAM[0]/1600,fx=[x0>L0?"#000 0":"#0000,#000 144px",x1<L1?"#000":"#000 calc(100% - 144px),#0000"],fy=[y0?"#000 0":"#0000,#000 81px",y1<900?"#000":"#000 calc(100% - 81px),#0000"],gr=[];if(x0==L0||x1==L1)gr.push(`linear-gradient(90deg,${fx})`);if(!y0||y1==900)gr.push(`linear-gradient(${fy})`);
+ cv.className="ulC";cv.setAttribute("aria-hidden","true");cv.style.cssText=`width:${w}px;height:${h}px;-webkit-mask-image:${gr.join()||"none"};mask-image:${gr.join()||"none"};-webkit-mask-composite:source-in;mask-composite:intersect;transform:matrix(${[...ex,...ey,A.x-ex[0]*(E[0]-x0)-ey[0]*(E[1]-y0),A.y-ex[1]*(E[0]-x0)-ey[1]*(E[1]-y0)].map(v=>v.toFixed(5))})`;cv.width=Math.max(1,Math.round(w*r));cv.height=Math.max(1,Math.round(h*r));
+ x.e.tam(Math.round(w*k),Math.round(h*k));const g=p=>{const v=inv(p.x-A.x,p.y-A.y);return[v[0]+(eu&&!noPe?640:190),v[1]+350,0,0]},t0=T[0]||A,t1=T[1]||t0,f=eu?[[1090,200,0,0],[1090,350,0,0],[1090,500,0,0]]:[g(o[0]||b),[1090,350,0,0],g(o[1]||o[0]||b)],lug=[x0-160,y0-90,w,h,...g(t0),eu&&!noPe?640:190,350,0,0,...g(t1),...f[0],...f[1],...f[2]];
+ const dv=await UL.dev(),c=cv.getContext("webgpu");c.configure({device:dv,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"premultiplied"});return{cv,quadro:t=>x.e.quadro(t,c.getCurrentTexture().createView(),null,lug)}}}
+/* o nível que a placa segura fica guardado para a próxima vez */
+const ULNV={v:(()=>{try{return JSON.parse(localStorage.getItem("ul_nv")||"{}")}catch(e){return{}}})(),poe(id,k){this.v[id]=k;try{localStorage.setItem("ul_nv",JSON.stringify(this.v))}catch(e){}}};
+{const _g=gfxSet;gfxSet=function(v){if(v==="ultra")ULNV.v={};return _g.apply(this,arguments)}}
+{const _r=ulRoda;ulRoda=async function(x,d,u,en,al,fim){if(!dlOn()||d[0]=="revives")return _r.apply(this,arguments);
+ /* transformação do Eren sem quadro: o palco abre aqui */if(!DLU.pos){ulAbre(u,[],!!d[3]);const on=UFXS.fim;await new Promise(r=>setTimeout(r,430));if(UFXS.fim!==on||!UFXS.on)return}
+ DLU.ul=1;ulPara();const v=++ULT.v,cod=Object.keys(ULX).find(c=>ULX[c]===d),B=BATE[cod],bt=Array.isArray(B)?B[Math.max(0,Math.min(5,(+String(x.id).split(":")[2]||6)-1))]:B,bate=UFXS.bate;ULT.x=x;const nn=/v11|novas/.test(d[0])?7:5;if(ULNV.v[x.id]>x.k)x.k=Math.min(nn-1,ULNV.v[x.id]);ulPega(x);let P;const acaba=er=>{if(ULT.v!==v)return;ulPara();fim(er)};
+ try{P=await ulPalco(x,d,u,en,al);if(ULT.v!==v)return;await P.quadro(0)}catch(e){try{console.warn("ultra",x.id,e)}catch(_){}UL.RUIM.add(x.id);return acaba(1)}
+ if(ULT.v!==v)return;document.body.append(P.cv);ULT.cv=P.cv;const ini=d[0]=="colecao"?1.02:0,t0=performance.now();let voo=0,n=0,t1=0,foi=0,ate=bt?Math.min(x.dur-.02,bt+2):x.dur-.02;
+ /* conta os quadros que a placa entregou de verdade e, se faltar, desce direto para o nível que segura */
+ const mede=()=>{voo--;if(!x.e.monta||UL.semMedir||document.hidden)return;const a=performance.now();if(++n==4)t1=a;if(n<12)return;const ms=(a-t1)/8;n=0;if(ms>19&&ms<900&&x.k<nn-1){const q=NIV7[Math.max(0,x.k)]*Math.sqrt(15/ms);let k=Math.max(0,x.k)+1;while(k<nn-1&&NIV7[k]>q)k++;x.k=k;ULNV.poe(x.id,k);try{x.e.monta(k)}catch(e){}}};
+ const passo=()=>{if(ULT.v!==v)return;const t=ini+(performance.now()-t0)/1000;if(bate&&bt&&!foi&&t>=bt+.12){foi=1;bate();if(DLU.morreu)ate=Math.min(ate,bt+1.2)}if(t>=ate)return acaba();P.cv.style.opacity=Math.max(0,Math.min(1,(ate-t)/.35));ULT.raf=requestAnimationFrame(passo);if(voo>1||x.morto)return;
+  voo++;try{Promise.resolve(P.quadro(t)).then(mede,()=>voo--)}catch(e){UL.RUIM.add(x.id);acaba(1)}};ULT.raf=requestAnimationFrame(passo)}}
+/* no quadro alto, o efeito de estado envolve um recorte quadrado da arte na altura do rosto e do peito */
+function ulRosto(i){const r=ulRet(i);if(!r||!r.img||!dlOn())return r;const m=r.img,nw=m.naturalWidth,nh=m.naturalHeight;if(!nw)return r;const s=Math.min(r.w*.72,r.h*.5),y=r.y-r.h*.12,e=Math.max(r.w/nw,r.h/nh),p=getComputedStyle(m).objectPosition.split(" ").map(v=>parseFloat(v)/100),ox=(r.w-nw*e)*p[0],oy=(r.h-nh*e)*p[1];
+ return{x:r.x,y,w:s,h:s,img:m,c:[(r.w/2-s/2-ox)/e,(y-s/2-(r.y-r.h/2)-oy)/e,s/e,s/e]}}
+
+{const _e=endScreen;endScreen=function(){const r=_e.apply(this,arguments);if(document.getElementById("endov")){const v=document.getElementById("dlaviso");if(v)v.className=""}return r}}
+
+/* ===== a231: efeitos das telas (draft, times, narrador, lobby, rank e partida) =====
+   Um canvas só, por cima da tela e sem clique. Só no Ultra; o arquivo baixa quando a primeira dessas telas abre e a memória volta quando elas ficam para trás. */
+const TF={F:null,E:null,abrindo:null,ruim:0,uso:0,deve:null,caiu:null};
+const tfOk=()=>!!TF.E&&telasUltra();
+function tfAbre(){TF.uso=Date.now();if(TF.F)return Promise.resolve(TF);if(TF.abrindo)return TF.abrindo;if(!telasUltra()||TF.ruim)return Promise.reject(Error("sem Ultra"));
+ return TF.abrindo=(async()=>{const d=await telasPlaca();await telasScript("fx",TFM.js);if(!TF.cv){TF.cv=mk("canvas","");TF.cv.id="tfx";TF.cv.setAttribute("aria-hidden","true");document.body.append(TF.cv)}
+  const o=await window.FX3.abre(d,TF.cv,()=>tfFecha(1));if(!telasUltra()){o.F.dispose();throw Error("saiu do Ultra")}TF.F=o.F;TF.E=o.E;if(UL.semMedir)o.F.semMedir=1;try{await o.F.tex(IMG.ui_marca,1)}catch(e){}return TF})()
+ .catch(e=>{if(e&&e.message!="saiu do Ultra"&&telasUltra())TF.ruim=1;try{console.warn("efeitos",e&&e.message)}catch(_){}throw e}).finally(()=>{TF.abrindo=null})}
+/* corta o que estiver tocando: tudo o que estava escondido volta e o passo que o jogo esperava acontece na hora */
+function tfCorta(){if(!TF.F)return;const f=TF.deve;TF.deve=null;TF.F.limpa();const g=document.getElementById("tfg");if(g)g.innerHTML="";document.querySelectorAll('#dr [style*="visibility"]').forEach(e=>{e.style.visibility=""});if(f)try{f()}catch(e){}}
+function tfFecha(caiu){const F=TF.F;if(!F)return;const c=TF.caiu;tfCorta();TF.F=TF.E=null;TF.caiu=null;try{F.dispose()}catch(e){}if(TF.cv){TF.cv.remove();TF.cv=null}if(c)try{c()}catch(e){}if(typeof LBV!="undefined")try{lbvFecha()}catch(e){}}
+/* cópia invisível de um elemento que o jogo já tirou da tela: o efeito parte de onde ele estava */
+function tfSombra(r,raio){if(!r||!r.width)return null;let g=document.getElementById("tfg");if(!g){g=mk("div","");g.id="tfg";g.setAttribute("aria-hidden","true");document.body.append(g)}const e=mk("i","");e.style.cssText="position:fixed;left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;border-radius:"+(raio||6)+"px";g.append(e);return e}
+setInterval(()=>{if(!TF.F)return;if(["d","p","b","lb","mx"].includes(G.scr)||G.inOn||TF.F.vivos)TF.uso=Date.now();else if(Date.now()-TF.uso>25000)tfFecha()},5000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&TF.F){if(IN&&IN.o.classList.contains("nrx"))inEnd();tfCorta()}});
+{let z=0;addEventListener("resize",()=>{clearTimeout(z);z=setTimeout(()=>{if(!TF.F)return;if(!G.inOn&&G.scr=="d"&&!(D&&D.ph=="done"))tfCorta();TF.F.monta();document.querySelectorAll("canvas.cfbg").forEach(c=>c._fundo&&c._fundo.mede())},150)})}
+{const _g=gfxSet;gfxSet=function(v){_g.apply(this,arguments);if(v==="ultra")TF.ruim=0;if(!telasUltra())tfFecha()}}
+{const _b=build;build=function(){const r=_b.apply(this,arguments);if(telasUltra())tfAbre().catch(()=>{});return r}}
+{const _s=showMenu;showMenu=function(){tfCorta();return _s.apply(this,arguments)}}
+
+/* ---- draft: a tela é a de sempre; o efeito lê o que mudou, desenha por cima e nunca segura o relógio nem o clique ---- */
+const DF={u:null,tm:null};
+const dfEu=()=>{try{return D.on&&typeof O!="undefined"&&O.seat!=null?O.seat:0}catch(e){return 0}},dfLado=s=>dfEu()===1?1-s:s;
+const dfSlots=s=>[...document.querySelectorAll("#dr .dcol."+(dfLado(s)?"r":"l")+">.dslot")],dfBans=s=>[...document.querySelectorAll("#dr .dbans."+(s?"r":"l")+">.dban")];
+const dfArte=k=>({k,n:shn(k),f:dFace(k)||IMG[k+"_f"],s:IMG[k+"_s"]||IMG[k+"_f"],b:dBan(k)||IMG[k+"_f"]});
+const dfNaGrade=k=>document.querySelector('#dr .dgrid .dch[data-k="'+k+'"]');
+/* foto do estado antes de redesenhar, com o lugar de cada carta escolhida */
+function dfAntes(){if(!D||!document.querySelector("#dr .dcen"))return null;const u=(DF.u&&DF.u.sel)||[],R={};new Set(u.concat(D.sel||[])).forEach(k=>{const e=dfNaGrade(k)||document.querySelector('#dr .fvc[data-k="'+k+'"]');if(e){const v=e.classList.contains("fvc")?e:e.querySelector("img")||e;R[k]=v.getBoundingClientRect()}});
+ return DF.u?Object.assign({R},DF.u):null}
+const dfFoto=()=>({d:D,cod:D.on&&typeof O!="undefined"?O.code:null,ph:D.ph,si:D.si,who:D.who,sel:(D.sel||[]).slice(),fv:(D.fv||[[],[]]).map(x=>(x||[]).slice()),pre:(D.pre||[[],[]]).map(x=>(x||[]).slice()),bans:(D.bans||[[],[]]).map(x=>x.slice()),picks:(D.picks||[[],[]]).map(x=>x.slice()),lead:(D.lead||[]).slice(),lban:(D.lban||[]).slice(),pra:D.pra});
+const DFREV=["fban","fbanrev","newlead","done"];
+function dfDepois(a){const E=TF.E,F=TF.F;if(!D||D.hide||!E)return;const ph=D.ph;if(ph=="done")return dfTimes();DF.tm=null;if(ph=="prerev"&&!D.pra)return dfPre(a);
+ if(!a||!(a.d===D||a.cod&&D.on&&a.cod===O.code))return;const pega=(k,r)=>{const e=dfNaGrade(k);if(e&&e.getClientRects().length)return e.querySelector("img")||e;return tfSombra(a.R[k])};
+ const roda=p=>p.catch(e=>{try{console.warn("draft",e)}catch(_){}});
+ /* tocou numa opção */
+ if(a.ph===ph&&a.si===D.si){const n=(D.sel||[]).filter(k=>!a.sel.includes(k));if(n.length){const k=n[n.length-1],e=ph=="fvote"?document.querySelector('#dr .fvc[data-k="'+k+'"]'):dfNaGrade(k);if(e)roda(E.escolhe(e,ph=="fvote"?IMG["fd_"+k]:k=="__nb"?null:dfArte(k).s))}}
+ if(a.ph=="fvote"&&(ph!="fvote"||a.who!==D.who||D.wait)){const m=a.sel.map(k=>tfSombra(a.R[k],8)).filter(Boolean);if(m.length)roda(E.votos(m))}
+ /* líder escolhido em segredo: o do rival chega sem mostrar quem é */
+ if(a.ph=="lead"&&ph=="seq"&&!D.noLead)[0,1].forEach(s=>{const el=dfSlots(s)[0];if(!el)return;const k=s===dfEu()&&!(D.on&&D.spec)&&!(!D.on&&!G.bot)?D.lead[s]:null;E.some(el);const pr=()=>E.mostra(el);roda((async()=>{if(dfLado(s))await F.espera(380);await E.lider(k&&a.R[k]?tfSombra(a.R[k]):null,el,k&&a.R[k]?dfArte(k):null,dfLado(s),pr)})())});
+ [0,1].forEach(s=>{if(D.bans[s].length===a.bans[s].length+1){const i=a.bans[s].length,k=D.bans[s][i],el=dfBans(s)[i],de=k&&pega(k);if(k&&el&&de){E.some(el);roda(E.ban(de,el,dfArte(k),1,()=>E.mostra(el)))}}
+  if(D.picks[s].length===a.picks[s].length+1){const i=a.picks[s].length,k=D.picks[s][i],el=dfSlots(s)[i+1],de=k&&pega(k);if(k&&el&&de){E.some(el);roda(E.pick(de,el,dfArte(k),dfLado(s),2,()=>E.mostra(el)))}}
+  if(!DFREV.includes(a.ph)&&DFREV.includes(ph)&&D.lead[s]){const el=dfSlots(s)[0];if(el)roda(E.revelaLider(el,dfArte(D.lead[s]),dfLado(s)))}});
+ if(a.ph=="newlead"&&(ph!="newlead"||a.who!==D.who)){const s=a.who,k=D.lead[s];if(k&&!a.lead[s]){const S=dfSlots(s),de=S[1+D.picks[s].indexOf(k)],el=S[0];if(de&&el){E.some(el);roda(E.novoLider(de,el,dfArte(k),dfLado(s),()=>E.mostra(el)))}}}
+ if(ph=="seq"&&a.ph=="seq"&&a.who!==D.who)E.vez(document.querySelector("#dr .dcol."+(dfLado(D.who)?"r":"l")),dfLado(D.who))}
+/* pré-líderes: as minhas saem da grade, as do rival entram de costas, todas viram e as repetidas queimam */
+async function dfPre(a){const E=TF.E,F=TF.F,w=document.querySelector("#dr .prv");if(!w)return;const vivo=()=>w.isConnected&&TF.F===F&&D&&D.ph=="prerev"&&!D.pra,ro=[...w.querySelectorAll(".prow")];if(ro.length<2)return;DF.pre=1;
+ ro.forEach(x=>{x.style.transition="none";x.classList.add("on")});const C2=ro.map(r=>[...r.querySelectorAll(".pcard")]);C2.flat().forEach(e=>{e.style.transition=e.style.animation="none";e.classList.add("in")});E.some(...C2.flat());
+ try{/* o aviso grande da fase sai da frente primeiro */for(let i=0;i<26;i++){const q=document.getElementById("pann");if(!q||q.dataset.k!="prerev"||q.className!="show")break;await F.espera(100);if(!vivo())return}const eu=dfEu(),cs=await Promise.all([0,1].map(async s=>{const L=D.pre[s],o=L.map(dfArte);if(s!==eu)await F.espera(260);if(s===eu&&a&&L.length&&L.every(k=>a.R[k])){const m=await E.preSobe(o.map(x=>({...x,e:tfSombra(a.R[x.k])})));if(!vivo())return[];return m.pousa(C2[s])}return E.chega(C2[s],s===eu?0:1,o)}));
+  if(!vivo())return;await F.espera(160);
+  for(const s of[0,1])for(let i=0;i<C2[s].length;i++){const k=D.pre[s][i];await E.vira(cs[s][i],C2[s][i],dfArte(k).s);if(!vivo())return;if(!D.dup.includes(k)){E.mostra(C2[s][i]);F.tira(cs[s][i])}}
+  if(D.dup.length){await F.espera(260);const m=w.querySelector(".pmsg");if(m)m.textContent=D.dup.length>1?"Pré-líderes repetidos: os dois escolheram os mesmos personagens!":"Pré-líder repetido: os dois escolheram o mesmo personagem!";
+   await Promise.all(D.dup.map(k=>{const i=D.pre[0].indexOf(k),j=D.pre[1].indexOf(k);return E.queima(cs[0][i],cs[1][j],C2[0][i],C2[1][j])}))}
+  await F.espera(500);if(vivo()){const b=[...w.querySelectorAll("button.dlink")].find(x=>/Pular/.test(x.textContent));if(b){DF.pre=0;b.click()}}}catch(e){try{console.warn("pre",e)}catch(_){}tfCorta()}}
+{const _r=repetidosQueima;repetidosQueima=function(c,f){if(DF.pre&&tfOk()&&c[0]&&c[0].style.visibility){f&&f();return}return _r.apply(this,arguments)}}
+/* sorteio do campo */
+{const _s=sorteiaCampo;sorteiaCampo=async function(vp,g,tk){if(!tfOk())return _s.apply(this,arguments);const E=TF.E,pula=()=>{const b=vp.isConnected&&vp.parentNode.querySelector(".dlink");if(b)b.click()};tfCorta();TF.deve=pula;
+ const fim=await E.sorteio(vp,FDS.map(x=>({k:x.k,u:IMG["fd_"+x.k]||IMG.ui_mbg})),g,()=>{TF.deve=null;DF.junto=1;try{pula()}finally{DF.junto=0}const w=document.querySelector("#dr .fwin");if(!w)return vp;w.classList.add("na");E.some(w);return w});const w=document.querySelector("#dr .fwin");if(w)E.mostra(w);fim();return new Promise(()=>{})}}
+/* banimentos revelados e ban final */
+{const _b=banimentosRevela;banimentosRevela=function(w,f){if(!tfOk())return _b.apply(this,arguments);const E=TF.E,F=TF.F,L=[...w.querySelectorAll(".bcard")],fin=D.ph=="fbanrev",o=(fin?[0,1].map(s=>D.fb[s]):[0,1].flatMap(s=>D.bans[s])).filter(Boolean).map(dfArte);
+ if(!L.length||L.length!==o.length)return _b.apply(this,arguments);L.forEach(e=>e.classList.add("brOk","brF","brB"));const t=w.querySelector(".brT");if(t)E.titulo(t);
+ (async()=>{await E.banReveal(L,o,fin);if(!w.isConnected)return;if(fin)await Promise.all([0,1].map(async s=>{const k=D.lban[s],el=k&&dfSlots(s)[0];if(el){await E.liderCai(el,dfArte(k));E.mostra(el)}}));if(w.isConnected&&f)f()})().catch(()=>{if(f)f()})}}
+{const _p=phaseAnn;phaseAnn=function(){const r=_p.apply(this,arguments);try{const o=document.getElementById("pann");if(tfOk()&&o&&o.className=="show"&&o._tf!==o.firstChild&&(G.scr=="d"||o.dataset.k=="battle")){o._tf=o.firstChild;const t=o.querySelector(".pt");if(t)TF.E.titulo(t,o.dataset.k=="battle"?[1,.55,.25]:undefined)}}catch(e){}return r}}
+/* a carta do personagem com a borda equipada e a medalha de maestria */
+const tfSelo=(s,k)=>{const v=mxDoLado(s,k);return v?mxSeloV(v[0],v[1],v[2]):""};
+const tfCampo=k=>{const f=FDS.find(x=>x.k==k);return f?{n:f.n,d:f.d,u:IMG["fd_"+f.k]||IMG.ui_mbg}:{n:"Sem campo",d:"",u:IMG.ui_mbg}};
+function dfTimes(){const r=document.querySelector("#dr"),cen=r.querySelector(".dcen"),bts=cen?[...cen.querySelectorAll(":scope>.dgo,:scope>.dlink,.dctop>.dlink")]:[],T=DF.tm;
+ if(T&&T.d&&(T.d===D||D.on&&T.cod===O.code)&&T.w){r.replaceChildren(T.w);const b=T.w.querySelector(".cfb");if(b)b.replaceChildren(...bts);const q=T.w.querySelector("#dtm");if(q)q.textContent=Math.max(0,D.t);return}
+ const tm=DF.tm={d:D,cod:D.on?O.code:null,w:null},E=TF.E,F=TF.F,ord=dfEu()===1?[1,0]:[0,1],P=(s,k)=>({k,n:shn(k),s:IMG[k+"_s"]||IMG[k+"_f"],selo:tfSelo(s,k),bo:(()=>{const b=t1BoLado(s);return b&&t1BoArte(b)?"<span class='cfbo'>"+t1BoHTML(b)+"</span>":""})()});
+ const d={campo:tfCampo(D.fd),vs:IMG.ui_vs,ann:D.ann,t:Math.max(0,D.t),bts,toca:(e,c)=>att(e,()=>e.classList.contains("ld")?ldTip(c.k):card(c.k)),times:ord.map(s=>({nome:pnv(s),chip:pfChip(pfDoLado(s)),lider:D.lead[s]?P(s,D.lead[s]):null,ativos:D.act[s].map(k=>P(s,k))}))};
+ /* mora num bloco próprio: se o draft seguir em frente antes de ela ficar pronta, ela não aparece */
+ const w=tm.w=mk("div","cfh");r.append(w);setTimeout(()=>{if(w.isConnected&&w.firstChild)[...r.children].forEach(e=>e!==w&&e.remove())},1500);
+ window.FX3.telaTimes(w,F,E,d).then(()=>{if(w.isConnected)[...r.children].forEach(e=>e!==w&&e.remove())},e=>{try{console.warn("times",e)}catch(_){}if(D&&D.ph=="done"&&DF.tm===tm){TF.ruim=1;tfFecha();dRender()}});
+ const tot=Math.max(1,D.t||20),id=setInterval(()=>{if(DF.tm!==tm||G.scr!="d")return clearInterval(id);const v=Math.max(0,D?D.t:0),q=w.querySelector("#dtm"),a=w.querySelector(".cfv .an");if(q)q.textContent=v;if(a)a.style.setProperty("--r",(1-Math.min(1,v/tot))*100)},250)}
+{const _d=dRender;dRender=function(){if(!telasUltra())return _d.apply(this,arguments);const a=dfAntes(),fica=a&&a.ph=="done"&&D&&D.ph=="done";if(!DF.junto&&!fica)tfCorta();DF.pre=0;const r=_d.apply(this,arguments);if(!D||G.scr!="d"){DF.u=null;return r}
+  if(TF.E){TF.uso=Date.now();try{if(!DF.junto)dfDepois(a)}catch(e){try{console.warn("draft",e)}catch(_){}tfCorta()}}else tfAbre().then(()=>{if(D&&G.scr=="d"&&D.ph=="done"&&!DF.tm)dRender()},()=>{});
+  DF.u=dfFoto();return r}}
+/* ---- narrador: mesmas falas e mesma ordem; a partida começa no mesmo momento, quando ele termina ---- */
+{const _p=playIntro;playIntro=function(cb){if(!tfOk()||document.hidden){if(telasUltra())tfAbre().catch(()=>{});return _p.apply(this,arguments)}
+  const eu=this,ar=arguments,velho=document.getElementById("vsi");if(velho)velho.remove();document.querySelectorAll("#dr .cfh").forEach(e=>e.remove());tfCorta();G.inOn=1;["chpop","clpop","fxpop"].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});try{clearTimeout(hold);tip.style.display="none"}catch(e){}
+  const o=mk("div","nrx");o.id="vsi";document.body.append(o);IN={o,cb,tm:[]};const meu=()=>IN&&IN.o===o,volta=()=>{if(!meu())return;try{IN.au&&IN.au.pause()}catch(e){}IN.tm.forEach(clearTimeout);IN=null;o.remove();_p.apply(eu,ar)};TF.caiu=volta;
+  const T=s=>G.u.filter(x=>x.s==s).filter((x,i,a)=>a.findIndex(y=>y.c==x.c)===i).map(u=>({k:u.c,n:C[u.c].n,s:IMG[u.c+"_s"]||IMG[u.c+"_f"],vim:t1BoVim(s,u.c),selo:tfSelo(s,u.c)}));
+  const ld=s=>{const k=G.tm&&G.tm[s]&&G.tm[s][0];return k&&k!="none"&&C[k]?{k,n:shn(k),s:IMG[k+"_s"]||IMG[k+"_f"]}:null},d={campo:tfCampo(G.cf),vs:IMG.ui_vs,times:[0,1].map(s=>({nome:pnv(s),chip:pfChip(pfDoLado(s)),lider:ld(s),ativos:T(s)}))};
+  const fala=k=>new Promise(ok=>{if(meu())inSay(k=="vs"?["vs"]:AUK[k]||[k],k=="vs"?()=>vsPerigo(ok):ok)});
+  window.FX3.telaNarrador(o,TF.F,TF.E,d,fala).then(()=>{if(meu())IN.tm.push(setTimeout(inEnd,80))},e=>{try{console.warn("narrador",e)}catch(_){}volta()});
+  /* nada pode prender a partida aqui */setTimeout(()=>{if(meu())inEnd()},60000)}}
+{const _e=inEnd;inEnd=function(){TF.caiu=null;if(IN&&IN.o.classList.contains("nrx")&&TF.F)TF.F.limpa();return _e.apply(this,arguments)}}
+/* ===== a232: lobby da ranqueada vivo, partida encontrada (Duelo), pontos, subida de rank (Estandarte) e maestria (Forja) =====
+   A interface é a de sempre. O cenário, o emblema e os efeitos entram por cima e só no Ultra. */
+const LBV={B:null,LB:null,fl:null,abrindo:null,roda:0,aba:null,jan:null,ac:null,busca:0,pula:null};
+const lbvOk=()=>!!LBV.LB&&tfOk();
+function lbvAbre(){if(LBV.LB)return Promise.resolve();if(LBV.abrindo)return LBV.abrindo;return LBV.abrindo=(async()=>{const T=await tfAbre(),F=T.F;const fl=LBV.fl=mk("canvas","");fl.id="fl";fl.setAttribute("aria-hidden","true");
+  const B=await window.FX3.fundoLobby(fl,F,IMG.ui_rkbg||IMG.ui_lobby,IMG.ui_salabg||IMG.ui_lobby);if(TF.F!==F){B.fim();throw Error("fechou antes")}LBV.B=B;LBV.LB=window.FX3.LOBBY(F,T.E,B,{hd:IMG,g:RKG,mz:MZG});lbvLaco()})().finally(()=>{LBV.abrindo=null})}
+function lbvLaco(){const g=++LBV.roda,B=LBV.B;let ant=0,s=0,n=0;const l=t=>{if(g!==LBV.roda||LBV.B!==B)return;requestAnimationFrame(l);if(TF.F&&TF.F.manual&&!window.LBMAO)return;
+  if(LBV.jan&&!LBV.jan.isConnected)lbvSolta();const na=LBV.fl.isConnected&&LBV.fl.getClientRects().length;TF.uso=na?Date.now():TF.uso;
+  if(!document.hidden&&na){B.desenha(t/1000);LBV.LB.quadroEm(t/1000);if(ant&&t-ant<400){s+=t-ant;if(++n==40){const m=s/40;s=n=0;if(m>19&&B.esc>.42&&!TF.F.semMedir){B.esc*=.78;B.mede()}}}}ant=t;
+  if(!na&&(G.scr=="p"||G.scr=="d")&&!LBV.jan&&G.win==null)lbvFecha()};requestAnimationFrame(l)}
+function lbvFecha(){LBV.roda++;const B=LBV.B,L=LBV.LB;LBV.B=LBV.LB=null;LBV.aba=null;if(L){L.para();L.ems.forEach(z=>{try{z.fim()}catch(e){}})}if(B)try{B.fim()}catch(e){}if(LBV.fl)LBV.fl.remove();LBV.fl=null;document.documentElement.classList.remove("fx");document.body.classList.remove("cer");if(TF.cv)TF.cv.style.zIndex=""}
+/* o cenário fica atrás da tela do lobby ou, no fim da partida, dentro da própria janela */
+function lbvPoe(jan){if(!lbvOk())return false;const a=document.querySelector(".lbarena"),h=a&&G.scr=="lb"?a:jan;if(!h)return false;if(LBV.fl.parentNode!==h){h.prepend(LBV.fl);LBV.B.mede()}document.documentElement.classList.add("fx");if(TF.cv)TF.cv.style.zIndex=99000;if(jan)LBV.jan=jan;return true}
+function lbvSolta(){LBV.jan=null;LBV.pula=null;document.body.classList.remove("cer");const B=LBV.B;if(!B)return;TF.F.limpa();B.luz=1;B.festa=0;B.brilho=0;B.anel=1;B.busca=LBV.busca;if(TF.cv)TF.cv.style.zIndex=99000;if(!lbvPoe()){LBV.fl.remove();document.documentElement.classList.remove("fx");if(TF.cv)TF.cv.style.zIndex="";return}B.vai(lbvAba().k,500);lbvPosto()}
+const lbvAba=()=>{const k=LBM=="top"?(LBTE?"top0":"top1"):LBM;let st=null;try{st=rkCom(lbFila(),rkLoad)}catch(e){}return{k,cor:window.FX3.RKC3[st&&st.rank||1]}};
+/* emblema do posto e os outros emblemas e medalhas grandes da aba (até 10; os que saem da tela param) */
+function lbvPosto(){const L=LBV.LB;if(!L)return;const e=document.querySelector(".lbL .rke");if(e&&e.dataset.k&&IMG[e.dataset.k])L.vivo(e,e.dataset.k,{posto:1}).catch(()=>{});
+ let n=0;document.querySelectorAll(".lbC .rke,.lbC .mz").forEach(e=>{if(n>9||e.querySelector("canvas"))return;const r=e.getBoundingClientRect();if(r.width<84)return;const k=e.dataset.k||(/mx_\d\d/.exec((e.querySelector("img")||{}).src||"")||[])[0]||(()=>{const im=(e.querySelector("img")||{}).src;for(let i=1;i<=10;i++){const q="mx_"+String(i).padStart(2,"0");if(im&&IMG[q]&&im.endsWith(IMG[q]))return q}})();if(k&&IMG[k]){n++;L.vivo(e,k).catch(()=>{})}})}
+function lbvTela(){if(G.scr!="lb"||!lbvOk())return;const L=LBV.LB,B=LBV.B,{k,cor}=lbvAba(),prim=!LBV.aba,mesma=LBV.aba===k;TF.F.limpa();LBV.pula=null;if(!lbvPoe())return;L.para();if(LBM!="fila"&&LBM!="casual"||!LBV.busca)B.busca=0;lbvPosto();
+ if(!mesma){LBV.aba=k;B.luz=1;B.festa=B.brilho=0;B.anel=1;L.entra(k,cor,prim).catch(e=>{try{console.warn("lobby",e)}catch(_){}})}else B.cor=cor;LBV.busca=0;lbvBusca()}
+function lbvBusca(){if(!lbvOk()||G.scr!="lb")return;const on=!!document.querySelector(".lbgo.buscando");if(on!==!!LBV.busca){LBV.busca=on?1:0;LBV.LB.busca(on)}}
+{const _s=showLobby;showLobby=function(){const r=_s.apply(this,arguments);if(telasUltra()){if(LBV.LB)lbvTela();else lbvAbre().then(lbvTela,()=>{})}return r}}
+{const _t=lbTickBotao;lbTickBotao=function(){const r=_t.apply(this,arguments);lbvBusca();return r}}
+setInterval(()=>{if(G.scr!="lb"){LBV.aba=null;LBV.busca=0;if(LBV.fl&&!LBV.jan&&document.documentElement.classList.contains("fx")&&!document.querySelector(".lbarena")){LBV.fl.remove();document.documentElement.classList.remove("fx");if(TF.cv)TF.cv.style.zIndex=""}}},300);
+addEventListener("resize",()=>{if(LBV.B)setTimeout(()=>LBV.B&&LBV.B.mede(),180)});
+/* Fila Rápida: o rosto escolhido voa para o espaço dele */
+{const _a=csSelAtualiza;csSelAtualiza=function(box){const b=box||document.querySelector(".cssel"),antes=b&&b._t,t=csTimeLer(),r=_a.apply(this,arguments);if(b){b._t=t.slice();if(antes&&lbvOk()&&b.isConnected)t.forEach((k,i)=>{if(k&&!antes.includes(k)&&antes[i]!==k){const de=b.querySelector('.cscel[data-k="'+k+'"]'),pa=b.querySelector('.csslot[data-i="'+i+'"]');if(de&&pa&&de.getClientRects().length)LBV.LB.escolhe(de,pa,dFace(k),LBV.B.cor).catch(()=>{})}})}return r}}
+/* ---- partida encontrada: relógio e aceites são os do servidor; o efeito só acompanha ---- */
+function lbvAceite(id,q){let w=document.getElementById(id);if(!q.on){LBV.ac=null;if(w){if(TF.F)TF.F.limpa();if(w.sai&&w.isConnected&&TF.F)w.sai();else w.remove()}return}
+ if(!w||!w.classList.contains("ac")){if(w)w.remove();LBV.busca=0;let st=null;try{st=rkCom(id=="csac"?"cs":"rk",rkLoad)}catch(e){}LBV.LB.achou({eu:oNick(),op:"Adversário",rk:"rk_"+(st&&st.rank||1)+"_"+(st&&st.div||5)},1).then(x=>lbvAceite.vai&&lbvAceite.vai(x),()=>{});w=[...document.querySelectorAll("#rkac")].pop();if(!w)return;w.id=id;LBV.ac=w;
+  w.addEventListener("click",e=>{const s=e.target.closest(".acg"),n=e.target.closest(".acr");if(s||n){e.stopPropagation();e.preventDefault();s?(s.disabled=true,q.aceita()):q.recusa()}},true);setTimeout(()=>{const b=w.querySelector(".acg");if(b)b.focus({preventScroll:true})},60)}
+ w._q=q;const p=()=>{const z=w._q;if(!w.tempo)return;w.tempo(z.falta);if(z.eu)w.aceita(0);if(z.op)w.aceita(1)};lbvAceite.vai=p;p();const s=w.querySelector(".acc strong");if(!w.tempo&&s)s.textContent=Math.ceil(q.falta)}
+{const _r=rkAceite;rkAceite=function(){const on=!!(RKQ.on&&RKQ.fase=="aceite"),w=document.getElementById("rkac");if(on?!(lbvOk()&&G.scr=="lb"&&(!w||w.classList.contains("ac"))):!(w&&w.classList.contains("ac")))return _r.apply(this,arguments);
+  lbvAceite("rkac",{on,falta:Math.max(0,(RKCFG.aceite-(Date.now()-RKQ.tAceite))/1000),eu:RKQ.aceitei,op:RKQ.opAceitou,aceita(){if(RKQ.aceitei)return;RKQ.aceitei=1;rkAceite();rkTentaComeçar()},recusa(){rkFilaSair(0);RKQ.msg="Você recusou a partida.";showLobby()}})}}
+{const _c=csAceiteTela;csAceiteTela=function(){const on=CSA.fase=="aceite",w=document.getElementById("csac");if(on?!(lbvOk()&&G.scr=="lb"&&(!w||w.classList.contains("ac"))):!(w&&w.classList.contains("ac")))return _c.apply(this,arguments);
+  lbvAceite("csac",{on,falta:Math.max(0,(RKCFG.aceite-(Date.now()-CSA.t0))/1000),eu:CSA.eu,op:CSA.op,aceita(){if(CSA.eu)return;CSA.eu=1;csAceiteTela();csTentaComecar()},recusa(){csAceiteFim();RKQ.msg="Você recusou a partida.";LBM="casual";showLobby()}})}}
+/* ---- fim da partida: pontos, rank e maestria ---- */
+{const _f=rkFimPartida;rkFimPartida=function(){if(telasUltra()&&G.win!=null)lbvAbre().catch(()=>{});return _f.apply(this,arguments)}}
+{const _p=rkPontosShow_;rkPontosShow_=function(r){const ov=_p.apply(this,arguments);try{const f=ov&&ov.querySelector("#rkptf"),el=ov&&ov.querySelector(".rkptm .rke");if(!f||!el||!el.dataset.k||!lbvPoe(ov))return ov;const st=rkLoad(),need=rkNeed(st),ini=r.prAnt|0,fim=r.promo?need:r.prDep|0;if(!need||st.n===1&&!r.promo)return ov;clearInterval(RKPTT);RKPTT=null;
+  LBV.LB.pontos(ov,{win:!!r.win,pts:Math.abs(r.pts|0),de:Math.max(0,Math.min(100,ini/need*100)),ate:Math.max(0,Math.min(100,fim/need*100)),num:k=>Math.round(k*need/100),rk:el.dataset.k}).catch(()=>{})}catch(e){try{console.warn("pontos",e)}catch(_){}}return ov}}
+/* subida de rank: Estandarte. Um toque no meio leva direto ao fim */
+{const _r=rankSobe;rankSobe=function(el,de,para,aoFim){const w=el&&el.closest&&el.closest("#rkpr");if(!w||!de||el._sobe||!lbvPoe(w))return _r.apply(this,arguments);el._sobe=1;const kp="rk_"+para[0]+"_"+para[1];let foi=0;
+  w.querySelectorAll(".rkprEsp").forEach(e=>e.classList.remove("rkprEsp"));rankMonta(el,para[0],para[1]);
+  const fim=()=>{if(foi)return;foi=1;el._sobe=0;LBV.pula=null;try{aoFim&&aoFim()}catch(e){}};
+  LBV.pula=()=>{TF.F.limpa();el.querySelectorAll("canvas").forEach(c=>c.remove());rankMonta(el,para[0],para[1]);w.querySelectorAll(".rkprtt,.rkprn,.rkprsub,.rkprgo").forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.visibility=""});if(TF.cv)TF.cv.style.zIndex=9100;fim();if(LBV.LB)LBV.LB.vivo(el,kp).catch(()=>{})};
+  w.addEventListener("click",e=>{if(LBV.pula&&!foi){e.stopPropagation();LBV.pula()}},true);
+  LBV.LB.ELOS[2](w,de,para).then(fim,e=>{try{console.warn("rank",e)}catch(_){}if(!foi)LBV.pula&&LBV.pula()})}}
+/* pontos de maestria */
+{const _m=mxGanhoShow_;mxGanhoShow_=function(gid,lista){const ov=_m.apply(this,arguments);try{if(!ov||!lbvPoe(ov))return ov;const L=Array.isArray(lista)?lista:mxDaPartida(gid);clearInterval(MXGT);MXGT=null;let foi=0;const toque=ov.onclick,fim=()=>{if(foi)return;foi=1;ov.onclick=toque;toque()};ov.onclick=()=>{TF.F.limpa();fim()};
+  LBV.LB.ganho(ov,L.map(x=>{const a=mxProg(x.ptAnt,0),d=mxProg(x.ptDep,0);return{a:a.frac*100,b:d.frac*100,t:x.total,sobe:x.nvDep>x.nvAnt?1:0}})).then(()=>{if(ov.isConnected)fim()},fim)}catch(e){try{console.warn("maestria",e)}catch(_){}}return ov}}
+/* subida de maestria: Forja, uma medalha por vez */
+{const _v=mzSobeVarios;mzSobeVarios=function(el,de,para,aoFim){const w=el&&el.closest(".mxfes");if(!w||!lbvPoe(w))return _v.apply(this,arguments);let foi=0;
+  const fim=()=>{if(foi)return;foi=1;LBV.pula=null;aoFim&&aoFim()};
+  LBV.pula=()=>{TF.F.limpa();el.querySelectorAll("canvas").forEach(c=>c.remove());maestriaMonta(el,para);w.querySelectorAll(".mxfbx>*").forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.visibility=""});fim();if(LBV.LB)LBV.LB.vivo(el,"mx_"+String(para).padStart(2,"0")).catch(()=>{})};
+  w.addEventListener("click",e=>{if(LBV.pula&&!foi){e.stopPropagation();LBV.pula()}},true);
+  (async()=>{for(let n=de+1;n<=para;n++){if(foi||!el.isConnected)return;el.querySelectorAll("canvas").forEach(c=>c.remove());maestriaMonta(el,n);const tt=w.querySelector(".mxfbx>b");if(tt)tt.textContent="Maestria "+n;await LBV.LB.forja(w,n);if(n<para)await TF.F.espera(350)}fim()})().catch(e=>{try{console.warn("forja",e)}catch(_){}if(!foi&&LBV.pula)LBV.pula()});
+  return (para-de)*4700+900}}
+/* enquanto o narrador fala, a placa é dele: a medição das ultimates espera (senão um celular bom pareceria lento) */
+const tfLivre=async()=>{for(let i=0;i<300&&G.inOn&&document.querySelector("#vsi.nrx");i++)await new Promise(r=>setTimeout(r,200))};
+
+const pv3Res=pvResultado;pvResultado=function(p){if(p&&p._p3)return;return pv3Res.apply(this,arguments)};
+/* Boss rush: a escolha da melhoria acontece dentro do lobby */
+{const _u=pvEscolheUp;pvEscolheUp=function(D,done){const v=pv3();if(!v||v.modo!=="boss")return _u.apply(this,arguments);let of=D.of,up=D.up||{};
+ const abre=()=>{const L=(of.ops||[]).filter(k=>PVUP[k]);pv3().melhoria({sub:(of.n?"Chefe "+of.n+" de 5 vencido. ":"Antes do primeiro chefe. ")+"A melhoria vale até o fim da corrida.",rr:!!of.rr,ops:L.map(k=>[PVUP[k][0],PVUP[k][1],PVUP[k][2],+up[k]?"Você já tem "+up[k]+"×":(PVUPMAX[k]||1)>1?"Acumula":""])},{
+  escolhe:async i=>{const k=L[i],r=await pvRpc("pve_melhoria",{p_acao:"escolher",p_k:k});if(r&&(r.ok||r.motivo==="sem_oferta")){if(r.ok)zToast(PVUP[k][1]+": escolhida.");return()=>{if(done)done(r)}}zToast(PVUPERR[r&&r.motivo]||"Não deu para escolher agora. Tente de novo.");return null},
+  sorteia:async()=>{const r=await pvRpc("pve_melhoria",{p_acao:"sortear"});if(r&&r.of){of=r.of;up=r.up||up}if(!r||!r.ok)zToast(PVUPERR[r&&r.motivo]||"Não deu para sortear agora.");if(pv3())abre()},
+  depois:()=>{if(pv3())pv3().atualiza()}})};abre()}}
+
 
 
 /* ===== a99: CLASH (14/12) — duas ultimates de dano do mesmo alcance e da mesma abrangência se enfrentam =====
