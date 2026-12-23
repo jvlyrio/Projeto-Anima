@@ -420,7 +420,7 @@
       var accAqui = ACC;
       sb.rpc("is_admin").then(function (r) {
         if (!r || r.error || !r.data || !accAqui.isConnected || accAqui.querySelector(".zl-chv")) return;
-        var cb = el("button", "zlb zl-chv", "🔑<span>Chaves de convite</span>"); cb.type = "button";
+        var cb = el("button", "zlb zl-chv", "🔑<span>Contas e chaves</span>"); cb.type = "button";
         cb.onclick = function () { painelChaves() };
         col2.insertBefore(cb, so);
       }, function () {});
@@ -438,10 +438,13 @@
   function csv(linhas) { return linhas.map(function (l) { return l.map(function (c) { c = String(c == null ? "" : c); return /[",;\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c }).join(",") }).join("\r\n") }
   function painelChaves() {
     if (document.getElementById("zchp")) return;
-    var ov = el("div", ""); ov.id = "zchp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Chaves de convite");
+    var ov = el("div", ""); ov.id = "zchp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Contas e chaves");
     var bx = el("div", "zchbox"); ov.append(bx); document.body.append(ov);
     var LST = [], FL = "todas", BUSCA = "";
-    bx.innerHTML = "<div class='zchtop'><h2>Chaves de convite</h2><button type='button' class='zchx' aria-label='Fechar'>✕</button></div>"
+    var CBQ = false, CBUSCA = "";
+    bx.innerHTML = "<div class='zchtop'><h2>Contas e chaves</h2><button type='button' class='zchx' aria-label='Fechar'>✕</button></div>"
+      + "<section class='zchsec'><h3>Contas</h3><div class='zchfil'><input class='zchbus zchcbus' type='search' placeholder='Buscar nick ou e-mail…' aria-label='Buscar conta'>"
+      + "<select class='zchsel zchcsel' aria-label='Filtro das contas'><option value=''>Todas</option><option value='1'>Bloqueadas</option></select></div><div class='zchlst zchctl'></div></section>"
       + "<div class='zchcnt'></div>"
       + "<section class='zchsec zchger'><h3>Gerar chaves</h3><form class='zchf'>"
       + "<label>Quantidade<input name='q' type='number' min='1' max='500' value='10' required></label>"
@@ -456,7 +459,7 @@
     Q(".zchx").onclick = function () { ov.remove() };
     ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove() });
     async function chama(nome, args) { var r = await sb.rpc(nome, args || {}); if (r.error) throw r.error; return r.data }
-    function aviso(t, ok) { var a = el("div", "zchav" + (ok ? " ok" : ""), esc(t)); bx.insertBefore(a, Q(".zchcnt")); setTimeout(function () { a.remove() }, 4500) }
+    function aviso(t, ok) { var a = el("div", "zchav" + (ok ? " ok" : ""), esc(t)); bx.insertBefore(a, Q(".zchsec")); setTimeout(function () { a.remove() }, 4500) }
     async function resumo() {
       try { var c = await chama("convite_admin_resumo");
         Q(".zchcnt").innerHTML = [["Geradas", c.total], ["Disponíveis", c.disponiveis], ["Usadas", c.usadas], ["Revogadas", c.revogadas], ["Expiradas", c.expiradas], ["Esperando chave", c.pendentes]]
@@ -491,7 +494,7 @@
       d.append(b); return d;
     }
     async function lista() {
-      var L = Q(".zchlst"); L.innerHTML = "<p class='zlsm'>Carregando…</p>";
+      var L = Q(".zchlst:not(.zchctl)"); L.innerHTML = "<p class='zlsm'>Carregando…</p>";
       try { LST = await chama("convite_admin_lista", { p_filtro: FL, p_busca: BUSCA }) || [] } catch (e) { LST = []; L.innerHTML = "<p class='nker'>Não deu para carregar.</p>"; return }
       L.innerHTML = ""; if (!LST.length) { L.innerHTML = "<p class='zlsm'>Nenhuma chave aqui.</p>"; return }
       LST.forEach(function (k) { L.append(linha(k)) });
@@ -508,9 +511,34 @@
         d.append(b); P.append(d);
       });
     }
-    function recarrega() { resumo(); lista(); pendentes() }
-    var tb = 0; Q(".zchbus").oninput = function (e) { clearTimeout(tb); tb = setTimeout(function () { BUSCA = e.target.value; lista() }, 300) };
-    Q(".zchsel").onchange = function (e) { FL = e.target.value; lista() };
+    function linhaConta(c) {
+      var nome = "<b>" + (esc(c.nick) || "(sem nick)") + "</b>", d = el("div", "zchrow st-" + (c.bloqueada_em ? "revogada" : "usada"));
+      d.innerHTML = "<span class='zchc zchc2'><i>Nick</i>" + nome + "</span><span class='zchc zchc2'><i>E-mail</i>" + (esc(c.email) || "—") + "</span>"
+        + "<span class='zchc'><i>Criada em</i>" + dt(c.criada_em) + "</span><span class='zchc'><i>Último login</i>" + dt(c.entrou_em, 1) + "</span>"
+        + "<span class='zchst'>" + (c.admin ? "Admin" : c.bloqueada_em ? "Bloqueada" : "Ativa") + "</span>";
+      if (c.admin) return d;
+      var b = el("button", "zchbt " + (c.bloqueada_em ? "zchvolta" : "zchrev"), c.bloqueada_em ? "Desbloquear" : "Bloquear conta"); b.type = "button";
+      b.onclick = function () {
+        if (c.bloqueada_em) confirma("Desbloquear " + nome + "? A conta volta a entrar com tudo como estava.", "Desbloquear", async function () {
+          try { var r = await chama("convite_admin_desbloquear", { p_uid: c.uid }); aviso(r && r.ok ? "Conta desbloqueada." : "A chave desta conta está revogada. Desrevogue a chave para ela voltar a entrar.", r && r.ok); recarrega() } catch (e) { aviso("Não deu para desbloquear.") } });
+        else confirma("Bloquear " + nome + (c.email ? " (" + esc(c.email) + ")" : "") + "?<br><b class='zchperigo-t'>A conta é derrubada na hora</b> e não consegue mais entrar. O progresso não é apagado.", "Bloquear", async function () {
+          try { var r = await chama("convite_admin_bloquear", { p_uid: c.uid }); aviso(r && r.ok ? "Conta bloqueada." : "Essa conta não pode ser bloqueada.", r && r.ok); recarrega() } catch (e) { aviso("Não deu para bloquear.") } });
+      };
+      d.append(b); return d;
+    }
+    var nct = 0;
+    async function contas() {
+      var C = Q(".zchctl"), L, n = ++nct;
+      try { L = await chama("convite_admin_contas", { p_busca: CBUSCA, p_bloqueadas: CBQ }) || [] } catch (e) { if (n === nct) C.innerHTML = "<p class='nker'>Não deu para carregar.</p>"; return }
+      if (n !== nct) return;   /* chegou uma busca mais nova */
+      C.innerHTML = ""; if (!L.length) { C.innerHTML = "<p class='zlsm'>Nenhuma conta aqui.</p>"; return }
+      L.forEach(function (c) { C.append(linhaConta(c)) });
+    }
+    var tc = 0; Q(".zchcbus").oninput = function (e) { clearTimeout(tc); tc = setTimeout(function () { CBUSCA = e.target.value; contas() }, 300) };
+    Q(".zchcsel").onchange = function (e) { CBQ = !!e.target.value; contas() };
+    function recarrega() { contas(); resumo(); lista(); pendentes() }
+    var tb = 0; Q(".zchbus:not(.zchcbus)").oninput = function (e) { clearTimeout(tb); tb = setTimeout(function () { BUSCA = e.target.value; lista() }, 300) };
+    Q(".zchsel:not(.zchcsel)").onchange = function (e) { FL = e.target.value; lista() };
     Q(".zchcsv").onclick = function () {
       baixa("chaves-" + FL + ".csv", csv([["codigo", "status", "validade", "observacao", "conta", "email", "usada_em", "criada_em"]].concat(LST.map(function (k) {
         return [k.codigo, STN[k.expirada ? "expirada" : k.status], k.expira_em || "", k.obs || "", k.nick || "", k.email || "", k.usada_em || "", k.criada_em || ""] }))));
