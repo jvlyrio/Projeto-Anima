@@ -183,7 +183,8 @@ def main(src):
     # Mesmo que um dia escape algum texto de jogador como HTML, o navegador só deixa
     # a página falar com o próprio Supabase: não dá para mandar a sessão para fora.
     csp = ("default-src 'self'; "
-           "script-src 'self' 'unsafe-inline'" + cdn + "; "
+           # wasm-unsafe-eval: só WebAssembly, para o tradutor de efeitos do Médio (anima_webgl2.js)
+           "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + cdn + "; "
            "style-src 'self' 'unsafe-inline'; "
            "img-src 'self' data: blob:; "
            "media-src 'self' data: blob:; "
