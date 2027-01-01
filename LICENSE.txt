@@ -1,0 +1,35 @@
+PROJETO ÂNIMA
+Copyright (c) 2026 o autor do Projeto Ânima (github.com/jvlyrio). Todos os direitos reservados.
+
+1. O que esta licença cobre
+Só o que foi criado para o Projeto Ânima:
+- o código do jogo, do site e do servidor;
+- os textos próprios (regras, descrições das habilidades, tutorial, menus, notas de atualização);
+- as artes próprias (interface, ícones, molduras, cenários, efeitos visuais, nome e marca Ânima).
+
+2. O que esta licença não cobre
+Os personagens, nomes, imagens, vozes, músicas, trechos de vídeo e marcas dos animes e mangás que aparecem no jogo pertencem aos seus criadores
+e detentores de direitos. O Projeto Ânima é um jogo gratuito, feito por fã, sem vínculo oficial, e não reivindica nenhum direito sobre eles.
+As obras e os seus autores estão listados dentro do jogo, em Configurações, na parte de direitos autorais.
+
+3. O que não é permitido sem autorização por escrito do autor
+- copiar, republicar ou hospedar em outro lugar o código, os textos ou as artes próprias, inteiros ou em parte;
+- modificar esse material ou criar outro jogo, site ou aplicativo a partir dele;
+- vender, alugar ou cobrar pelo acesso a ele;
+- desfazer a compactação do código ou extrair partes dele para reutilizar;
+- usar o nome ou a marca Ânima de um jeito que pareça oficial.
+
+4. O que é permitido
+- jogar no endereço oficial;
+- gravar, transmitir e publicar vídeos, imagens e comentários do jogo, dizendo que é um jogo de fã sem vínculo oficial.
+
+5. Componentes de terceiros
+Cada um segue a própria licença, que não muda por estar aqui:
+- supabase-js, licença MIT (github.com/supabase/supabase-js);
+- fontes de letra Montserrat, Inter, Dela Gothic One e Balsamiq Sans, licença SIL Open Font License 1.1 (texto em media/LICENCA_da_fonte.txt);
+- as demais fontes de letra seguem a licença dos seus autores.
+
+6. Sem garantia
+O jogo é oferecido como está, sem garantia de funcionamento, e pode mudar ou sair do ar a qualquer momento.
+
+Pedidos de autorização e pedidos de remoção de conteúdo: pelos canais do jogo.
